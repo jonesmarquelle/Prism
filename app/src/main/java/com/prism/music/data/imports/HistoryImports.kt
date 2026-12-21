@@ -145,6 +145,13 @@ class HistoryImports(private val c: AppContainer) {
     val statuses: Flow<List<com.prism.music.data.db.StatusCount>> = c.db.imports().statusFlow()
     val review: Flow<List<com.prism.music.data.db.ReviewRow>> = c.db.imports().reviewRowsFlow()
     val reviewWithCandidates: Flow<Int> = c.db.imports().reviewWithCandidatesFlow()
+    /** Songs passed over in "Needs a look", to pick again (fork). */
+    val passedOver: Flow<List<com.prism.music.data.db.ReviewRow>> = c.db.imports().skippedRowsFlow()
+
+    /** A search of YouTube Music's songs for the listener's own pick in "Needs a look" (fork), as matching searches. */
+    suspend fun searchSongs(query: String): List<Song> = withContext(Dispatchers.IO) {
+        c.ytm.search(query, SearchFilter.SONGS).items.filterIsInstance<SongItem>().map { it.song }
+    }
 
     /** One waiting song's candidates (read when its row shows, not with the list). */
     suspend fun candidatesFor(key: String): List<Song> = withContext(Dispatchers.IO) {

@@ -145,6 +145,10 @@ interface ImportDao {
     @Query("SELECT songKey, title, artist, album, durationMs FROM import_matches WHERE status = 'REVIEW' ORDER BY title")
     fun reviewRowsFlow(): Flow<List<ReviewRow>>
 
+    /** Songs the listener passed over in "Needs a look" ("None of these"), to look at again (fork); rows as [reviewRowsFlow]. */
+    @Query("SELECT songKey, title, artist, album, durationMs FROM import_matches WHERE status = 'SKIPPED' ORDER BY title")
+    fun skippedRowsFlow(): Flow<List<ReviewRow>>
+
     /** One waiting song's candidates, read when its row is shown. */
     @Query("SELECT candidates FROM import_matches WHERE songKey = :key")
     suspend fun candidatesOf(key: String): String?
