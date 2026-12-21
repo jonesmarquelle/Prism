@@ -253,7 +253,7 @@ private fun LockScreenHost(settings: AppSettings, close: () -> Unit, unlock: (((
         return
     }
     val hide = settings.behavior.lockScreenHideSong
-    val layout = LockScreenRules.layoutFor(settings.behavior.lockScreenLayout, settings.performanceMode, hide)
+    val layout = LockScreenRules.layoutFor(settings.behavior.lockScreenLayout, settings.performancePauses(com.prism.music.data.prefs.PerformancePart.LOCK_SCREEN), hide)
     val playing by pc.isPlaying.collectAsState()
     val buffering by pc.buffering.collectAsState()
     val likedIds by c.library.likedIds.collectAsState()

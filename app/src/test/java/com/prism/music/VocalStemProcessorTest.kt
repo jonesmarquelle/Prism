@@ -35,6 +35,120 @@ class VocalStemProcessorTest {
 
     private fun left0(out: FloatArray, backing: FloatArray) = FloatArray(out.size) { out[it] - backing[it] }
 
+    private fun ringBytes(p: VocalStemProcessor): Int {
+        val f = VocalStemProcessor::class.java.getDeclaredField("ring").apply { isAccessible = true }
+        return (f.get(p) as FloatArray).size * 4
+    }
+
+    /** I75 (1.8.9): configuring with Sing off must allocate no alignment ring buffer (0 bytes). */
+    @Test
+    fun configuringWithSingOffAllocatesNoRingBuffer() {
+        val root = kotlin.io.path.createTempDirectory("sing-off").toFile()
+        try {
+            val source = object : VocalStemProcessor.Source {
+                override val onNow = false
+                override val levelNow = 0f
+                override val store = StemStore(root)
+            }
+            val p = VocalStemProcessor(source)
+            p.configure(AudioProcessor.AudioFormat(rate, 2, C.ENCODING_PCM_16BIT))
+            p.flush(AudioProcessor.StreamMetadata.Builder().setTimeline(OneSong("song1", 10_000_000L)).setPeriodUid("song1").setPositionOffsetUs(0).build())
+            val buf = ByteBuffer.allocateDirect(1024 * 4).order(ByteOrder.nativeOrder())
+            repeat(1024 * 2) { buf.putShort(100) }
+            buf.flip()
+            p.queueInput(buf)
+            assertTrue("expected 0 ring bytes with Sing off, got ${ringBytes(p)}", ringBytes(p) == 0)
+        } finally {
+            root.deleteRecursively()
+        }
+    }
+
+    /** I75 (1.8.9): turning Sing on allocates the ring lazily; turning it off releases it. */
+    @Test
+    fun turningSingOnAllocatesRingAndTurningOffReleasesIt() {
+        val root = kotlin.io.path.createTempDirectory("sing-toggle").toFile()
+        try {
+            var enabled = false
+            val source = object : VocalStemProcessor.Source {
+                override val onNow get() = enabled
+                override val levelNow = 0f
+                override val store = StemStore(root)
+            }
+            val p = VocalStemProcessor(source)
+            p.configure(AudioProcessor.AudioFormat(rate, 2, C.ENCODING_PCM_16BIT))
+            p.flush(AudioProcessor.StreamMetadata.Builder().setTimeline(OneSong("song1", 10_000_000L)).setPeriodUid("song1").setPositionOffsetUs(0).build())
+
+            fun feed() {
+                val buf = ByteBuffer.allocateDirect(1024 * 4).order(ByteOrder.nativeOrder())
+                repeat(1024 * 2) { buf.putShort(100) }
+                buf.flip()
+                p.queueInput(buf)
+                p.output
+            }
+
+            feed()
+            assertTrue("0 bytes while Sing is off, got ${ringBytes(p)}", ringBytes(p) == 0)
+
+            enabled = true
+            feed()
+            assertTrue("ring allocated when Sing turns on, got ${ringBytes(p)}", ringBytes(p) == rate * 4 * 4)
+
+            enabled = false
+            feed()
+            assertTrue("ring released when Sing turns off, got ${ringBytes(p)}", ringBytes(p) == 0)
+        } finally {
+            root.deleteRecursively()
+        }
+    }
+
+    /** I75 (1.8.9): OutOfMemoryError allocating the Sing ring turns Sing off for that song instead of crashing. */
+    @Test
+    fun outOfMemoryAllocatingRingTurnsSingOffForSongWithoutCrashing() {
+        val root = kotlin.io.path.createTempDirectory("sing-oom").toFile()
+        try {
+            var shouldOom = true
+            var allocCalls = 0
+            val source = object : VocalStemProcessor.Source {
+                override val onNow = true
+                override val levelNow = 0f
+                override val store = StemStore(root)
+            }
+            val p = VocalStemProcessor(source, allocRing = { size ->
+                allocCalls++
+                if (shouldOom) throw OutOfMemoryError("simulated 48 MB heap")
+                FloatArray(size)
+            })
+            p.configure(AudioProcessor.AudioFormat(rate, 2, C.ENCODING_PCM_16BIT))
+            p.flush(AudioProcessor.StreamMetadata.Builder().setTimeline(OneSong("song1", 10_000_000L)).setPeriodUid("song1").setPositionOffsetUs(0).build())
+
+            val rnd = Random(11)
+            repeat(3) {
+                val samples = ShortArray(2048) { rnd.nextInt(-32768, 32768).toShort() }
+                val buf = ByteBuffer.allocateDirect(samples.size * 2).order(ByteOrder.nativeOrder())
+                samples.forEach { buf.putShort(it) }
+                buf.flip()
+                p.queueInput(buf)
+                val o = p.output.order(ByteOrder.nativeOrder()).asShortBuffer()
+                val back = ShortArray(o.remaining()).also { o.get(it) }
+                assertTrue("audio passes through untouched after OOM", back.contentEquals(samples))
+            }
+            assertTrue("0 ring bytes after OOM, got ${ringBytes(p)}", ringBytes(p) == 0)
+            assertTrue("did not retry OOM on every buffer for the same song ($allocCalls calls)", allocCalls == 1)
+
+            // Moving to the next song lets Sing try again once heap pressure clears.
+            shouldOom = false
+            p.flush(AudioProcessor.StreamMetadata.Builder().setTimeline(OneSong("song2", 10_000_000L)).setPeriodUid("song2").setPositionOffsetUs(0).build())
+            val buf = ByteBuffer.allocateDirect(1024 * 4).order(ByteOrder.nativeOrder())
+            repeat(1024 * 2) { buf.putShort(100) }
+            buf.flip()
+            p.queueInput(buf)
+            p.output
+            assertTrue("ring allocated for next song, got ${ringBytes(p)}", ringBytes(p) == rate * 4 * 4)
+        } finally {
+            root.deleteRecursively()
+        }
+    }
+
     /** With Sing off, the music goes through untouched, sample for sample (16-bit, so any rounding would show). */
     @Test
     fun singOffPassesTheMusicStraightThrough() {
@@ -125,6 +239,66 @@ class VocalStemProcessorTest {
         // …then the voice is gone (16-bit vocals: what's left is rounding, ~-70 dB).
         assertTrue("voice left $voiceLeft", voiceLeft < 0.01)
         root.deleteRecursively()
+    }
+
+    /**
+     * 1.8.9 review: the vocals' buffer can't grow for a bigger block (out of memory) while Sing is taking the voice out.
+     * The block comes back whole and untouched where there's nothing to subtract, instead of the audio thread reading
+     * past the end of the small buffer (ArrayIndexOutOfBoundsException, playback stops).
+     */
+    @Test
+    fun aVocalsBufferThatCantGrowDoesntBreakTheBlock() {
+        val seconds = 12
+        val n = rate * seconds
+        val rnd = Random(9)
+        val backing = FloatArray(n * 2) { i -> val t = (i / 2).toDouble() / rate; ((rnd.nextFloat() - 0.5f) * 0.12f + 0.15 * sin(2 * PI * 55 * t)).toFloat() }
+        val voice = FloatArray(n * 2) { i -> val t = (i / 2).toDouble() / rate; (0.25 * sin(2 * PI * (440 + 6 * sin(2 * PI * 5 * t)) * t)).toFloat() }
+        val music = FloatArray(n * 2) { backing[it] + voice[it] }
+        val root = kotlin.io.path.createTempDirectory("sing-stem-oom").toFile()
+        try {
+            val store = StemStore(root)
+            writeStem(store.quick!!, "song1", n, complete = true) { voice[it] }
+            writeStem(store, "song1", 0, complete = false) { 0f }
+            val source = object : VocalStemProcessor.Source {
+                override val onNow = true
+                override val levelNow = 0f
+                override val store = store
+            }
+            var outOfMemory = false
+            val p = VocalStemProcessor(source, allocStem = { size -> if (outOfMemory) throw OutOfMemoryError("test") else FloatArray(size) })
+            p.configure(AudioProcessor.AudioFormat(rate, 2, C.ENCODING_PCM_FLOAT))
+            p.flush(AudioProcessor.StreamMetadata.Builder().setTimeline(OneSong("song1", seconds * 1_000_000L)).setPeriodUid("song1").setPositionOffsetUs(0).build())
+            fun feed(at: Int, frames: Int): FloatArray {
+                val buf = ByteBuffer.allocateDirect(frames * 8).order(ByteOrder.nativeOrder())
+                for (i in 0 until frames * 2) buf.putFloat(music[at * 2 + i])
+                buf.flip()
+                p.queueInput(buf)
+                val fb = p.output.order(ByteOrder.nativeOrder()).asFloatBuffer()
+                assertTrue("a buffer came back as long as it went in", fb.remaining() == frames * 2)
+                return FloatArray(frames * 2).also { fb.get(it) }
+            }
+            // Small blocks until the vocals are lined up and being taken out.
+            var at = 0
+            val block = 1024
+            var aligned = false
+            while (at + block <= rate * 8) {
+                feed(at, block)
+                at += block
+                if (!aligned && at >= rate * 5) {
+                    val until = System.currentTimeMillis() + 5_000
+                    while (p.alignment.first == null && System.currentTimeMillis() < until) Thread.sleep(50)
+                    aligned = p.alignment.first != null
+                }
+            }
+            assertTrue("lined up before the bigger block", aligned)
+            // A bigger block, and no memory to grow the vocals' buffers for it.
+            outOfMemory = true
+            val big = block * 4
+            val out = feed(at, big)
+            for (i in 0 until big * 2) assertTrue("sample $i untouched", out[i] == music[at * 2 + i])
+        } finally {
+            root.deleteRecursively()
+        }
     }
 
     private fun writeStem(store: StemStore, id: String, frames: Int, complete: Boolean, sample: (Int) -> Float) {

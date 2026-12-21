@@ -20,7 +20,14 @@ class QualityLabelTest {
         assertEquals("FLAC · 48 kHz", qualityText(NerdStats(source = "On this phone · FLAC", codec = "flac", sampleRate = 48_000)))
         assertEquals("Opus 160 kbps", qualityText(NerdStats(source = "Streaming", codec = "opus", streamBitrateKbps = 160)))
         assertEquals("MP3 320 kbps", qualityText(NerdStats(source = "On this phone · MP3", codec = "audio/mpeg", streamBitrateKbps = 320)))
-        assertEquals("Downloaded", qualityText(NerdStats(source = "Downloaded", codec = "opus")))
+        assertEquals("Downloaded · Opus", qualityText(NerdStats(source = "Downloaded", codec = "opus")))
+        assertEquals("Downloaded", qualityText(NerdStats(source = "Downloaded")))
+    }
+
+    @Test fun downloadedSongShowsCodecAndBitrate() {
+        // #634: downloaded songs show their codec and bitrate instead of only "Downloaded".
+        assertEquals("Downloaded · Opus 160 kbps", qualityText(NerdStats(source = "Downloaded", codec = "opus", streamBitrateKbps = 160)))
+        assertEquals("Downloaded · AAC 256 kbps", qualityText(NerdStats(source = "Downloaded", codec = "mp4a.40.2", streamBitrateKbps = 256)))
     }
 
     @Test fun fileFormatsByMime() {

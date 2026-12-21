@@ -49,7 +49,12 @@ class PerformanceModeTest {
         assertEquals(com.prism.music.data.prefs.LyricsMotion.SWEEP, e.lyricsLook.motionNow)
         assertEquals(0f, e.lyricsBlurAmount)
         assertEquals(LyricsBackground.PLAYER, e.lyricsBackground)
-        assertEquals(HomeHeader.GREETING, e.home.header)
+        // I119: a still Home header photo stays in Performance mode (like PHOTO backdrops); NOW_PLAYING drops to GREETING.
+        assertEquals(HomeHeader.PICTURE, e.home.header)
+        assertEquals(
+            HomeHeader.GREETING,
+            heavy.copy(performanceMode = true, home = heavy.home.copy(header = HomeHeader.NOW_PLAYING)).effective().home.header,
+        )
     }
 
     @Test

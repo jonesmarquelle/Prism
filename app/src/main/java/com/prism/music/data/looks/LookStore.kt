@@ -510,6 +510,9 @@ class LookStore(private val app: Context, private val settings: SettingsReposito
     /** Takes back the last change. */
     fun undo() = goBack(0)
 
+    /** The same Undo bar for something else that can be taken back (L5: a song added to several playlists at once). */
+    fun offerUndo(label: String, undo: () -> Unit) { _notes.tryEmit(UndoNote(label, ++noteId, undo)) }
+
     /** Forgets every step (#152); the look stays as it is now. */
     fun clearHistory() = saveSteps(emptyList())
 

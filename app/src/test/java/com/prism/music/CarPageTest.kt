@@ -45,6 +45,10 @@ class CarPageTest : ListeningPageHarness(SettingsPageId.CAR) {
     private val longLines = t(R.string.car_long_lines)
     private val grid = t(R.string.covers_in_a_grid)
     private val carButtons = t(R.string.buttons_in_the_car)
+    private val bluetoothCar = t(R.string.car_bluetooth_group)
+    private val screenOn = t(R.string.car_screen_on)
+    private val mark = t(R.string.car_mark)
+    private val forget = t(R.string.car_forget)
 
     private fun groupTitles() = compose.onAllNodes(hasTestTag(SettingsTags.GROUP)).fetchSemanticsNodes()
         .map { g -> g.children.first().config[SemanticsProperties.Text].first().text }
@@ -55,8 +59,8 @@ class CarPageTest : ListeningPageHarness(SettingsPageId.CAR) {
         show()
         assertBudgets("defaults")
         // The ledger's five: Lyrics in the car, Style, Long lines, Covers in a grid, Buttons in the car.
-        assertEquals(listOf(auto), groupTitles())
-        assertEquals(listOf(5), groupSizes())
+        assertEquals(listOf(auto, bluetoothCar), groupTitles())
+        assertEquals(listOf(5, 1), groupSizes())
         assertEquals(0, changedRows())
         assertTrue(groupTitles().none { it == SettingsPageId.CAR.title })
         assertEquals(SettingsTags.ROW_SWITCH, typeOf(lyrics))
@@ -102,7 +106,7 @@ class CarPageTest : ListeningPageHarness(SettingsPageId.CAR) {
         tap(lyrics)
         until("car_lyrics") { !it.carLyrics }
         assertFalse("its rows go with it (the notification's lyrics are off too)", hasRow(style) || hasRow(keepTitle) || hasRow(longLines))
-        assertEquals(listOf(3), groupSizes())
+        assertEquals(listOf(3, 1), groupSizes())
         // The root's line is live.
         assertEquals(auto, SettingsPageId.CAR.value(stored))
         tap(lyrics)
@@ -120,7 +124,7 @@ class CarPageTest : ListeningPageHarness(SettingsPageId.CAR) {
                 it.behavior.carLyricsLines == d.behavior.carLyricsLines && it.autoGrid == d.autoGrid
         }
         assertEquals(0, changedRows())
-        assertEquals(listOf(5), groupSizes())
+        assertEquals(listOf(5, 1), groupSizes())
     }
 
     /**
@@ -137,14 +141,14 @@ class CarPageTest : ListeningPageHarness(SettingsPageId.CAR) {
         assertTrue("Style", hasRow(style))
         assertTrue("Long lines", hasRow(longLines))
         assertBudgets("only the notification's lyrics")
-        assertEquals(listOf(5), groupSizes())
+        assertEquals(listOf(5, 1), groupSizes())
         // And they work from here.
         pick(style, CarLyricsStyle.LINES.label)
         until("car_lyrics_style") { it.carLyricsStyle == CarLyricsStyle.LINES }
         assertTrue("Keep the song title", hasRow(keepTitle))
         tap(keepTitle)
         until("car_lyrics_keep_title") { it.carLyricsKeepTitle }
-        assertEquals(listOf(6), groupSizes())
+        assertEquals(listOf(6, 1), groupSizes())
 
         // Search says what to turn on, and either switch is enough.
         val off = AppSettings(carLyrics = false, carLyricsOnPhone = false)
@@ -221,8 +225,59 @@ class CarPageTest : ListeningPageHarness(SettingsPageId.CAR) {
         // Every line of the page's search names the group the page draws.
         show()
         val mine = SettingsIndex.entries.filter { it.page == SettingsPageId.CAR && !it.isPage }
-        assertTrue(mine.all { it.group == auto })
-        assertEquals(6, mine.size)
+        assertTrue(mine.all { it.group == auto || it.group == bluetoothCar })
+        assertEquals(7, mine.count { it.group == auto })
+        assertEquals(3, mine.count { it.group == bluetoothCar })
+    }
+
+    /**
+     * #616 (mikadoss): "Keep the screen on in the car" for a car without Android Auto: off as Prism comes, its own group,
+     * the car marked by the Bluetooth device playing now (nothing marked when it isn't Bluetooth), and forgotten again.
+     */
+    @Test fun theBluetoothCarsScreen() {
+        show()
+        val d = AppSettings()
+        assertFalse("off by default", d.behavior.carScreenOn)
+        assertEquals("", d.behavior.carDeviceKey)
+        assertEquals(SettingsTags.ROW_SWITCH, typeOf(screenOn))
+        assertFalse("nothing to mark with the switch off", hasRow(mark) || hasRow(forget))
+        assertEquals(
+            "Keeps the screen on while Prism plays through your car's Bluetooth, for cars without Android Auto. Mark your car once while you're connected to it.",
+            t(R.string.car_screen_on_info),
+        )
+        tap(screenOn)
+        until("car_screen_on") { it.behavior.carScreenOn }
+        assertEquals(SettingsTags.ROW_LINK, typeOf(mark))
+        assertEquals(t(R.string.car_mark_none), valueOf(mark))
+        assertFalse("nothing to forget yet", hasRow(forget))
+        assertEquals(listOf(5, 2), groupSizes())
+        // The test's phone plays through no Bluetooth device: it says so and marks nothing.
+        tap(mark)
+        compose.waitForIdle()
+        assertEquals(t(R.string.car_mark_not_bluetooth), valueOf(mark))
+        assertEquals("", stored.behavior.carDeviceKey)
+        // Marked (as a tap does while connected to the car): its name shows, and it can be forgotten.
+        container.settings.setCarDevice("bt:AA:BB:CC:DD:EE:FF", "My Car")
+        until("car_device_key") { it.behavior.carDeviceKey == "bt:AA:BB:CC:DD:EE:FF" && it.behavior.carDeviceName == "My Car" }
+        compose.waitForIdle()
+        assertEquals(tr(R.string.car_marked, "My Car"), valueOf(mark))
+        assertTrue(hasRow(forget))
+        assertEquals(listOf(5, 3), groupSizes())
+        assertBudgets("a car marked")
+        tap(forget)
+        until("forgotten") { it.behavior.carDeviceKey.isEmpty() && it.behavior.carDeviceName.isEmpty() }
+        assertFalse(hasRow(forget))
+        assertEquals(t(R.string.car_mark_none), valueOf(mark))
+        // Found by search, and the rows under the switch say what to turn on.
+        assertTrue(SettingsIndex.search("keep screen on bluetooth car").any { it.title == screenOn })
+        val markNeeds = SettingsIndex.entries.single { it.title == mark }.needs!!
+        assertFalse(markNeeds.on(d))
+        assertTrue(markNeeds.on(d.copy(behavior = d.behavior.copy(carScreenOn = true))))
+        val forgetNeeds = SettingsIndex.entries.single { it.title == forget }.needs!!
+        assertFalse(forgetNeeds.on(d.copy(behavior = d.behavior.copy(carScreenOn = true))))
+        assertTrue(forgetNeeds.on(d.copy(behavior = d.behavior.copy(carScreenOn = true, carDeviceKey = "bt:x"))))
+        tap(screenOn)
+        until("off") { !it.behavior.carScreenOn }
     }
 
     @Test fun atLargeTextNothingIsCutOff() {
@@ -230,7 +285,7 @@ class CarPageTest : ListeningPageHarness(SettingsPageId.CAR) {
         until("karaoke") { it.carLyricsStyle == CarLyricsStyle.KARAOKE }
         show(fontScale = 1.5f)
         assertBudgets("large text")
-        assertEquals(listOf(6), groupSizes())
+        assertEquals(listOf(6, 1), groupSizes())
         assertNoTextCutOff("font scale 1.5")
     }
 
@@ -249,6 +304,38 @@ class CarPageTest : ListeningPageHarness(SettingsPageId.CAR) {
     /** The page's longest state: a card style with the song's title kept (Long lines greyed). */
     @Test @Config(qualifiers = "w360dp-h900dp-xxhdpi") fun drawnWithTheTitleKept() =
         drawn("car-dark-title-kept", true) { it.copy(themeMode = ThemeMode.DARK, carLyricsStyle = CarLyricsStyle.KARAOKE, carLyricsKeepTitle = true) }
+
+    /** L3 (1.8.9.5, #700): "Translated line" is off by default, shows only while lyric translation is on, and resets. */
+    @Test fun translatedLineShowsOnlyWhileLyricTranslationIsOn() {
+        val translatedLine = t(R.string.car_translated_line)
+        show()
+        assertFalse("off by default", stored.behavior.carTranslation)
+        assertFalse("hidden while lyric translation is off", hasRow(translatedLine))
+        assertTrue("not part of a Look", "car_lyrics_translation" in container.settings.notLookNames)
+
+        container.settings.setLyricsTranslate(true)
+        until("lyric translation on") { it.lyrics.translate }
+        assertTrue("shown when lyric translation is on", hasRow(translatedLine))
+        assertEquals(SettingsTags.ROW_SWITCH, typeOf(translatedLine))
+        assertBudgets("with translated line")
+
+        tap(translatedLine)
+        until("car_lyrics_translation on") { it.behavior.carTranslation }
+
+        // Search entry requires both car/notification lyrics and lyric translation.
+        val d = AppSettings()
+        val entry = SettingsIndex.entries.single { it.page == SettingsPageId.CAR && it.title == translatedLine }
+        val needs = entry.needs!!
+        assertFalse(needs.on(d))
+        assertFalse(needs.on(d.copy(carLyrics = false, carLyricsOnPhone = false, lyrics = d.lyrics.copy(translate = true))))
+        assertTrue(needs.on(d.copy(carLyrics = true, lyrics = d.lyrics.copy(translate = true))))
+        assertTrue(needs.on(d.copy(carLyrics = false, carLyricsOnPhone = true, lyrics = d.lyrics.copy(translate = true))))
+
+        // Reset this page puts carTranslation back to off.
+        val lines = resetLines(confirm = true)
+        assertTrue(lines.toString(), lines.any { it.startsWith("$translatedLine:") })
+        until("reset carTranslation") { !it.behavior.carTranslation }
+    }
 
     /** The Style sheet's cards (no song playing: the cover's placeholder over what each style does). */
     @Test @Config(qualifiers = "w360dp-h900dp-xxhdpi") fun drawnStyleSheet() {

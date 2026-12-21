@@ -88,14 +88,19 @@ fun ActionSheet(
 ) {
     val settings = LocalAppSettings.current
     val dark = LocalIsDark.current
-    val frosted = settings.frostedPages
+    val black = dark && settings.pureBlack
+    val frosted = settings.frostedPages && !black
     val palette = rememberArtPalette(art)
     val frost = rememberFrost(art)
     val scheme = MaterialTheme.colorScheme
     ArtworkAccent(palette) {
         PrismSheet(
             onDismiss,
-            containerColor = if (frosted) palette?.settle(dark) ?: scheme.surfaceContainerLow else scheme.surfaceContainerLow,
+            containerColor = when {
+                black -> Color.Black
+                frosted -> palette?.settle(dark) ?: scheme.surfaceContainerLow
+                else -> scheme.surfaceContainerLow
+            },
             contentColor = scheme.onSurface,
             dragHandle = null,
         ) { close ->

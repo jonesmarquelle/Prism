@@ -1,6 +1,7 @@
 package com.prism.music
 
 import android.content.Context
+import android.net.Uri
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
@@ -8,6 +9,9 @@ import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import com.prism.music.playback.QueueKind
+import com.prism.music.playback.QueueSource
 import com.prism.music.ui.tour.COACH_CAPTION_TAG
 import com.prism.music.ui.tour.Coach
 import com.prism.music.ui.tour.Tour
@@ -16,8 +20,11 @@ import com.prism.music.ui.tour.WHATS_NEW_BACK_TAG
 import com.prism.music.ui.tour.WHATS_NEW_MORE_TAG
 import com.prism.music.ui.tour.WHATS_NEW_SHOW_ME_TAG
 import com.prism.music.ui.tour.whatsNewPlan
+import kotlinx.coroutines.runBlocking
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -33,6 +40,33 @@ import org.junit.runner.RunWith
 class WhatsNewShowMeAppTest {
     @get:Rule val compose = createEmptyComposeRule()
     @get:Rule val shots = ScreenshotOnFailure()
+    private val instrumentation get() = InstrumentationRegistry.getInstrumentation()
+    private var tone: Uri? = null
+
+    @After fun cleanUp() {
+        runCatching { instrumentation.runOnMainSync { Fixture.container.player.stop() } }
+        tone?.let { runCatching { Fixture.context.contentResolver.delete(it, null, null) } }
+        tone = null
+    }
+
+    /** Queues and starts a local fixture song so a coach with `openPlayer = true` has a player to anchor to. */
+    private fun playLocalFixture() {
+        val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
+        instrumentation.uiAutomation.grantRuntimePermission(Fixture.context.packageName, perm)
+        tone = Fixture.tone("WhatsNew show me tone", 150)
+        val local = Fixture.container.localMusic
+        runBlocking { local.scan() }
+        val song = local.tracks.value.first { it.song.title == "WhatsNew show me tone" }.song
+        compose.waitUntil(20_000) {
+            var ready = false
+            instrumentation.runOnMainSync { ready = Fixture.container.player.player != null }
+            ready
+        }
+        instrumentation.runOnMainSync {
+            Fixture.container.player.playQueue(listOf(song), 0, QueueSource(QueueKind.OTHER, "WhatsNew test"))
+        }
+        compose.waitUntil(10_000) { Fixture.container.player.currentSong.value != null }
+    }
 
     /** The tour last seen at [seen] (Fixture.ready marks it seen at this build). */
     private fun lastSeen(seen: Int) =
@@ -56,6 +90,7 @@ class WhatsNewShowMeAppTest {
         val head = plan.steps.first()
         assertNotNull("the newest release's headline has a Show me", head.showMe)
         Fixture.launch()
+        if (head.coach?.openPlayer == true) playLocalFixture()
 
         // The opening page, then the headline.
         waitForText(tr(R.string.what_s_new_in_prism, BuildConfig.VERSION_NAME))
@@ -84,6 +119,37 @@ class WhatsNewShowMeAppTest {
         tap(tr(R.string.done))
         compose.waitUntil(10_000) { compose.onAllNodes(hasText(next.body)).fetchSemanticsNodes().isEmpty() }
         assertEquals(BuildConfig.VERSION_CODE, Tour.seenVersion(Fixture.context))
+    }
+
+    /**
+     * When nothing is playing, a coach with `openPlayer = true` cannot open the player (no anchor bounds are drawn),
+     * so the coach still shows its caption telling the listener where the control lives and "Back to what's new"
+     * returns cleanly to the next card without trapping them.
+     */
+    @Test fun showMeWithNothingPlayingShowsCaptionWithoutHoleAndReturns() {
+        Fixture.ready()
+        lastSeen(releaseBefore)
+        val plan = whatsNewPlan(releaseBefore, returning = true)!!
+        val head = plan.steps.first()
+        val coach = head.coach
+        if (coach == null || !coach.openPlayer) return
+        Fixture.launch()
+
+        waitForText(tr(R.string.what_s_new_in_prism, BuildConfig.VERSION_NAME))
+        tap(tr(R.string.start))
+        waitForText(head.title)
+        compose.onAllNodes(hasTestTag(WHATS_NEW_SHOW_ME_TAG)).onFirst().performClick()
+
+        compose.waitUntil(10_000) { compose.onAllNodes(hasText(head.body)).fetchSemanticsNodes().isEmpty() }
+        waitFor(COACH_CAPTION_TAG)
+        waitForText(coach.caption)
+        assertNull("no player is open when nothing is playing", TourAnchors.boundsOf(coach.anchor))
+        waitFor(WHATS_NEW_BACK_TAG)
+
+        compose.onAllNodes(hasTestTag(WHATS_NEW_BACK_TAG)).onFirst().performClick()
+        val next = plan.steps.getOrNull(1) ?: plan.steps.first()
+        waitForText(next.body)
+        assertTrue("the coach ended", Coach.run == null)
     }
 
     @Test fun severalReleasesSkippedFoldIntoALineThatOpensTheGuide() {

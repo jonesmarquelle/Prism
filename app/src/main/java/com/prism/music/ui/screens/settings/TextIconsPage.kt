@@ -221,9 +221,9 @@ internal fun TextIconsShapesRows() {
         Corners.entries.firstOrNull { abs(it.scale - v) < 0.06f }?.let { prefs.setCorners(it) } ?: prefs.setCornerScale(v)
     }
     // Each kind of picture has its own shape (the player's cover has its own on the Player page).
-    CoverShapeRow(tr(R.string.songs_covers), "songs", s.shapes.songs, d.shapes.songs)
-    CoverShapeRow(tr(R.string.albums_covers), "albums", s.shapes.albums, d.shapes.albums)
-    CoverShapeRow(tr(R.string.artists_pictures), "artists", s.shapes.artists, d.shapes.artists)
+    CoverShapeRow(tr(R.string.songs_covers), "songs", s.shapes.songs, d.shapes.songs, tr(R.string.songs_covers_shape_info))
+    CoverShapeRow(tr(R.string.albums_covers), "albums", s.shapes.albums, d.shapes.albums, tr(R.string.albums_covers_shape_info))
+    CoverShapeRow(tr(R.string.artists_pictures), "artists", s.shapes.artists, d.shapes.artists, tr(R.string.artists_pictures_shape_info))
     // It squares video pictures everywhere, not only on the player (#92).
     SwitchRow(
         tr(R.string.square_video_covers), s.squareVideoCovers, info = tr(R.string.youtube_s_video_pictures_are_wide),
@@ -255,10 +255,10 @@ internal fun TextIconsButtonsRows() {
 
 /** One kind of cover's shape: a Pick row whose sheet draws each shape as that kind of cover. */
 @Composable
-private fun CoverShapeRow(title: String, which: String, now: CoverShape, default: CoverShape) {
+private fun CoverShapeRow(title: String, which: String, now: CoverShape, default: CoverShape, info: String) {
     val prefs = LocalContainer.current.settings
     PickCardsRow(
-        title, CoverShape.entries, now, { it.label }, info = tr(R.string.each_kind_of_picture_can_have), changed = now != default, columns = 3,
+        title, CoverShape.entries, now, { it.label }, info = info, changed = now != default, columns = 3,
         onPick = { prefs.setCoverShape(which, it) },
     ) { CoverShapeExample(it, round = which == "artists") }
 }

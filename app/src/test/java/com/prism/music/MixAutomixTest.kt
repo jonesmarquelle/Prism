@@ -264,18 +264,41 @@ class MixAutomixTest {
         assertEquals(into.ramps, mainFx.asked!!.ramps)
         assertEquals(listOf(Move.BASS_SWAP), engine.recentMoves)
         assertTrue(mixLog(), mixLog().contains("Automix: bass swap"))
-        // The volumes are the move's (both held near full while the bass cut works), not the listener's curve.
+        // The volumes are the move's (both held up while the bass cut works, within full scale together: #610), not the
+        // listener's curve.
         runUntil("40 % through") { (main.position() - place.inMs) / place.ratio / place.lengthMs >= 0.4f }
         val p = (main.position() - place.inMs) / place.ratio / place.lengthMs
-        val (incoming, outgoing) = MixMoves.gains(Move.BASS_SWAP, p, place.pivot)
+        val (incoming, outgoing) = MixMoves.fullScale(Move.BASS_SWAP, p, place.pivot)
         assertEquals(incoming, main.volume, 0.06f)
         assertEquals(outgoing, tails.single().volume, 0.06f)
-        assertTrue("not the straight curve", tails.single().volume > 0.85f)
+        // The straight curve would have them at 0.4 and 0.6: the move holds both, at full scale together.
+        assertTrue("not the straight curve", main.volume > 0.44f && main.volume + tails.single().volume > 0.97f)
         runToTheEnd()
         assertEquals("next", main.mediaId)
         assertEquals(1f, main.volume)
         assertNull("the main player's effects cleared", mainFx.asked)
         assertFalse(engine.mainFxArmed)
+    }
+
+    /**
+     * #610 (1.8.8.1): "audible clipping during the blend". Android adds the two players' sound together with no limiter, so
+     * the volumes the engine sets stay within full scale together. Fails on the old code: a bass swap held them at 0.9 + 1.0.
+     */
+    @Test fun aBassSwapsTwoVolumesStayWithinFullScaleTogether() {
+        scan("ending", tempo(120.0)); scan("next", tempo(124.0))
+        build()
+        runUntil("the hand-over") { handOver != null }
+        assertEquals(listOf(Move.BASS_SWAP), engine.recentMoves)
+        val tail = tails.single()
+        var most = 0f
+        var waited = 0L
+        while (!tail.released) {
+            most = maxOf(most, main.volume + tail.volume)
+            run(10); waited += 10
+            assertTrue("never ended", waited < 45_000)
+        }
+        assertTrue("the two together reached $most", most <= 1.0001f)
+        assertEquals(1f, main.volume)
     }
 
     @Test fun withAutomixOffItIsTodaysBlend() {

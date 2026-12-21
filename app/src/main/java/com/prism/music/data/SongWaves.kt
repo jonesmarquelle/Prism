@@ -66,8 +66,79 @@ class SongWaves(context: Context) {
         _stamp.value = System.nanoTime()
     }
 
+    /**
+     * Streaming equivalent of [outline]: accumulates squared-sample energy in ~10 ms buckets (in fixed 16 KB segments)
+     * as PCM arrives and rebins them into [POINTS] equal slices at [finish], without holding the whole song's samples.
+     */
+    class OutlineStream(rate: Int) {
+        private val bucketSize = (rate / 100).coerceAtLeast(1)
+        private val chunks = ArrayList<FloatArray>()
+        private var buckets = 0
+        private var curSum = 0.0
+        private var curCount = 0
+        private var total = 0L
+
+        fun add(pcm: FloatArray, length: Int = pcm.size) {
+            for (i in 0 until length) {
+                val v = pcm[i].toDouble()
+                curSum += v * v
+                total++
+                if (++curCount == bucketSize) {
+                    push(curSum.toFloat())
+                    curSum = 0.0; curCount = 0
+                }
+            }
+        }
+
+        private fun push(sum: Float) {
+            val cIdx = buckets / CHUNK
+            if (cIdx == chunks.size) chunks.add(FloatArray(CHUNK))
+            chunks[cIdx][buckets % CHUNK] = sum
+            buckets++
+        }
+
+        fun finish(): FloatArray {
+            val out = FloatArray(POINTS)
+            if (total <= 0L) return out
+            val tailLen = curCount
+            if (curCount > 0) { push(curSum.toFloat()); curSum = 0.0; curCount = 0 }
+            for (i in 0 until POINTS) {
+                val from = total * i / POINTS
+                val to = (total * (i + 1) / POINTS).coerceAtLeast(from + 1).coerceAtMost(total)
+                val firstB = (from / bucketSize).toInt().coerceAtMost(buckets - 1)
+                val lastB = ((to - 1) / bucketSize).toInt().coerceAtMost(buckets - 1)
+                var sum = 0.0
+                for (b in firstB..lastB) {
+                    val bStart = b.toLong() * bucketSize
+                    val bLen = if (b == buckets - 1 && tailLen > 0) tailLen.toLong() else bucketSize.toLong()
+                    val bEnd = bStart + bLen
+                    val overlap = minOf(to, bEnd) - maxOf(from, bStart)
+                    if (overlap > 0 && bLen > 0) sum += chunks[b / CHUNK][b % CHUNK].toDouble() * (overlap.toDouble() / bLen)
+                }
+                out[i] = sqrt(sqrt(sum / (to - from))).toFloat()
+            }
+            chunks.clear()
+            val top = out.max().takeIf { it > 0f } ?: return out
+            for (i in out.indices) out[i] = out[i] / top
+            return out
+        }
+
+        private companion object { const val CHUNK = 4096 }
+    }
+
     companion object {
         const val POINTS = 100
+
+        /**
+         * Calm placeholder outline shown while a song hasn't been scanned yet (#635): keeps the waveform bar's height
+         * and shape from the first moment instead of jumping from a plain line when the scan finishes.
+         */
+        val CALM: FloatArray = FloatArray(POINTS) { i ->
+            val t = i.toFloat() / (POINTS - 1)
+            val swell = kotlin.math.sin(t * kotlin.math.PI).toFloat()
+            val ripple = 0.5f + 0.5f * kotlin.math.sin(i * 0.45).toFloat()
+            (0.16f + 0.16f * swell + 0.08f * ripple * swell).coerceIn(0.12f, 0.42f)
+        }
 
         /**
          * [pcm]'s outline: the loudness (RMS) of each of [POINTS] equal slices, on a gentle curve (square root) so quiet

@@ -152,9 +152,19 @@ internal fun canvasPlaceWords(fills: Boolean): String = if (fills) tr(R.string.f
 /** "When a song has both": the animated cover first (as before), or the music video's loop. */
 internal fun canvasBothWords(videoFirst: Boolean): String = if (videoFirst) tr(R.string.music_video_3) else tr(R.string.animated_cover)
 
-/** The Canvas row's line: Off while its switch is off, else where it shows. */
-internal fun canvasWords(s: AppSettings): String =
-    if (CanvasKinds.shown(s).videos) canvasPlaceWords(s.behavior.canvas.fillsBackground) else tr(R.string.off)
+/**
+ * The Canvas row's line: Off while its switch is off, else where it shows; #550 (1.8.8.5): and "Still in battery saver"
+ * while battery saver is on ([powerSave]) and is what holds it ("Move in battery saver" off).
+ */
+internal fun canvasWords(s: AppSettings, powerSave: Boolean = false): String {
+    if (!CanvasKinds.shown(s).videos) return tr(R.string.off)
+    val place = canvasPlaceWords(s.behavior.canvas.fillsBackground)
+    return if (com.prism.music.ui.player.heldBySaver(powerSave, s.behavior.canvas.movesInSaver)) "$place · ${tr(R.string.canvas_still_in_saver)}" else place
+}
+
+/** #550: the Animated covers row's line while battery saver holds them still (null otherwise: the row says nothing). */
+internal fun animatedCoversHeldWords(s: AppSettings, powerSave: Boolean): String? =
+    if (CanvasKinds.shown(s).covers && com.prism.music.ui.player.heldBySaver(powerSave, s.behavior.canvas.movesInSaver)) tr(R.string.canvas_still_in_saver) else null
 
 /**
  * Hide controls over videos + Video buttons wait for a tap. Stored: (controlsHide, buttonsHide). The plan names three
@@ -166,7 +176,7 @@ enum class VideoControls(val controlsHide: Boolean, val buttonsHide: Boolean) {
 
     val label: String
         get() = when (this) {
-            ALWAYS -> tr(R.string.always)
+            ALWAYS -> tr(R.string.video_controls_always_shown)
             HIDE_CONTROLS -> tr(R.string.settings_player_hide_controls)
             HIDE_CONTROLS_AND_BUTTONS -> tr(R.string.settings_player_hide_controls_and_buttons)
             BUTTONS_WAIT -> tr(R.string.settings_player_buttons_wait_only)
@@ -303,12 +313,34 @@ internal fun backdropShowWords(at: Float): String {
     return worded(if (at < 0.01f) tr(R.string.dark) else if (show < 0.2f) tr(R.string.subtle) else if (show < 0.7f) tr(R.string.balanced) else tr(R.string.vivid), at)
 }
 
+/**
+ * The Vinyl layout's tonearm (#591, 1.8.8.5) as one choice: off, as it was (Classic), or bent like a real turntable's.
+ * Underneath it is still the stored switch (`vinyl_tonearm`) and the arm's shape (`vinyl_tonearm_style`).
+ */
+enum class TonearmChoice(val label: String) {
+    OFF(tr(R.string.off)), CLASSIC(tr(R.string.tonearm_classic)), TURNTABLE(tr(R.string.tonearm_turntable)),
+}
+
+internal fun tonearmChoice(s: AppSettings): TonearmChoice = when {
+    !s.vinylTonearm -> TonearmChoice.OFF
+    s.player.tonearm == com.prism.music.data.prefs.TonearmStyle.TURNTABLE -> TonearmChoice.TURNTABLE
+    else -> TonearmChoice.CLASSIC
+}
+
+/** What [choice] stores; Off keeps the arm's shape for when it's back. */
+internal fun setTonearm(prefs: SettingsRepository, choice: TonearmChoice) {
+    prefs.setVinylTonearm(choice != TonearmChoice.OFF)
+    if (choice == TonearmChoice.CLASSIC) prefs.setVinylTonearmStyle(com.prism.music.data.prefs.TonearmStyle.CLASSIC)
+    if (choice == TonearmChoice.TURNTABLE) prefs.setVinylTonearmStyle(com.prism.music.data.prefs.TonearmStyle.TURNTABLE)
+}
+
 /** Every setting of the page, in the page's order. */
 internal val playerSettings: List<PlayerSetting<*>> by lazy {
     val g = PlayerGroups
     val immersive = tr(R.string.settings_player_immersive_options)
     val lock = tr(R.string.settings_player_lock_options)
     val canvasSheet = tr(R.string.canvas)
+    val screenSheet = tr(R.string.screen)
     fun <T> ps(keys: List<String>, group: String, row: Int, get: (AppSettings) -> T, words: (T) -> String, sheet: String? = null, set: (SettingsRepository, T) -> Unit) =
         PlayerSetting(keys, group, tr(row), sheet, get, words, set)
     fun flag(keys: List<String>, group: String, row: Int, get: (AppSettings) -> Boolean, sheet: String? = null, set: (SettingsRepository, Boolean) -> Unit) =
@@ -316,7 +348,7 @@ internal val playerSettings: List<PlayerSetting<*>> by lazy {
     listOf(
         // Layout
         ps(listOf("player_layout"), g.layout, R.string.layout, { it.player.layout }, { it.label }) { p, v -> p.setPlayerLayout(v) },
-        flag(listOf("vinyl_tonearm"), g.layout, R.string.tonearm, { it.vinylTonearm }) { p, v -> p.setVinylTonearm(v) },
+        ps(listOf("vinyl_tonearm", "vinyl_tonearm_style"), g.layout, R.string.tonearm, ::tonearmChoice, { it.label }) { p, v -> setTonearm(p, v) },
         ps(listOf("player_background"), g.layout, R.string.background, { it.player.background }, { it.label }) { p, v -> p.setPlayerBackground(v) },
         ps(listOf("player_backdrop_show"), g.layout, R.string.show_background, { it.player.backdropShow }, { backdropShowWords(com.prism.music.ui.player.backdropShowOnSlider(it)) }) { p, v -> p.setPlayerBackdropShow(v) },
         ps(listOf("player_gradient_depth"), g.layout, R.string.gradient_depth, { it.view.gradientDepth }, ::percent) { p, v -> p.setGradientDepth(v) },
@@ -358,15 +390,18 @@ internal val playerSettings: List<PlayerSetting<*>> by lazy {
         // Owner, 2026-11-13 ("keep these options separate"): Animated covers on the page, Canvas (the loops from music
         // videos) a switch in its own row's sheet; "Canvas on" (canvas_enabled) is stored as either of them on.
         flag(listOf("canvas_enabled", "canvas_covers"), g.cover, R.string.animated_covers, { CanvasKinds.shown(it).covers }) { p, v -> p.setCanvasKinds(covers = v) },
-        flag(listOf("canvas_use_videos"), g.cover, R.string.canvas, { CanvasKinds.shown(it).videos }, canvasSheet) { p, v -> p.setCanvasKinds(videos = v) },
+        flag(listOf("canvas_use_videos"), g.cover, R.string.canvas_loops_from_videos, { CanvasKinds.shown(it).videos }, canvasSheet) { p, v -> p.setCanvasKinds(videos = v) },
         // 1.8.7.6: set by hand, its one-time offer after the Spotify sign-in is answered too (shown while signed in).
         flag(listOf("canvas_spotify_first", "canvas_spotify_offered"), g.cover, R.string.spot_canvas_first, { it.behavior.canvas.spotifyFirst }, canvasSheet) { p, v -> p.setCanvasSpotifyFirst(v) },
         flag(listOf("canvas_videos_cellular"), g.cover, R.string.use_mobile_data, { it.behavior.canvas.videosOnCellular }, canvasSheet) { p, v -> p.setCanvasVideosOnCellular(v) },
         ps(listOf("canvas_video_first"), g.cover, R.string.canvas_both, { it.behavior.canvas.videoFirst }, ::canvasBothWords, canvasSheet) { p, v -> p.setCanvasVideoFirst(v) },
         flag(listOf("canvas_lighter"), g.cover, R.string.canvas_lighter, { it.behavior.canvas.lighter }, canvasSheet) { p, v -> p.setCanvasLighter(v) },
         ps(listOf("canvas_fills_background"), g.cover, R.string.canvas_where, { it.behavior.canvas.fillsBackground }, ::canvasPlaceWords, canvasSheet) { p, v -> p.setCanvasFillsBackground(v) },
+        ps(listOf("canvas_brightness"), g.cover, R.string.look_canvas_brightness, { it.behavior.canvas.brightness }, ::percent, canvasSheet) { p, v -> p.setCanvasBrightness(v) },
         flag(listOf("canvas_keep_controls"), g.cover, R.string.canvas_keep_controls, { it.behavior.canvas.keepControls }, canvasSheet) { p, v -> p.setCanvasKeepControls(v) },
         flag(listOf("canvas_lyrics"), g.cover, R.string.canvas_lyrics, { it.behavior.canvas.lyrics }, canvasSheet) { p, v -> p.setCanvasLyrics(v) },
+        // 1.8.8.5 (#550): Canvas and animated covers moving in battery saver.
+        flag(listOf("canvas_moves_in_saver"), g.cover, R.string.canvas_moves_in_saver, { it.behavior.canvas.movesInSaver }, canvasSheet) { p, v -> p.setCanvasMovesInSaver(v) },
         // On it
         ps(
             listOf("player_hidden_parts", "player_handle", "show_playing_from", "lyrics_on_player", "show_quality", "best_part_button", "player_shuffle_repeat", "hide_volume_bar", "show_output_device", "player_nav_band", "crossfade_mark", "blend_covers"),
@@ -412,6 +447,8 @@ internal val playerSettings: List<PlayerSetting<*>> by lazy {
         flag(listOf("immersive_controls"), g.modes, R.string.keep_controls_on_screen, { it.immersiveControls }, immersive) { p, v -> p.setImmersiveControls(v) },
         flag(listOf("immersive_video"), g.modes, R.string.show_the_video, { it.view.immersiveVideo }, immersive) { p, v -> p.setImmersiveVideo(v) },
         ps(listOf("immersive_background"), g.modes, R.string.background, { it.immersiveBackground }, ::immersiveBackgroundWords, immersive) { p, v -> p.setImmersiveBackground(v) },
+        // 1.8.8.5 (#596).
+        ps(listOf("canvas_immersive_source"), g.modes, R.string.immersive_canvas_source, { it.behavior.canvas.immersiveSource }, { it.label }, immersive) { p, v -> p.setCanvasImmersiveSource(v) },
         flag(listOf("lock_screen_player"), g.modes, R.string.lock_screen_title, { it.behavior.lockScreen }) { p, v -> p.setLockScreen(v) },
         ps(listOf("lock_screen_layout"), g.modes, R.string.lock_screen_layout_label, { it.behavior.lockScreenLayout }, { it.label }, lock) { p, v -> p.setLockScreenLayout(v) },
         flag(listOf("lock_screen_player_look"), g.modes, R.string.settings_player_same_look, { it.view.lockScreenPlayerLook }, lock) { p, v -> p.setLockScreenPlayerLook(v) },
@@ -423,6 +460,9 @@ internal val playerSettings: List<PlayerSetting<*>> by lazy {
         ps(listOf("lock_screen_paused"), g.modes, R.string.lock_screen_paused_label, { it.behavior.lockScreenPaused }, { it.label }, lock) { p, v -> p.setLockScreenPaused(v) },
         flag(listOf("lock_screen_hide_song"), g.modes, R.string.lock_screen_hide, { it.behavior.lockScreenHideSong }, lock) { p, v -> p.setLockScreenHideSong(v) },
         flag(listOf("desk_mode"), g.modes, R.string.desk_mode, { it.tv.deskMode }) { p, v -> p.setDeskMode(v) },
+        // 1.8.8.5 (#484, #422): the two screen switches share one "Screen" row, so Modes keeps to seven rows.
+        flag(listOf("player_screen_on"), g.modes, R.string.player_screen_on, { it.behavior.playerScreenOn }, screenSheet) { p, v -> p.setPlayerScreenOn(v) },
+        flag(listOf("sideways_video_full"), g.modes, R.string.sideways_video_full, { it.behavior.sidewaysVideoFull }, screenSheet) { p, v -> p.setSidewaysVideoFull(v) },
     )
 }
 
@@ -459,6 +499,7 @@ internal fun resetPlayerPage(prefs: SettingsRepository, s: AppSettings) {
 internal fun SheetRow(
     title: String,
     value: String,
+    modifier: Modifier = Modifier,
     info: String? = null,
     changed: Boolean = false,
     icon: ImageVector? = null,
@@ -466,7 +507,7 @@ internal fun SheetRow(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     var open by rememberSaveable(title, "player-sheet") { mutableStateOf(false) }
-    LinkRow(title, value = value, icon = icon, info = info, changed = changed) { open = true }
+    LinkRow(title, modifier = modifier, value = value, icon = icon, info = info, changed = changed) { open = true }
     if (open) {
         if (sheetTitle != null) RowsSheet(sheetTitle, { open = false }, info, content)
         else UntitledSheet({ open = false }, content)

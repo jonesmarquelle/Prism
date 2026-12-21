@@ -186,6 +186,9 @@ class PrismLibrary(private val dir: File) {
 
     fun remove(id: String, songId: String) = edit(id) { l -> l.copy(songs = l.songs.filterNot { it.id == songId }) }
 
+    /** Takes these songs out in one change (L5: Undo after adding to several playlists). */
+    fun removeAll(id: String, songIds: Set<String>) { if (songIds.isNotEmpty()) edit(id) { l -> l.copy(songs = l.songs.filterNot { it.id in songIds }) } }
+
     /** Puts the songs in this order (a reordered copy of the playlist's own songs). */
     fun reorder(id: String, songs: List<Song>) = edit(id) { l ->
         val ids = l.songs.map { it.id }.toSet()

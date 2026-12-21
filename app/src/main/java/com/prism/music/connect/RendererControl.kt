@@ -118,15 +118,27 @@ class RendererControl(http: OkHttpClient, val renderer: Renderer) : RendererLink
 
     companion object {
         /**
+         * Formats the phone's local address [local] for a cast URL. Never sends a link-local IPv6 (`fe80::`, #641)
+         * because stripping its zone makes it unroutable on IPv4-only LANs: falls back to [fallbackIpv4] (Wi-Fi IPv4)
+         * while keeping global IPv6 and IPv4 addresses.
+         */
+        internal fun castHostAddress(local: InetAddress?, fallbackIpv4: () -> String? = { Lan.ownAddress() }): String? {
+            if (local == null || local.isAnyLocalAddress) return fallbackIpv4()
+            if (local is Inet6Address) {
+                return if (local.isLinkLocalAddress) fallbackIpv4() else "[${local.hostAddress?.substringBefore('%')}]"
+            }
+            return local.hostAddress ?: fallbackIpv4()
+        }
+
+        /**
          * This phone's address as [host] sees it (the interface the route to it goes out of), for the links it's sent.
          * Nothing is sent: a UDP socket only picks its route on connect.
          */
         fun localAddressFor(host: String): String? = runCatching {
             DatagramSocket().use { s ->
                 s.connect(InetAddress.getByName(host), 9)
-                val a = s.localAddress ?: return@use null
-                if (a.isAnyLocalAddress) null else if (a is Inet6Address) "[${a.hostAddress?.substringBefore('%')}]" else a.hostAddress
+                castHostAddress(s.localAddress)
             }
-        }.getOrNull()
+        }.getOrNull() ?: Lan.ownAddress()
     }
 }

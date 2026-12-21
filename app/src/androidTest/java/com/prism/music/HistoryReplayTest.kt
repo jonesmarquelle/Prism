@@ -35,17 +35,19 @@ class HistoryReplayTest {
     @Before fun start() = Fixture.ready()
 
     @After fun clean() {
+        com.prism.music.ui.screens.homeReplayNow = null
+        com.prism.music.ui.screens.forgetYearSoFar()
         runBlocking { c.settings.editNow { it.remove(androidx.datastore.preferences.core.longPreferencesKey("history_paused_until")) } }
         c.imports.setCounted(ImportSource.SPOTIFY, false)
     }
 
-    /** A few minutes of [songs] played today and earlier this week (and a little last month), as Prism keeps plays. */
-    private fun listened() = runBlocking {
+    /** A few minutes of [songs] played today and earlier this week, relative to [now], as Prism keeps plays. */
+    private fun listened(now: Long = System.currentTimeMillis()) = runBlocking {
         val songs = Fixture.songs(3, "Replay test")
         songs.forEach { c.db.songs().upsert(it.toEntity(null)) }
         val zone = java.time.ZoneId.systemDefault()
-        val today = java.time.LocalDate.now(zone)
-        fun at(d: java.time.LocalDate, h: Int) = d.atTime(h, 10).atZone(zone).toInstant().toEpochMilli().coerceAtMost(System.currentTimeMillis() - 60_000)
+        val today = java.time.Instant.ofEpochMilli(now).atZone(zone).toLocalDate()
+        fun at(d: java.time.LocalDate, h: Int) = d.atTime(h, 10).atZone(zone).toInstant().toEpochMilli().coerceAtMost(now - 60_000)
         // Today, in the first hour (always in the past), and every day of the week so far.
         c.db.plays().insert(PlayEventEntity(songId = songs[0].id, timestamp = at(today, 0), playedMs = 200_000))
         c.db.plays().insert(PlayEventEntity(songId = songs[1].id, timestamp = at(today, 0) + 1_000, playedMs = 180_000))
@@ -102,15 +104,31 @@ class HistoryReplayTest {
         seeText("Busiest hour")
     }
 
-    /** The card shows the last days; it counts Spotify when switched on but doesn't say so (owner, 1.8.1: Replay does). */
+    /** Outside December, Home's Replay card shows the last 14 days and counts Spotify without saying so (Replay does). */
     @Test fun homesCardShowsTheLastDaysWithoutSayingWhatItCounts() {
-        listened()
+        val midYear = java.time.LocalDate.of(2026, 6, 15).atTime(12, 0).atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
+        com.prism.music.ui.screens.homeReplayNow = { midYear }
+        com.prism.music.ui.screens.forgetYearSoFar()
+        listened(midYear)
         c.settings.setReplayGraph(ReplayGraph.DAYS)
         c.imports.setCounted(ImportSource.SPOTIFY, true)
         compose.waitUntil(5_000) { c.settings.current.view.replayGraph == ReplayGraph.DAYS }
         Fixture.launch()
         seeText("Last 14 days")
         assertTrue(compose.onAllNodes(hasText("Includes Spotify", substring = true)).fetchSemanticsNodes().isEmpty())
+    }
+
+    /** In December, Home's Replay card becomes the Rewind card ("Your year in music") instead of the 14-day graph. */
+    @Test fun homesCardShowsDecemberRewindCard() {
+        val december = java.time.LocalDate.of(2026, 12, 10).atTime(12, 0).atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
+        com.prism.music.ui.screens.homeReplayNow = { december }
+        com.prism.music.ui.screens.forgetYearSoFar()
+        listened(december)
+        c.settings.setReplayGraph(ReplayGraph.DAYS)
+        compose.waitUntil(5_000) { c.settings.current.view.replayGraph == ReplayGraph.DAYS }
+        Fixture.launch()
+        seeText(tr(R.string.your_year_in_music))
+        assertTrue(compose.onAllNodes(hasText("Last 14 days", substring = true)).fetchSemanticsNodes().isEmpty())
     }
 
     /** Waits for [text], scrolling the page's lists to it (as BringHistoryTest's). */

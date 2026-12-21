@@ -36,7 +36,13 @@ import java.security.MessageDigest
  * scrobbled. It's the listener's own account, connected by them, so this isn't telemetry. The API key and secret
  * are Prism's (local.properties: lastfm.apiKey, lastfm.secret); a build without them doesn't offer it.
  */
-class LastFm(private val context: Context, private val http: OkHttpClient, private val scope: CoroutineScope) {
+class LastFm(
+    private val context: Context,
+    private val http: OkHttpClient,
+    private val scope: CoroutineScope,
+    private val apiKey: String = KEY,
+    private val apiSecret: String = SECRET,
+) {
     /** The listener's choices (Settings → Recommendations & Replay → Last.fm). */
     data class Options(
         val scrobble: Boolean = true,
@@ -48,7 +54,7 @@ class LastFm(private val context: Context, private val http: OkHttpClient, priva
     @Serializable
     private data class Scrobble(val artist: String, val track: String, val album: String? = null, val timestamp: Long, val duration: Int = 0)
 
-    val available: Boolean get() = KEY.isNotBlank() && SECRET.isNotBlank()
+    val available: Boolean get() = apiKey.isNotBlank() && apiSecret.isNotBlank()
 
     private val prefs = context.getSharedPreferences("lastfm", Context.MODE_PRIVATE)
     private val json = Json { ignoreUnknownKeys = true }
@@ -66,9 +72,20 @@ class LastFm(private val context: Context, private val http: OkHttpClient, priva
     /** Scrobbles not sent yet (offline, or Last.fm busy). */
     val waiting: StateFlow<Int> = _waiting
 
+    // Error 33 is remembered for a week, then love is tried again once (the listener may have taken Pro since).
+    private val _loveUnavailable = MutableStateFlow(
+        (System.currentTimeMillis() - prefs.getLong(PREF_LOVE_UNAVAILABLE_AT, 0L)) in 0 until LOVE_RETRY_MS && prefs.contains(PREF_LOVE_UNAVAILABLE_AT),
+    )
+    /** True once Last.fm refused track.love/unlove with error 33 (Pro subscription required). */
+    val loveUnavailable: StateFlow<Boolean> = _loveUnavailable
+
     fun setOptions(o: Options) {
+        val turningLoveOn = o.loveOnLike && !_options.value.loveOnLike
         _options.value = o
-        prefs.edit().putBoolean("scrobble", o.scrobble).putBoolean("first_artist", o.firstArtistOnly).putBoolean("love", o.loveOnLike).apply()
+        prefs.edit().putBoolean("scrobble", o.scrobble).putBoolean("first_artist", o.firstArtistOnly).putBoolean("love", o.loveOnLike).apply {
+            if (turningLoveOn) remove(PREF_LOVE_UNAVAILABLE_AT)
+        }.apply()
+        if (turningLoveOn) _loveUnavailable.value = false
     }
 
     private val active: Boolean get() = available && _user.value != null && _options.value.scrobble
@@ -76,7 +93,7 @@ class LastFm(private val context: Context, private val http: OkHttpClient, priva
     // ---- Signing in
 
     /** Last.fm's page that asks the listener to let Prism scrobble; it comes back to prism://lastfm?token=… */
-    fun authUrl(): String = "https://www.last.fm/api/auth/?api_key=$KEY&cb=" + java.net.URLEncoder.encode("prism://lastfm", "UTF-8")
+    fun authUrl(): String = "https://www.last.fm/api/auth/?api_key=$apiKey&cb=" + java.net.URLEncoder.encode("prism://lastfm", "UTF-8")
 
     /** Swaps the token Last.fm sent back for a session. False when Last.fm refused it. */
     suspend fun finishSignIn(token: String): Boolean = runCatching {
@@ -91,9 +108,10 @@ class LastFm(private val context: Context, private val http: OkHttpClient, priva
     }.getOrElse { AudioDiagnostics.log("lastfm", "sign-in failed: $it"); false }
 
     fun signOut() {
-        prefs.edit().remove("session").remove("user").remove("queue").apply()
+        prefs.edit().remove("session").remove("user").remove("queue").remove(PREF_LOVE_UNAVAILABLE_AT).apply()
         _user.value = null
         _waiting.value = 0
+        _loveUnavailable.value = false
     }
 
     // ---- Scrobbling
@@ -125,10 +143,21 @@ class LastFm(private val context: Context, private val http: OkHttpClient, priva
 
     /** The song was liked or unliked here: loved or unloved on Last.fm too, when that's on. */
     fun liked(song: Song, liked: Boolean) {
-        if (!available || _user.value == null || !_options.value.loveOnLike || song.isEpisode) return
+        if (_loveUnavailable.value && (System.currentTimeMillis() - prefs.getLong(PREF_LOVE_UNAVAILABLE_AT, 0L)) !in 0 until LOVE_RETRY_MS) _loveUnavailable.value = false
+        if (!available || _user.value == null || !_options.value.loveOnLike || _loveUnavailable.value || song.isEpisode) return
         scope.launch {
             runCatching { call(mapOf("method" to if (liked) "track.love" else "track.unlove", "artist" to artistOf(song), "track" to song.title), signed = true) }
-                .onFailure { AudioDiagnostics.log("lastfm", "love failed: $it") }
+                .onFailure { e ->
+                    if (e is LastFmError && e.code == ERROR_PRO_REQUIRED) {
+                        if (!_loveUnavailable.value) {
+                            _loveUnavailable.value = true
+                            prefs.edit().putLong(PREF_LOVE_UNAVAILABLE_AT, System.currentTimeMillis()).apply()
+                            AudioDiagnostics.log("lastfm", "love unavailable (error 33, Pro required): $e")
+                        }
+                    } else {
+                        AudioDiagnostics.log("lastfm", "love failed: $e")
+                    }
+                }
         }
     }
 
@@ -195,10 +224,12 @@ class LastFm(private val context: Context, private val http: OkHttpClient, priva
      */
     suspend fun recentTracksPage(page: Int, perPage: Int = 200, from: Long? = null): String = withContext(Dispatchers.IO) {
         val name = _user.value ?: throw IOException("Last.fm isn't connected")
-        val url = recentTracksUrl(name, page, perPage, from, KEY)
+        val url = recentTracksUrl(name, page, perPage, from, apiKey)
         val req = Request.Builder().url(url).header("User-Agent", "Prism/${BuildConfig.VERSION_NAME}").build()
         http.newCall(req).execute().use { r ->
             val body = r.body.string()
+            // Last.fm sends its own error JSON with HTTP 4xx/5xx too (e.g. error 17 when recent tracks are hidden).
+            parseError(body)?.let { (code, msg) -> throw LastFmError(code, msg) }
             if (!r.isSuccessful) throw IOException(tr(R.string.last_fm_answered_http, r.code))
             body
         }
@@ -206,17 +237,17 @@ class LastFm(private val context: Context, private val http: OkHttpClient, priva
 
     // ---- The API
 
-    class LastFmError(val code: Int, message: String) : IOException(tr(R.string.last_fm, message, code))
+    class LastFmError(val code: Int, val apiMessage: String) : IOException(tr(R.string.last_fm, apiMessage, code))
 
     /** One request to Last.fm's API (POST, JSON answer). Signed calls carry the session and the signature. */
     private suspend fun call(params: Map<String, String>, signed: Boolean = true): JsonObject = withContext(Dispatchers.IO) {
         val all = HashMap(params).apply {
-            put("api_key", KEY)
+            put("api_key", apiKey)
             if (signed && params["method"] != "auth.getSession") prefs.getString("session", null)?.let { put("sk", it) }
         }
         val form = FormBody.Builder().apply {
             all.forEach { (k, v) -> add(k, v) }
-            add("api_sig", signature(all, SECRET))
+            add("api_sig", signature(all, apiSecret))
             add("format", "json")
         }.build()
         val req = Request.Builder().url(API).post(form).header("User-Agent", "Prism/${BuildConfig.VERSION_NAME}").build()
@@ -240,6 +271,18 @@ class LastFm(private val context: Context, private val http: OkHttpClient, priva
         private const val MIN_SONG_SEC = 30
         private const val MAX_NEEDED_MS = 4 * 60_000L
         private const val ERROR_INVALID_SESSION = 9
+        private const val ERROR_PRO_REQUIRED = 33
+        private const val PREF_LOVE_UNAVAILABLE_AT = "love_unavailable_at"
+        private const val LOVE_RETRY_MS = 7L * 24 * 60 * 60_000
+
+        private val errJson = Json { ignoreUnknownKeys = true }
+
+        /** Parses Last.fm's `{"error": code, "message": "..."}` JSON, or null when [body] isn't one. */
+        internal fun parseError(body: String): Pair<Int, String>? {
+            val obj = runCatching { errJson.parseToJsonElement(body) as? JsonObject }.getOrNull() ?: return null
+            val code = (obj["error"] as? kotlinx.serialization.json.JsonPrimitive)?.intOrNull ?: return null
+            return code to ((obj["message"] as? kotlinx.serialization.json.JsonPrimitive)?.contentOrNull ?: "error")
+        }
 
         /** `user.getRecentTracks` for [user]: one page, and with [from] (seconds) only the scrobbles since then. */
         fun recentTracksUrl(user: String, page: Int, perPage: Int, from: Long?, key: String): okhttp3.HttpUrl =

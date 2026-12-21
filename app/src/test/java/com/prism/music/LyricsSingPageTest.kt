@@ -203,6 +203,13 @@ class LyricsSingPageTest {
             // Style
             Case("lyrics_style", { it.lyricsLook.style }) { pick(tr(R.string.start_from), LyricsStyle.KARAOKE.label) },
             Case("lyrics_motion", { it.lyricsLook.motion }) { pick(tr(R.string.animation), tr(R.string.typewriter)) },
+            Case("lyrics_motion_speed", { it.lyricsLook.motionSpeed }) {
+                row(tr(R.string.animation)).performSemanticsAction(SemanticsActions.OnClick)
+                until("Animation's sheet") { sheetOpen() }
+                slide(tr(R.string.lyrics_motion_speed), 1.5f)
+                compose.onAllNodes(hasTestTag(SettingsTags.SHEET_OPTION) and hasText(tr(R.string.typewriter), substring = true)).onFirst().performClick()
+                until("Animation's sheet to close") { !sheetOpen() }
+            },
             Case("lyrics_word_by_word", { it.lyricsLook.wordByWord }) { toggle(tr(R.string.word_by_word_on_every_line)) },
             Case("lyrics_background", { it.lyricsLook.background }) { pick(tr(R.string.background), LyricsBackground.DARK.label) },
             Case("lyrics_card", { it.lyricsLook.card }) { pick(tr(R.string.background), tr(R.string.bold_card)) },
@@ -280,6 +287,19 @@ class LyricsSingPageTest {
             Case("sing_always_ready", { it.singAlwaysReady }) { toggle(tr(R.string.get_songs_ready_while_sing_is)) },
             Case("sing_cache_mb", { it.singCacheMb }) { slide(tr(R.string.room_for_sung_songs), 2048f) },
         )
+    }
+
+    /** C47 (1.8.9.5): each source's on/off switch carries the source's name; a screen reader read it as nothing. */
+    @Test fun eachSourceSwitchIsNamedAfterItsSource() {
+        show()
+        val shown = stored.lyrics.order.filter {
+            compose.onAllNodes(hasTestTag("lyricsSing:source:${it.name}"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+        }
+        assertTrue("the source list shows switches", shown.size >= 2)
+        for (src in shown) {
+            val node = compose.onNode(hasTestTag("lyricsSing:source:${src.name}"), useUnmergedTree = true).fetchSemanticsNode()
+            assertEquals(listOf(src.label), node.config.getOrNull(SemanticsProperties.ContentDescription))
+        }
     }
 
     /** The switch of [src]'s row in the source list. */

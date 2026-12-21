@@ -61,6 +61,9 @@ class SongMenuDownloadTest {
     }
 
     @Test fun tappingRemoveDownloadRemovesIt() {
+        // The menu is on screen, so Prism is in sight: the removal goes through the download service (#631 keeps
+        // out-of-sight removals away from it; PrismDownloadServiceBackgroundTest).
+        container.visible.value = true
         showMenu(Download.STATE_COMPLETED)
         val app = shadowOf(RuntimeEnvironment.getApplication())
         while (app.nextStartedService != null) Unit

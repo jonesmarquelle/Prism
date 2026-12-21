@@ -21,6 +21,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
@@ -62,11 +63,19 @@ internal fun sharedLinkLabel(youtube: Boolean): String = if (youtube) tr(R.strin
  * What the Discord switch's line says: not signed in; signed in but off; and, on, how the connection is going. A pure
  * function of the four things it reads, so that it's tested without Discord.
  */
-internal fun discordValue(signedIn: Boolean, on: Boolean, state: DiscordPresence.State, user: String?): String = when {
+internal fun discordValue(
+    signedIn: Boolean, on: Boolean, state: DiscordPresence.State, user: String?, failure: DiscordPresence.Failure? = null,
+): String = when {
     !signedIn -> tr(R.string.tv_not_signed_in)
     !on -> user?.let { tr(R.string.cn_signed_in_as, it) } ?: tr(R.string.signed_in_2)
     state == DiscordPresence.State.CONNECTED -> user?.let { tr(R.string.on_as, it) } ?: tr(R.string.on_2)
     state == DiscordPresence.State.CONNECTING -> tr(R.string.connecting_to_discord)
+    // #597: it gave up, and says why.
+    state == DiscordPresence.State.FAILED -> when {
+        failure?.closeCode != null -> tr(R.string.discord_failed_code, failure.closeCode)
+        failure?.httpCode != null -> tr(R.string.discord_failed_http, failure.httpCode)
+        else -> tr(R.string.discord_failed_network)
+    }
     else -> user?.let { tr(R.string.on_discord_as, it) } ?: tr(R.string.on_discord)
 }
 
@@ -132,6 +141,7 @@ fun AccountsSharingPage(bottomPadding: Dp, find: String? = null, showBack: Boole
     // Discord
     val discordState by c.discord.state.collectAsState()
     val discordUser by c.discord.userName.collectAsState()
+    val discordFailure by c.discord.failure.collectAsState()
     val discordChanged = reset.add(tr(R.string.cn_discord_show), s.discordPresence, d.discordPresence, onOff) { c.settings.setDiscordPresence(it) }
 
     // Sharing
@@ -216,13 +226,17 @@ fun AccountsSharingPage(bottomPadding: Dp, find: String? = null, showBack: Boole
             val signedIn = c.discord.signedIn
             SwitchRow(
                 tr(R.string.cn_discord_show), s.discordPresence && signedIn,
-                value = discordValue(signedIn, s.discordPresence, discordState, discordUser),
+                value = discordValue(signedIn, s.discordPresence, discordState, discordUser, discordFailure),
                 // "About this" was a row that only explained: the small risk to the account is said here.
                 info = tr(R.string.your_profile_shows_the_song_and) + "\n\n" + tr(R.string.discord_has_no_way_for_android),
                 changed = discordChanged,
             ) { on ->
                 // The first time, it signs in on Discord's own page; the switch is turned on from there.
                 if (on && !signedIn) nav.go(Routes.DISCORD_LOGIN) else c.settings.setDiscordPresence(on)
+            }
+            // #597: after three failed tries it stops; this starts three more.
+            if (signedIn && s.discordPresence && discordState == DiscordPresence.State.FAILED) {
+                LinkRow(tr(R.string.try_again), action = true) { c.discord.tryAgain() }
             }
             if (signedIn) LinkRow(tr(R.string.sign_out_of_discord), info = tr(R.string.forgets_the_sign_in_on_this), action = true) {
                 c.settings.setDiscordPresence(false)
@@ -331,7 +345,10 @@ internal fun LastFmRows(
                 tr(R.string.first_artist_only), options.firstArtistOnly,
                 info = tr(R.string.a_b_c_goes_to_last) + ". " + tr(R.string.last_fm_matches_one_artist_per), changed = firstArtistChanged,
             ) { onOptions(options.copy(firstArtistOnly = it)) }
-            SwitchRow(tr(R.string.love_when_i_like_a_song), options.loveOnLike, info = tr(R.string.liking_here_loves_it_on_last), changed = loveChanged) {
+            SwitchRow(
+                tr(R.string.love_when_i_like_a_song), options.loveOnLike,
+                info = tr(R.string.liking_here_loves_it_on_last) + ". " + tr(R.string.lastfm_love_needs_pro), changed = loveChanged,
+            ) {
                 onOptions(options.copy(loveOnLike = it))
             }
             LinkRow(tr(R.string.cn_disconnect_lastfm), info = tr(R.string.stops_scrobbling_and_forgets_the_connection), action = true, onClick = onDisconnect)
@@ -456,7 +473,10 @@ private fun SpotifyConnectSheet(reconnect: Boolean, onDismiss: () -> Unit) {
  */
 @Composable
 private fun SpotifyFeatureRows(session: Boolean) {
-    val spotify = LocalContainer.current.spotify
+    val c = LocalContainer.current
+    val s = LocalAppSettings.current
+    val nav = LocalNavigator.current
+    val spotify = c.spotify
     val o by spotify.options.collectAsState()
     val scope = rememberCoroutineScope()
     var dryRun by remember { mutableStateOf<String?>(null) }
@@ -495,6 +515,34 @@ private fun SpotifyFeatureRows(session: Boolean) {
     // Read only: Spotify's likes come into Prism, nothing goes back.
     if (session) {
         SwitchRow(tr(R.string.spot_session_likes), o.likes, value = status(SpotifyFeature.LIKES), info = tr(R.string.spot_session_likes_info)) { spotify.setEnabled(SpotifyFeature.LIKES, it) }
+        // #696 (I144): the sign-in can't read followed artists; point to the two ways that do.
+        var followedArtistsSheet by rememberSaveable { mutableStateOf(false) }
+        var ownAppSheet by rememberSaveable { mutableStateOf(false) }
+        LinkRow(
+            tr(R.string.imp_artists),
+            modifier = Modifier.alpha(0.55f),
+            value = tr(R.string.spot_session_followed_artists_sub),
+        ) { followedArtistsSheet = true }
+        if (followedArtistsSheet) {
+            RowsSheet(tr(R.string.imp_artists), onDismiss = { followedArtistsSheet = false }) {
+                ConnectSheetText(tr(R.string.spot_session_followed_artists_info))
+                LinkRow(
+                    tr(R.string.spot_session_followed_artists_data),
+                    value = tr(R.string.spot_session_followed_artists_data_sub),
+                ) {
+                    followedArtistsSheet = false
+                    nav.go(Routes.BRING_HISTORY)
+                }
+                LinkRow(
+                    tr(R.string.spot_session_own_app),
+                    value = tr(R.string.spot_session_followed_artists_own_app_sub),
+                ) {
+                    followedArtistsSheet = false
+                    ownAppSheet = true
+                }
+            }
+        }
+        if (ownAppSheet) SpotifyConnectSheet(reconnect = false) { ownAppSheet = false }
     } else SwitchRow(
         tr(R.string.spot_likes), o.likes, value = status(SpotifyFeature.LIKES, if (checking) tr(R.string.spot_likes_counting) else null),
         info = tr(R.string.spot_likes_info),
@@ -521,6 +569,10 @@ private fun SpotifyFeatureRows(session: Boolean) {
             dismissButton = { PrismTextButton(onClick = { dryRun = null }) { Text(tr(R.string.cancel)) } },
         )
     }
+    SwitchRow(
+        tr(R.string.spot_mobile_data), s.behavior.spotifyMobileData,
+        info = tr(R.string.spot_mobile_data_info),
+    ) { c.settings.setSpotifyMobileData(it) }
 }
 
 /**
@@ -615,17 +667,21 @@ val accountsSharingIndex: List<SettingEntry> by lazy {
         SettingEntry(page, spotify, tr(R.string.spot_playlists), spot + " " + tr(R.string.spot_playlists_sub)),
         SettingEntry(page, spotify, tr(R.string.spot_keep_in_step), spot + " " + tr(R.string.spot_keep_in_step_sub)),
         SettingEntry(page, spotify, tr(R.string.spot_likes), spot + " " + tr(R.string.spot_likes_sub)),
+        SettingEntry(page, spotify, tr(R.string.spot_mobile_data), spot + " " + tr(R.string.spot_mobile_data_info)),
         SettingEntry(page, spotify, tr(R.string.cn_disconnect_spotify), spot + " " + tr(R.string.spot_connected_as, "").trim()),
         // 1.8.7.5: the Connect sheet's two ways, and the card connected by the sign-in on Spotify's page (read only).
         SettingEntry(page, spotify, tr(R.string.spot_session_choose_title), spot + " " + session, shown = spotify + ": " + tr(R.string.spot_session_choose_title)),
         SettingEntry(page, spotify, tr(R.string.spot_session_sign_in), spot + " " + session),
         SettingEntry(page, spotify, tr(R.string.spot_session_own_app), spot + " " + tr(R.string.spot_set_up)),
         SettingEntry(page, spotify, tr(R.string.spot_session_likes), spot + " " + session),
+        SettingEntry(page, spotify, tr(R.string.imp_artists), spot + " " + session + " " + tr(R.string.spot_session_followed_artists_sub)),
         SettingEntry(page, spotify, tr(R.string.spot_session_followed_all), spot + " " + session),
         SettingEntry(page, spotify, tr(R.string.spot_session_sign_in_again), spot + " " + session + " " + tr(R.string.spot_session_signed_out)),
         // "About this" (the small risk to the Discord account) is behind the switch's ⓘ now.
         SettingEntry(page, discord, tr(R.string.cn_discord_show), tr(R.string.discord_rich_presence_status_listening) + " " + tr(R.string.discord_terms_risk)),
         SettingEntry(page, discord, tr(R.string.sign_out_of_discord)),
+        // #597 (1.8.8.5): shown only after Discord gave up; found by its words, it opens Discord's card.
+        SettingEntry(page, discord, tr(R.string.try_again), discord + " " + tr(R.string.connecting_to_discord), shown = "$discord: " + tr(R.string.try_again)),
         SettingEntry(page, sharing, sharing, tr(R.string.share_link)),
         SettingEntry(page, sharing, tr(R.string.links_you_share), tr(R.string.share_link_youtube_youtu_be_youtube)),
         SettingEntry(page, sharing, tr(R.string.open_youtube_music_links_in_prism), tr(R.string.open_by_default_supported_links_music)),

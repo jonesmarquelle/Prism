@@ -107,6 +107,19 @@ class LyricsCoverTapTest {
         assertEquals(1, closes)
     }
 
+    /** C47 (1.8.9.5): the small cover is a tap target; a screen reader reads the song's title for it. */
+    private fun named(tapPlays: Boolean, otherPanelOpen: Boolean) {
+        compose.setContent {
+            Box(Modifier.size(56.dp).testTag("cover").smallCoverTaps(true, otherPanelOpen, tapPlays, true, onPlayPause = {}, onClose = {}, name = "Song title"))
+        }
+        compose.waitForIdle()
+        assertEquals(listOf("Song title"), node().config[androidx.compose.ui.semantics.SemanticsProperties.ContentDescription])
+    }
+
+    @Test fun theSmallCoverIsNamedAfterTheSongWhenATapCloses() = named(tapPlays = false, otherPanelOpen = false)
+    @Test fun theSmallCoverIsNamedAfterTheSongWhenATapPlays() = named(tapPlays = true, otherPanelOpen = false)
+    @Test fun theSmallCoverIsNamedAfterTheSongOverTheQueue() = named(tapPlays = true, otherPanelOpen = true)
+
     @Test fun noPanelOpenTheSmallCoverTakesNoTap() {
         show(tapPlays = true, lyricsOpen = false, otherPanelOpen = false)
         assertFalse(SemanticsActions.OnClick in node().config)

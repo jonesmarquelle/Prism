@@ -35,6 +35,8 @@ fun Throwable.friendlyMessage(fallback: String = tr(R.string.something_went_wron
     // Media3's own watchdog words ("Player stuck playing with no progress for 10000 ms") aren't for the listener.
     val stuck = chain.firstNotNullOfOrNull { it as? androidx.media3.common.util.StuckPlayerException }
     return when {
+        // Coroutine cancellations ("rememberCoroutineScope left the composition", "Job was cancelled") are internal.
+        chain.any { it is kotlinx.coroutines.CancellationException } -> fallback
         stuck?.stuckType == androidx.media3.common.util.StuckPlayerException.STUCK_PLAYING_NO_PROGRESS -> tr(R.string.sound_output_not_responding)
         stuck != null -> fallback
         chain.any { it is UnknownHostException || it is ConnectException || it is NoRouteToHostException } ->

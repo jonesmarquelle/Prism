@@ -91,6 +91,8 @@ fun EqualizerScreen(bottomPadding: Dp) {
                     com.prism.music.ui.components.ChoiceFlow(
                         EqPresets.presets.toList(), { it.first == eq.preset }, { EqPresets.label(it.first) }, Modifier.padding(12.dp),
                     ) { (name, bands) -> update(eq.copy(enabled = true, preset = name, bands = bands)) }
+                    // I103: for phones where Android's 10-band effect goes silent. Off unless the listener turns it on.
+                    CompatibleEqRow(LocalAppSettings.current.sound.eqCompatible) { c.settings.setEqCompatible(it) }
                 }
             }
             item { YourEqPresets(eq) { update(it) } }
@@ -196,6 +198,21 @@ private fun YourEqPresets(eq: EqSettings, onApply: (EqSettings) -> Unit) {
             dismissButton = { com.prism.music.ui.components.PrismTextButton({ naming = false }) { Text(tr(R.string.cancel)) } },
         )
     }
+}
+
+/**
+ * I103 / I194 (1.8.9.5): "Compatible equalizer", Android's plain equalizer in place of its 10-band effect, which goes
+ * silent on some phones (a POCO F5 Pro, a Poco C55). Off by default; its ⓘ says when to try it. [AudioEffects] follows
+ * the setting.
+ */
+@Composable
+internal fun CompatibleEqRow(checked: Boolean, onChange: (Boolean) -> Unit) {
+    com.prism.music.ui.screens.settings.SwitchRow(
+        tr(R.string.compatible_equalizer), checked,
+        info = tr(R.string.compatible_equalizer_info),
+        changed = checked,
+        onChange = onChange,
+    )
 }
 
 /** Test tag of [EqRefusedLine]. */

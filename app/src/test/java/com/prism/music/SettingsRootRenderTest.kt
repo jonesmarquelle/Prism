@@ -108,7 +108,11 @@ class SettingsRootRenderTest {
     @Test fun rootLight() = root("root-light", AppSettings(themeMode = ThemeMode.LIGHT), glass = true)
     @Test fun rootDark() = root("root-dark", AppSettings(themeMode = ThemeMode.DARK), glass = true)
 
-    /** Performance mode: no frosted page behind it, the cards a plain surface, the switch on. */
+    /**
+     * Performance mode: no frosted page behind it, the cards a plain surface, the switch on, and (#614, 1.8.8.5) what it
+     * pauses under it, so the root is longer.
+     */
+    @Config(qualifiers = "w360dp-h2200dp-xxhdpi")
     @Test fun rootPerformance() = root("root-performance", AppSettings(themeMode = ThemeMode.DARK, performanceMode = true), glass = false)
 
     /** At 150% text nothing is cut off: the rows grow, and a long value wraps. The root is longer, so the screen is too. */

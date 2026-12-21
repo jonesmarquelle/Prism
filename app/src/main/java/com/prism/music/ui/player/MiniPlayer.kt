@@ -108,7 +108,7 @@ fun MiniPlayer(
             PlayerGesture.MENU -> menu = true
             PlayerGesture.STOP -> pc.stop()
             // The ones about the full player open it.
-            PlayerGesture.OPEN, PlayerGesture.QUEUE, PlayerGesture.LYRICS, PlayerGesture.VIDEO, PlayerGesture.SING -> onOpen()
+            PlayerGesture.OPEN, PlayerGesture.QUEUE, PlayerGesture.LYRICS, PlayerGesture.FULL_BLEED, PlayerGesture.IMMERSIVE, PlayerGesture.VIDEO, PlayerGesture.SING -> onOpen()
             PlayerGesture.SEEK_SIDES, PlayerGesture.NONE -> {}
         }
     }
@@ -121,12 +121,13 @@ fun MiniPlayer(
         MiniPlayerStyle.SLIM -> ui.shape(16.dp)
         MiniPlayerStyle.PILL -> RoundedCornerShape(50)
     }
-    val artSize = when (style) { MiniPlayerStyle.CARD -> 44.dp; MiniPlayerStyle.SLIM -> 40.dp; MiniPlayerStyle.PILL -> 44.dp }
+    val artSize = miniArtSize(style, settings.view.miniLargeCover)
     val artShape = if (style == MiniPlayerStyle.PILL) CircleShape else if (bar) ui.smallArt else ui.shape(9.dp)
-    fun fraction() = (position.value.toFloat() / pc.duration.coerceAtLeast(1)).coerceIn(0f, 1f)
+    // The shown song's length with its shown place (the chosen song's during a skip-blend, Q0), not the one fading out's.
+    fun fraction() = (position.value.toFloat() / pc.shownDuration.coerceAtLeast(1)).coerceIn(0f, 1f)
     val dark = com.prism.music.ui.theme.LocalIsDark.current
     // #231 (1.7.9.2): the progress in your accent, plain ink or the cover's color instead of the split light.
-    val progressBrush = miniProgressBrush(settings.view.miniProgressColor, com.prism.music.data.PlaylistCovers.artOf(s))
+    val progressBrush = miniProgressBrush(settings.view.miniProgressColor, com.prism.music.data.PlaylistCovers.artOf(s), dark)
     // The same piece of glass as the tab bar under it, with the tab bar's own Background (see-through, solid…): Card used
     // to turn into a solid bar with the progress along its top whenever Frosted Glass was off (owner, 1.7.6).
     val tint = com.prism.music.navFill(settings.navBarFill)
@@ -218,6 +219,15 @@ fun MiniPlayer(
                 }
             },
     ) {
+        // #601 (1.8.8.5): the whole card in the cover's color, at the Fill strength, under whatever Progress shows.
+        if (settings.view.miniCoverColor) {
+            val cover = com.prism.music.ui.components.rememberArtPalette(com.prism.music.data.PlaylistCovers.artOf(s))?.vibrant
+            if (cover != null) Box(
+                Modifier.matchParentSize().drawBehind {
+                    drawRect(cover, alpha = settings.view.miniFillStrength * (if (dark) 1f else 0.82f))
+                },
+            )
+        }
         // Fill: the played part of the song tints the whole card, in the split light (red at the start, violet at the
         // end; White light's accent or greys).
         if (settings.miniProgress == MiniProgress.FILL) Box(
@@ -233,10 +243,10 @@ fun MiniPlayer(
         Row(
             // Holding it brings up the song's actions (like, add to playlist, share…) without opening the player.
             Modifier.fillMaxSize().combinedClickable(onClick = onOpen, onLongClick = { haptics.click(); menu = true })
-                .padding(start = if (style == MiniPlayerStyle.PILL) 6.dp else if (bar) 16.dp else 8.dp, end = if (style == MiniPlayerStyle.PILL) 8.dp else if (bar) 8.dp else 4.dp),
+                .padding(start = if (style == MiniPlayerStyle.PILL) 6.dp else if (bar) (if (settings.view.miniLargeCover) 8.dp else 16.dp) else 8.dp, end = if (style == MiniPlayerStyle.PILL) 8.dp else if (bar) 8.dp else 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Artwork(com.prism.music.data.PlaylistCovers.artOf(s), with(CoverFlight) { Modifier.size(artSize).miniCover().graphicsLayer { alpha = if (returning) 0f else 1f } }, artShape, size = 226)
+            Artwork(com.prism.music.data.PlaylistCovers.artOf(s), with(CoverFlight) { Modifier.size(artSize).testTag("miniCover").miniCover().graphicsLayer { alpha = if (returning) 0f else 1f } }, artShape, size = 226)
             Spacer(Modifier.width(12.dp))
             AnimatedContent(
                 s,
@@ -247,7 +257,7 @@ fun MiniPlayer(
                 // #328: as the version picked to play in its place, if any.
                 val song = com.prism.music.data.SongVersions.shownOf(playing)
                 Column {
-                    Text(song.title, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleSmall)
+                    Text(song.title, maxLines = 1, overflow = TextOverflow.Ellipsis, style = marqueeTextStyle(song.title, MaterialTheme.typography.titleSmall))
                     if (style != MiniPlayerStyle.SLIM || song.artistText.isNotBlank()) Text(
                         song.artistText, maxLines = 1, overflow = TextOverflow.Ellipsis,
                         style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant,
@@ -289,7 +299,7 @@ fun MiniPlayer(
 
 /** The mini player's progress in [color] (#231); null keeps the split light. Unlike the player it can sit on light glass. */
 @Composable
-private fun miniProgressBrush(color: com.prism.music.data.prefs.ScrubberColor, cover: String?):androidx.compose.ui.graphics.Brush? {
+private fun miniProgressBrush(color: com.prism.music.data.prefs.ScrubberColor, cover: String?, dark: Boolean):androidx.compose.ui.graphics.Brush? {
     val scheme = MaterialTheme.colorScheme
     return when (color) {
         com.prism.music.data.prefs.ScrubberColor.SPECTRUM -> null
@@ -297,7 +307,22 @@ private fun miniProgressBrush(color: com.prism.music.data.prefs.ScrubberColor, c
         com.prism.music.data.prefs.ScrubberColor.ACCENT -> androidx.compose.ui.graphics.SolidColor(scheme.primary)
         com.prism.music.data.prefs.ScrubberColor.COVER -> {
             val palette = com.prism.music.ui.components.rememberArtPalette(cover)
-            androidx.compose.ui.graphics.SolidColor(palette?.vibrant ?: scheme.primary)
+            androidx.compose.ui.graphics.SolidColor(palette?.vibrant?.let { miniCoverProgress(it, dark) } ?: scheme.primary)
         }
     }
+}
+
+/**
+ * The cover's color for the mini player's progress (#623): on dark glass ([LocalIsDark][com.prism.music.ui.theme.LocalIsDark],
+ * what the mini player's own split light goes by) a cover color too deep to see is lifted toward white, keeping its hue,
+ * as the lyrics do ([readableOnDark]); on light glass it stays as it is.
+ */
+internal fun miniCoverProgress(c: androidx.compose.ui.graphics.Color, darkBackground: Boolean): androidx.compose.ui.graphics.Color =
+    if (darkBackground) readableOnDark(c) else c
+
+/** #601 (1.8.9): the mini player's cover size; Card can opt into a slightly larger cover (52 dp vs 44 dp). */
+internal fun miniArtSize(style: MiniPlayerStyle, largeCover: Boolean): androidx.compose.ui.unit.Dp = when (style) {
+    MiniPlayerStyle.CARD -> if (largeCover) 52.dp else 44.dp
+    MiniPlayerStyle.SLIM -> 40.dp
+    MiniPlayerStyle.PILL -> 44.dp
 }

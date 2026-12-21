@@ -2,7 +2,9 @@ package com.prism.music.data
 
 import com.prism.music.R
 import com.prism.music.data.innertube.YouTubeSeen
+import com.prism.music.playback.AudioDiagnostics
 import com.prism.music.tr
+import java.io.IOException
 import java.text.DateFormat
 import java.util.Date
 
@@ -47,6 +49,18 @@ object SelfTestChecks {
 
     /** The sound output in use, in words, and whether the music volume is at zero. */
     data class Output(val name: String, val silent: Boolean)
+
+    /** Why [Probe.solver] failed, so the check's fix line matches the cause instead of always blaming WebView. */
+    enum class SolverFailure { NO_SANDBOX, DOWNLOAD, NO_SIGNATURE }
+
+    /** Thrown by [Probe.solver] with [causeKind] so the solver check picks the matching fix line. */
+    class SolverException(val causeKind: SolverFailure, message: String, cause: Throwable? = null) : IOException(message, cause)
+
+    internal fun solverFix(kind: SolverFailure): String = when (kind) {
+        SolverFailure.NO_SANDBOX -> tr(R.string.selftest_fix_solver)
+        SolverFailure.DOWNLOAD -> tr(R.string.selftest_fix_solver_download)
+        SolverFailure.NO_SIGNATURE -> tr(R.string.selftest_fix_solver_sig)
+    }
 
     /** What the checks ask. Each may block (they run off the main thread) or throw (a problem). */
     interface Probe {
@@ -105,8 +119,13 @@ object SelfTestChecks {
             },
             // Loading YouTube's player script into its sandbox can take a while on a slow phone.
             SelfTestCheck(SOLVER, tr(R.string.selftest_solver), tr(R.string.selftest_fix_solver), listOf(YOUTUBE), timeoutMs = 90_000) {
-                p.solver()
-                CheckResult.ok()
+                try {
+                    p.solver()
+                    CheckResult.ok()
+                } catch (e: SolverException) {
+                    AudioDiagnostics.log("selftest", "solver failed (${e.causeKind}): ${e.message}")
+                    CheckResult.problem((e.message ?: e.causeKind.name).take(160), solverFix(e.causeKind))
+                }
             },
             SelfTestCheck(BOT, tr(R.string.selftest_bot), tr(R.string.selftest_fix_bot), listOf(YOUTUBE)) {
                 if (p.botAsked()) CheckResult.problem("asked") else CheckResult.ok()

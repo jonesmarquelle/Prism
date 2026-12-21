@@ -36,6 +36,8 @@ private val libraries = listOf(
     Library(tr(R.string.meriyah_inside_ejs), tr(R.string.kflash_and_others), "ISC", "meriyah", "https://github.com/meriyah/meriyah"),
     Library(tr(R.string.astring_inside_ejs), tr(R.string.david_bonnet), "MIT", "astring", "https://github.com/davidbonnet/astring"),
     Library("jsoup", tr(R.string.jonathan_hedley), "MIT", "jsoup", "https://jsoup.org"),
+    // 1.8.9.5 (I85): plays Apple Lossless files when the phone's own decoder fails on them.
+    Library(tr(R.string.java_apple_lossless_decoder), tr(R.string.peter_mcquillan_david_hammerton), tr(R.string.bsd_3_clause), "alac-java", "https://github.com/soiaf/Java-Apple-Lossless-decoder"),
     Library(tr(R.string.androidx_compose_material_3_media3_room), tr(R.string.the_android_open_source_project), tr(R.string.apache_2_0), "apache-2.0", "https://developer.android.com/jetpack/androidx"),
     Library(tr(R.string.kotlin_kotlinx_coroutines_kotlinx_serialization), tr(R.string.jetbrains), tr(R.string.apache_2_0), "apache-2.0", "https://kotlinlang.org"),
     Library(tr(R.string.okhttp_okio), tr(R.string.licensor_square), tr(R.string.apache_2_0), "apache-2.0", "https://square.github.io/okhttp"),

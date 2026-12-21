@@ -52,6 +52,7 @@ import com.prism.music.data.model.PodcastPage
 import com.prism.music.data.model.Shelf
 import com.prism.music.data.model.Song
 import com.prism.music.data.model.SongItem
+import com.prism.music.data.podcast.EpisodeSearch
 import com.prism.music.data.podcast.song
 import com.prism.music.playback.QueueKind
 import com.prism.music.playback.QueueSource
@@ -233,10 +234,31 @@ fun PodcastScreen(id: String, bottomPadding: Dp) {
     var saved by remember(id) { mutableStateOf<Boolean?>(null) }
     var sharing by remember { mutableStateOf(false) }
     var expanded by remember { mutableStateOf(false) }
+    // #536: this show's episodes, found by title and description; more pages load until enough are found.
+    var query by androidx.compose.runtime.saveable.rememberSaveable(id) { mutableStateOf("") }
+    var want by remember(id, query) { androidx.compose.runtime.mutableIntStateOf(EpisodeSearch.AT_ONCE) }
 
     val page = (load.state as? Load.Ok<PodcastPage>)?.value
     if (page != null && !nextReady) { next = page.continuation; saved = page.savedToLibrary; nextReady = true }
     val show = page?.let { PodcastItem(it.id, it.title, it.author?.name ?: "", it.thumbnail) }
+    androidx.compose.runtime.LaunchedEffect(query, want, nextReady) {
+        val pg = page
+        if (query.isBlank() || show == null || pg == null || !nextReady) return@LaunchedEffect
+        kotlinx.coroutines.delay(300) // a moment after the last key
+        loadingMore = true
+        try {
+            EpisodeSearch.loadUntilFound(pg.episodes + more.toList(), next, query, want, { token -> c.ytm.podcastEpisodes(token, show) }) { eps, nxt ->
+                more += eps
+                next = nxt
+            }
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            c.player.reportError(tr(R.string.couldn_t_load_more_episodes))
+        } finally {
+            loadingMore = false
+        }
+    }
 
     SubPage(page?.title ?: tr(R.string.podcast), bottomPadding, actions = {
         if (show != null) RoundAction(PrismIcons.Share, tr(R.string.share)) { sharing = true }
@@ -301,7 +323,17 @@ fun PodcastScreen(id: String, bottomPadding: Dp) {
                     }
                 }
                 item(key = "eps-h") { SectionHeader(tr(R.string.episodes)) }
-                items(episodes, key = { "e:" + it.song.id }) { e ->
+                item(key = "eps-find") {
+                    com.prism.music.ui.components.SearchField(
+                        query, tr(R.string.search_this_show_s_episodes), { query = it },
+                        Modifier.padding(horizontal = 16.dp, vertical = 4.dp).testTag("episodeSearch"),
+                    )
+                }
+                val shown = EpisodeSearch.filter(episodes, query)
+                if (shown.isEmpty() && query.isNotBlank() && !loadingMore && next == null) item(key = "eps-none") {
+                    EmptyState(PrismIcons.Podcasts, tr(R.string.nothing_found), tr(R.string.no_episodes_of_this_show_for, query.trim()))
+                }
+                items(shown, key = { "e:" + it.song.id }) { e ->
                     val local = resume.firstOrNull { it.song.id == e.song.id }
                     EpisodeRow(
                         e.copy(
@@ -313,9 +345,11 @@ fun PodcastScreen(id: String, bottomPadding: Dp) {
                         about = ShowAbout(p.title, p.description),
                     ) { playEpisode(c, e.song, p.title) }
                 }
-                if (next != null && show != null) item(key = "more") {
+                if ((next != null || loadingMore) && show != null) item(key = "more") {
                     Box(Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) {
                         if (loadingMore) LoadingState()
+                        // Searching: the next pages load until that many more are found.
+                        else if (query.isNotBlank()) PrismTextButton(onClick = { want = shown.size + EpisodeSearch.AT_ONCE }) { Text(tr(R.string.more_episodes)) }
                         else PrismTextButton(onClick = {
                             val token = next ?: return@PrismTextButton
                             loadingMore = true
@@ -447,6 +481,7 @@ private fun RssShowScreen(id: String, bottomPadding: Dp) {
     val played by c.episodes.played.collectAsState()
     val resume by c.episodes.inProgress.collectAsState()
     var refreshProblem by remember(id) { mutableStateOf<String?>(null) }
+    var query by androidx.compose.runtime.saveable.rememberSaveable(id) { mutableStateOf("") }
     var expanded by remember { mutableStateOf(false) }
     var removing by remember { mutableStateOf(false) }
     androidx.compose.runtime.LaunchedEffect(id) {
@@ -508,7 +543,18 @@ private fun RssShowScreen(id: String, bottomPadding: Dp) {
             }
         }
         item(key = "eps-h") { SectionHeader(tr(R.string.episodes)) }
-        items(episodes, key = { "e:" + it.song.id }) { e ->
+        // #536: the feed's episodes are all on the phone already: found as you type.
+        item(key = "eps-find") {
+            com.prism.music.ui.components.SearchField(
+                query, tr(R.string.search_this_show_s_episodes), { query = it },
+                Modifier.padding(horizontal = 16.dp, vertical = 4.dp).testTag("episodeSearch"),
+            )
+        }
+        val shown = EpisodeSearch.filter(episodes, query)
+        if (shown.isEmpty() && query.isNotBlank()) item(key = "eps-none") {
+            EmptyState(PrismIcons.Podcasts, tr(R.string.nothing_found), tr(R.string.no_episodes_of_this_show_for, query.trim()))
+        }
+        items(shown, key = { "e:" + it.song.id }) { e ->
             val local = resume.firstOrNull { it.song.id == e.song.id }
             EpisodeRow(
                 e.copy(progress = local?.fraction ?: 0f, played = e.song.id in played),

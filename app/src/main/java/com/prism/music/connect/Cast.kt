@@ -18,7 +18,9 @@ import androidx.media3.exoplayer.ExoPlayer
 import com.prism.music.AppContainer
 import com.prism.music.data.model.Song
 import com.prism.music.data.model.hiRes
+import com.prism.music.playback.PrepareGate
 import com.prism.music.playback.toSong
+import com.prism.music.playback.videoModeId
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -60,7 +62,8 @@ sealed interface CastState {
  * Prism Connect's speakers and TVs: UPnP / DLNA renderers on the Wi-Fi, found with SSDP and sent songs from the phone
  * ([MediaServer]: decoded to WAV / L16 unless it's a plain file the renderer lists).
  *
- * The phone's own player stays in charge while casting ("shadow playback"): it plays the queue as always, muted, so
+ * The phone's own player stays in charge while casting ("shadow playback"): it plays the queue as always, its own
+ * sound off (nothing fetched or decoded, the playhead running on by the clock: [soundHere], bounded by [prepareGate]), so
  * the queue, autoplay, lyrics, the notification, Android Auto, widgets and play counts all carry on unchanged. Each song
  * it moves to is sent to the renderer; play, pause and seeks go across; and the phone's playhead follows the
  * renderer's, so lyrics stay with what's heard. Pausing, playing or stopping on the TV's own remote comes back the
@@ -74,6 +77,12 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
         fun afterCasting()
         /** The renderer's volume changed (the media session tells Android, so the volume keys follow it). */
         fun remoteChanged()
+        /**
+         * The phone's own sound went off ([here] false: casting) or came back. Audio focus isn't the phone's to hold
+         * while it's off; who holds it otherwise (ExoPlayer, or "Pause for navigation voice") is the service's one
+         * decision (I41), so casting no longer switches ExoPlayer's focus handling itself.
+         */
+        fun phoneSoundChanged(here: Boolean) {}
     }
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -89,6 +98,9 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
     /** Casting right now (any thread). */
     @Volatile var casting = false
         private set
+
+    /** Caps how many periods ExoPlayer may prepare at once while the phone's own sound is off (I84). */
+    val prepareGate = PrepareGate()
 
     val server = MediaServer()
 
@@ -194,7 +206,7 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
                 } ?: return@withLock
                 @Suppress("DEPRECATION")
                 val all = if (android.os.Build.VERSION.SDK_INT >= 34) r.hostAddresses else listOfNotNull(r.host)
-                val host = (all.firstOrNull { it is java.net.Inet4Address } ?: all.firstOrNull())?.hostAddress ?: return@withLock
+                val host = pickSpeakerAddress(all) ?: return@withLock
                 val txt = r.attributes.mapValues { (_, v) -> v?.toString(Charsets.UTF_8).orEmpty() }
                 val device = GoogleCastDevices.renderer(r.serviceName, host, r.port, txt) ?: return@withLock
                 castListed[r.serviceName] = device.id
@@ -282,11 +294,13 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
     fun attach(p: ExoPlayer, h: Hooks) {
         player = p
         hooks = h
+        // A new player starts with its sound here: what's told from now on is about it.
+        focusOff = false
+        if (tv != null || session != null || ytmd != null) h.beforeCasting()
         p.addListener(this)
-        if (tv != null) { h.beforeCasting(); applyLocalMode() }
-        ytmd?.let { y -> h.beforeCasting(); applyLocalMode(); y.sendCurrent(p.currentPosition) }
+        if (tv != null) applyLocalMode()
+        ytmd?.let { y -> applyLocalMode(); y.sendCurrent(p.currentPosition) }
         session?.let { s ->
-            h.beforeCasting()
             applyLocalMode()
             p.currentMediaItem?.toSong()?.let { song -> if (!song.isLive) load(s, song, p.currentPosition, p.playWhenReady) }
         }
@@ -400,7 +414,7 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
         _state.value = CastState.Connecting(r)
         scope.launch {
             val ctl: RendererLink = if (r.kind == RendererKind.GOOGLE_CAST) GoogleCastLink(r) else RendererControl(c.http, r)
-            val host = withContext(Dispatchers.IO) { r.host?.let { RendererControl.localAddressFor(it) } }
+            val host = withContext(Dispatchers.IO) { r.host?.let { RendererControl.localAddressFor(it) } ?: Lan.ownAddress() }
             // A Cast device opens its player first, which takes a few seconds (longer for a TV that was asleep).
             val wait = if (r.kind == RendererKind.GOOGLE_CAST) 25_000L else 8_000L
             val reachable = host != null && runCatching { withTimeoutOrNull(wait) { ctl.transport() } }
@@ -418,9 +432,11 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
             // Cast devices get each song as it comes (no "next" to line up), so it isn't got ready twice.
             s.nextSupported = r.kind != RendererKind.GOOGLE_CAST
             s.volume = runCatching { ctl.volume() }.getOrNull()
-            session = s
             casting = true
             liveLocal = false
+            val p = player
+            if (p != null) hooks?.beforeCasting()
+            session = s
             _state.value = CastState.Casting(r, s.volume)
             Log.i(TAG, "casting to ${r.name} (${r.manufacturer} ${r.model}) from $host:${server.port}, plays ${sink.sorted()}")
             com.prism.music.playback.AudioDiagnostics.log("cast", "casting to ${r.manufacturer} ${r.model} from $host:${server.port}, plays ${sink.sorted()}")
@@ -429,11 +445,9 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
             singJob = scope.launch {
                 c.sing.on.collect { on -> if (on && session === s) { c.sing.setOn(false); _events.tryEmit(tr(R.string.sing_works_on_this_phone_not)) } }
             }
-            val p = player
             if (p == null) {
                 c.player.connect()
             } else {
-                hooks?.beforeCasting()
                 applyLocalMode()
                 val song = p.currentMediaItem?.toSong()
                 if (song != null) {
@@ -448,10 +462,26 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
     // ------------------------------------------------------------ A Prism TV (1.8.0)
 
     /** A TV with Prism on it playing along ([TvCast]), instead of a [session]. */
-    private var tv: TvCast? = null
+    @Volatile private var tv: TvCast? = null
 
     /** Whether it's a Prism TV that plays now (Stop then brings the music back here, playing). */
     val toPrismTv: Boolean get() = tv != null
+
+    /**
+     * 1.8.9.5 I250: while a Prism TV plays [songId], where it is, smooth between its reports ([TvCast.lyricPlace]): the
+     * lyrics' time. Null otherwise. Any thread.
+     */
+    internal fun lyricPlace(songId: String?): CastClock.Reading? = tv?.lyricPlace(songId)
+
+    /** Tests: plays along with [t] as [connectTv] does once connected (the phone's sound off, [t] told what plays). */
+    internal fun playAlongForTest(t: TvCast) {
+        casting = true
+        liveLocal = false
+        tv = t
+        applyLocalMode()
+        _state.value = CastState.Casting(t.renderer, null)
+        t.resync()
+    }
 
     /**
      * What's playing goes to the Prism TV [d] as to a speaker (the owner, 1.8.0: "the phone and TV were supposed to have
@@ -468,7 +498,7 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
         if (session != null || tv != null || ytmd != null) disconnect(null, keepPlaying = true)
         val p = player
         if (p == null || p.mediaItemCount == 0) { _events.tryEmit(tr(R.string.nothing_s_playing_here)); return }
-        val first = TvCast.build(p, 1, p.currentPosition, c.queue.source.value.title)
+        val first = TvCast.build(p, 1, audioPositionFor(p), c.queue.source.value.title)
         if (first.state.index < 0) { _events.tryEmit(tr(R.string.this_song_is_a_file_on)); return }
         _state.value = CastState.Connecting(r)
         tvConnecting = scope.launch {
@@ -480,12 +510,14 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
                 why?.let { _events.tryEmit(it) }
                 return@launch
             }
+            casting = true
+            liveLocal = false
+            // Run before attaching [tv] so leaving video mode (swapping the current item and seeking to its audio place)
+            // settles before [applyLocalMode] and [t.resync], without firing spurious mid-swap events to the TV (I73).
+            hooks?.beforeCasting()
             val t = TvCast(c, r, link, scope, { player }, lost = { msg -> if (tv != null) disconnect(msg, keepPlaying = false) }, changed = { onTvChanged() })
             t.took(first)
             tv = t
-            casting = true
-            liveLocal = false
-            hooks?.beforeCasting()
             applyLocalMode()
             hooks?.remoteChanged()
             _state.value = CastState.Casting(r, null)
@@ -619,6 +651,14 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
         _state.value = CastState.Casting(s.renderer, s.volume, loading ?: cur?.loading ?: false)
     }
 
+    /** The audio position for [p]: while playing a music video, shifts by its known intro offset (I73). */
+    private fun audioPositionFor(p: Player): Long {
+        val item = p.currentMediaItem ?: return p.currentPosition
+        val vid = item.videoModeId ?: return p.currentPosition
+        val lag = c.videoSync.cached(item.mediaId, vid) ?: return p.currentPosition
+        return (p.currentPosition - lag).coerceAtLeast(0)
+    }
+
     /** The phone's own sound off while the renderer plays (and back after); audio focus isn't the phone's to hold then. */
     private fun applyLocalMode() {
         val p = player ?: return
@@ -631,10 +671,18 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
             p.volume = 1f
             muted = false
         }
+        if (remote) {
+            // Gate BEFORE disabling audio so Media3's reselectTracksInternal can't race ahead past the next song (I84).
+            prepareGate.setGated(true)
+            soundHere(p, on = false)
+        } else {
+            soundHere(p, on = true)
+            prepareGate.setGated(false)
+        }
         if (remote != focusOff) {
             focusOff = remote
             // A muted player taking audio focus would pause other apps, and lose it to every notification sound.
-            p.setAudioAttributes(p.audioAttributes, !remote)
+            hooks?.phoneSoundChanged(here = !remote)
             p.setHandleAudioBecomingNoisy(!remote)
         }
     }
@@ -760,6 +808,19 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
             if (gen != loadGen || session !== s) return@launch
             sent.onFailure { e ->
                 Log.w(TAG, "${s.renderer.name} refused ${loaded.format} for ${song.id}: ${e.message}")
+                // #641: a speaker that answers with an error yet plays what it was sent counts as having taken it. Only
+                // when it plays this song's own link: right after a skip it is still playing the previous song.
+                val playing = onWire { playsAlready(s.ctl) { keyOf(it) == loaded.key } }
+                if (gen != loadGen || session !== s) return@launch
+                if (playing) {
+                    loaded.loadedAt = SystemClock.elapsedRealtime()
+                    loaded.startMs = startMs
+                    loaded.started = true
+                    s.current = loaded
+                    s.lastCommandAt = loaded.loadedAt
+                    publish(s, loading = false)
+                    return@launch
+                }
                 refuse(s, loaded)
                 return@launch
             }
@@ -781,7 +842,19 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
         s.refused += l.format
         val left = listOf(CastFormat.WAV, CastFormat.L16).filterNot { it in s.refused }
         if (left.isEmpty()) {
-            disconnect(tr(R.string.couldn_t_play_the_music_prism, s.renderer.name), keepPlaying = false)
+            val gen = loadGen
+            scope.launch {
+                val playing = onWire { playsAlready(s.ctl) { keyOf(it) == l.key } }
+                // Another song sent meanwhile: this answer is about the old one.
+                if (session !== s || gen != loadGen) return@launch
+                if (playing) {
+                    l.started = true
+                    s.current = l
+                    publish(s, loading = false)
+                    return@launch
+                }
+                disconnect(tr(R.string.couldn_t_play_the_music_prism, s.renderer.name), keepPlaying = false)
+            }
             return
         }
         val p = player ?: return
@@ -1224,5 +1297,37 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
         private const val PLAY_AGAIN_MS = 4_000L
         private const val START_TIMEOUT_MS = 15_000L
         private const val FOREIGN = "\u0000foreign"
+
+        /**
+         * Whether [p] fetches and plays the song's sound itself ([on]). Muting wasn't enough (1.8.8.5, a supporter's phone
+         * draining with its screen off while a Prism TV played): the muted player still fetched and decoded every song,
+         * for nothing. With its sound off it decodes nothing (paired with [PrepareGate] so Media3 prepares at most the
+         * current and next songs, I84), and its playhead runs on by the clock (and follows the TV's or the speaker's),
+         * so the queue, the notification, the lock screen and lyrics carry on as before. Back on, it picks the song up
+         * from its place.
+         */
+        internal fun soundHere(p: Player, on: Boolean) {
+            val params = p.trackSelectionParameters
+            if ((C.TRACK_TYPE_AUDIO !in params.disabledTrackTypes) == on) return
+            p.trackSelectionParameters = params.buildUpon().setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, !on).build()
+        }
+
+        /**
+         * #641: whether [link] is playing and its track is the one [isOurs] names (by the renderer's TrackURI). A
+         * renderer that doesn't say which track it has, or can't be asked, doesn't count: the refusal stands.
+         */
+        internal suspend fun playsAlready(link: RendererLink, isOurs: (String?) -> Boolean): Boolean = try {
+            link.transport().playing && link.position().trackUri.let { it != null && isOurs(it) }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            false
+        }
+
+        /** #641: prefer IPv4 for a discovered speaker, then non-link-local IPv6, and link-local only as a last resort. */
+        internal fun pickSpeakerAddress(addresses: List<InetAddress>): String? =
+            (addresses.firstOrNull { it is java.net.Inet4Address }
+                ?: addresses.firstOrNull { !it.isLinkLocalAddress }
+                ?: addresses.firstOrNull())?.hostAddress
     }
 }

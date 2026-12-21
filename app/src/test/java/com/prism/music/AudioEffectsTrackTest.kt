@@ -200,6 +200,31 @@ class AudioEffectsTrackTest {
         assertEquals("one effect missing isn't Android refusing them all: $events", false, e.refused.value)
     }
 
+    /**
+     * I103 (1.8.9, a POCO on HyperOS went silent with the equalizer on): each effect Prism makes is in the playback
+     * diagnostics, so the log says whether Android's 10-band effect sat on the sound.
+     */
+    @Test fun eachEffectMadeIsInTheDiagnostics() {
+        val dir = java.nio.file.Files.createTempDirectory("diag").toFile()
+        val files = object : ContextWrapper(null) { override fun getFilesDir() = dir }
+        val diag = com.prism.music.playback.AudioDiagnostics
+        diag.init(files)
+        diag.setEnabled(true) { "test" }
+        try {
+            playing(EqSettings(enabled = true, bands = List(10) { if (it == 2) 3f else 0f }, bassBoost = 400))
+            val log = java.io.File(dir, "diagnostics/audio.log")
+            val until = System.currentTimeMillis() + 5_000
+            fun lines() = log.takeIf { it.exists() }?.readText().orEmpty().lines().filter { "[effects]" in it }
+            while (lines().count { "made " in it } < 2 && System.currentTimeMillis() < until) Thread.sleep(20)
+            val made = lines().filter { "made " in it }
+            assertTrue(made.joinToString("\n"), made.any { Regex("made (dynamics|equalizer) on session 42").containsMatchIn(it) })
+            assertTrue(made.joinToString("\n"), made.any { "made bass on session 42" in it })
+        } finally {
+            diag.setEnabled(false) { "" }
+            dir.deleteRecursively()
+        }
+    }
+
     @Test fun crossfadesTailIsNotAnnounced() {
         val e = effects(announce = false)
         e.apply(ON)

@@ -183,4 +183,13 @@ class SongsFromTest {
         id = "playlist", kind = CollectionKind.PLAYLIST, title = "Playlist", subtitle = "", thumbnail = null,
         songs = songs.map(::s), continuation = continuation,
     )
+
+    /** #666 review: an empty or not yet synced library never throws the picks away; a synced one drops only gone ids. */
+    @Test fun stalePicksAreSavedAwayOnlyAfterASync() {
+        val picks = SongsFrom(liked = false, playlists = listOf("PLa", "PLgone"))
+        assertNull("offline or before the lists load", SongsFrom.prunedToSave(picks, emptySet(), synced = true))
+        assertNull("lists from an earlier run, no sync yet", SongsFrom.prunedToSave(picks, setOf("PLa"), synced = false))
+        assertEquals(listOf("PLa"), SongsFrom.prunedToSave(picks, setOf("PLa", "PLb"), synced = true)!!.playlists)
+        assertNull("nothing gone, nothing to save", SongsFrom.prunedToSave(picks, setOf("PLa", "PLgone"), synced = true))
+    }
 }

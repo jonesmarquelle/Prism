@@ -45,13 +45,19 @@ internal val CANVAS_LYRIC_GAP = androidx.compose.ui.unit.Dp(18f)
  * The darkening over a full-screen canvas, top / middle / bottom, for how much of the controls shows ([controls] 0..1)
  * and whether a list (lyrics, queue) is read over it ([panel] 0..1). Lighter with the controls away, never so light
  * at the bottom that the kept title can't be read; a music video is busier than an animated cover, so it gets more.
+ *
+ * I138 (#690, 1.8.9.5): [brightness] (0.5 darker … 1.5 brighter; 1 = as before) scales the darkening inversely while
+ * keeping every stop within 0..0.92, the top at least 0.2 under the controls and the bottom at least 0.55 (white text
+ * stays readable at 1.5).
  */
-internal fun canvasScrim(controls: Float, panel: Float, video: Boolean): FloatArray {
+internal fun canvasScrim(controls: Float, panel: Float, video: Boolean, brightness: Float = 1f): FloatArray {
     val c = controls.coerceIn(0f, 1f); val p = panel.coerceIn(0f, 1f)
+    val scale = 2f - brightness.coerceIn(0.5f, 1.5f)
     val more = if (video) 0.08f else 0f
-    val top = 0.12f + (0.13f + more) * c
-    val mid = 0.18f + (0.27f + more) * c
-    val bottom = 0.6f + (0.15f + more) * c
+    // At the bright end the top keeps enough under the controls' icons, and the bottom enough for white text.
+    val top = ((0.12f + (0.13f + more) * c) * scale).coerceIn(0.2f * c, 0.92f)
+    val mid = ((0.18f + (0.27f + more) * c) * scale).coerceIn(0f, 0.92f)
+    val bottom = ((0.6f + (0.15f + more) * c) * scale).coerceIn(0.55f, 0.92f)
     return floatArrayOf(top, mid, bottom).map { (it + (1f - it) * 0.45f * p).coerceIn(0f, 0.92f) }.toFloatArray()
 }
 

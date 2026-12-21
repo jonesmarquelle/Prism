@@ -31,6 +31,19 @@ class CanvasCropTest {
         assertEquals(2340f, frameH, 0.5f)
     }
 
+    @Test fun fullScreenLoopsKeepCentreInViewAndCoverTopToBottom() {
+        // I58: 16:9, 9:16, and tall 9:22 loops in a full-screen portrait phone view (1080 x 2424).
+        val w = 1080f; val h = 2424f
+        for (aspect in listOf(16f / 9f, 9f / 16f, 9f / 22f)) {
+            val t = cropTransform(w, h, aspect, Bars.NONE, 0.5f)
+            val (cx, cy) = at(t, w, h, 0.5f, 0.5f)
+            assertEquals("centre X for aspect $aspect", w / 2f, cx, 0.5f)
+            assertEquals("centre Y for aspect $aspect", h / 2f, cy, 0.5f)
+            assertTrue("covers top edge for aspect $aspect", at(t, w, h, 0.5f, 0f).second <= 0.5f)
+            assertTrue("covers bottom edge for aspect $aspect", at(t, w, h, 0.5f, 1f).second >= h - 0.5f)
+        }
+    }
+
     @Test fun theCropFollowsTheSubjectAcross() {
         val left = cropTransform(1080f, 2340f, wide, Bars.NONE, 0f)
         val right = cropTransform(1080f, 2340f, wide, Bars.NONE, 1f)
@@ -104,6 +117,24 @@ class CanvasCropTest {
         assertFalse("the song paused for half a minute", moves(paused = true))
         // Android's thermal scale: none, light and moderate carry on; severe and worse hold.
         assertEquals(listOf(false, false, false, true, true, true, true), (0..6).map { isHot(it) })
+    }
+
+    /** #550 (1.8.8.5): "Move in battery saver" lets it move in battery saver, and nothing else. */
+    @Test fun moveInBatterySaverLetsItMoveThereOnly() {
+        fun moves(save: Boolean = false, saver: Boolean = false, reduce: Boolean = false, hot: Boolean = false, paused: Boolean = false, foreground: Boolean = true, hold: Boolean = false) =
+            canvasMoves(foreground, hold, reduce, save, hot, paused, movesInSaver = saver)
+        assertFalse("battery saver, the switch off (as before)", moves(save = true))
+        assertTrue("battery saver, the switch on", moves(save = true, saver = true))
+        assertTrue("no battery saver, the switch on", moves(saver = true))
+        assertFalse("a hot phone still holds it", moves(save = true, saver = true, hot = true))
+        assertFalse("Reduce motion still holds it", moves(save = true, saver = true, reduce = true))
+        assertFalse("paused half a minute still holds it", moves(save = true, saver = true, paused = true))
+        assertFalse("in the background still holds it", moves(save = true, saver = true, foreground = false))
+        assertFalse("under a sheet still holds it", moves(save = true, saver = true, hold = true))
+        // What the Canvas row says: held by battery saver only while it is on and the switch is off.
+        assertTrue(heldBySaver(powerSave = true, movesInSaver = false))
+        assertFalse(heldBySaver(powerSave = true, movesInSaver = true))
+        assertFalse(heldBySaver(powerSave = false, movesInSaver = false))
     }
 
     @Test fun anotherPartOfTheSameFileIsAnotherClipToThePlayer() {

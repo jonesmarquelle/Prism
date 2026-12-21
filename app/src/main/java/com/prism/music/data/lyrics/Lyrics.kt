@@ -2,6 +2,7 @@ package com.prism.music.data.lyrics
 
 import com.prism.music.data.db.LyricsDao
 import com.prism.music.data.db.LyricsEntity
+import com.prism.music.data.db.LyricsStamp
 import com.prism.music.data.innertube.InnerTube
 import com.prism.music.data.innertube.YouTubeMusic
 import com.prism.music.data.innertube.str
@@ -10,6 +11,7 @@ import com.prism.music.data.prefs.AppSettings
 import com.prism.music.data.prefs.LyricsSource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonArray
@@ -262,30 +264,48 @@ object Lrc {
     fun metaTag(text: String, name: String): String? =
         Regex("^\\[${Regex.escape(name)}:(.*)]\\s*$", setOf(RegexOption.IGNORE_CASE, RegexOption.MULTILINE)).find(text)?.groupValues?.get(1)?.trim()
 
+    /**
+     * Apple Music's singer label at a line's start ("v1: ", "v2:"), after a first word stamp in enhanced LRC (#555).
+     * Group 1 keeps that stamp, group 2 is the voice.
+     */
+    private val singerLabel = Regex("^(<[^>]*>)?\\s*v(\\d{1,4})\\s*:\\s*")
+
     fun parse(text: String): List<LyricLine> {
-        val raw = mutableListOf<Pair<Long, String>>()
+        // Time, content and the voice singing it (null until a singer label appears).
+        val raw = mutableListOf<Triple<Long, String, Int?>>()
         // [offset:+500] means the lyrics come 500 ms sooner than their stamps say. It used to be skipped
         // with the other tags, which left every line of such a file that much late (or early).
         var offset = 0L
+        // The singer of the last labelled line: a file that labels only where the voice changes keeps it (#555).
+        var voice: Int? = null
         for (rawLine in text.lines()) {
             val line = rawLine.trim()
             offsetTag.find(line)?.let { offset = it.groupValues[1].toLongOrNull() ?: 0L; continue }
             if (line.isEmpty() || meta.matches(line)) continue
             val stamps = tag.findAll(line).toList()
             if (stamps.isEmpty()) continue
-            val content = line.substring(stamps.last().range.last + 1).trim()
+            var content = line.substring(stamps.last().range.last + 1).trim()
+            singerLabel.find(content)?.let { m ->
+                voice = m.groupValues[2].toInt()
+                content = m.groupValues[1] + content.substring(m.range.last + 1)
+            }
             if (creditLine.matches(content.replace(wordTag, ""))) continue
-            for (m in stamps) raw += ms(m.groupValues[1], m.groupValues[2], m.groupValues[3]) to content
+            for (m in stamps) raw += Triple(ms(m.groupValues[1], m.groupValues[2], m.groupValues[3]), content, voice)
         }
-        val sorted = raw.map { (t, s) -> (t - offset).coerceAtLeast(0) to s }.sortedBy { it.first }
-        return sorted.mapIndexed { i, (t, s) ->
+        val sorted = raw.map { (t, s, v) -> Triple((t - offset).coerceAtLeast(0), s, v) }.sortedBy { it.first }
+        // Only a song with more than one singer is drawn as a duet, v1 (else whoever sings first) on the left:
+        // a one-singer file tagged v2 or Apple's group voice v1000 sat wholly on the right (mirrors Ttml, #613).
+        val voices = sorted.mapNotNull { it.third }.distinct()
+        val mainVoice = if (voices.size < 2) null else voices.firstOrNull { it == 1 } ?: voices.first()
+        return sorted.mapIndexed { i, (t, s, v) ->
             val end = sorted.getOrNull(i + 1)?.first ?: (t + 5000)
             val text = s.replace(wordTag, "")
             // Enhanced LRC ([words]), as [com.prism.music.data.local.LyricsTags] writes it into files: the stamps never show.
             val words = if (text.length == s.length) emptyList() else words(s, end + offset).map { w ->
                 w.copy(startMs = (w.startMs - offset).coerceAtLeast(0), endMs = (w.endMs - offset).coerceAtLeast(0))
             }
-            LyricLine(t, text.trim(), end, words = words, isGap = text.isBlank())
+            val other = mainVoice != null && v != null && v != mainVoice
+            LyricLine(t, text.trim(), end, words = words, alignEnd = other && text.isNotBlank(), isGap = text.isBlank())
         }.withLeadingGap()
     }
 
@@ -366,7 +386,12 @@ object Ttml {
             }
         }
         val out = mutableListOf<LyricLine>()
-        for (m in para.findAll(ttml)) {
+        val paras = para.findAll(ttml).toList()
+        // Only a song with more than one singer is drawn as a duet, the first voice ("v1", else whoever sings first) on
+        // the left: a one-singer song tagged "v2" or Apple's group voice "v1000" sat wholly on the right (#613).
+        val agents = paras.mapNotNull { attr(it.groupValues[1], "ttm:agent") }.distinct()
+        val mainVoice = if (agents.size < 2) null else agents.firstOrNull { it == "v1" } ?: agents.first()
+        for (m in paras) {
             val attrs = m.groupValues[1]
             val begin = time(attr(attrs, "begin")) ?: continue
             val end = time(attr(attrs, "end")) ?: begin
@@ -380,7 +405,7 @@ object Ttml {
             else content.replace(Regex("<[^>]+>"), "").decodeEntities().trim()
             if (text.isBlank()) continue
             val lineEnd = maxOf(end, background.lastOrNull()?.endMs ?: 0L)
-            out += LyricLine(begin, text, lineEnd, words, alignEnd = agent != null && agent != "v1", background = background)
+            out += LyricLine(begin, text, lineEnd, words, alignEnd = mainVoice != null && agent != null && agent != mainVoice, background = background)
         }
         return out.withInstrumentalGaps()
     }
@@ -606,7 +631,7 @@ class LyricsRepository(
      * shown as plain text instead, so a source with real timings wins.
      */
     private fun untimedIfBogus(l: Lyrics): Lyrics {
-        if (!l.synced) return l
+        if (!l.synced || l.source == LyricsSource.USER) return l
         val real = l.lines.filter { !it.isGap && it.timeMs >= 0 }
         if (real.size < 3 || real.map { it.timeMs }.distinct().size > 1) return l
         return Lyrics(l.source, false, l.lines.filter { !it.isGap }.map { LyricLine(-1, it.text) })
@@ -948,8 +973,8 @@ class LyricsRepository(
      * it, only line-timed lyrics already on the phone are compared with.
      */
     private suspend fun linedUp(song: Song, l: Lyrics, network: Boolean = true): Lyrics? {
-        // A file's own lyrics are timed to that file, and no service gets asked about them.
-        if (!l.wordSynced || l.source == LyricsSource.EMBEDDED) return l
+        // A file's own lyrics and the listener's own sync are timed to this song as-is, and no service gets asked about them.
+        if (!l.wordSynced || l.source == LyricsSource.EMBEDDED || l.source == LyricsSource.USER) return l
         val prefs = wordShifts ?: return l
         val key = shiftKey(song, l.source)
         val kept = prefs.getString(key, null)
@@ -979,7 +1004,7 @@ class LyricsRepository(
     }
 
     /** Whether [l]'s words were compared with the song's line timing already ([linedUp]). */
-    private fun shiftKnown(song: Song, l: Lyrics) = l.source == LyricsSource.EMBEDDED || wordShifts?.getString(shiftKey(song, l.source), null)?.toLongOrNull() != null
+    private fun shiftKnown(song: Song, l: Lyrics) = l.source == LyricsSource.EMBEDDED || l.source == LyricsSource.USER || wordShifts?.getString(shiftKey(song, l.source), null)?.toLongOrNull() != null
 
     private fun shiftKey(song: Song, source: LyricsSource) = "${song.id}|${source.name}"
 
@@ -1011,7 +1036,7 @@ class LyricsRepository(
      * Only looked up when the lyrics are censored and the listener skips censored lyrics.
      */
     private suspend fun uncensor(song: Song, l: Lyrics): Lyrics {
-        if (!l.censored || l.source == LyricsSource.GENIUS || !skipCensored()) return l
+        if (!l.censored || l.source == LyricsSource.GENIUS || l.source == LyricsSource.USER || !skipCensored()) return l
         // Genius first; when it doesn't have the song, any other source's uncensored text does as well.
         fun starred(x: Lyrics) = x.lines.count { !it.isGap && Uncensor.isStarred(it.text) }
         var best = l
@@ -1029,6 +1054,8 @@ class LyricsRepository(
     private suspend fun fetchRaw(song: Song, source: LyricsSource, force: Boolean = false): Lyrics? = withContext(Dispatchers.IO) {
         // Never saved in the database: the file is the copy, and it may change.
         if (source == LyricsSource.EMBEDDED) return@withContext inFile(song)
+        // Per-song user-synced lyrics live on the phone and never hit the network.
+        if (source == LyricsSource.USER) return@withContext readUserLyrics(song)
         if (!force) dao.get(song.id, source.name)?.let { cached ->
             // A real answer is kept; a "not found" is retried after a day.
             // NetEase and KuGou answers from before they went word-by-word are fetched again once.
@@ -1063,7 +1090,7 @@ class LyricsRepository(
                 LyricsSource.KUGOU -> fetchKuGou(asked)
                 LyricsSource.UNISON -> fetchUnison(asked)
                 LyricsSource.GENIUS -> fetchGenius(asked)
-                LyricsSource.EMBEDDED -> null
+                LyricsSource.EMBEDDED, LyricsSource.USER -> null
             }
         } catch (e: kotlinx.coroutines.CancellationException) {
             // Never record a cancelled lookup as "no lyrics".
@@ -1078,6 +1105,9 @@ class LyricsRepository(
     }
 
     private companion object {
+        /** [savedLevels]: how many freshly read songs are handed over at a time, and the breath after each one. */
+        const val LEVEL_BATCH = 25
+        const val LEVEL_PAUSE_MS = 30L
         /** When NetEase and KuGou started returning word-by-word lyrics (Oct 2026). */
         const val WORDS_SINCE = 1_791_080_000_000L
         /** [wordShifts]' mark for word lyrics found to be another song's (6.1). */
@@ -1111,8 +1141,44 @@ class LyricsRepository(
     /** The lyrics text in the file [Song] plays from, if it has one (#344). Blocking: only called on IO. */
     var fileLyrics: ((Song) -> String?)? = null
 
+    /** Per-song user-synced LRC store (1.8.9, S1); backed up with [com.prism.music.data.BackupPart.HISTORY]. */
+    var userLyrics: UserLyricsStore? = null
+
     private fun inFile(song: Song): Lyrics? =
         runCatching { fileLyrics?.invoke(song) }.getOrNull()?.let { build(LyricsSource.EMBEDDED, it) }
+
+    /** Reads the listener's own synced lyrics for [song], from [userLyrics] when wired else the `lyrics` table. */
+    private suspend fun readUserLyrics(song: Song): Lyrics? = withContext(Dispatchers.IO) {
+        val text = if (userLyrics != null) userLyrics?.get(song.id)
+        else dao.get(song.id, LyricsSource.USER.name)?.content?.takeIf { it.isNotEmpty() }
+        text?.takeIf { it.isNotBlank() }?.let { build(LyricsSource.USER, it) }
+    }
+
+    /**
+     * Saves [lrc] as the listener's own synced lyrics for [song] (1.8.9, S1) and selects [LyricsSource.USER]
+     * as the song's source so it wins on future plays. Returns the parsed [Lyrics], or null if [lrc] is blank.
+     */
+    suspend fun saveUserLyrics(song: Song, lrc: String): Lyrics? = withContext(Dispatchers.IO) {
+        val built = build(LyricsSource.USER, lrc) ?: return@withContext null
+        try {
+            userLyrics?.put(song.id, lrc)
+        } catch (_: java.io.IOException) {
+            return@withContext null
+        }
+        dao.put(LyricsEntity(song.id, LyricsSource.USER.name, built.synced, lrc, System.currentTimeMillis()))
+        choose(song, LyricsSource.USER)
+        built
+    }
+
+    /** Removes the listener's own synced lyrics for [song]; if it was the chosen source, forgets that choice. */
+    suspend fun deleteUserLyrics(song: Song) = withContext(Dispatchers.IO) {
+        userLyrics?.remove(song.id)
+        dao.put(LyricsEntity(song.id, LyricsSource.USER.name, false, "", System.currentTimeMillis()))
+        if (chosen(song) == LyricsSource.USER) forgetChoice(song)
+    }
+
+    /** Whether [song] has user-synced lyrics saved on this phone. */
+    suspend fun hasUserLyrics(song: Song): Boolean = readUserLyrics(song) != null
 
     /** Remembers which source the listener picked for a song (song id -> source name). */
     var choices: android.content.SharedPreferences? = null
@@ -1151,8 +1217,9 @@ class LyricsRepository(
     private fun chosen(song: Song): LyricsSource? =
         choices?.getString(song.id, null)?.let { n -> LyricsSource.entries.firstOrNull { it.name == n } }
 
-    /** Lyrics already saved on the phone (downloaded or seen before), without touching the network: karaoke first. */
+    /** Lyrics already saved on the phone (downloaded or seen before), without touching the network: user sync, then karaoke first. */
     private suspend fun saved(song: Song): Lyrics? = withContext(Dispatchers.IO) {
+        if (chosen(song) == null) readUserLyrics(song)?.let { return@withContext it }
         val s = settings()
         val rows = dao.allFor(song.id).associateBy { it.source }
             .filterNot { (src, row) -> src == LyricsSource.KUGOU.name && Editions.otherEdition(Lrc.metaTag(row.content, "ti"), song.title) }
@@ -1187,25 +1254,91 @@ class LyricsRepository(
     /** The best lyrics saved on the phone for [song], as a [level]. */
     suspend fun savedLevel(song: Song): Int = level(saved(song))
 
+    /** [savedLevels]' answers, kept between starts: song id -> "<level>;<stamp of what it was worked out from>". */
+    var levelCache: android.content.SharedPreferences? = null
+
+    /** Every song's saved-lyrics stamp, in one query ([com.prism.music.data.db.LyricsStampDao]). */
+    var rowStamps: (suspend () -> List<LyricsStamp>)? = null
+
+    /**
+     * [savedLevel] for a whole list (Downloads' count), light enough to run while the listener scrolls (I122, #679): a
+     * song's saved lyrics are read and parsed once, and again only when something its level is worked out from changes
+     * (or with [fresh]). The kept answers come first and all at once; the rest are worked out one by one with [pauseMs]
+     * between them, handed to [found] in batches. All off the main thread.
+     */
+    suspend fun savedLevels(
+        songs: List<Song>,
+        fresh: Boolean = false,
+        pauseMs: Long = LEVEL_PAUSE_MS,
+        found: (Map<String, Int>) -> Unit,
+    ): Map<String, Int> = withContext(Dispatchers.IO) {
+        val cache = levelCache
+        val rows = rowStamps?.let { query -> runCatching { query() }.getOrNull() }?.associateBy { it.songId }
+        val s = settings()
+        val all = HashMap<String, Int>()
+        val unread = ArrayList<Pair<Song, String?>>()
+        for (song in songs) {
+            val stamp = rows?.let { levelStamp(song, it[song.id], s) }
+            val kept = if (fresh || stamp == null) null
+            else cache?.getString(song.id, null)?.takeIf { it.substringAfter(';') == stamp }?.substringBefore(';')?.toIntOrNull()
+            if (kept != null) all[song.id] = kept else unread += song to stamp
+        }
+        if (all.isNotEmpty()) found(HashMap(all))
+        val batch = HashMap<String, Int>()
+        val keep = cache?.edit()
+        fun hand() {
+            if (batch.isEmpty()) return
+            keep?.apply()
+            found(HashMap(batch))
+            batch.clear()
+        }
+        for ((song, stamp) in unread) {
+            // A song that couldn't be read counts as none, and isn't kept: it's tried again next time.
+            val level = try { savedLevel(song) } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { null }
+            if (level != null && stamp != null) keep?.putString(song.id, "$level;$stamp")
+            batch[song.id] = level ?: 0
+            all[song.id] = level ?: 0
+            if (batch.size >= LEVEL_BATCH) hand()
+            delay(pauseMs)
+        }
+        hand()
+        all
+    }
+
+    /** Everything [saved] goes by, short of the lyrics themselves (a new version of Prism may read them differently). */
+    private fun levelStamp(song: Song, row: LyricsStamp?, s: AppSettings): String = listOf(
+        com.prism.music.BuildConfig.VERSION_CODE, s.lyricsSources.joinToString(",") { it.name }, s.skipCensored, s.preferSynced,
+        s.behavior.embeddedLyrics, row?.rowCount, row?.latest, chosen(song)?.name, userLyrics?.get(song.id)?.hashCode(),
+        s.lyricsSources.filter { isOtherSong(song, it) }.joinToString(",") { it.name },
+    ).joinToString("|")
+
     /** Lyrics already on the phone (the source picked for the song first), with no lyric service asked (#95). */
     suspend fun savedOnly(song: Song): Lyrics? {
         if (song.isEpisode) return null
         val picked = chosen(song)?.let { src ->
-            if (src == LyricsSource.EMBEDDED) withContext(Dispatchers.IO) { inFile(song) }
-            else withContext(Dispatchers.IO) { dao.allFor(song.id) }.firstOrNull { it.source == src.name }?.let { build(src, it.content) }
+            when (src) {
+                LyricsSource.EMBEDDED -> withContext(Dispatchers.IO) { inFile(song) }
+                LyricsSource.USER -> readUserLyrics(song)
+                else -> withContext(Dispatchers.IO) { dao.allFor(song.id) }.firstOrNull { it.source == src.name }?.let { build(src, it.content) }
+            }
         }
-        return (picked ?: saved(song))?.let { linedUp(song, it, network = false) }
+        return (picked ?: readUserLyrics(song) ?: saved(song))?.let { linedUp(song, it, network = false) }
     }
 
     /**
      * For downloads: karaoke (word-by-word) lyrics from any source that has them, then
      * line-synced, then plain, so the best version is on the phone for offline listening.
-     * The listener's own pick for the song still wins.
+     * The listener's own pick (or user-synced copy) for the song still wins.
      */
     suspend fun download(song: Song): Lyrics? {
         chosen(song)?.let { src -> fetch(song, src)?.let { return it } }
-        saved(song)?.takeIf { it.wordSynced }?.let { linedUp(song, it)?.let { l -> return l } }
+        if (chosen(song) == null) readUserLyrics(song)?.let { return it }
         val order = settings().lyricsSources
+        saved(song)?.takeIf { it.wordSynced }?.let {
+            val idx = order.indexOf(it.source)
+            val higherWord = idx > 0 && order.subList(0, idx).any(::canBeWordSynced)
+            if (!higherWord || !online()) linedUp(song, it)?.let { l -> return l }
+        }
         var best: Lyrics? = null
         var censored: Lyrics? = null
         for (src in order.filter { it in WORD_SOURCES } + order.filter { it !in WORD_SOURCES }) {
@@ -1219,6 +1352,8 @@ class LyricsRepository(
         return best ?: censored
     }
 
+    private fun canBeWordSynced(src: LyricsSource) = src in WORD_SOURCES || src == LyricsSource.EMBEDDED
+
     /**
      * The listener's own pick for this song if they made one, else whatever's
      * already saved (so downloaded songs have lyrics offline, instantly), else
@@ -1230,24 +1365,31 @@ class LyricsRepository(
     suspend fun auto(song: Song, force: Boolean = false): Lyrics? {
         if (song.isEpisode) return null
         val s = settings()
+        val order = s.lyricsSources
         var savedBest: Lyrics? = null
         if (!force) {
             chosen(song)?.let { src -> fetch(song, src)?.let { return it } }
-            // Saved karaoke is as good as it gets. Saved line-synced lyrics used to be kept for good, so a song never
-            // found the karaoke a later source had; now the sources are asked (their own saved answers come back
-            // instantly), and the saved copy is the fallback, offline too.
+            // The listener's own synced lyrics for this song win first unless they explicitly picked another source above.
+            if (chosen(song) == null) readUserLyrics(song)?.let { return it }
+            // Saved lyrics return immediately only when no higher-ranked source in [order] can beat them (#633):
+            // with preferSynced off, any higher source can beat it; with preferSynced on, a higher word-capable
+            // source can beat a saved karaoke copy. Otherwise [order] is asked (already-cached sources still answer
+            // instantly from the phone) and [savedBest] remains the offline / fallback copy.
             savedBest = saved(song)?.let { linedUp(song, it, network = false) }
-            // Saved karaoke not yet checked against the song's line timing (#301) is checked once, the network allowed.
             savedBest?.takeIf { it.wordSynced || !s.preferSynced }?.let {
-                if (!it.wordSynced || shiftKnown(song, it)) return it
-                linedUp(song, it)?.let { l -> return l }
-                // Another song's words (6.1): the sources are asked.
-                savedBest = null
+                val idx = order.indexOf(it.source)
+                val higher = if (idx > 0) order.subList(0, idx) else emptyList()
+                val higherCanBeat = higher.any { src -> !s.preferSynced || canBeWordSynced(src) }
+                if (!higherCanBeat || !online()) {
+                    if (!it.wordSynced || shiftKnown(song, it)) return it
+                    linedUp(song, it)?.let { l -> return l }
+                    // Another song's words (6.1): the sources are asked.
+                    savedBest = null
+                }
             }
         }
         var plainFallback: Lyrics? = null
         var censored: Lyrics? = null
-        val order = s.lyricsSources
         // The sources used to be asked strictly one after another, so a song most of them don't have (or one slow
         // source) waited for each in turn: about a minute for some songs. Now each source has [HEAD_START_MS] to
         // answer before the next one is asked as well (at once if it's done sooner), and the answers are still taken
@@ -1278,7 +1420,7 @@ class LyricsRepository(
                     if (l.synced) {
                         // Karaoke beats time-synced lines, even from a source further down the list: those that can have
                         // it are asked as well, all at once so it stays quick, and the first in the listener's order wins.
-                        val rest = order.indices.drop(i + 1).filter { order[it] in WORD_SOURCES }.map { answers[it] }
+                        val rest = order.indices.drop(i + 1).filter { canBeWordSynced(order[it]) }.map { answers[it] }
                         rest.forEach { it.start() }
                         return@withTimeoutOrNull rest.firstNotNullOfOrNull { a -> a.await()?.takeIf { it.wordSynced && !unwanted(it) } } ?: l
                     }
@@ -1291,14 +1433,15 @@ class LyricsRepository(
             if (!finished) {
                 val got = (0 until inSoFar.length()).mapNotNull { inSoFar.get(it) }
                 val wanted = got.filterNot(::unwanted)
-                (wanted.firstOrNull { it.wordSynced } ?: wanted.firstOrNull { it.synced }?.takeIf { s.preferSynced } ?: wanted.firstOrNull())
+                (if (s.preferSynced) wanted.firstOrNull { it.wordSynced } ?: wanted.firstOrNull { it.synced } else null)
                     ?.let { return it }
+                wanted.firstOrNull()?.let { return it }
                 if (censored == null) censored = got.maxByOrNull { level(it) }
             }
         } finally {
             job.cancel()
         }
         // Saved lyrics beat what's left (offline, say); censored words beat no words at all.
-        return savedBest?.takeIf { it.synced } ?: plainFallback ?: savedBest ?: censored
+        return (if (s.preferSynced) savedBest?.takeIf { it.synced } else null) ?: plainFallback ?: savedBest ?: censored
     }
 }

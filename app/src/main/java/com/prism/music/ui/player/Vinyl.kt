@@ -51,6 +51,8 @@ fun VinylRecord(
     /** 0 as the player, 1 shrunk into the header (the arm goes as it shrinks). */
     collapsed: () -> Float = { 0f },
     onArtLoaded: () -> Unit = {},
+    /** #591: the arm bent as a real turntable's (its head turned in toward the spindle) instead of Prism's first one. */
+    turntable: Boolean = false,
 ) {
     val still = com.prism.music.ui.theme.LocalUi.current.reduceMotion
     val angle = remember { mutableFloatStateOf(0f) }
@@ -112,27 +114,33 @@ fun VinylRecord(
         }
         if (tonearm) {
             val lowered by animateFloatAsState(if (isPlaying) 1f else 0f, spring(dampingRatio = 0.8f, stiffness = 60f), label = "tonearm")
-            Tonearm({ lowered }, collapsed, Modifier.fillMaxSize())
+            Tonearm({ lowered }, collapsed, turntable, Modifier.fillMaxSize())
         }
     }
 }
 
-/** The tonearm: its pivot off the record's top right, resting beside it, swung in over the grooves by [lowered] (0–1). */
+/**
+ * The tonearm: its pivot off the record's top right, resting beside it, swung in over the grooves by [lowered] (0–1).
+ * Classic (1.7.4): a long reach toward the label, its last part bent back out. [turntable] (#591, 1.8.8.5): as a real
+ * turntable's, the arm runs nearly straight down the record's side and its head bends in toward the spindle, the needle
+ * in the grooves rather than at the label.
+ */
 @Composable
-private fun Tonearm(lowered: () -> Float, collapsed: () -> Float, modifier: Modifier) {
+private fun Tonearm(lowered: () -> Float, collapsed: () -> Float, turntable: Boolean, modifier: Modifier) {
     Canvas(modifier.graphicsLayer { alpha = (1f - 2f * collapsed()).coerceIn(0f, 1f) }) {
         val w = size.minDimension
         val pivot = Offset(size.width - w * 0.04f, w * 0.06f)
         val length = w * 0.66f
-        rotate(REST + (PLAYING - REST) * lowered(), pivot) {
-            val end = Offset(pivot.x, pivot.y + length)
-            val elbow = Offset(pivot.x - w * 0.03f, pivot.y + length * 0.78f)
+        val (rest, playing) = if (turntable) TURNTABLE_REST to TURNTABLE_PLAYING else REST to PLAYING
+        rotate(rest + (playing - rest) * lowered(), pivot) {
+            val end = if (turntable) Offset(pivot.x - w * 0.088f, pivot.y + w * 0.70f) else Offset(pivot.x, pivot.y + length)
+            val elbow = if (turntable) Offset(pivot.x, pivot.y + w * 0.52f) else Offset(pivot.x - w * 0.03f, pivot.y + length * 0.78f)
             val metal = Brush.linearGradient(listOf(Color(0xFFE8E8EC), Color(0xFF9A9AA2)), pivot, end)
             drawLine(Color.Black.copy(alpha = 0.35f), pivot + Offset(3f, 4f), elbow + Offset(3f, 4f), w * 0.022f, StrokeCap.Round)
             drawLine(metal, pivot, elbow, w * 0.018f, StrokeCap.Round)
             drawLine(metal, elbow, end, w * 0.016f, StrokeCap.Round)
-            // The headshell, the cartridge under it.
-            rotate(-18f, end) {
+            // The headshell, the cartridge under it: Turntable's carries on the bend's line, in toward the spindle.
+            rotate(if (turntable) TURNTABLE_HEAD else -18f, end) {
                 drawRoundRect(
                     Color(0xFF3A3A40), Offset(end.x - w * 0.028f, end.y - w * 0.01f), Size(w * 0.056f, w * 0.085f),
                     androidx.compose.ui.geometry.CornerRadius(w * 0.01f),
@@ -152,3 +160,8 @@ private const val LABEL = 0.42f
 /** The arm's angle at rest (beside the record) and playing (its needle in the outer grooves). */
 private const val REST = -7f
 private const val PLAYING = 24f
+/** #591's arm: nearly straight down from the pivot at rest beside the record, a few degrees in when playing. */
+private const val TURNTABLE_REST = -12f
+private const val TURNTABLE_PLAYING = 8f
+/** Its head on the line of its bend (about 26° in from the arm). */
+private const val TURNTABLE_HEAD = 26f

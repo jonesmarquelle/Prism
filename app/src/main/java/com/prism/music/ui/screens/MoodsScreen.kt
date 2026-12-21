@@ -49,7 +49,7 @@ fun MoodsScreen(bottomPadding: Dp) {
                         item(key = "r:$g:$r") {
                             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 5.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                 pair.forEach { mood ->
-                                    MoodTile(mood, Modifier.weight(1f).height(84.dp)) { nav.open(mood) { c.player.playSingle(it.song) } }
+                                    MoodTile(mood, Modifier.weight(1f).height(84.dp)) { nav.open(mood) { c.player.playTappedSingle(it.song) } }
                                 }
                                 if (pair.size == 1) Spacer(Modifier.weight(1f))
                             }

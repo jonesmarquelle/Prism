@@ -277,7 +277,8 @@ class MixWhyTest {
     // ------------------------------------------------------------------ Where it shows
 
     @Test fun crossfadesInfoGainsALastLineOnlyWithAReason() {
-        val base = tr(R.string.crossfade_choice_info) + "\n\n" + tr(R.string.automix_info)
+        // I208: the ⓘ also says where the per-song transition editor is.
+        val base = tr(R.string.crossfade_choice_info) + "\n\n" + tr(R.string.automix_info) + "\n\n" + tr(R.string.crossfade_transition_editor_hint)
         assertEquals(base, crossfadeInfo(null))
         val with = crossfadeInfo(MixRefusal(MixWhy.SHORT, "a", "b"))
         assertTrue(with, with.startsWith(base) && with.endsWith("\n\nLast time: This song is shorter than 30 seconds."))

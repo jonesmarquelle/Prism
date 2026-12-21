@@ -44,7 +44,9 @@ fun rememberRomanized(state: LyricsState): List<LyricLine?>? {
     }
     // Downloading the Japanese reading data mid-song spells that song out again, properly.
     val jaReady = models[ModelStore.Model.JAPANESE] == ModelStore.State.Ready
-    val roman by produceState<List<LyricLine?>?>(null, state.song.id, lines, skip, mode == RomanizeMode.OFF, jaReady) {
+    // Back online, a song spelled out without Google is asked for again (#613: a downloaded song played offline).
+    val online by c.network.online.collectAsState()
+    val roman by produceState<List<LyricLine?>?>(null, state.song.id, lines, skip, mode == RomanizeMode.OFF, jaReady, online) {
         value = null
         if (mode == RomanizeMode.OFF || lines.isEmpty()) return@produceState
         if (lines.none { (Script.foreignIn(it.text) - skip).isNotEmpty() }) return@produceState

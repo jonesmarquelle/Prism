@@ -140,4 +140,36 @@ class PrismAccount(private val c: AppContainer) {
         _profile.value?.let { write(it.copy(brought = brought, broughtAt = now)) }
         Brought(copied, albums.size, artists.size, failed)
     }
+
+    /**
+     * #653: deletes all kept Prism playlist copies created by [bringOver] and clears their mapping from the profile.
+     * YouTube Music playlists are untouched. Returns how many kept copies were removed.
+     */
+    fun clearBroughtCopies(): Int {
+        val p = _profile.value ?: return 0
+        val existing = c.prismLibrary.lists.value.mapTo(HashSet()) { it.id }
+        val ids = p.brought.values.distinct().filter { it in existing }
+        ids.forEach { c.prismLibrary.delete(it) }
+        write(p.copy(brought = emptyMap(), broughtAt = 0))
+        return ids.size
+    }
+
+    companion object {
+        /**
+         * #653: Prism playlist ids that are kept copies of playlists currently in the signed-in YouTube Music account.
+         * Hidden while the original is present so each playlist shows once; if the listener signs out or the original
+         * leaves the account, the kept copy shows up again.
+         */
+        fun shadowedCopies(
+            brought: Map<String, String>,
+            accountPlaylistIds: Set<String>,
+            signedIn: Boolean,
+        ): Set<String> {
+            if (!signedIn || brought.isEmpty() || accountPlaylistIds.isEmpty()) return emptySet()
+            val norm = accountPlaylistIds.mapTo(HashSet()) { it.removePrefix("VL") }
+            return brought.entries.mapNotNull { (ytId, prismId) ->
+                if (ytId in accountPlaylistIds || ytId.removePrefix("VL") in norm) prismId else null
+            }.toSet()
+        }
+    }
 }

@@ -175,7 +175,8 @@ fun MadeForYouSection(cfg: HomeSectionConfig, offline: Boolean = false, yours: L
     // Carousel (the default) is the row of covers below; the other styles show the same mixes their way.
     if (cfg.style != com.prism.music.data.prefs.SectionStyle.CAROUSEL) {
         val playMix: (Mix) -> Unit = { mix ->
-            c.player.playQueue(mix.songs, 0, com.prism.music.playback.QueueSource(com.prism.music.playback.QueueKind.PLAYLIST, mix.title, originId = mix.id))
+            val songs = com.prism.music.data.foryou.MadeForYou.filterDisliked(mix.id, mix.songs, c.library.dislikedIds.value)
+            if (songs.isNotEmpty()) c.player.playQueue(songs, 0, com.prism.music.playback.QueueSource(com.prism.music.playback.QueueKind.PLAYLIST, mix.title, originId = mix.id))
         }
         StyledEntries(cfg.style, shown.map { mix ->
             HomeEntry(
@@ -193,7 +194,10 @@ fun MadeForYouSection(cfg: HomeSectionConfig, offline: Boolean = false, yours: L
                 Modifier.width(w).clip(LocalUi.current.tile)
                     .combinedClickable(
                         onClick = { nav.go(Routes.mix(mix.id)) },
-                        onLongClick = { c.player.playQueue(mix.songs, 0, com.prism.music.playback.QueueSource(com.prism.music.playback.QueueKind.PLAYLIST, mix.title, originId = mix.id)) },
+                        onLongClick = {
+                            val songs = com.prism.music.data.foryou.MadeForYou.filterDisliked(mix.id, mix.songs, c.library.dislikedIds.value)
+                            if (songs.isNotEmpty()) c.player.playQueue(songs, 0, com.prism.music.playback.QueueSource(com.prism.music.playback.QueueKind.PLAYLIST, mix.title, originId = mix.id))
+                        },
                     ).padding(4.dp),
             ) {
                 MixCover(mix, Modifier.fillMaxWidth().aspectRatio(1f))
@@ -519,6 +523,36 @@ fun PickArtistsScreen(onboarding: Boolean, bottomPadding: Dp, onDone: () -> Unit
             contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            if (searched.isNullOrBlank() && favorites.isNotEmpty()) item(key = "your_artists", span = { GridItemSpan(maxLineSpan) }) {
+                Column(Modifier.fillMaxWidth().padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        trp(R.plurals.your_n_artists, favorites.size),
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 6.dp),
+                    )
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(horizontal = 4.dp)) {
+                        items(favorites, key = { it.id }) { a ->
+                            Column(
+                                Modifier.width(80.dp).clip(LocalUi.current.tile).clickable {
+                                    c.artistPrefs.setFavorite(a, false)
+                                }.padding(4.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                            ) {
+                                Box {
+                                    Artwork(a.thumbnail, Modifier.size(64.dp), CircleShape, placeholderIcon = PrismIcons.Person)
+                                    Box(
+                                        Modifier.size(64.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.45f)).border(2.5.dp, com.prism.music.ui.theme.PrismTokens.spectrumRing(), CircleShape),
+                                        contentAlignment = Alignment.Center,
+                                    ) { Icon(PrismIcons.Check, tr(R.string.picked), tint = Color.White, modifier = Modifier.size(26.dp)) }
+                                }
+                                Spacer(Modifier.height(4.dp))
+                                Text(a.name, style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                            }
+                        }
+                    }
+                }
+            }
             if (searched.isNullOrBlank()) item(span = { GridItemSpan(maxLineSpan) }) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     genres.orEmpty().forEach { g ->

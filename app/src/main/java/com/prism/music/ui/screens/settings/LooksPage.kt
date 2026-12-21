@@ -1,5 +1,6 @@
 package com.prism.music.ui.screens.settings
 
+import androidx.lifecycle.compose.currentStateAsState
 import android.content.Intent
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -39,7 +40,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.prism.music.R
 import com.prism.music.data.looks.BuiltInLooks
-import com.prism.music.data.looks.GalleryLook
 import com.prism.music.data.looks.Look
 import com.prism.music.data.looks.LookGallery
 import com.prism.music.data.looks.LookSchedule
@@ -52,7 +52,6 @@ import com.prism.music.ui.LocalNavigator
 import com.prism.music.ui.Routes
 import com.prism.music.ui.components.PrismButton
 import com.prism.music.ui.components.PrismOutlinedButton
-import com.prism.music.ui.components.PrismSpinner
 import com.prism.music.ui.components.PrismTextButton
 import com.prism.music.ui.screens.InfoMark
 import com.prism.music.ui.screens.InfoText
@@ -84,17 +83,6 @@ private val page = SettingsPageId.LOOKS
 /** For tests: the card that says which Look is on, and a state line inside a group (an empty list, a download). */
 internal const val LOOKS_NOW_TAG = "settings:looks:now"
 internal const val LOOKS_STATE_TAG = "settings:looks:state"
-
-/** What the community gallery is showing: nothing asked yet, loading, its Looks, or why it couldn't load. */
-private sealed interface Gallery {
-    data object Closed : Gallery
-    data object Loading : Gallery
-    data class Shown(val looks: List<GalleryLook>) : Gallery
-    data class Failed(val why: String) : Gallery
-}
-
-/** Kept while Prism runs, so the list doesn't close every time the page is left. */
-private val gallery = mutableStateOf<Gallery>(Gallery.Closed)
 
 /**
  * Settings → Looks (1.8.4's map, plan §2.3), rebuilt with the kit. This file is the only place for the page: its
@@ -130,19 +118,10 @@ fun LooksPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = true,
     var renaming by remember { mutableStateOf<Look?>(null) }
     var clearing by remember { mutableStateOf(false) }
     var resetting by remember { mutableStateOf(false) }
-    var opening by remember { mutableStateOf<String?>(null) }
-    var shown by gallery
 
     fun apply(look: Look) = scope.launch { c.looks.apply(look) }
     fun take(look: Look?) {
         if (look == null) Toast.makeText(context, tr(R.string.that_isn_t_a_prism_look), Toast.LENGTH_SHORT).show() else c.looks.pending.value = look
-    }
-    fun load(refresh: Boolean) = scope.launch {
-        shown = Gallery.Loading
-        shown = runCatching { c.lookGallery.looks(refresh) }.fold(
-            { Gallery.Shown(it) },
-            { Gallery.Failed(if (it is java.net.UnknownHostException) tr(R.string.you_re_offline) else it.message ?: tr(R.string.couldn_t_reach_github)) },
-        )
     }
     val openFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { file ->
         if (file != null) scope.launch {
@@ -182,33 +161,11 @@ fun LooksPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = true,
             else LookGrid(mine, current, onPick = { apply(it) }, onMore = { acting = it })
         }
         group(tr(R.string.from_the_community)) {
-            when (val g = shown) {
-                Gallery.Closed -> LinkRow(
-                    tr(R.string.browse_community_looks), value = tr(R.string.looks_people_shared_on_github), icon = PrismIcons.Globe,
-                    info = tr(R.string.the_list_is_downloaded_from_prism), action = true,
-                ) { load(false) }
-                Gallery.Loading -> Row(Modifier.fillMaxWidth().padding(24.dp), horizontalArrangement = Arrangement.Center) { PrismSpinner(Modifier.size(28.dp)) }
-                is Gallery.Failed -> LinkRow(tr(R.string.couldn_t_load_the_gallery), value = tr(R.string.tap_to_try_again, g.why), icon = PrismIcons.Globe, action = true) { load(true) }
-                is Gallery.Shown -> {
-                    if (g.looks.isEmpty()) StateLine(tr(R.string.no_community_looks_yet_yours_could))
-                    else LookGrid(
-                        g.looks.map { it.look }, current,
-                        onPick = { look ->
-                            val picked = g.looks.first { it.look.id == look.id }
-                            if (opening == null) scope.launch {
-                                opening = picked.entry.id
-                                runCatching { c.lookGallery.fetch(picked, c.looks) }
-                                    .onSuccess { c.looks.pending.value = it }
-                                    .onFailure { Toast.makeText(context, it.message ?: tr(R.string.couldn_t_download_that_look), Toast.LENGTH_SHORT).show() }
-                                opening = null
-                            }
-                        },
-                        onMore = null,
-                    )
-                    if (opening != null) StateLine(tr(R.string.downloading_its_photos))
-                    LinkRow(tr(R.string.refresh_the_list), value = tr(R.string.from_github), icon = PrismIcons.Refresh, action = true) { load(true) }
-                }
-            }
+            // I239: the gallery grows with every Look added, so it has a screen of its own.
+            LinkRow(
+                tr(R.string.community_looks), value = tr(R.string.looks_people_shared_on_github), icon = PrismIcons.Globe,
+                info = tr(R.string.the_list_is_downloaded_from_prism),
+            ) { nav.go(Routes.COMMUNITY_LOOKS) }
             LinkRow(
                 tr(R.string.add_your_look), value = tr(R.string.by_pull_request_on_github), icon = PrismIcons.Add,
                 info = tr(R.string.save_your_look_share_it_as), external = true,
@@ -276,7 +233,10 @@ fun LooksPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = true,
         LookActions(look, onDismiss = { acting = null }, onApply = { apply(look) }, onShare = { sharing = look }, onRename = { renaming = look })
     }
     sharing?.let { look -> ShareLookSheet(look) { sharing = null } }
-    pending?.let { look -> PendingLookDialog(look) }
+    // Only while the Looks page is in front: Community Looks shows its own (I239), and both are composed mid-transition.
+    val inFront = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateAsState().value
+        .isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+    if (inFront) pending?.let { look -> PendingLookDialog(look) }
     if (clearing) AlertDialog(
         onDismissRequest = { clearing = false },
         title = { Text(tr(R.string.clear_the_look_s_history)) },
@@ -401,7 +361,8 @@ val looksIndex: List<SettingEntry> by lazy {
     listOf(
         SettingEntry(page, tr(R.string.prism_s_looks), tr(R.string.prism_s_looks), tr(R.string.theme_preset_paper_midnight_neon_soft)),
         SettingEntry(page, tr(R.string.your_looks), tr(R.string.your_looks), tr(R.string.saved_theme_preset_save_rename_duplicate)),
-        SettingEntry(page, tr(R.string.from_the_community), tr(R.string.browse_community_looks), tr(R.string.gallery_github_themes_shared_download_others)),
+        SettingEntry(page, tr(R.string.from_the_community), tr(R.string.community_looks), tr(R.string.gallery_github_themes_shared_download_others) + " " + tr(R.string.browse_community_looks)),
+        // These two are on the Community Looks screen: the index has no lines for a screen, so they lead to its row.
         SettingEntry(page, tr(R.string.from_the_community), tr(R.string.couldn_t_load_the_gallery), tr(R.string.gallery_offline)),
         SettingEntry(page, tr(R.string.from_the_community), tr(R.string.refresh_the_list), tr(R.string.gallery_github_themes)),
         SettingEntry(page, tr(R.string.from_the_community), tr(R.string.add_your_look), tr(R.string.gallery_github_pull_request_contribute_share)),

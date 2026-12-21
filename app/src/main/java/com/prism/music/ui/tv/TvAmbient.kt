@@ -1,5 +1,6 @@
 package com.prism.music.ui.tv
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -32,7 +33,11 @@ import com.prism.music.ui.components.Artwork
  * white. Any key goes back to where the listener was; the key itself does nothing else.
  */
 @Composable
-fun TvAmbientScreen(now: TvNow, line: String?, clock: String, modifier: Modifier = Modifier, drift: DpOffset = DpOffset.Zero, accent: Color? = null) {
+fun TvAmbientScreen(now: TvNow, line: String?, clock: String, modifier: Modifier = Modifier, drift: DpOffset = DpOffset.Zero, accent: Color? = null, black: Boolean = false) {
+    if (black) {
+        Box(modifier.fillMaxSize().background(Color.Black).testTag(TAG_AMBIENT))
+        return
+    }
     val ink = Color(0xFFD8D8DE)
     Box(modifier.fillMaxSize().tvBackdrop(accent?.copy(alpha = 0.5f), Color(0xFF050507)).testTag(TAG_AMBIENT)) {
         Text(clock, Modifier.align(Alignment.TopEnd).padding(TvSafe).offset(drift.x, drift.y), style = MaterialTheme.typography.headlineMedium, color = ink.copy(alpha = 0.6f))

@@ -87,6 +87,28 @@ class LookTest {
         assertNull(LookValue.untag("nonsense", 's'))
     }
 
+    /** I215: Reddit's Markdown puts a backslash before each "_" and "-" of a pasted code; it decodes to the same Look. */
+    @Test
+    fun aCodeCopiedFromRedditDecodesTheSame() {
+        val kinds = repo().lookKinds
+        val look = Look(
+            "x", "Reddit Look",
+            values = mapOf(
+                "corners" to "s:SHARP", "accent" to "i:-13000000", "player_title_weight" to "s:BOLD", "nav_style" to "s:FLOATING",
+                "lyrics_position" to "s:THIRD", "spectrum_stops" to "s:FFD8B020,FFD88220,FF904840",
+            ),
+        )
+        val code = LookCode.encode(look)
+        val body = code.removePrefix(LookCode.PREFIX)
+        assertTrue("the fixture has to hold a _ or -", body.any { it == '_' || it == '-' })
+        val bs = 92.toChar()
+        val reddit = LookCode.PREFIX + body.map { if (it == '_' || it == '-') "$bs$it" else "$it" }.joinToString("")
+        assertEquals(code, LookCode.findIn("Try this one: $reddit\nenjoy"))
+        assertEquals(LookCode.decode(code, kinds)!!.values, LookCode.decode("Try this one: $reddit\nenjoy", kinds)!!.values)
+        // A backslash that isn't before _ or - still ends the code.
+        assertEquals(code, LookCode.findIn("$code${bs}n"))
+    }
+
     @Test
     fun codesTravelAndAreChecked() {
         val kinds = repo().lookKinds

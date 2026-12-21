@@ -118,6 +118,7 @@ fun GesturesButtonsPage(bottomPadding: Dp, find: String? = null, showBack: Boole
     val coverTitle = tr(R.string.gb_on_the_cover)
     val miniTitle = tr(R.string.gb_on_the_mini_player)
     val cover = listOf(
+        GestureMenu(tr(R.string.gb_cover_tap), "cover_tap", s.gestures.coverTap, d.gestures.coverTap, PlayerGesture.choices(), info = tr(R.string.gb_cover_tap_info)),
         GestureMenu(tr(R.string.swipe_left), "cover_swipe_left", s.gestures.coverSwipeLeft, d.gestures.coverSwipeLeft, PlayerGesture.choices()),
         GestureMenu(tr(R.string.swipe_right), "cover_swipe_right", s.gestures.coverSwipeRight, d.gestures.coverSwipeRight, PlayerGesture.choices()),
         GestureMenu(tr(R.string.swipe_up), "cover_swipe_up", s.gestures.coverSwipeUp, d.gestures.coverSwipeUp, PlayerGesture.choices(), info = tr(R.string.on_the_player_s_cover_swiping)),
@@ -172,11 +173,6 @@ fun GesturesButtonsPage(bottomPadding: Dp, find: String? = null, showBack: Boole
                     tr(R.string.gb_double_tap_seeks), DOUBLE_TAP_STEPS, s.doubleTapSeekSeconds.coerceAtLeast(DOUBLE_TAP_STEPS.first()), seconds, changed = stepChanged,
                 ) { prefs.setDoubleTapSeekSeconds(it) }
             }
-            // #259 and #282 as one row. A list in a sheet: three chips this long don't fit a 360 dp phone.
-            PickListRow(
-                tr(R.string.gb_gestures_work), gesturesWorkChoices(work), work, { it.label },
-                info = tr(R.string.gb_gestures_work_info), changed = workChanged, onPick = setWork,
-            )
         }
         group(miniTitle) {
             mini.forEachIndexed { i, m ->
@@ -184,6 +180,11 @@ fun GesturesButtonsPage(bottomPadding: Dp, find: String? = null, showBack: Boole
             }
         }
         group(tr(R.string.gb_swipes_and_touch)) {
+            // #259 and #282 as one row. A list in a sheet: three chips this long don't fit a 360 dp phone.
+            PickListRow(
+                tr(R.string.gb_gestures_work), gesturesWorkChoices(work), work, { it.label },
+                info = tr(R.string.gb_gestures_work_info), changed = workChanged, onPick = setWork,
+            )
             // 1.8.0: one slider, Off at its start. Same stored value.
             SliderRow(
                 tr(R.string.hold_previous_next_to_seek), s.holdSeekSeconds.toFloat(), 0f..20f, { holdText(it.roundToInt()) }, steps = 19,
@@ -308,6 +309,7 @@ val gesturesButtonsIndex: List<SettingEntry> by lazy {
     val screen = tr(R.string.screen)
     val gestureWords = tr(R.string.swipe_double_tap_long_press_cover)
     listOf(
+        SettingEntry(page, cover, tr(R.string.gb_cover_tap), tr(R.string.gb_cover_tap_keywords) + " " + gestureWords),
         SettingEntry(page, cover, tr(R.string.swipe_left), gestureWords),
         SettingEntry(page, cover, tr(R.string.swipe_right), gestureWords),
         SettingEntry(page, cover, tr(R.string.swipe_up), gestureWords),
@@ -317,15 +319,15 @@ val gesturesButtonsIndex: List<SettingEntry> by lazy {
             needs = Needs(tr(R.string.gb_double_tap_seeks_needs)) { it.gestures.coverDoubleTap == PlayerGesture.SEEK_SIDES },
         ),
         SettingEntry(page, cover, tr(R.string.long_press), tr(R.string.hold_cover)),
-        // The two switches it took over stay as search words.
-        SettingEntry(
-            page, cover, tr(R.string.gb_gestures_work),
-            tr(R.string.gestures_everywhere_keywords) + " " + tr(R.string.gestures_anywhere_on_the_player) + " " + tr(R.string.gestures_under_the_lyrics),
-        ),
         SettingEntry(page, mini, tr(R.string.swipe_left), tr(R.string.mini_player)),
         SettingEntry(page, mini, tr(R.string.swipe_right), tr(R.string.mini_player)),
         SettingEntry(page, mini, tr(R.string.swipe_up), tr(R.string.swipe_the_mini_player_up) + " " + tr(R.string.mini_player_swipe_up_open_player)),
         SettingEntry(page, mini, tr(R.string.pull_down), tr(R.string.mini_player_stop)),
+        // The two switches it took over stay as search words.
+        SettingEntry(
+            page, touch, tr(R.string.gb_gestures_work),
+            tr(R.string.gestures_everywhere_keywords) + " " + tr(R.string.gestures_anywhere_on_the_player) + " " + tr(R.string.gestures_under_the_lyrics),
+        ),
         SettingEntry(page, touch, tr(R.string.hold_previous_next_to_seek), tr(R.string.fast_forward_rewind) + " " + tr(R.string.each_step)),
         SettingEntry(page, touch, tr(R.string.haptics), tr(R.string.vibration_vibrate)),
         SettingEntry(page, touch, tr(R.string.swipe_up_for_the_queue), tr(R.string.gesture_one_hand_queue_lyrics_swipe)),

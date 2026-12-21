@@ -80,7 +80,7 @@
     <string name="rename">שינוי שם</string>
     <string name="you_re_offline">אין חיבור לאינטרנט</string>
     <string name="couldn_t_reach_github">אין גישה ל-GitHub</string>
-    <string name="from_the_community">מהקהילה</string>
+    <string name="from_the_community">קהילה</string>
     <string name="browse_community_looks">עיון במראות מהקהילה</string>
     <string name="looks_people_shared_on_github">מראות שאנשים שיתפו ב-GitHub</string>
     <string name="the_list_is_downloaded_from_prism">הרשימה מורדת ממאגר ה-GitHub של Prism כשפותחים אותה (GitHub רואה את ההורדה, שום דבר אחר לא נשלח). כל מראה מוצג קודם בתצוגה מקדימה, והוא יכול לשנות רק את המראה של Prism.</string>
@@ -123,7 +123,7 @@
     <string name="your_background_photos_go_in_the">תמונות הרקע שלך ייכנסו לקובץ</string>
     <string name="include_its_font">כולל הגופן שלו</string>
     <string name="only_if_the_font_s_license">רק אם הרישיון של הגופן מתיר לשתף אותו</string>
-    <string name="it_looks_just_like_yours_now">הוא נראה בדיוק כמו שלך עכשיו. </string>
+    <string name="it_looks_just_like_yours_now">"הוא נראה בדיוק כמו שלך עכשיו. "</string>
     <string name="a_look_only_changes_how_prism">מראה משנה רק את המראה של Prism, שום דבר אחר, ו״בטל״ מחזיר את שלך.</string>
     <string name="saved_to_your_looks">נשמר במראות שלך</string>
     <string name="use_it">שימוש</string>
@@ -343,7 +343,7 @@
     <string name="gentle_motion">תנועה עדינה</string>
     <string name="color_fields_drift_waves_roll_and">כתמי צבע נסחפים, גלים מתגלגלים ואדוות מתפשטות, לאט</string>
     <string name="reset_all_to_ambient">איפוס הכול לאווירה</string>
-    <string name="prism_backup">גיבוי Prism </string>
+    <string name="prism_backup">"גיבוי Prism "</string>
     <string name="t_1f_gb" formatted="false">%.1f GB</string>
     <string name="t_0f_mb" formatted="false">%.0f MB</string>
     <string name="backup_failed">הגיבוי נכשל: %1$s</string>
@@ -351,7 +351,7 @@
     <string name="back_up_prism">גיבוי Prism</string>
     <string name="pick_what_goes_into_the_file">בחר מה ייכנס לקובץ.</string>
     <string name="about_2">בערך %1$s.</string>
-    <string name="keep_it_private_it_can_sign"> שמור אותו בפרטיות: אפשר להיכנס איתו לחשבון שלך.</string>
+    <string name="keep_it_private_it_can_sign">" שמור אותו בפרטיות: אפשר להיכנס איתו לחשבון שלך."</string>
     <string name="choose_where">בחירת מיקום</string>
     <string name="backing_up">מגבה…</string>
     <string name="restore_this_backup">לשחזר את הגיבוי הזה?</string>
@@ -507,7 +507,7 @@
     <string name="couldn_t_move_it_here_open">לא ניתן להזיז לכאן. פתח שוב את הפלייליסט ונסה שוב</string>
     <string name="couldn_t_move_it">לא ניתן להזיז: %1$s</string>
     <string name="mix_2">מיקס</string>
-    <string name="as_it_was_when_you_last"> · כפי שהיה כשפתחת אותו לאחרונה</string>
+    <string name="as_it_was_when_you_last">" · כפי שהיה כשפתחת אותו לאחרונה"</string>
     <string name="search_in_album">חיפוש באלבום</string>
     <string name="search_in">חיפוש ב-%1$s</string>
     <string name="group_by_genre">קיבוץ לפי ז׳אנר</string>
@@ -516,7 +516,7 @@
     <string name="add_songs_from_any_song_s">הוסף שירים מהתפריט של כל שיר (⋯ או לחיצה ארוכה) ← הוספה לפלייליסט.</string>
     <string name="songs_you_add_will_show_up">שירים שתוסיף יופיעו כאן.</string>
     <string name="sorting">ממיין…</string>
-    <string name="loading_more"> · טוען עוד…</string>
+    <string name="loading_more">" · טוען עוד…"</string>
     <string name="other_versions">גרסאות אחרות</string>
     <string name="its_plays_count_towards_your_recommendations">ההשמעות שלו שוב נלקחות בחשבון בהמלצות שלך</string>
     <string name="this_album">האלבום הזה</string>
@@ -552,11 +552,11 @@
     <string name="recently_added">נוספו לאחרונה</string>
     <string name="newest_first">החדשים קודם</string>
     <string name="reverse_order">סדר הפוך</string>
-    <string name="with_videos"> (%1$s עם סרטונים)</string>
-    <string name="downloading_3"> · %1$s בהורדה</string>
+    <string name="with_videos">" (%1$s עם סרטונים)"</string>
+    <string name="downloading_3">" · %1$s בהורדה"</string>
     <string name="lossless_from_your_phone_s_music">%1$s באיכות Lossless מקובצי המוזיקה בטלפון שלך</string>
     <string name="lyrics_for_karaoke">מילים ל-%1$s · %2$s קריוקי</string>
-    <string name="getting_more"> · מביא עוד…</string>
+    <string name="getting_more">" · מביא עוד…"</string>
     <string name="downloading_4">מוריד את %1$s…</string>
     <string name="failed">נכשל</string>
     <string name="waiting_for_wi_fi">ממתין ל-Wi-Fi</string>
@@ -575,7 +575,7 @@
     <string name="try_all_again">ניסיון חוזר לכולם</string>
     <string name="delete_the_smart_downloads_added_they">למחוק את %1$s ההורדות החכמות שנוספו? הן עשויות לחזור בהמשך אם ההורדות החכמות נשארות מופעלות.</string>
     <string name="delete_the_saved_music_videos_the">למחוק את %1$s הקליפים השמורים? השירים נשארים מורדים.</string>
-    <string name="your_lossless_files_stay_on_the"> %1$s קובצי ה-Lossless שלך נשארים בטלפון; הם רק יוצאים מההורדות.</string>
+    <string name="your_lossless_files_stay_on_the">" %1$s קובצי ה-Lossless שלך נשארים בטלפון; הם רק יוצאים מההורדות."</string>
     <string name="light">אור</string>
     <string name="progress_and_play_the_playing_song">התקדמות והפעלה, השיר שמתנגן, מתגים</string>
     <string name="accent">הדגשה</string>
@@ -597,7 +597,7 @@
     <string name="the_color_page">דף הצבעים</string>
     <string name="each_group_s_says_everything_it">ה-ⓘ של כל קבוצה מפרט את כל מה שהיא משנה באפליקציה, וכל אפשרות מראה איך היא נראית. הקש על אחת והתצוגה המקדימה למעלה משתנה מיד. ״איפוס הצבעים״, בתחתית, מחזיר הכול.</string>
     <string name="spectrum">ספקטרום</string>
-    <string name="the_light_the_colors_prism_lights">① האור: הצבעים שבהם Prism מאיר את ההדגשות שלו.</string>
+    <string name="the_light_the_colors_prism_lights">① האור שלך: הצבעים שבהם Prism מאיר את ההדגשות שלו.</string>
     <string name="bands">פסים</string>
     <string name="smooth">רציף</string>
     <string name="stripes_of_each_color_like_the">פס לכל צבע, כמו בלוגו</string>
@@ -757,6 +757,7 @@
     <string name="not_in_my_library">לא בספרייה שלי</string>
     <string name="sort_by">מיון לפי</string>
     <string name="skip">דילוג</string>
+    <string name="coach_exit">דילוג</string>
     <string name="pick_artists_you_like">בחירת אומנים שאתה אוהב</string>
     <string name="they_shape_your_daily_mixes_and">הם קובעים את המיקסים היומיים ואת Release Radar שלך. הם מסומנים בכוכב בטלפון הזה; שום דבר לא נעקב ב-YouTube.</string>
     <string name="search_for_an_artist">חיפוש אומן</string>
@@ -874,7 +875,7 @@
     <string name="your_playlists_at_the_top_the">הפלייליסטים שלך למעלה, האריחים אחריהם</string>
     <string name="the_tiles_at_the_top_your">האריחים למעלה, הפלייליסטים שלך מתחתם</string>
     <string name="t_1f_mb_used" formatted="false">%.1f MB בשימוש</string>
-    <string name="in_progress"> · %1$s בתהליך</string>
+    <string name="in_progress">" · %1$s בתהליך"</string>
     <string name="open_downloads">פתיחת ההורדות ←</string>
     <string name="open_a_playlist_link">פתיחת קישור לפלייליסט</string>
     <string name="youtube_com_playlist_list">youtube.com/playlist?list=…</string>
@@ -1019,7 +1020,7 @@
     <string name="every_color_finds_its_way">כל צבע מוצא את דרכו</string>
     <string name="we_follow_the_line_of_the">אנחנו הולכים בעקבות הצליל</string>
     <string name="into_the_bright_of_the_day">אל תוך אור היום</string>
-    <string name="every">כל </string>
+    <string name="every">"כל "</string>
     <string name="paper_planes">Paper Planes</string>
     <string name="slow_tide">Slow Tide</string>
     <string name="made_for_you">נוצר בשבילך</string>
@@ -1042,9 +1043,9 @@
     <string name="background_vocals">קולות רקע</string>
     <string name="of_the_line">%1$s%% מהשורה</string>
     <string name="progress_line">קו התקדמות</string>
-    <string name="split_light_under_the_line_being">אור מפוצל מתחת לשורה שמושרת</string>
+    <string name="split_light_under_the_line_being">קו התקדמות: אור מפוצל מתחת לשורה שמושרת.</string>
     <string name="shadow">צל</string>
-    <string name="helps_the_words_read_over_photos">עוזר לקרוא את המילים על תמונות ועטיפות זזות</string>
+    <string name="helps_the_words_read_over_photos">צל: עוזר לקרוא את המילים על תמונות ועטיפות זזות.</string>
     <string name="capitals">אותיות גדולות</string>
     <string name="every_line_in_capitals">כל שורה באותיות גדולות</string>
     <string name="the_line_being_sung">השורה שמושרת</string>
@@ -1084,8 +1085,8 @@
     <string name="on_the_line_above_the_progress">כשזה מופעל, השורה מעל סרגל ההתקדמות והמצב הסוחף מציגים את המילים בסגנון, בצבעים, בעובי ובאותיות שנבחרו כאן. כשזה כבוי, הם שומרים על המראה של Prism.</string>
     <string name="moods_genres">מצבי רוח וז׳אנרים</string>
     <string name="best_fits_for_you_first">המתאימים לך ביותר קודם</string>
-    <string name="minimal_swipe_the_cover_for_the">מינימלי: החלק על העטיפה לשיר הבא או הקודם, והקש עליה פעמיים כדי לדלג קדימה או אחורה (מחוות, למטה). </string>
-    <string name="cover_tap_the_cover_for_the">עטיפה: הקש על העטיפה כדי לראות את הפקדים; הם נעלמים שוב אחרי כמה שניות. </string>
+    <string name="minimal_swipe_the_cover_for_the">"מינימלי: החלק על העטיפה לשיר הבא או הקודם, והקש עליה פעמיים כדי לדלג קדימה או אחורה (מחוות, למטה). "</string>
+    <string name="cover_tap_the_cover_for_the">"עטיפה: הקש על העטיפה כדי לראות את הפקדים; הם נעלמים שוב אחרי כמה שניות. "</string>
     <string name="tablets_and_phones_turned_sideways_keep">בטאבלטים ובטלפונים במצב לרוחב נשאר הנגן הצדדי.</string>
     <string name="layout">פריסה</string>
     <string name="tonearm">זרוע הפטיפון</string>
@@ -1249,6 +1250,7 @@
     <string name="t_1_min">פחות מדקה</string>
     <string name="d_min" formatted="false">%,d דק׳</string>
     <string name="dh_dm" formatted="false">%,d שע׳ %d דק׳</string>
+    <string name="d_h" formatted="false">%,d שע׳</string>
     <string name="show_minutes">הצגת דקות</string>
     <string name="show_hours">הצגת שעות</string>
     <string name="prism_rewind">PRISM REWIND</string>
@@ -1258,8 +1260,8 @@
     <string name="the_30_days_before">30 הימים שלפני</string>
     <string name="this_time_yesterday">אותו זמן אתמול</string>
     <string name="the_same_time_last_week">אותו זמן בשבוע שעבר</string>
-    <string name="rewind_2">Rewind · </string>
-    <string name="replay_4">Replay · </string>
+    <string name="rewind_2">"Rewind · "</string>
+    <string name="replay_4">"Replay · "</string>
     <string name="rewind_3">Rewind</string>
     <string name="my_prism">ה-Prism שלי %1$s · %2$s</string>
     <string name="share_this_slide">שיתוף השקופית הזו</string>
@@ -1346,7 +1348,7 @@
     <string name="lossless_playback">השמעה ב-Lossless</string>
     <string name="lossless_playback_always_plays_the_best">השמעה ב-Lossless תמיד משמיעה את האודיו הטוב ביותר; כבה אותה כדי לבחור איכות</string>
     <string name="lossless_playback_and_data_saver">השמעה ב-Lossless וחיסכון בנתונים</string>
-    <string name="normalize_volume_or_crossfade_songs">איזון עוצמת הקול או מעבר הדרגתי בין שירים</string>
+    <string name="normalize_volume_or_crossfade_songs">אותה עוצמה לכל שיר או מעבר הדרגתי בין שירים</string>
     <string name="translate_lyrics">תרגום המילים</string>
     <string name="pick_a_romanize_lyrics_option_first">קודם בחר אפשרות של מילים באותיות לטיניות</string>
     <string name="lyrics_in_the_car">מילים ברכב</string>
@@ -1696,11 +1698,11 @@
     <string name="data_saver">חיסכון בנתונים</string>
     <string name="cellular_low_data">סלולרי מעט נתונים</string>
     <string name="sound">צליל</string>
-    <string name="normalize_volume">איזון עוצמת הקול</string>
+    <string name="normalize_volume">אותה עוצמה לכל שיר</string>
     <string name="loudness_lufs_level">עוצמה lufs רמה</string>
     <string name="level">רמה</string>
-    <string name="normalize_loudness_lufs_loud_quiet_broadcast">איזון עוצמה lufs חזק שקט שידור -14 -16 -23</string>
-    <string name="normalize_volume_level">רמת איזון עוצמת הקול</string>
+    <string name="normalize_loudness_lufs_loud_quiet_broadcast">איזון נרמול עוצמת קול עוצמה lufs חזק שקט שידור -14 -16 -23</string>
+    <string name="normalize_volume_level">רמת העוצמה</string>
     <string name="albums_as_they_are">אלבומים כמו שהם</string>
     <string name="album_mode_normalize_album_gain">מצב אלבום איזון הגברת אלבום</string>
     <string name="measure_songs_on_mobile_data">מדידת שירים בחבילת גלישה</string>
@@ -1885,7 +1887,7 @@
     <string name="backup_about">גיבוי ומידע</string>
     <string name="looks_colors_fonts_the_player_and">מראות, צבעים, גופנים, הנגן והמילים, כרטיסיות, דף הבית</string>
     <string name="lossless">Lossless</string>
-    <string name="normalized">מאוזן</string>
+    <string name="normalized">אותה עוצמה</string>
     <string name="translated">מתורגם</string>
     <string name="style_2">סגנון %1$s · %2$s</string>
     <string name="swipes_and_taps_on_the_player">החלקות והקשות בנגן, כפתורים בהתראה וברכב</string>
@@ -1920,7 +1922,7 @@
     <string name="a_minute_s_walk_through_prism">סיור של דקה ב-Prism</string>
     <string name="gpl_3_0_or_later_and">GPL-3.0-or-later, ובמה הוא נבנה</string>
     <string name="design_gallery">גלריית עיצוב</string>
-    <string name="every_component_of_the_redesign_in">כל רכיב בעיצוב החדש, בכל מצב</string>
+    <string name="every_component_of_the_redesign_in">כל חלק בעיצוב של Prism, בכל מצב</string>
     <string name="on_prism_is_drawn_lightly">מופעל: Prism מצויר בקלילות</string>
     <string name="for_slower_phones_lighter_fewer_effects">לטלפונים איטיים יותר: קל יותר, פחות אפקטים</string>
     <string name="pauses_every_feature_still_works_and">משהה: %1$s. כל התכונות עדיין עובדות, והבחירות שלך חוזרות כמו שהיו כשמכבים את זה.</string>
@@ -2003,7 +2005,6 @@
     <string name="playback_stops_for_a_moment">ההשמעה נעצרת לרגע</string>
     <string name="your_launcher_may_take_a_moment">ייתכן שייקח למפעיל רגע להתעדכן.</string>
     <string name="your_font_3">הגופן שלך…</string>
-    <string name="each_kind_of_picture_can_have">לכל סוג תמונה יכולה להיות צורה משלו: שירים ברשימות, אלבומים ופלייליסטים, אומנים, והעטיפה בנגן. קליפ שומר על הפינות המעוגלות שלו.</string>
     <string name="outlined">מתאר</string>
     <string name="filled">מלא</string>
     <string name="just_its_outline">רק קו המתאר</string>
@@ -2015,7 +2016,7 @@
     <string name="font_text_size_corners_spacing_navigation">הגופן, גודל הטקסט, הפינות, הריווח, סרגל הניווט, הכרטיסיות, המיני-נגן וסגנון הנגן יחזרו לברירת המחדל של Prism. הצבעים, הרקעים וכל השאר נשארים כמו שהם.</string>
     <string name="more_room_swipe_down_from_the">יותר מקום; החלק למטה מהחלק העליון כדי לראות אותה</string>
     <string name="the_clock_battery_and_notification_icons">השעון, הסוללה וסמלי ההתראות למעלה נשארים מוסתרים כש-Prism פתוח. החלק למטה מהקצה העליון והם יופיעו לרגע. המצב הסוחף וסרטון במסך מלא מסתירים גם את שאר הסרגלים, כמו קודם.</string>
-    <string name="never_shows_only_the_icons_words">״אף פעם״ מציג רק את הסמלים; ״מילים בלבד״ מציג רק את השמות.</string>
+    <string name="never_shows_only_the_icons_words">תמיד: סמלים ושמות. נבחר: השם רק בלשונית שבה אתה נמצא. אף פעם: רק סמלים. מילים בלבד: רק שמות.</string>
     <string name="see_through_lets_the_page_show">״שקוף״ מאפשר לדף להיראות דרך הסרגל; ״אטום״ מסתיר אותו. הטשטוש עצמו מגיע מהזכוכית (ערכת נושא וצבעים ← זכוכית).</string>
     <string name="slims_down_as_you_scroll">מצטמצם בזמן הגלילה</string>
     <string name="swipe_sideways_on_a_tab_s">החלקה הצידה בדף של כרטיסייה</string>
@@ -2034,7 +2035,7 @@
     <string name="from_prism_s_next_start">מההפעלה הבאה של Prism.</string>
     <string name="cast_mark">סימן העברה</string>
     <string name="they_come_back_with_a_tap">הם חוזרים בהקשה על הסרטון</string>
-    <string name="while_a_music_video_plays_the">בזמן שקליפ מתנגן, הפקדים שמתחתיו נעלמים אחרי כמה שניות, כך שהסרטון מקבל את המסך. בהשהיה, הם נשארים.</string>
+    <string name="while_a_music_video_plays_the">מוצגים תמיד: הפקדים שמתחת לקליפ נשארים. הסתרת הפקדים: בזמן שקליפ מתנגן הם נעלמים אחרי כמה שניות, כך שהסרטון מקבל את המסך; בהשהיה הם נשארים. הסתרת הפקדים והכפתורים: גם הכפתורים של הסרטון עצמו מחכים להקשה.</string>
     <string name="opening_the_player_the_mini_player">בפתיחת הנגן, העטיפה של המיני-נגן גדלה לתוכו</string>
     <string name="instead_of_the_whole_player_sliding">במקום שכל הנגן יחליק למעלה, הוא מופיע בהדרגה בזמן שהעטיפה עוברת מהמיני-נגן למקומה. לא עם ״הפחתת תנועה״, ולא בפריסות התקליט או הקלטת, תמונה מקצה לקצה או סרטונים.</string>
     <string name="instead_of_the_time_left">במקום הזמן שנותר</string>
@@ -2076,7 +2077,7 @@
     <string name="none_yet">עדיין אין</string>
     <string name="tap_to_remove_all">%1$s · %2$s · הקש כדי להסיר הכול</string>
     <string name="save_one_from_the_player_s">שמור אחת מתפריט ⋯ של הנגן והיא אף פעם לא תצטרך להיטען שוב.</string>
-    <string name="tap_to_clear">%1$s · הקש כדי לנקות</string>
+    <string name="tap_to_clear">%1$s · ניקוי</string>
     <string name="kept_up_to_400_mb_so">נשמרות (עד 400 MB) כדי שיתחילו מיד בפעם הבאה.</string>
     <string name="similar_music_when_the_queue_ends">מוזיקה דומה כשהתור נגמר</string>
     <string name="prism_s_own_radio_picked_on">הרדיו של Prism, שנבחר בטלפון שלך ממה שאתה משמיע, אוהב ושומר</string>
@@ -2162,7 +2163,7 @@
     <string name="korean_japanese_russian_and_greek_are">קוריאנית, יפנית, רוסית ויוונית מתועתקות בטלפון (מילה אחרי מילה עם קריוקי); כתבים אחרים על ידי Google Translate, שמקבל רק את טקסט המילים. אפשר להפעיל או לכבות את זה לשיר אחד מתפריט ⋯ של הנגן.</string>
     <string name="so_other_players_show_them_too">כדי שגם נגנים אחרים יציגו אותן</string>
     <string name="synced_lyrics_go_into_your_flac">מילים מסונכרנות נכנסות לתגיות של קובצי FLAC,‏ MP3 ו-M4A ‏(AAC, ALAC) שלך (בפורמט LRC): קבצים מקומיים, וקובצי ה-Lossless שמתנגנים במקום שירים. מילים שכבר נשמרו משמשות, ואחרות מחופשות. Android שואל פעם אחת לפני שקובץ כלשהו משתנה. לשיר אחד, השתמש בתפריט ⋯ שלו.</string>
-    <string name="tried_top_to_bottom_hold_one">נבדקים מלמעלה למטה; לחץ לחיצה ארוכה על אחד כדי להזיז אותו. אפשר להחליף מקור לכל שיר מתפריט ⋯ של הנגן.</string>
+    <string name="tried_top_to_bottom_hold_one">נבדקים מלמעלה למטה; לחץ לחיצה ארוכה על אחד כדי להזיז אותו. אפשר להחליף מקור לכל שיר מתפריט ⋯ של הנגן. שם אפשר גם לסנכרן את מילות השיר בעצמך.</string>
     <string name="on_the_car_s_player">בנגן של הרכב</string>
     <string name="in_place_of_the_song_title">במקום שם השיר והעטיפה. גם כפתור המילים ברכב מפעיל ומכבה אותן.</string>
     <string name="lyrics_on_the_cover_only">מילים רק על העטיפה</string>
@@ -2187,7 +2188,7 @@
     <string name="songs_you_ll_likely_play_ready">שירים שסביר שתשמיע, מוכנים אופליין</string>
     <string name="one_space_for_music_on_your">מקום אחד למוזיקה בטלפון שלך: שירים שאתה שומע בסטרימינג נשארים, כך שהשמעות חוזרות מתחילות מיד ולא צורכות נתונים, והשירים שהכי סביר שתשמיע בהמשך מורדים מראש, קצת בכל פעם. כשהמקום מתמלא, השירים שהכי פחות סביר שתחזור אליהם מפנים מקום. נלמד בטלפון שלך ממה שאתה משמיע, מסיים, מדלג ואוהב. כשזה כבוי, נשמרים רק שירים שכבר השמעת.</string>
     <string name="space_to_use_2">מקום לשימוש: %1$s</string>
-    <string name="it_stops_when_storage_runs_low"> (נעצר כשהאחסון עומד להיגמר)</string>
+    <string name="it_stops_when_storage_runs_low">" (נעצר כשהאחסון עומד להיגמר)"</string>
     <string name="your_own_downloads_stay">ההורדות שלך נשארות</string>
     <string name="removes_the_songs_it_downloaded_ahead">מסיר את השירים שהורדו מראש ואת אלה שנשמרו מהסטרימינג.</string>
     <string name="downloaded_songs_keep_theirs">שירים שהורדו שומרים על שלהם</string>
@@ -2202,9 +2203,9 @@
     <string name="looked_up_as_each_song_starts">מחופשות כשכל שיר מתחיל</string>
     <string name="only_once_you_open_the_lyrics">רק אחרי שפותחים את המילים</string>
     <string name="off_prism_doesn_t_look_up">כשזה כבוי, Prism לא מחפש מילים בחבילת גלישה עד שאתה פותח אותן (המילים בנגן, המצב הסוחף או רשימת המקורות). מילים שכבר נשמרו בטלפון עדיין מוצגות, וב-Wi-Fi שום דבר לא משתנה.</string>
-    <string name="saved_covers_play_either_way">עטיפות שמורות מתנגנות בכל מקרה</string>
-    <string name="otherwise_they_wait_for_wi_fi">אחרת הן ממתינות ל-Wi-Fi</string>
-    <string name="for_normalize_volume_and_crossfade_1">לאיזון עוצמת הקול ולמעבר הדרגתי, 1–4 MB לשיר</string>
+    <string name="saved_covers_play_either_way">עטיפות שמורות מתנגנות בכל מקרה.</string>
+    <string name="otherwise_they_wait_for_wi_fi">כבוי: הן ממתינות ל-Wi-Fi.</string>
+    <string name="for_normalize_volume_and_crossfade_1">עבור אותה עוצמה לכל שיר ומעבר הדרגתי, 1–4 MB לשיר</string>
     <string name="normalize_volume_and_crossfade_measure_each">אותה עוצמה והמעבר ההדרגתי מודדים כל שיר פעם אחת: העוצמה שלו, איך המוזיקה שלו מתחילה ונגמרת, הקצב שלו. שירים שבטלפון שלך נמדדים משם. כשזה כבוי, השאר ממתינים ל-Wi-Fi.</string>
     <string name="a_few_mb_a_song">כמה MB לשיר</string>
     <string name="sing_needs_each_song_whole_on">שירה צריכה כל שיר בשלמותו בטלפון. כשזה כבוי, היא ממתינה ל-Wi-Fi, אלא אם השיר הורד או כבר הושמע עד הסוף.</string>
@@ -2221,7 +2222,7 @@
     <string name="this_copy_of_prism_was_built">העותק הזה של Prism נבנה בלי Last.fm.</string>
     <string name="opens_last_fm_to_let_prism">פותח את Last.fm כדי לאפשר ל-Prism לבצע סקרובלינג</string>
     <string name="connected_as">מחובר בתור %1$s</string>
-    <string name="waiting_to_send"> · %1$s ממתינים לשליחה</string>
+    <string name="waiting_to_send">" · %1$s ממתינים לשליחה"</string>
     <string name="a_b_c_goes_to_last">״A, B ו-C״ נשלח ל-Last.fm בתור A</string>
     <string name="last_fm_matches_one_artist_per">Last.fm מתאים אומן אחד לכל שיר; שיר עם אומנים אורחים לרוב לא מותאם עד שהוא נשלח עם האומן הראשי בלבד.</string>
     <string name="liking_here_loves_it_on_last">לייק כאן הוא Love ב-Last.fm</string>
@@ -2250,7 +2251,7 @@
     <string name="software_spatial_audio_a_wider_stage">אודיו מרחבי בתוכנה: במה רחבה יותר, צליל שממוקם מחוץ לראש ותחושה של חדר. מובנה ב-Prism, ולכן לא צריך Dolby Atmos או חומרת אודיו מרחבי.</string>
     <string name="t_10_bands_your_presets_headphone_correction">10 פסים, ההגדרות השמורות שלך, תיקון לאוזניות</string>
     <string name="how_the_ending_song_goes_down">איך השיר שנגמר יורד והבא עולה לאורך המעבר ההדרגתי. הקו שעולה הוא השיר הבא.</string>
-    <string name="how_loud_normalize_volume_makes_every">כמה חזק כל שיר נעשה. ״חזק״ מתאים למקומות רועשים ולאוזניות שקטות; ״שידור״ משאיר הכי הרבה מקום לרגעים גדולים. שירים מוגברים לכל היותר ב-6 dB.</string>
+    <string name="how_loud_normalize_volume_makes_every">הבחירה קובעת כמה חזק כל שיר נעשה. ״חזק״ מתאים למקומות רועשים ולאוזניות שקטות; ״שידור״ משאיר הכי הרבה מקום לרגעים גדולים. שירים מוגברים לכל היותר ב-6 dB.</string>
     <string name="like_spotify_and_youtube">, כמו Spotify ו-YouTube</string>
     <string name="like_apple_music">, כמו Apple Music</string>
     <string name="like_tv_and_radio">, כמו טלוויזיה ורדיו</string>
@@ -2278,7 +2279,7 @@
     <string name="join_2">הצטרפות</string>
     <string name="joining">מצטרף אל %1$s…</string>
     <string name="friends_open_listen_together_in_prism">החברים פותחים ״האזנה משותפת״ ב-Prism באותה רשת Wi-Fi, מקישים על הסשן שלך ומזינים את הקוד הזה.</string>
-    <string name="not_showing_up_for_them_they">לא מופיע אצלם? הם יכולים להצטרף עם </string>
+    <string name="not_showing_up_for_them_they">"לא מופיע אצלם? הם יכולים להצטרף עם "</string>
     <string name="play_something_and_everyone_hears_it">השמע משהו וכולם ישמעו אותו</string>
     <string name="everyone_in_the_session_hears_this">כל מי שבסשן שומע את זה</string>
     <string name="listening_2">מאזינים (%1$s)</string>
@@ -2287,7 +2288,7 @@
     <string name="play_pause_and_skip_from_their">הפעלה, השהיה ודילוג גם מהטלפונים שלהם. הם תמיד יכולים להוסיף שירים.</string>
     <string name="end_session">סיום הסשן</string>
     <string name="s_session">הסשן של %1$s</string>
-    <string name="listening_3"> · %1$s מאזינים</string>
+    <string name="listening_3">" · %1$s מאזינים"</string>
     <string name="play_here_too">השמעה גם כאן</string>
     <string name="the_same_music_plays_on_this">אותה מוזיקה מתנגנת בטלפון הזה, בסנכרון עם זה של %1$s. כשזה כבוי: רק הוספת שירים לתור שלו.</string>
     <string name="out_of_step">לא מסונכרן</string>
@@ -2353,10 +2354,10 @@
     <string name="phone_speaker">רמקול הטלפון</string>
     <string name="bluetooth">Bluetooth</string>
     <string name="wired">חוטי</string>
-    <string name="playing"> · מתנגן</string>
+    <string name="playing">" · מתנגן"</string>
     <string name="prism_devices">מכשירי Prism</string>
     <string name="bring_here">הבאה לכאן</string>
-    <string name="connecting"> · מתחבר…</string>
+    <string name="connecting">" · מתחבר…"</string>
     <string name="none_found_they_show_here_when">לא נמצאו. הם מופיעים כאן כשהם ברשת ה-Wi-Fi הזו עם Google Cast ‏(Chromecast, Google TV) או DLNA / UPnP (שנקרא לעיתים קרובות שיתוף מדיה).</string>
     <string name="translation_unavailable_right_now_prism_will">התרגום לא זמין כרגע. Prism ינסה שוב בעוד זמן מה.</string>
     <string name="open_lyrics">פתיחת המילים</string>
@@ -2369,7 +2370,7 @@
     <string name="no_lyrics_for_this_track">אין מילים לרצועה הזו</string>
     <string name="change_lyrics_source">החלפת מקור המילים</string>
     <string name="lyrics_from">מילים מ-%1$s</string>
-    <string name="karaoke"> · קריוקי</string>
+    <string name="karaoke">" · קריוקי"</string>
     <string name="downloading_japanese_kanji_readings">מוריד הגייה של קאנג׳י יפני… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">לא ניתן להוריד את ההגייה של קאנג׳י יפני. הקש כדי לנסות שוב</string>
     <string name="better_romaji_for_japanese_tap_to">רומאג׳י טוב יותר ליפנית: הקש כדי להוריד את נתוני ההגייה (13 MB)</string>
@@ -2383,7 +2384,7 @@
     <string name="time_synced_lines">שורות מסונכרנות</string>
     <string name="plain_text">טקסט פשוט</string>
     <string name="not_available_for_this_song">לא זמין לשיר הזה</string>
-    <string name="censored"> · מצונזר</string>
+    <string name="censored">" · מצונזר"</string>
     <string name="search_with_another_title">חיפוש בשם אחר</string>
     <string name="looking_up">מחפש את ״%1$s״</string>
     <string name="when_the_lyrics_are_listed_under">כשהמילים רשומות תחת שם אחר</string>
@@ -2416,17 +2417,17 @@
     <string name="source">מקור</string>
     <string name="video_id">מזהה סרטון</string>
     <string name="stream">זרם</string>
-    <string name="t_2f_mb" formatted="false"> · %.2f MB</string>
+    <string name="t_2f_mb" formatted="false">" · %.2f MB"</string>
     <string name="format">פורמט</string>
     <string name="hz_ch">%1$s Hz · %2$s ערוצים</string>
     <string name="output">פלט</string>
     <string name="hz">%1$s @ %2$s Hz</string>
-    <string name="offload"> · offload</string>
+    <string name="offload">" · offload"</string>
     <string name="device">מכשיר</string>
     <string name="spatializer">Spatializer</string>
     <string name="t_1f_lufs" formatted="false">%.1f LUFS</string>
     <string name="t_1f_db_youtube" formatted="false">%.1f dB ‏(YouTube)</string>
-    <string name="gain_1f_db" formatted="false"> · הגבר %.1f dB</string>
+    <string name="gain_1f_db" formatted="false">" · הגבר %.1f dB"</string>
     <string name="effects">אפקטים</string>
     <string name="buffer">באפר</string>
     <string name="t_1f_s_d_kbps_est" formatted="false">%.1f שנ׳ · כ-%d kbps</string>
@@ -2641,7 +2642,7 @@
     <string name="settings_playback_sound">הגדרות ← השמעה, והגדרות ← צליל ואיכות.</string>
     <string name="speed_pitch_slowed_sped_up_or">מהירות וגובה צליל: מואט, מואץ או כל סולם, מתפריט ⋯ של הנגן</string>
     <string name="how_songs_cross_in_a_crossfade">איך שירים מתחלפים במעבר הדרגתי, סימון איפה הבא נכנס, ועטיפות שמתמזגות</string>
-    <string name="normalize_volume_s_level_and_albums">הרמה של איזון עוצמת הקול, ואלבומים שנשארים כמו שהם</string>
+    <string name="normalize_volume_s_level_and_albums">אותה עוצמה לכל שיר: הרמה שלה, ואלבומים שנשארים כמו שהם</string>
     <string name="your_own_equalizer_presets_shared_as">הגדרות אקולייזר משלך, משותפות כקודים, אחת לרכב ואחת לאוזניות</string>
     <string name="fades_for_the_sleep_timer_and">דעיכות לטיימר השינה ולהשהיה והפעלה</string>
     <string name="liked_how_prism_1_6_looked">אהבת איך ש-Prism 1.6 נראה? הוא חזר, כאפשרות.</string>
@@ -2701,7 +2702,7 @@
     <string name="sort">מיון</string>
     <string name="no_matches">אין התאמות</string>
     <string name="nothing_in_matches">שום דבר ב-%1$s לא מתאים ל-״%2$s״</string>
-    <string name="yet_more_songs_are_still_loading"> בינתיים — עוד שירים נטענים.</string>
+    <string name="yet_more_songs_are_still_loading">" בינתיים — עוד שירים נטענים."</string>
     <string name="no_songs">אין שירי %1$s</string>
     <string name="nothing_here_yet">עדיין אין כאן כלום</string>
     <string name="start_radio">הפעלת רדיו</string>
@@ -2827,7 +2828,7 @@
     <string name="ones_that_aren_t_connected_yet">כאלה שעדיין לא מחוברים</string>
     <string name="one_moment">רק רגע…</string>
     <string name="move_the_music_there">העברת המוזיקה לשם</string>
-    <string name="pairs_the_first_time"> · התאמה בפעם הראשונה</string>
+    <string name="pairs_the_first_time">" · התאמה בפעם הראשונה"</string>
     <string name="stop_casting">הפסקת ההעברה</string>
     <string name="the_music_pauses_pick_this_phone">המוזיקה מושהית; בחר את הטלפון הזה כדי להמשיך כאן</string>
     <string name="looking_on_this_wi_fi">מחפש ברשת ה-Wi-Fi הזו…</string>
@@ -2897,10 +2898,10 @@
     <string name="couldn_t_start">לא ניתן להפעיל את %1$s</string>
     <string name="point_at_a_prism_look_s">כוון אל קוד של מראה של Prism</string>
     <string name="hosting_code">מארח · קוד %1$s</string>
-    <string name="t_1_listening"> · מאזין אחד</string>
+    <string name="t_1_listening">" · מאזין אחד"</string>
     <string name="with">עם %1$s</string>
-    <string name="adding_songs"> · מוסיף שירים</string>
-    <string name="out_of_step_2"> · לא מסונכרן</string>
+    <string name="adding_songs">" · מוסיף שירים"</string>
+    <string name="out_of_step_2">" · לא מסונכרן"</string>
     <string name="open_listen_together">פתיחת ״האזנה משותפת״</string>
     <string name="connected_to_last_fm_as">מחובר ל-Last.fm בתור %1$s</string>
     <string name="last_fm_didn_t_connect_try">Last.fm לא התחבר. נסה שוב מההגדרות.</string>
@@ -2947,7 +2948,7 @@
     <string name="wouldn_t_play">לא התנגן</string>
     <string name="min">%1$s דק׳</string>
     <string name="downloaded_2">%1$s הורדו</string>
-    <string name="pages_2">%1$s דפים: </string>
+    <string name="pages_2">"%1$s דפים: "</string>
     <string name="offline">%1$s אופליין</string>
     <string name="copy_2">עותק של %1$s</string>
     <string name="hr">%1$s שע׳</string>
@@ -2958,7 +2959,7 @@
     <string name="light_2">אור %1$s</string>
     <string name="dp">%1$s dp</string>
     <string name="kbps">%1$s %2$s kbps</string>
-    <string name="by"> מאת %1$s</string>
+    <string name="by">" מאת %1$s"</string>
     <string name="kbps_2">%1$s kbps</string>
     <string name="itag">itag %1$s</string>
     <string name="client">לקוח %1$s</string>
@@ -2980,11 +2981,11 @@
     <string name="normal">רגילה</string>
     <string name="low">נמוכה</string>
     <string name="karaoke_2">קריוקי</string>
-    <string name="the_line_on_the_cover_art">השורה על תמונת העטיפה, נדלקת מילה אחרי מילה, וגם כשם השיר (אלא אם השם נשמר)</string>
+    <string name="the_line_on_the_cover_art">מילה אחרי מילה, על העטיפה</string>
     <string name="line_by_line">שורה אחרי שורה</string>
-    <string name="the_current_and_next_line_on">השורה הנוכחית והבאה על תמונת העטיפה, וגם כשם השיר (אלא אם השם נשמר)</string>
+    <string name="the_current_and_next_line_on">השורה הזאת והבאה, על העטיפה</string>
     <string name="title_only">שם בלבד</string>
-    <string name="the_current_line_in_place_of">השורה הנוכחית במקום שם השיר; העטיפה נשארת כמו שהיא</string>
+    <string name="the_current_line_in_place_of">השורה במקום שם השיר</string>
     <string name="better_lyrics">Better Lyrics</string>
     <string name="apple_music_s_lyrics_word_by">המילים של Apple Music · מילה אחרי מילה</string>
     <string name="lyricsplus">LyricsPlus</string>
@@ -3000,7 +3001,7 @@
     <string name="unison">Unison</string>
     <string name="lyrics_listeners_submit_few_songs_so">מילים שמאזינים שולחים · מעט שירים בינתיים</string>
     <string name="prism_music">Prism Music</string>
-    <string name="lyricfind_lines_or_plain">המילים של LyricFind, דרך YouTube Music · שורות או טקסט פשוט</string>
+    <string name="lyricfind_lines_or_plain">שורות או טקסט פשוט</string>
     <string name="genius">Genius</string>
     <string name="plain_text_also_fills_in_starred">טקסט פשוט · משלים גם מילים שהוחלפו בכוכביות</string>
     <string name="both">שניהם</string>
@@ -3038,7 +3039,7 @@
     <string name="bold">מודגש</string>
     <string name="wide">רחב</string>
     <string name="ink">פשוט</string>
-    <string name="the_light">האור</string>
+    <string name="the_light">האור שלך</string>
     <string name="when_you_leave_prism">כשיוצאים מ-Prism</string>
     <string name="only_with_its_button">רק עם הכפתור שלו</string>
     <string name="albums_playlists">אלבומים ופלייליסטים</string>
@@ -3493,6 +3494,11 @@
         <item quantity="two">נבחרו שני שירים</item>
         <item quantity="other">נבחרו %d שירים</item>
     </plurals>
+    <plurals name="n_phone_songs_left_out">
+        <item quantity="one">שיר אחד מהטלפון לא נכלל: YouTube Music לא יכול לשמור אותו</item>
+        <item quantity="two">שני שירים מהטלפון לא נכללו: YouTube Music לא יכול לשמור אותם</item>
+        <item quantity="other">%d שירים מהטלפון לא נכללו: YouTube Music לא יכול לשמור אותם</item>
+    </plurals>
     <plurals name="n_downloads_failed">
         <item quantity="one">הורדה אחת נכשלה</item>
         <item quantity="two">שתי הורדות נכשלו</item>
@@ -3568,6 +3574,11 @@
         <item quantity="two">השמעות</item>
         <item quantity="other">השמעות</item>
     </plurals>
+    <plurals name="minutes_word">
+        <item quantity="one">דקה</item>
+        <item quantity="two">דקות</item>
+        <item quantity="other">דקות</item>
+    </plurals>
     <plurals name="songs_word">
         <item quantity="one">שיר</item>
         <item quantity="two">שירים</item>
@@ -3604,9 +3615,9 @@
         <item quantity="other">מביא מילים ל-%s קבצים…</item>
     </plurals>
     <plurals name="n_playlists_couldn_t_be_read">
-        <item quantity="one"> (לא ניתן לקרוא פלייליסט אחד)</item>
-        <item quantity="two"> (לא ניתן לקרוא %s פלייליסטים)</item>
-        <item quantity="other"> (לא ניתן לקרוא %s פלייליסטים)</item>
+        <item quantity="one">" (לא ניתן לקרוא פלייליסט אחד)"</item>
+        <item quantity="two">" (לא ניתן לקרוא %s פלייליסטים)"</item>
+        <item quantity="other">" (לא ניתן לקרוא %s פלייליסטים)"</item>
     </plurals>
     <plurals name="taste_match_n_songs">
         <item quantity="one">%1$s%% התאמה בטעם · שיר אחד</item>
@@ -3833,6 +3844,11 @@
         <item quantity="two">מוריד שני שירים</item>
         <item quantity="other">מוריד %s שירים</item>
     </plurals>
+    <plurals name="removing_n_downloads">
+        <item quantity="one">מסיר הורדה</item>
+        <item quantity="two">מסיר שתי הורדות</item>
+        <item quantity="other">מסיר %s הורדות</item>
+    </plurals>
     <string name="kind_song">שיר</string>
     <string name="kind_video">סרטון</string>
     <string name="kind_album">אלבום</string>
@@ -3934,9 +3950,9 @@
     <string name="lyrics_earlier">%1$s · מילים מוקדם יותר</string>
     <string name="lyrics_later">%1$s · מילים מאוחר יותר</string>
     <plurals name="on_n_screens">
-        <item quantity="one"> במסך אחד</item>
-        <item quantity="two"> בשני מסכים</item>
-        <item quantity="other"> ב-%s מסכים</item>
+        <item quantity="one">" במסך אחד"</item>
+        <item quantity="two">" בשני מסכים"</item>
+        <item quantity="other">" ב-%s מסכים"</item>
     </plurals>
     <string name="on_discord">מופעל ב-Discord</string>
     <string name="it_didn_t_load">זה לא נטען</string>
@@ -3962,7 +3978,7 @@
     <string name="off_a_page_changes_at_once">כשהאפשרות כבויה העמוד מתחלף מיד, כך שנגיעה לא תיפול על העמוד שנעלם.</string>
     <string name="fades_between_screens_keywords">אנימציה מעבר עמעום מסך עמוד כרטיסייה</string>
     <string name="hide_status_bar_on_the_player">להסתיר רק בנגן</string>
-    <string name="only_while_the_player_its_lyrics">רק כשהנגן, המילים או התור פתוחים</string>
+    <string name="only_while_the_player_its_lyrics">מוסתרת בנגן: רק כשהנגן, המילים או התור פתוחים.</string>
     <string name="volume_bar_like_the_progress_bar">פס עוצמת קול כמו פס ההתקדמות</string>
     <string name="same_style_and_thickness">הסגנון והעובי של פס ההתקדמות</string>
     <string name="handle_at_the_top">ידית למעלה</string>
@@ -4050,7 +4066,7 @@
     <string name="trim_silence_info">שירים: רק השקט שלפני הצליל הראשון ואחרי האחרון מושמט, אף פעם לא הפסקה בתוך שיר. פודקאסטים: גם הפסקות ארוכות מתקצרות.</string>
     <string name="automatic_plain">אוטומטי</string>
     <string name="fixed_length">אורך קבוע</string>
-    <string name="crossfade_choice_info">כבוי: השירים מתנגנים בזה אחר זה. אוטומטי: כל מעבר הדרגתי מותאם לאופן שבו השירים נגמרים ומתחילים. אורך קבוע: אותו אורך בכל פעם.</string>
+    <string name="crossfade_choice_info">כבוי: השירים מתנגנים בזה אחר זה, חוץ ממעברים שיצרת בעצמך. אוטומטי: כל מעבר הדרגתי מותאם לאופן שבו השירים נגמרים ומתחילים. אורך קבוע: אותו אורך בכל פעם.</string>
     <string name="stopping_and_pausing">עצירה והשהיה</string>
     <string name="same_loudness_for_every_song">אותה עוצמה לכל שיר</string>
     <string name="as_each_song_was_mastered">כפי שכל שיר עבר מאסטרינג</string>
@@ -4079,7 +4095,7 @@
     <string name="lines_timed_as_a_whole_move_too">גם שורות שמתוזמנות כמקשה אחת זזות</string>
     <string name="word_by_word_on_every_line_info">חלק מהמילים מתוזמנות לפי שורה, לא לפי מילה. כשהאפשרות מופעלת, המילים שלהן מתוזמנות לפי האורך שלהן, כמו שמסך קריוקי ממלא שורה; כשהיא כבויה, שורה כזו נדלקת בבת אחת.</string>
     <string name="with_color_fills_white_fills_with_your_light">עם ״צבע ממלא״, ״לבן״ ממלא את המילים באור שלך.</string>
-    <string name="glow_round_the_words">אור רך סביב המילים שמושרות</string>
+    <string name="glow_round_the_words">זוהר: אור רך סביב המילים שמושרות.</string>
     <string name="glow_needs_android_12_or_later">זוהר דורש Android 12 ואילך; בטלפון הזה המילים לא זוהרות.</string>
     <string name="on_the_player">בנגן</string>
     <string name="lyrics_animation_keywords">מילים אנימציה תנועה זזות חולף מילוי מתעבה מודגש מכונת כתיבה קריוקי סטטי ללא</string>
@@ -4293,7 +4309,7 @@
     <string name="own_files_keywords">mp3 aac m4a ogg opus מקומי הקבצים שלי קבצים משלי מוזיקה במקום סטרימינג</string>
     <string name="x_from_your_file">%1$s, מהקובץ שלך</string>
     <string name="n_from_your_own_song_files">%1$s מקובצי השירים שלך</string>
-    <string name="your_own_song_files_stay"> גם %1$s קובצי השירים שלך נשארים בטלפון.</string>
+    <string name="your_own_song_files_stay">" גם %1$s קובצי השירים שלך נשארים בטלפון."</string>
     <string name="mini_player_s_play_pause">הפעלה/השהיה במיני-נגן</string>
     <string name="play_pause_button">לחצן הפעלה/השהיה</string>
     <string name="the_player_and_your_phone_s_controls_still_have_it">בנגן ובפקדים של הטלפון הוא עדיין קיים</string>
@@ -4304,7 +4320,7 @@
     <string name="crossfade_shape_info">סוף הסרגל מקבל את הצורה של דעיכת השיר, והסרגל של השיר הבא גדל בזמן שהוא נכנס, לפי סוג המעבר ההדרגתי שלך (השמעה ← מעבר הדרגתי). רק כשמעבר הדרגתי מתקרב: לא בין רצועות של אלבום, לא בזמן הקרנה למכשיר אחר, לא בפרקים ולא בשידורים חיים. עם אורך אוטומטי הוא מופיע ברגע שהמיזוג מתוכנן. צורת הגל וסרטים שומרים על הסימון במקום זאת.</string>
     <string name="imp_title">הבא את ההיסטוריה שלך</string>
     <string name="imp_subtitle">מ-Spotify,‏ YouTube Music ו-Last.fm, נקרא בטלפון הזה</string>
-    <string name="imp_row_detail">Spotify,‏ YouTube Music,‏ Last.fm</string>
+    <string name="imp_row_detail">מ-Spotify, מ-YouTube Music או מ-Last.fm</string>
     <string name="imp_group_info">הבא את ההשמעות, השירים שאהבת והפלייליסטים שלך מהורדת הנתונים של Spotify, את היסטוריית YouTube Music שלך מ-Google Takeout, או את הסקרובלים שלך ב-Last.fm. הקבצים נקראים בטלפון הזה; כדי למצוא כל שיר, Prism מחפש אותו, כמו שהחיפוש שלו עושה.</string>
     <string name="imp_keywords">ייבוא spotify הורדת נתונים takeout google youtube music היסטוריה last.fm סקרובלים שירים שאהבתי פלייליסטים העברה מעבר</string>
     <string name="imp_bring_from">מאיפה להביא</string>
@@ -4846,13 +4862,13 @@
     <string name="lock_screen_detail">הנגן של Prism עצמו על מסך הנעילה בזמן שמוזיקה מתנגנת</string>
     <string name="lock_screen_info">הוא מחליף את מה שאתה רואה כשהמכשיר נעול, רק כשמשהו מתנגן, ויכול לשלוט רק במה שמתנגן: אי אפשר לפתוח ממנו ספרייה, חיפוש או הגדרות. פתיחת הנעילה סוגרת אותו ומחזירה אותך למקום שבו היית. פקדי המדיה של Android עצמו נשארים כפי שהם. שיחות והתראות שעון נשארות מעליו.</string>
     <string name="lock_screen_keywords">מסך נעילה נגן נעול נעילת מסך עטיפה מילים שעון החלקה פתיחת נעילה מעל אפליקציות אחרות פקדי מדיה מוגבלות נדחה פרטי האפליקציה</string>
-    <string name="lock_screen_needs_permission">כדי לעלות מעצמו בזמן שמוזיקה מתנגנת, זה דורש את ״הצגה מעל אפליקציות אחרות״. Prism אף פעם לא מצייר מעל אפליקציות אחרות בעזרתה.</string>
+    <string name="lock_screen_needs_permission">כדי לעלות מעצמו בזמן שמוזיקה מתנגנת, זה דורש את ״הצגה מעל אפליקציות אחרות״. מסך הנעילה אף פעם לא מצייר מעל אפליקציות אחרות בעזרתה.</string>
     <string name="lock_screen_allow">אפשר זאת</string>
     <string name="lock_screen_allow_step">2. אפשר זאת</string>
     <string name="lock_screen_allow_detail">פותח את הרשימה של Android: מצא את Prism והפעל</string>
     <string name="lock_screen_allow_info">Android מאפשר למסך להתחיל ברקע רק עם ההרשאה הזאת. בלעדיה חלק מהטלפונים עדיין יכולים להעלות את הנגן רגע אחרי שהם מתעוררים, ואחרים לא יציגו אותו בכלל.</string>
     <string name="lock_screen_app_info">1. פתח את פרטי האפליקציה</string>
-    <string name="lock_screen_app_info_detail">⋮ בפינה העליונה ← אפשר הגדרות מוגבלות. אין שם כלום? המשך ל-2</string>
+    <string name="lock_screen_app_info_detail">שלוש הנקודות בפינה העליונה ← אפשר הגדרות מוגבלות. אין שם כלום? המשך ל-2</string>
     <string name="lock_screen_app_info_info">Android מונע את ההרשאה הזאת מאפליקציות שלא הותקנו מחנות, ומציג שהגישה של האפליקציה נדחתה. אם מאפשרים הגדרות מוגבלות בפרטי האפליקציה, ההגבלה מוסרת, אחרי שתאשר שזה אתה.</string>
     <string name="lock_screen_layout_label">פריסה</string>
     <string name="lock_screen_layout_cover">עטיפה</string>
@@ -5147,7 +5163,7 @@
     <string name="dd_use_keywords">סלולרי מוגבל חיסכון בנתונים רק וויפיי טעינה מראש מדידה עוצמה קצב cellular metered data saver wifi only load ahead measuring loudness tempo</string>
     <string name="gb_on_the_cover">על העטיפה</string>
     <string name="gb_on_the_mini_player">על המיני-נגן</string>
-    <string name="gb_swipes_and_touch">החלקות ומגע</string>
+    <string name="gb_swipes_and_touch">החלקות</string>
     <string name="gb_double_tap_seeks">הקשה כפולה מריצה</string>
     <string name="gb_double_tap_seeks_needs">יש להגדיר קודם את ״הקשה כפולה״ ל״הרצה לפי צד״</string>
     <string name="gb_gestures_work">איפה המחוות פועלות</string>
@@ -5163,7 +5179,7 @@
     <string name="gb_lyrics_in_notification_info">מציג את השורה שמושרת ככותרת במסך הנעילה, בהתראה ובשעון, עם רכב או בלי.</string>
     <string name="gb_lyrics_in_notification_keywords">מסך נעילה התראה שעון מילים כותרת שורה גם בטלפון הזה lock screen notification watch lyrics title</string>
     <string name="gb_value_double_tap">הקשה כפולה: %1$s</string>
-    <string name="car_style_info">איך השורה שמושרת מוצגת ברכב. זה קובע גם את צורת המילים בהתראה.</string>
+    <string name="car_style_info">איך השורה שמושרת מוצגת ברכב. זה קובע גם את צורת המילים בהתראה. ״קריוקי״ ו״שורה אחרי שורה״ מציגים את השורה גם כשם השיר, אלא אם נבחר ״שם בלבד״.</string>
     <string name="car_long_lines">שורות ארוכות</string>
     <string name="car_long_lines_info">שורת מילים ארוכה מדי לכותרת ברכב ממשיכה בשורה השנייה, במקום שם השיר.</string>
     <string name="car_long_lines_keywords">אנדרואיד אוטו רכב מילים שורה ארוכה גלישה שתי שורות כותרת כותרת משנה android auto car lyrics long line wrap</string>
@@ -5184,7 +5200,7 @@
     <string name="hl_locate_button">כפתור למציאת השיר שמתנגן</string>
     <string name="hl_locate_button_info">ברשימה ארוכה, כפתור קטן מעל המיני-נגן מביא אותך לשיר שמתנגן. בתפריט של הרשימה תמיד יש ״מעבר לשיר שמתנגן״.</string>
     <string name="hl_locate_keywords">איתור קפיצה גלילה לשיר הנוכחי שמתנגן ברשימה פלייליסט locate jump scroll now playing</string>
-    <string name="hl_artist_show_info">אתה והאמן הזה: ההשמעה הראשונה שלך, מספר ההשמעות, הזמן והשיר המוביל, נספרים בטלפון הזה. הבסיס בשבילך: השירים המובילים שלו, מסודרים לפי מה שאתה שומע. ביוגרפיה מוויקיפדיה: ביוגרפיה קצרה בשפה שלך, כש-Prism בטוח שזה הוא.</string>
+    <string name="hl_artist_show_info">אתה והאמן הזה: ההשמעה הראשונה שלך, מספר ההשמעות, הזמן והשיר המוביל, נספרים בטלפון הזה. הבסיס בשבילך: השירים המובילים שלו, מסודרים לפי מה שאתה שומע. השירים שאהבת: השירים שלו שאהבת, כשיש כאלה. ביוגרפיה מוויקיפדיה: ביוגרפיה קצרה בשפה שלך, כש-Prism בטוח שזה הוא.</string>
     <string name="hl_arrange_search_keywords">חיפוש מקטעים צ׳יפים סדר אחרונים האומנים שלך מצבי רוח הסתרה search sections chips order recent moods hide</string>
     <string name="hl_as_prism_comes">כמו ש-Prism מגיע</string>
     <string name="hl_root_library">ספרייה: %1$s</string>
@@ -5445,7 +5461,11 @@
     <string name="ms_new">אבן דרך חדשה</string>
     <string name="ms_and_more">(+%1$d נוספות)</string>
     <string name="ms_song_plays">השמעת את %1$s %2$d פעמים</string>
-    <string name="ms_hours">%1$d שעות של מוזיקה</string>
+    <plurals name="ms_hours">
+        <item quantity="one">%1$d שעות של מוזיקה</item>
+        <item quantity="two">%1$d שעות של מוזיקה</item>
+        <item quantity="other">%1$d שעות של מוזיקה</item>
+    </plurals>
     <string name="ms_songs">%1$d שירים שונים</string>
     <string name="ms_streak">%1$d ימים ברצף</string>
     <string name="ms_top_artist">%1$s הוא האמן המוביל שלך ב־%2$d</string>
@@ -5498,7 +5518,7 @@
     <string name="canvas_lyrics_keywords">מילים שורה מסך מלא פקדים מוסתרים הסתרה קראוקי</string>
     <!-- 1.8.7 It just plays -->
     <string name="smooth_scrolling">גלילה חלקה יותר</string>
-    <string name="smooth_scrolling_info">מבקש מהמסך את קצב הרענון הגבוה ביותר שלו בזמן ש-Prism פתוח. הגלילה נראית חלקה יותר במסכים שתומכים ב-90 או 120 Hz, ומשתמשת ביותר סוללה. במסך של 60 Hz שום דבר לא משתנה.</string>
+    <string name="smooth_scrolling_info">מבקש מהמסך את קצב הרענון הגבוה ביותר שלו בזמן ש-Prism פתוח. הגלילה נראית חלקה יותר במסכים שתומכים ב-90 או 120 Hz, ומשתמשת ביותר סוללה. במסך של 60 Hz שום דבר לא משתנה. מצב ביצועים וחוסך הסוללה מכבים את זה כל עוד הם פועלים.</string>
     <string name="smooth_scrolling_keywords">120 hz 90 hz fps קצב רענון גלילה חלקה חלק מסך תצוגה מהיר פריימים</string>
     <string name="saved_copy_plays_its_format">העותק ששמור בטלפון הזה מושמע בפורמט שבו הוא נשמר: %1$s</string>
     <string name="premium_held_back_by_mobile_quality">האיכות הטובה ביותר של Premium מוגבלת על ידי איכות הנתונים הניידים שלך (%1$s); ב-Wi-Fi היא מושמעת</string>
@@ -5749,7 +5769,7 @@
     <string name="cover_and_title_blend_too">העטיפה והכותרת מתמזגות גם הן</string>
     <string name="cover_and_title_blend_in_a_crossfade">העטיפה והכותרת מתמזגות במעבר הדרגתי</string>
     <string name="skip_blend">מעבר חלק כשאני מדלג</string>
-    <string name="skip_blend_info">הבא, הקודם ולחיצה בתור מתמזגים אל השיר שבחרת בתוך שנייה וחצי במקום לחתוך: השיר המתנגן ממשיך עד שהבא מוכן. רשימה חדשה נמוגה לזמן קצר. עובד גם כשמעבר הדרגתי כבוי. מצב ביצועים וחסכון בסוללה משתמשים במעבר קצר; סרטונים, פודקאסטים, שידורים חיים, העברה והאזנה משותפת תמיד חותכים.</string>
+    <string name="skip_blend_info">הבא, הקודם ולחיצה בתור מתמזגים אל השיר שבחרת בתוך כמה שניות במקום לחתוך, ונכנסים ברמת העוצמה של השיר שעוזבים: השיר המתנגן ממשיך עד שהבא מוכן. רשימה חדשה נמוגה לזמן קצר. עובד גם כשמעבר הדרגתי כבוי. מצב ביצועים וחסכון בסוללה משתמשים במעבר קצר; סרטונים, פודקאסטים, שידורים חיים, העברה והאזנה משותפת תמיד חותכים.</string>
     <string name="skip_blend_keywords">דילוג הבא קודם מיזוג מעבר הדרגתי דהייה חיתוך</string>
     <string name="transition_to_the_next_song">מעבר לשיר הבא</string>
     <string name="transition_title">מעבר</string>
@@ -5797,4 +5817,399 @@
     <string name="crossfade_automix_detail">מהלכים בסגנון DJ, על הביט</string>
     <string name="hear_it_on_the_next_song">שמעו את זה בשיר הבא</string>
     <string name="hear_it_on_the_next_song_none">עדיין אין שיר קרוב להתמזג אליו</string>
+    <!-- 1.8.8.5 Library and queue -->
+    <string name="choose_playlist">בחירת %1$s</string>
+    <string name="already_in_those_playlists">השיר כבר נמצא בכל הפלייליסטים האלה</string>
+    <string name="hide_from_library">הסתרה מהספרייה</string>
+    <string name="show_in_library">הצגה בספרייה</string>
+    <string name="hidden_n">מוסתרים (%1$d)</string>
+    <string name="folders">תיקיות</string>
+    <string name="video_controls_always_shown">מוצגים תמיד</string>
+    <string name="supporters_line">האנשים שעוזרים ל-Prism להמשיך</string>
+    <string name="lyrics_source_ytm">YouTube Music (LyricFind)</string>
+    <string name="equalizer_info">עצבו את הצליל עם הגדרות מוכנות או עם הערוצים שלכם. חל על כל מה ש-Prism מנגן.</string>
+    <string name="rewind_on_december_1">Rewind</string>
+    <plurals name="buttons_and_n_more">
+        <item quantity="one">%1$s ועוד %2$d</item>
+        <item quantity="two">%1$s ועוד %2$d</item>
+        <item quantity="other">%1$s ועוד %2$d</item>
+    </plurals>
+    <string name="tour_1885_queue_title">התור שלך, בדרך שלך</string>
+    <string name="tour_1885_queue_about">שתי אפשרויות חדשות לתור, שתיהן כבויות עד שתבחר אותן.</string>
+    <string name="tour_1885_queue_point_1">%1$s: כהבאים בתור, לפי סדר ההוספה</string>
+    <string name="tour_1885_queue_point_2">%1$s: מתנגן מיד ומשאיר את מה שבא אחריו</string>
+    <string name="tour_1885_queue_point_3">התור מציג כמה שירים נשארו וכמה זמן הם נמשכים</string>
+    <string name="tour_1885_queue_point_4">החלק כל שיר בחיפוש כדי לנגן אותו הבא בתור</string>
+    <string name="tour_1885_queue_coach">בחר כאן איך ״הוספה לתור״ עובדת. הקשה על שיר ממש מתחת.</string>
+    <string name="tour_1885_also_about">ספרייה מסודרת יותר, ותיקונים מהדיווחים שלכם.</string>
+    <string name="tour_1885_also_many">הוספה לפלייליסט: סמן כמה פלייליסטים והוסף את השיר לכולם בבת אחת</string>
+    <string name="tour_1885_also_hide">%1$s בתפריט של פלייליסט, בלי למחוק אותו</string>
+    <string name="tour_1885_also_folders">לחץ לחיצה ארוכה על תיקייה בשביל ״%1$s״, או הקש על תיקיות כדי לראות רק תיקיות</string>
+    <string name="tour_1885_also_likes">שירים שאהבת נשארים מסומנים כאהובים עד ש-YouTube Music משלים את הפער</string>
+    <plurals name="likes_not_on_youtube">
+        <item quantity="one">YouTube Music לא שמר %d מהלייקים שלך. הוא נשאר כפי שהגדרת ב-Prism.</item>
+        <item quantity="two">YouTube Music לא שמר %d מהלייקים שלך. הם נשארים כפי שהגדרת ב-Prism.</item>
+        <item quantity="other">YouTube Music לא שמר %d מהלייקים שלך. הם נשארים כפי שהגדרת ב-Prism.</item>
+    </plurals>
+    <plurals name="add_to_n_playlists">
+        <item quantity="one">הוספה ל-%d פלייליסט</item>
+        <item quantity="two">הוספה ל-%d פלייליסטים</item>
+        <item quantity="other">הוספה ל-%d פלייליסטים</item>
+    </plurals>
+    <plurals name="added_to_n_playlists">
+        <item quantity="one">נוסף ל-%d פלייליסט</item>
+        <item quantity="two">נוסף ל-%d פלייליסטים</item>
+        <item quantity="other">נוסף ל-%d פלייליסטים</item>
+    </plurals>
+    <string name="add_to_queue_puts">״הוספה לתור״ מציבה שירים</string>
+    <string name="add_to_queue_at_the_end">בסוף</string>
+    <string name="add_to_queue_next_in_order">הבאים בתור, לפי סדר ההוספה</string>
+    <string name="add_to_queue_puts_info">בסוף: אחרי כל מה שכבר בא בתור. הבאים בתור, לפי סדר ההוספה: השיר הראשון שתוסיף מתנגן הבא, אחריו השיר שאחריו, ואז ממשיך מה שהתנגן. הם נשארים כשמתחילים פלייליסט אחר. ״השמעה בתור הבא״ עדיין מציבה שיר ראשון.</string>
+    <string name="add_to_queue_keywords">תור סדר spotify הבא אחרי רשימה פלייליסט</string>
+    <string name="playback_queue_and_shuffle">תור וערבוב</string>
+    <string name="tap_song_title">הקשה על שיר ברשימה</string>
+    <string name="tap_song_plays_the_list">מנגן את הרשימה מהשיר הזה</string>
+    <string name="tap_song_keeps_the_queue">מנגן מיד, משאיר את התור שלך</string>
+    <string name="tap_song_info">מנגן את הרשימה מהשיר הזה: הרשימה מחליפה את התור שלך. מנגן מיד, משאיר את התור שלך: השיר מתנגן מיד וכל מה שהיה בתור ממשיך אחריו.</string>
+    <string name="tap_song_keywords">הקשה לחיצה שיר רשימה אלבום פלייליסט החלפה תור שמירה</string>
+    <!-- 1.8.8.5 what Performance mode pauses -->
+    <string name="performance_mode_pauses">מה מצב ביצועים משהה</string>
+    <string name="performance_mode_pauses_info">הסירו את הסימון מרכיב כדי שימשיך לפעול כשמצב ביצועים פועל. אנימציות, הזכוכית החלבית מאחורי הדפים והתמונה בראש דף הבית תמיד מושהות.</string>
+    <string name="performance_mode_pauses_keywords">להשאיר מסך נעילה נגן canvas רקעים טשטוש זכוכית ויזואלייזר השהיה</string>
+    <string name="performance_part_lock_screen">נגן מסך הנעילה</string>
+    <string name="performance_part_backgrounds">רקעים זזים</string>
+    <string name="performance_part_glass">טשטוש וזכוכית</string>
+    <!-- 1.8.8.5 Reddit fixes -->
+    <string name="hide_the_tab_line">הסתר את הקו של הכרטיסייה</string>
+    <string name="hide_the_tab_line_info">קו האור הקצר על הכרטיסייה הנוכחית. כשהוא מוסתר, הכרטיסייה ניכרת רק בסמל ובשם הבהירים יותר שלה.</string>
+    <string name="hide_the_tab_line_keywords">סרגל כרטיסיות קו קו תחתון מחוון אור סימן כרטיסייה נוכחית</string>
+    <string name="hide_the_tab_line_needs">רק עם שמות מתחת לכרטיסיות</string>
+    <string name="artist_liked_title">השירים שאהבת</string>
+    <string name="artist_liked_keywords">שירים שאהבתי של האמן הזה מועדפים לייקים דף האמן</string>
+    <string name="imp_live_plays_checked">%1$s השמעות · נבדק לאחרונה %2$s</string>
+    <string name="imp_live_none_checked">עדיין אין השמעות ממקום אחר · נבדק לאחרונה %1$s</string>
+    <string name="imp_live_count_info">סופר מה שאתה מפעיל ב-YouTube Music מחוץ ל-Prism (באפליקציה שלו, באתר, ברמקול), מהרגע שהפעלת אותו. שירים שאתה מפעיל ב-Prism לא נכללים: את אלה Prism כבר סופר. כדי להביא מה ששמעת קודם, השתמש ב-Google Takeout ב-Bring your history.</string>
+    <plurals name="imp_no_music_plays">
+        <item quantity="one">ההיסטוריה שלך נקראה (רשומה %1$s), אבל היא לא הייתה השמעה ב-YouTube Music.</item>
+        <item quantity="two">ההיסטוריה שלך נקראה (%1$s רשומות), אבל אף אחת מהן לא הייתה השמעה ב-YouTube Music.</item>
+        <item quantity="other">ההיסטוריה שלך נקראה (%1$s רשומות), אבל אף אחת מהן לא הייתה השמעה ב-YouTube Music.</item>
+    </plurals>
+    <plurals name="imp_all_prisms_own">
+        <item quantity="one">אין חדש: ההשמעה הזו הייתה של Prism עצמו וכבר נספרה.</item>
+        <item quantity="two">אין חדש: %1$s ההשמעות האלה היו של Prism עצמו וכבר נספרו.</item>
+        <item quantity="other">אין חדש: %1$s ההשמעות האלה היו של Prism עצמו וכבר נספרו.</item>
+    </plurals>
+    <!-- 1.8.8.5 car screen on -->
+    <string name="car_bluetooth_group">רכב עם Bluetooth</string>
+    <string name="car_screen_on">להשאיר את המסך דלוק ברכב</string>
+    <string name="car_screen_on_info">משאיר את המסך דלוק בזמן ש-Prism מנגן דרך ה-Bluetooth של הרכב, לרכבים בלי Android Auto. סמן את הרכב פעם אחת, בזמן שאתה מחובר אליו.</string>
+    <string name="car_screen_on_keywords">להשאיר מסך דלוק ער רכב Bluetooth סטריאו בלי android auto תצוגה שינה keep screen on</string>
+    <string name="car_mark">להשתמש במכשיר שמנגן עכשיו בתור הרכב שלי</string>
+    <string name="car_mark_none">עדיין לא סומן רכב</string>
+    <string name="car_marked">הרכב שלך: %1$s</string>
+    <string name="car_mark_not_bluetooth">המוזיקה לא מתנגנת עכשיו דרך Bluetooth, ולכן לא סומן דבר</string>
+    <string name="car_mark_keywords">סימון הרכב שלי Bluetooth מכשיר סטריאו mark my car</string>
+    <string name="car_forget">לשכוח את הרכב שלי</string>
+    <string name="car_forget_keywords">לשכוח להסיר רכב Bluetooth מכשיר forget car</string>
+    <string name="car_needs_screen_on">קודם צריך להפעיל את ״להשאיר את המסך דלוק ברכב״</string>
+    <string name="car_needs_marked">קודם צריך לסמן את הרכב שלך</string>
+    <!-- 1.8.8.5 car screen on -->
+    <string name="search_this_show_s_episodes">חיפוש בפרקים של התוכנית הזו</string>
+    <string name="no_episodes_of_this_show_for">אף פרק של התוכנית הזו לא כולל \"%1$s\" בכותרת או בתיאור.</string>
+    <string name="versions_filter">סינון הגרסאות</string>
+    <string name="versions_search_youtube">חיפוש \"%1$s\" ב-YouTube</string>
+    <string name="own_in_mix">המוזיקה שלך בתערובת</string>
+    <string name="own_in_mix_some">קצת</string>
+    <string name="own_in_mix_little">מעט</string>
+    <string name="own_in_mix_info">כשהתור מסתיים עם שלך וחדש: כמה מהשירים הבאים הם שלך. קצת: בערך שניים מכל חמישה. מעט: בערך אחד מכל חמישה, והשאר חדשים בשבילך.</string>
+    <string name="own_in_mix_keywords">השמעה אוטומטית רדיו שירים משלי ספרייה מוכר חלק פחות בעיקר חדש</string>
+    <string name="own_in_mix_needs">רק עם שלך וחדש</string>
+    <string name="rows_in_lists">שורות ברשימות</string>
+    <string name="list_rows_plain">פשוט</string>
+    <string name="list_rows_lines">קווים</string>
+    <string name="list_rows_alternating">לסירוגין</string>
+    <string name="rows_in_lists_info">איך השירים בתור, בפלייליסטים, באלבומים ובספרייה מובדלים זה מזה: קווים דקים ביניהם, או כל שורה שנייה בגוון בהיר או כהה מעט יותר.</string>
+    <string name="rows_in_lists_keywords">מפרידים קווים פסים זברה לסירוגין שורות רשימת שירים תור</string>
+    <string name="discord_failed_network">אי אפשר להגיע אל Discord. ייתכן שהרשת חוסמת אותו.</string>
+    <string name="discord_failed_code">אי אפשר להגיע אל Discord. הוא סגר את החיבור (קוד %1$d).</string>
+    <string name="discord_failed_http">אי אפשר להגיע אל Discord. הוא דחה את החיבור (HTTP %1$d).</string>
+    <string name="imp_take_best_for_all">לקחת את ההתאמה הטובה ביותר לכולם</string>
+    <string name="imp_take_best_for_all_title">לקחת את ההתאמה הטובה ביותר לכולם?</string>
+    <plurals name="imp_take_best_for_all_text">
+        <item quantity="one">השיר שממתין כאן מקבל את ההתאמה הראשונה שמופיעה לו. אי אפשר לבטל זאת.</item>
+        <item quantity="two">כל אחד משני השירים שממתינים כאן מקבל את ההתאמה הראשונה שמופיעה לו. אי אפשר לבטל זאת.</item>
+        <item quantity="other">כל אחד מ-%1$s השירים שממתינים כאן מקבל את ההתאמה הראשונה שמופיעה לו. אי אפשר לבטל זאת.</item>
+    </plurals>
+    <string name="imp_take_them">לקחת אותן</string>
+    <plurals name="imp_took_best">
+        <item quantity="one">שיר אחד הותאם</item>
+        <item quantity="two">שני שירים הותאמו</item>
+        <item quantity="other">%1$s שירים הותאמו</item>
+    </plurals>
+    <string name="imp_which_playlists">אילו פלייליסטים</string>
+    <string name="imp_playlists_ticked">%1$s מתוך %2$s</string>
+    <string name="remove_from_speed_dial">הסרה מחיוג מהיר</string>
+    <string name="smart_info_editor">פלייליסט חכם מתמלא מעצמו מהשירים שלך: אלה שאהבת, השמעת, תייגת, הורדת או שומר בטלפון הזה. כל כלל בוחר חלק מהם. עם \"עומד בכל הכללים\" שיר צריך לעמוד בכל כלל, ועם \"עומד באחד הכללים\" מספיק כלל אחד. הוא מתעדכן מעצמו בזמן שאתה מאזין. דוגמה: BPM מ-120, ואהבתי, ממוינים לפי הכי הרבה השמעות.</string>
+    <string name="smart_info_bpm">הקצב של השיר בפעימות לדקה, כפי ש-Prism מדד אותו מהצליל. שירים שעדיין לא נמדדו נשארים בחוץ עד שיימדדו. השאר תיבה ריקה כדי לא להגביל. דוגמה: מ-120 עד 140 לריצה.</string>
+    <string name="smart_info_key">הסולם של השיר, כפי ש-Prism מדד אותו, עם קוד Camelot שלו. דוגמה: 8A, לה מינור.</string>
+    <string name="smart_info_goes_with">שירים בסולמות שמתמזגים היטב עם הסולם שבחרת: אותו סולם, צעד אחד לכל כיוון על גלגל Camelot, או המקביל שלו במז\'ור או במינור. דוגמה: 8A מוצא גם את 7A, 9A ו-8B.</string>
+    <string name="smart_info_energy">כמה השיר נשמע תוסס, מ-0 (רגוע) עד 100 (עז), כפי ש-Prism מדד. דוגמה: מ-70 לאימון.</string>
+    <string name="smart_info_loudness">באיזו עוצמה השיר הופק, ב-LUFS, כפי ש-Prism מדד. רוב השירים בין -14 ל-6-, וערך נמוך יותר פירושו שקט יותר. דוגמה: מ-20- עד 12- לשירים שקטים.</string>
+    <string name="smart_info_liked">שירים שאהבת. לא: אלה שלא אהבת.</string>
+    <string name="smart_info_downloaded">שירים שהורדת ב-Prism כדי להשמיע בלי חיבור. לא: אלה שלא הורדת.</string>
+    <string name="smart_info_on_phone">קובצי מוזיקה ששמורים בטלפון הזה, לא הורדות. דוגמה: לא, לשירים שמוזרמים בלבד.</string>
+    <string name="smart_info_tag">שירים עם אחת מהתגיות שלך. בחר את התגית. דוגמה: אימון.</string>
+    <string name="smart_info_genre">שירים בז׳אנר מסוים, כפי ש-Prism שמר לכל שיר (שום דבר לא נחפש בשביל זה). הקלד את שם הז׳אנר. דוגמה: Jazz.</string>
+    <string name="smart_info_artist">שירים שבשמות האומנים שלהם, בכל מקום, יש את המילים שהקלדת. דוגמה: \"taylor\" מוצא את Taylor Swift.</string>
+    <string name="smart_info_album">שירים שבשם האלבום שלהם יש את המילים שהקלדת. דוגמה: \"live\" מוצא אלבומי הופעה.</string>
+    <string name="smart_info_plays">כמה פעמים השמעת את השיר ב-Prism. השאר תיבה ריקה כדי לא להגביל. דוגמה: לפחות 10.</string>
+    <string name="smart_info_last_played">מתי השמעת את השיר לאחרונה ב-Prism. ב: הושמע במספר הימים האלה. לא ב: הושמע קודם, אבל לא לאחרונה. דוגמה: לא ב-90 הימים האחרונים.</string>
+    <string name="smart_info_added">מתי השיר נכנס לספרייה שלך: כשאהבת אותו, ואם לא, כשהשמעת אותו לראשונה. דוגמה: ב-30 הימים האחרונים.</string>
+    <string name="smart_info_never_played">שירים שלך שמעולם לא השמעת ב-Prism, כמו אלה שאהבת או הורדת ועדיין לא הגעת אליהם. לא: אלה שהשמעת.</string>
+    <string name="canvas_moves_in_saver">תנועה בחוסך סוללה</string>
+    <string name="canvas_moves_in_saver_info">כשהאפשרות כבויה, Canvas ועטיפות מונפשות נשארים במקום בזמן שחוסך הסוללה פועל, כדי לחסוך בסוללה. כשהיא פועלת, הם ממשיכים לזוז. טלפון חם והפחתת תנועה עדיין עוצרים אותם.</string>
+    <string name="canvas_moves_in_saver_keywords">חוסך סוללה חיסכון באנרגיה נייח קפוא לא זז עטיפה מונפשת canvas</string>
+    <string name="canvas_still_in_saver">נייח בגלל חוסך הסוללה</string>
+    <string name="immersive_canvas_source">מקור Canvas</string>
+    <string name="immersive_canvas_source_info">איזו תמונה נעה מציג המצב הסוחף. שיר בלי הסוג שבחרת יציג במקומו את זו של הנגן. כל סוג צריך את המתג שלו פעיל תחת Canvas.</string>
+    <string name="immersive_canvas_source_keywords">canvas עטיפה מונפשת spotify קליפ לולאה סוחף תמונה נעה</string>
+    <string name="immersive_canvas_same">כמו בנגן</string>
+    <string name="immersive_canvas_video">לולאת קליפ</string>
+    <string name="player_screen_on">להשאיר את המסך דלוק בנגן</string>
+    <string name="player_screen_on_info">כל עוד הנגן המלא פתוח והמוזיקה מתנגנת, המסך נשאר דלוק. בהשהיה או כשהנגן סגור, הוא נכבה כרגיל. מילים וקליפים משאירים אותו דלוק בשני המקרים.</string>
+    <string name="player_screen_on_keywords">מסך דלוק ער שינה זמן קצוב תצוגה נעילה התעוררות</string>
+    <!-- 1.8.8.5 car screen on -->
+    <string name="tonearm_classic">קלאסי</string>
+    <string name="tonearm_turntable">פטיפון</string>
+    <string name="tonearm_shape">צורת זרוע הפטיפון</string>
+    <string name="tonearm_choice_info">פטיפון מכופף את ראש הזרוע לכיוון מרכז התקליט, כמו בפטיפון אמיתי.</string>
+    <string name="mini_player_cover_color">מיני-נגן בגוון צבע העטיפה</string>
+    <string name="tint_with_the_cover_color">צביעה בצבע העטיפה</string>
+    <string name="tint_with_the_cover_color_info">כל המיני-נגן מקבל את צבע העטיפה של השיר המתנגן, בעוצמת המילוי, בלי קשר למה שההתקדמות מציגה.</string>
+    <string name="tint_with_the_cover_color_keywords">מיני-נגן עטיפה צבע גוון רקע הדגשה אלבום</string>
+    <string name="mini_player_fill_needs_cover">בחרו מילוי עבור ההתקדמות, או הפעילו קודם את צבע העטיפה</string>
+    <string name="add_to_home_screen">הוספה למסך הבית</string>
+    <string name="widget_wallpaper_colors">צבעי הטפט</string>
+    <string name="sideways_video_full">סרטונים במסך מלא כשהמכשיר מוטה הצידה</string>
+    <string name="sideways_video_full_info">כשהטלפון או הטאבלט מסובבים הצידה, קליפ מתנגן ממלא את המסך מעצמו. כשהאפשרות כבויה, הקליפ נשאר בנגן, וכפתור המסך המלא שלו עדיין ממלא את המסך. אחרי יציאה ממסך מלא, גם הסרטונים הבאים נשארים בנגן, עד שמחזירים את הטלפון לאנכי. החלקה למטה על סרטון במסך מלא יוצאת ממנו.</string>
+    <string name="sideways_video_full_keywords">לרוחב אופקי טאבלט סיבוב אוטומטי מסך מלא קליפ סרטון</string>
+    <string name="screen_stays_on">נשאר דלוק</string>
+    <string name="screen_sideways_full">סרטונים לרוחב ממלאים אותו</string>
+    <string name="screen_sideways_in_player">סרטונים לרוחב נשארים בנגן</string>
+    <!-- 1.8.9 -->
+    <string name="tour_189_lyrics_title">מילים, מכולם</string>
+    <string name="tour_189_lyrics_about">יש לשיר רק מילים פשוטות, או שהמילים המסונכרנות לא בזמן? סנכרנו אותן בעצמכם.</string>
+    <string name="tour_189_lyrics_point_1">%1$s בתפריט המילים: מקישים כשכל שורה מתחילה</string>
+    <string name="tour_189_lyrics_point_2">אחר כך מקדימים או מאחרים את כולן, או מתקנים שורה אחת</string>
+    <string name="tour_189_lyrics_point_3">%1$s, כדי שגם הבאים אחריכם יקבלו אותן. תמיד שואל קודם</string>
+    <string name="tour_189_lyrics_point_4">%1$s כשהמילים של שיר לא בקצב שלו</string>
+    <string name="tour_189_lyrics_coach">פתחו את המילים, ואז ⋯ ו-%1$s.</string>
+    <string name="tour_189_also_about">תיקונים מהדיווחים שלכם, וכמה דברים שביקשתם.</string>
+    <string name="tour_189_also_drag">גררו שירים לכל מקום בתור; הוא נגלל כשמחזיקים אותם בקצה</string>
+    <string name="tour_189_also_shuffle">%1$s: להשאיר את הסדר המעורבב, או לערבב מחדש</string>
+    <string name="tour_189_also_episodes">אפשר לסדר מחדש את פרקים לאחר כך, ולהוציא ממנו פרקים</string>
+    <string name="tour_189_also_widget">כפתורי הווידג׳ט גדלים כשמגדילים את הווידג׳ט</string>
+    <plurals name="your_n_artists">
+        <item quantity="one">האומן שבחרת (%d)</item>
+        <item quantity="two">%d האומנים שלך</item>
+        <item quantity="other">%d האומנים שלך</item>
+    </plurals>
+    <string name="tv_ambient_style">מסך מנוחה</string>
+    <string name="tv_ambient_cover">עטיפה ומילים</string>
+    <string name="tv_ambient_black">שחור</string>
+    <string name="tv_ambient_black_info">הופך את המסך לשחור לגמרי בזמן שהמוזיקה ממשיכה להתנגן, לטלוויזיות OLED או לחדר חשוך.</string>
+    <string name="spot_mobile_data">גם בחבילת גלישה</string>
+    <string name="spot_mobile_data_info">קריאה מחדש של הפלייליסטים והשירים שאהבתם ב-Spotify פעם ביום גם בחבילת גלישה, במקום לחכות ל-Wi-Fi.</string>
+    <string name="played_tap_title">הקשה על שיר שכבר נוגן בזמן ערבוב</string>
+    <string name="played_tap_new_shuffle">ערבוב חדש ממנו</string>
+    <string name="played_tap_keep_order">שמירה על הסדר</string>
+    <string name="played_tap_info">ערבוב חדש ממנו: השיר מתנגן וכל שאר השירים באים אחריו בסדר חדש. שמירה על הסדר: השיר מתנגן שוב והסדר המעורבב ממשיך משם.</string>
+    <string name="played_tap_keywords">ערבוב שאפל שיר שנוגן שוב ערבוב מחדש הקשה סדר הקודם היסטוריה shuffle</string>
+    <string name="canvas_loops_from_videos">לולאות מתוך קליפים</string>
+    <string name="sync_these_lyrics">סנכרון המילים האלה</string>
+    <string name="synced_by_you">סונכרן על ידך</string>
+    <string name="lyrics_you_synced_on_this_phone">מילים שסנכרנת בטלפון הזה</string>
+    <string name="sync_lyrics_title">סנכרון מילים</string>
+    <string name="sync_lyrics_tap_hint">נגנו את השיר והקישו כשכל שורה מתחילה</string>
+    <string name="sync_lyrics_tap_line">הקישו כשהשורה הזו מתחילה</string>
+    <string name="sync_lyrics_tap_last">הקשה לשורה האחרונה</string>
+    <string name="sync_lyrics_progress">%1$d מתוך %2$d שורות</string>
+    <string name="sync_lyrics_review">בדיקה</string>
+    <string name="sync_lyrics_adjust_existing">כוונון</string>
+    <string name="sync_lyrics_re_tap">הקשה מחדש</string>
+    <string name="sync_lyrics_nudge_all">הזזת כל השורות</string>
+    <string name="sync_lyrics_nudge_by">הוזז ב-%1$s</string>
+    <string name="sync_lyrics_tap_line_to_adjust">הקישו על שורה כדי לכוונן את התזמון שלה</string>
+    <string name="sync_lyrics_stamp_now">קביעה לרגע הזה</string>
+    <string name="sync_lyrics_play_line">השמעה מהשורה הזו</string>
+    <string name="sync_lyrics_restart">השיר מההתחלה</string>
+    <string name="sync_lyrics_rewind">5 שניות אחורה</string>
+    <string name="sync_lyrics_forward">5 שניות קדימה</string>
+    <string name="sync_lyrics_saved">המילים המסונכרנות נשמרו</string>
+    <string name="sync_lyrics_save_failed">לא ניתן לשמור</string>
+    <plurals name="sync_lyrics_untimed_lines">
+        <item quantity="one">שורה %1$d עדיין לא תוזמנה</item>
+        <item quantity="two">%1$d שורות עדיין לא תוזמנו</item>
+        <item quantity="other">%1$d שורות עדיין לא תוזמנו</item>
+    </plurals>
+    <string name="sync_lyrics_discard_title">למחוק את התזמונים שלך?</string>
+    <string name="sync_lyrics_discard">מחק</string>
+    <string name="sync_lyrics_keep_timing">המשך לתזמן</string>
+    <string name="share_to_lrclib">שיתוף ל-LRCLIB</string>
+    <string name="report_wrong_lyrics">דיווח על מילים שגויות</string>
+    <string name="lrclib_share_saved_note">נשמר בטלפון הזה. לשתף את המילים המסונכרנות ל-LRCLIB כדי שגם אחרים יקבלו אותן?</string>
+    <string name="lrclib_share_intro">רק השדות שלמטה נשלחים ל-LRCLIB. בלי חשבון, בלי שום דבר עליך.</string>
+    <string name="lrclib_share_what_sent">מה יישלח</string>
+    <string name="lrclib_field_title">שם</string>
+    <string name="lrclib_field_artist">אומן</string>
+    <string name="lrclib_field_album">אלבום</string>
+    <string name="lrclib_field_length">אורך</string>
+    <string name="lrclib_field_length_sec">%1$d שנ׳</string>
+    <string name="lrclib_field_synced">מילים מסונכרנות</string>
+    <string name="lrclib_field_plain">מילים פשוטות</string>
+    <string name="lrclib_missing_info">לשיר הזה חסר שם, אומן או אורך, ולכן אי אפשר לשתף אותו ל-LRCLIB.</string>
+    <string name="lrclib_requesting">מתכונן לשליחה…</string>
+    <string name="lrclib_solving">פותר את הבדיקה של LRCLIB…</string>
+    <string name="lrclib_solving_tries">פותר את הבדיקה של LRCLIB… %1$s ניסיונות</string>
+    <string name="lrclib_publishing">שולח ל-LRCLIB…</string>
+    <string name="lrclib_shared">שותף ל-LRCLIB</string>
+    <string name="lrclib_share_failed">לא ניתן לשתף ל-LRCLIB</string>
+    <string name="lrclib_share_failed_kept">המילים המסונכרנות שלך עדיין שמורות בטלפון הזה.</string>
+    <string name="turn_off_translation">כיבוי התרגום</string>
+    <string name="clear_kept_copies">מחיקת העותקים השמורים</string>
+    <string name="clear_kept_copies_title">למחוק את העותקים השמורים של הפלייליסטים?</string>
+    <string name="clear_kept_copies_body">מסיר %1$s שהועתקו מ-YouTube Music אל Prism. לא ייגעו בפלייליסטים שלך ב-YouTube Music.</string>
+    <string name="cleared_kept_copies">הוסרו %1$s</string>
+    <string name="collection_older_copy">לא ניתן לטעון את הגרסה האחרונה. זה העותק שנשמר %1$s.</string>
+    <string name="songs_covers_shape_info">שירים ברשימות ובתור. קליפ שומר על הפינות המעוגלות שלו.</string>
+    <string name="albums_covers_shape_info">אלבומים ופלייליסטים, בכל מקום שהעטיפות שלהם מופיעות.</string>
+    <string name="artists_pictures_shape_info">אומנים, בכל מקום שהתמונות שלהם מופיעות.</string>
+    <string name="show_only_the_translation">הצגת התרגום בלבד</string>
+    <string name="show_only_the_translation_info">מחליף כל שורה מקורית במילות השיר שבנגן בתרגום שלה. שורות ללא תרגום נשארות כפי שהן.</string>
+    <string name="sleep_timer_hours">שעות</string>
+    <string name="sleep_timer_minutes">דקות</string>
+    <string name="sleep_timer_increase">הגדלה</string>
+    <string name="sleep_timer_decrease">הקטנה</string>
+    <string name="mini_player_large_cover">עטיפה גדולה יותר במיני-נגן</string>
+    <string name="larger_cover">עטיפה גדולה יותר</string>
+    <string name="larger_cover_info">עטיפת אלבום קצת יותר גדולה במיני-נגן בסגנון „כרטיס”.</string>
+    <string name="larger_cover_keywords">מיני-נגן מיני נגן גדול יותר הגדלה עטיפה תמונה אלבום כרטיס mini player cover</string>
+    <string name="larger_cover_needs">סגנון „כרטיס”</string>
+    <string name="look_tab_bar_color">צבע סרגל הכרטיסיות</string>
+    <string name="look_canvas_brightness">בהירות ה-Canvas</string>
+    <string name="look_lyrics_on_videos">מילים על קליפים</string>
+    <string name="look_lyrics_motion_speed">מהירות האנימציה של המילים</string>
+    <string name="community_looks">מראות מהקהילה</string>
+    <string name="search_community_looks">חיפוש לפי שם, יוצר או הערה</string>
+    <string name="java_apple_lossless_decoder">Java Apple Lossless Decoder (קובצי Apple Lossless)</string>
+    <string name="peter_mcquillan_david_hammerton">Peter McQuillan, David Hammerton</string>
+    <string name="search_songs_hint">חיפוש שירים</string>
+    <string name="compatible_equalizer">אקולייזר תואם</string>
+    <string name="compatible_equalizer_info">כדאי לנסות אם אין צליל כשהאקולייזר פועל. נעשה שימוש באקולייזר הפשוט של Android, שעובד על יותר טלפונים אבל יש לו פחות תחומי תדר (ברובם 5), ולכן מחוונים סמוכים משולבים. Prism אף פעם לא מפעיל את זה מעצמו.</string>
+    <string name="compatible_equalizer_keywords">אין צליל שקט אקולייזר תאימות פשוט 5 תדרים equalizer no sound</string>
+    <string name="floating_lyrics">מילים צפות</string>
+    <string name="floating_lyrics_detail">השורה שמושרת, בבועה קטנה מעל אפליקציות אחרות בזמן ש-Prism מנגן.</string>
+    <string name="floating_lyrics_info">אפשר לגרור אותה לכל מקום והיא תישאר שם. הקשה כפולה פותחת את Prism. לחיצה ארוכה מציגה ״סגירה״, שמסתירה אותה עד הפתיחה הבאה של Prism. היא נעלמת מעצמה כש-Prism על המסך, כשהמסך כבוי ואחרי 30 שניות של השהיה. רק בשירים עם מילים מתוזמנות מוצגת שורה.</string>
+    <string name="floating_lyrics_keywords">בועה שכבת-על מעל אפליקציות אחרות חלון קופץ צף הצגה מעל אפליקציות bubble overlay popup</string>
+    <string name="floating_lyrics_ask">Prism מציג את השורה שמושרת בבועה קטנה מעל האפליקציות שבשימוש, בזמן שמוזיקה מתנגנת. לשם כך Android צריך שתאשר ״הצגה מעל אפליקציות אחרות״. Prism לא מצייר שום דבר אחר מעל אפליקציות אחרות, ורק כשזה פועל: כיבוי מעלים את הבועה מיד.</string>
+    <string name="floating_lyrics_refused">״הצגה מעל אפליקציות אחרות״ לא אושרה, ולכן זה נשאר כבוי.</string>
+    <string name="floating_lyrics_needs_permission">בהמתנה ל״הצגה מעל אפליקציות אחרות״: כבה והפעל שוב כדי לאשר.</string>
+    <string name="floating_lyrics_open">פתיחת Prism</string>
+    <string name="dd_clear_smart_what">הפעולה מסירה את השירים שהורדות חכמות שמרו מראש ואת אלה שנשמרו מהזרמה.</string>
+    <string name="dd_clear_saved_covers_what">הפעולה מסירה כל עטיפה מונפשת ששמרת מהנגן.</string>
+    <string name="dd_clear_recent_covers_what">הפעולה מסירה את העטיפות המונפשות שנשמרו משירים שהושמעו לאחרונה.</string>
+    <string name="ls_source_order_keywords">סנכרון מילים בעצמך שיתוף LRCLIB דיווח על מילים שגויות sync lyrics</string>
+    <string name="queue_tap_skips_title">הקשה קדימה מדלגת על השירים שמעל</string>
+    <string name="queue_tap_skips_info">בזמן ערבוב, הקשה על שיר בהמשך ״הבא מתוך״ מנגנת אותו וממשיכה משם במורד הרשימה. השירים שמעליו נחשבים כמדולגים וחוזרים ל״הושמע״, במקום להתנגן אחריו.</string>
+    <string name="queue_tap_skips_keywords">תור הבא מתוך הקשה קפיצה דילוג שירים מעל ערבוב queue skip shuffle</string>
+    <string name="ls_where_lyrics_show">היכן מוצגות המילים</string>
+    <string name="ls_where_lyrics_show_info">מקומות שבהם המילים יכולות להופיע מלבד דף המילים והשורה בנגן. כל אחד כבוי עד שמפעילים אותו.</string>
+    <string name="ls_where_lyrics_show_keywords">כתוביות קליפ סרטון מוזיקה קריוקי על המסך captions subtitles</string>
+    <string name="ls_where_value_videos">קליפים</string>
+    <string name="ls_where_value_none">רק בנגן</string>
+    <string name="lyrics_on_videos_info">השורה שמושרת מוצגת בתחתית קליפ מתנגן, מילה אחר מילה כשלשיר יש את זה, עם התרגום מתחתיה כשהתרגום פועל. הקשה עליה פותחת את המילים.</string>
+    <plurals name="imp_lastfm_count">
+        <item quantity="one">%1$s סקרובל</item>
+        <item quantity="two">%1$s סקרובלים</item>
+        <item quantity="other">%1$s סקרובלים</item>
+    </plurals>
+    <string name="imp_lastfm_err_private">Last.fm מסתיר את ההאזנות האחרונות שלך. כבה את ״Hide recent listening information״ בהגדרות הפרטיות של Last.fm ונסה שוב.</string>
+    <string name="imp_lastfm_err_user">Last.fm לא מצא את החשבון הזה. נסה לחבר מחדש את Last.fm בהגדרות.</string>
+    <string name="imp_lastfm_err_busy">Last.fm עמוס כרגע. נסה שוב עוד רגע.</string>
+    <string name="imp_lastfm_err_api">Last.fm החזיר שגיאה (%1$d): %2$s</string>
+    <string name="imp_lastfm_err_network">אי אפשר להגיע ל-Last.fm. בדוק את החיבור ונסה שוב.</string>
+    <string name="imp_lastfm_err_unreadable">Last.fm שלח תשובה לא צפויה. נסה שוב עוד רגע.</string>
+    <string name="selftest_fix_solver_download">לא ניתן היה להוריד את סקריפט הנגן של YouTube. בדוק את החיבור או נסה רשת אחרת, ואז בדוק שוב.</string>
+    <string name="selftest_fix_solver_sig">סקריפט הנגן של YouTube לא פתח את קישור הבדיקה. בדוק אם יש עדכון ל-Prism.</string>
+    <string name="lastfm_love_needs_pro">Last.fm מאפשר את זה רק עם מנוי Pro.</string>
+    <string name="lyrics_motion_speed">מהירות האנימציה</string>
+    <string name="lyrics_motion_speed_info">כמה מהר כל מילה זזה כשהיא מושרת. 1× תואם לתזמון של השיר.</string>
+    <string name="lyrics_motion_speed_keywords">אנימציה מהירות מהר יותר לאט יותר סריקה קריוקי animation speed</string>
+    <string name="car_translated_line">שורה מתורגמת</string>
+    <string name="car_translated_line_info">מציג את תרגום המילים מתחת לשורה המקורית ב-Android Auto כשתרגום המילים פועל.</string>
+    <string name="car_translated_line_keywords">android auto רכב תרגום מילים מתורגמות translation lyrics</string>
+    <string name="car_needs_translation">קודם הפעל את ״מילים ברכב״ ואת ״תרגום ל״</string>
+    <string name="crossfade_transition_editor_hint">כדי לערוך מעבר אחד ידנית, פתח פלייליסט, הקש על ⋯ ליד שיר ובחר ״מעבר לשיר הבא״.</string>
+    <string name="canvas_brightness_info">כמה בהיר Canvas במסך מלא נראה מבעד להכהיה. ערך נמוך מקל על קריאת הפקדים; 100% הוא המראה הרגיל.</string>
+    <string name="canvas_brightness_keywords">canvas בהירות כהה בהיר עמעום הכהיה נראות brightness dim</string>
+    <string name="canvas_held_battery_saver">חוסך סוללה</string>
+    <string name="canvas_held_hot">הטלפון חם</string>
+    <string name="nav_bar_tint_usual">רגיל</string>
+    <string name="nav_bar_tint_accent">לפי צבע ההדגשה</string>
+    <string name="nav_bar_tint_info">צובע את הרקע של סרגל הכרטיסיות בגוון של צבע ההדגשה שלך.</string>
+    <string name="nav_bar_tint_keywords">סרגל הכרטיסיות ניווט צבע הדגשה גוון מילוי tab bar accent</string>
+    <string name="speed_dial_rows">שורות בחיוג מהיר</string>
+    <string name="speed_dial_rows_info">כמה שורות של אריחים מוצגות בכל עמוד של חיוג מהיר בדף הבית.</string>
+    <string name="speed_dial_rows_keywords">חיוג מהיר שורות אריחים דף הבית רשת 3 5 6 speed dial rows</string>
+    <string name="screen_speed">מהירות המסך</string>
+    <string name="screen_speed_phone">הטלפון מחליט</string>
+    <string name="screen_speed_fastest">המהיר ביותר</string>
+    <string name="screen_speed_60">60 Hz</string>
+    <string name="screen_speed_info">קצב הרענון ש-Prism מבקש מהמסך כשהוא פתוח. מצב ביצועים וחוסך הסוללה משהים את ״המהיר ביותר״; 60 Hz חוסך סוללה.</string>
+    <string name="screen_speed_keywords">קצב רענון hz 60 90 120 גלילה חלקה fps סוללה refresh rate</string>
+    <string name="lyric_share_count">%1$d מתוך %2$d שורות</string>
+    <string name="lyric_share_max">אפשר לבחור עד %1$d שורות</string>
+    <string name="lyric_share_story">סטורי</string>
+    <string name="lyric_share_square">ריבוע</string>
+    <string name="lyric_share_colors">צבעי העטיפה</string>
+    <string name="lyric_share_blur">עטיפה מטושטשת</string>
+    <string name="lyric_share_button">שיתוף</string>
+    <string name="lyric_share_cancel">ביטול</string>
+    <string name="lyric_share_chooser">שיתוף שורות מהמילים</string>
+    <string name="lyric_share_pick">בחירה לשיתוף</string>
+    <string name="lyric_share_failed">לא ניתן היה ליצור את התמונה</string>
+    <string name="spot_session_followed_artists_sub">עם אפליקציית מפתחים משלך או הורדת נתונים</string>
+    <string name="spot_session_followed_artists_info">כניסה בדף של Spotify קוראת רק את השירים שאהבת ואת הפלייליסטים. אפשר להביא את האומנים שאתה עוקב אחריהם מהורדת הנתונים של Spotify דרך ״הבא את ההיסטוריה שלך״, או להתחבר עם אפליקציית מפתחים משלך.</string>
+    <string name="spot_session_followed_artists_data">הורדת הנתונים של Spotify</string>
+    <string name="spot_session_followed_artists_data_sub">פתח את ״הבא את ההיסטוריה שלך״ כדי לייבא מקובץ הייצוא של Spotify</string>
+    <string name="spot_session_followed_artists_own_app_sub">חיבור דרך ה-API הרשמי של Spotify (דורש Spotify Premium)</string>
+    <string name="dd_saved_while_playing_keywords">שירים במטמון מטמון לא מקוון נשמרו בזמן ניגון cache offline</string>
+    <string name="hl_library_tabs">כרטיסיות בספרייה</string>
+    <string name="hl_library_tabs_info">בחר אילו כרטיסיות מוצגות בראש הספרייה. ״פלייליסטים״ מוצגת תמיד.</string>
+    <string name="hl_library_tabs_keywords">הסתרה הצגה ספרייה כרטיסיות שירים אלבומים אומנים היסטוריה הורדות library tabs</string>
+    <string name="folders_first">תיקיות: בהתחלה</string>
+    <string name="folders_last">תיקיות: בסוף</string>
+    <string name="add_folder_to_queue">הוספת התיקייה לתור</string>
+    <string name="select_all">בחירת הכול</string>
+    <string name="select_none">ביטול הבחירה</string>
+    <string name="playback_pause_on_duck">השהיה בזמן הוראות ניווט</string>
+    <string name="playback_pause_on_duck_info">כשאפליקציה אחרת מבקשת להנמיך את המוזיקה, כמו שעושים קולות ניווט, עוזרים קוליים וצלילי התראה מסוימים, Prism משהה אותה וממשיך אחר כך במקום זאת. חל ב-Android Auto ובטלפון.</string>
+    <string name="playback_pause_on_duck_keywords">ניווט מפות waze android auto קול הנמכה עוצמה השהיה המשך navigation ducking</string>
+    <string name="gb_cover_tap">הקשה</string>
+    <string name="gb_cover_tap_info">מה עושה הקשה אחת על העטיפה בנגן. בפריסת העטיפה או מעל סרטון במסך מלא, הקשה עדיין מציגה או מסתירה את הפקדים.</string>
+    <string name="gb_cover_tap_keywords">הקשה עטיפה הקשה אחת תמונה פעולה ניגון השהיה מילים תור לייק מסך מלא סוחף tap cover</string>
+    <string name="tour_1895_lyrics_title">מילים, בכל מקום</string>
+    <string name="tour_1895_lyrics_about">עכשיו המילים יכולות להופיע בעוד מקומות מלבד דף המילים.</string>
+    <string name="tour_1895_lyrics_point_1">%1$s: השורה המושרת בתחתית הקליפ</string>
+    <string name="tour_1895_lyrics_point_2">%1$s: השורה בבועה קטנה מעל אפליקציות אחרות</string>
+    <string name="tour_1895_lyrics_point_3">השורה המתורגמת מתחת למקור ב-Android Auto</string>
+    <string name="tour_1895_lyrics_point_4">לחצו לחיצה ארוכה על שורה כדי לבחור כמה, ואז שתפו אותן כתמונה</string>
+    <string name="tour_1895_lyrics_coach">הקישו על %1$s כדי להפעיל אותן.</string>
+    <string name="tour_1895_also_speed">%1$s: מילות השיר מונפשות לאט יותר או מהר יותר</string>
+    <string name="tour_1895_also_offline">בלי אינטרנט, הפעלה וערבוב בוחרים רק שירים שמתנגנים במצב לא מקוון</string>
+    <string name="tour_1895_also_duck">%1$s: המוזיקה מושהית במקום להיחלש</string>
+    <string name="tour_1895_also_cover">בחרו מה עושה הקשה על העטיפה בנגן</string>
+    <string name="tv_ambient_keep_player">להשאיר את הנגן מוצג</string>
+    <string name="tv_ambient_keep_info">להשאיר את הנגן מוצג: בזמן שמוזיקה מתנגנת, הנגן נשאר על המסך, במקום המסך הרגוע או שומר המסך של הטלוויזיה.</string>
+    <string name="moved">״%1$s״ הועבר</string>
 </resources>

@@ -28,9 +28,11 @@
     <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
     <!-- Only to open Android's "uninstall Prism?" prompt when moving to the newly signed Prism. -->
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
-    <!-- Prism's lock screen (off by default; asked for only when it's turned on). Android lets a screen start from the
-         background only with "Display over other apps", which is the only reason it's here: Prism never draws over
-         other apps. The full-screen intent is the fallback when that isn't allowed: it comes up later, as the phone wakes. -->
+    <!-- "Display over other apps", for two settings, both off by default and each asking for it only when it's turned on:
+         - Prism's lock screen: Android lets a screen start from the background only with this permission. The
+           full-screen intent is the fallback when it isn't allowed: the player comes up later, as the phone wakes.
+         - Floating lyrics (1.8.9.5): the only thing Prism ever draws over other apps is that small lyrics bubble, and
+           only while its setting is on; turned off, the bubble goes at once. -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
 

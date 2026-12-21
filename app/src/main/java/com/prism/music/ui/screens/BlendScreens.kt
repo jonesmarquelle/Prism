@@ -461,7 +461,7 @@ fun BlendScreen(who: String, bottomPadding: Dp) {
                 else -> if (meFirst) friend.name else tr(R.string.you)
             }
             Row(
-                Modifier.fillMaxWidth().clickable { c.player.playQueue(songs, i, source) }.padding(horizontal = 20.dp, vertical = 7.dp),
+                Modifier.fillMaxWidth().clickable { c.player.playTapped(songs, i, source) }.padding(horizontal = 20.dp, vertical = 7.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Artwork(songs[i].thumbnail, Modifier.size(48.dp), LocalUi.current.art, placeholderIcon = PrismIcons.Song)

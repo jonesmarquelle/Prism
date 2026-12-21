@@ -86,6 +86,24 @@ fun SongVersionsSheet(song: Song, onDismiss: () -> Unit) {
         if (want.isEmpty() || song.isLocal) emptyList() else files.filter { SongVersions.bare(it.song.title) == want }.take(6)
     }
     var choosingFile by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    // #393 (1.8.8.5): words that narrow the list, and YouTube searched for them when nothing listed fits.
+    var query by androidx.compose.runtime.saveable.rememberSaveable(song.id) { mutableStateOf("") }
+    var searchFor by androidx.compose.runtime.saveable.rememberSaveable(song.id) { mutableStateOf<String?>(null) }
+    val searched by produceState<Result<List<Song>>?>(null, song.id, searchFor) {
+        val words = searchFor ?: run { value = null; return@produceState }
+        value = null
+        value = withContext(Dispatchers.IO) {
+            runCatching {
+                coroutineScope {
+                    val songs = async { runCatching { c.ytm.search(words, SearchFilter.SONGS).items }.getOrDefault(emptyList()) }
+                    val videos = async { runCatching { c.ytm.search(words, SearchFilter.VIDEOS).items }.getOrDefault(emptyList()) }
+                    val all = (songs.await() + videos.await()).filterIsInstance<SongItem>().map { it.song }
+                    if (all.isEmpty()) throw java.io.IOException()
+                    SongVersions.searched(song, all)
+                }
+            }
+        }
+    }
     if (choosingFile) { PhoneFilePicker(files.map { it.song }) { f -> choosingFile = false; f?.let { choose(SongVersions.Pick(it.id, fileLabel(it), it)) } }; return }
     PrismSheet(onDismiss) { _ ->
         Column(
@@ -96,10 +114,16 @@ fun SongVersionsSheet(song: Song, onDismiss: () -> Unit) {
                 Text(tr(R.string.play_a_different_version), style = MaterialTheme.typography.titleLarge)
                 Text(tr(R.string.the_one_you_pick_plays_for), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
+            // #393: the typed words narrow what's listed; a new word drops an earlier YouTube search's answers.
+            SearchField(
+                query, tr(R.string.versions_filter), { query = it; if (searchFor != null && it.trim() != searchFor) searchFor = null },
+                Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 4.dp).testTag(VERSIONS_FILTER),
+            )
+            val filtering = query.isNotBlank()
             VersionRow(song, tr(R.string.version_original), picked == null, Modifier.testTag("version:own")) { choose(null) }
             // A file of the song on the phone plays from the file (a FLAC of an album bought elsewhere, say).
             if (!song.isLocal) {
-                fileMatches.forEach { t ->
+                fileMatches.filter { !filtering || SongVersions.matching(listOf(it.song), query).isNotEmpty() }.forEach { t ->
                     VersionRow(t.song, tr(R.string.your_file), picked == t.song.id, Modifier.testTag("version:${t.song.id}")) {
                         choose(SongVersions.Pick(t.song.id, fileLabel(t.song), t.song))
                     }
@@ -118,20 +142,48 @@ fun SongVersionsSheet(song: Song, onDismiss: () -> Unit) {
                 }
             }
             val r = found
+            val listed = r?.getOrNull()?.let { SongVersions.matching(it, query) }
             when {
                 r == null -> PrismSpinner(Modifier.padding(22.dp).size(22.dp), stroke = 2.dp)
-                r.isFailure -> Quiet(tr(R.string.couldn_t_look_for_other_versions))
-                r.getOrThrow().isEmpty() -> Quiet(tr(R.string.youtube_has_no_other_version_of))
-                else -> r.getOrThrow().forEach { v ->
+                r.isFailure -> if (!filtering) Quiet(tr(R.string.couldn_t_look_for_other_versions))
+                r.getOrThrow().isEmpty() -> if (!filtering) Quiet(tr(R.string.youtube_has_no_other_version_of))
+                else -> listed.orEmpty().forEach { v ->
                     VersionRow(v, if (SongVersions.sameRecording(song, v)) tr(R.string.another_upload) else null, picked == v.id, Modifier.testTag("version:${v.id}")) {
                         // The version itself is kept too: the song shows as it from now on (#328).
                         choose(SongVersions.Pick(v.id, versionLabel(v), v))
                     }
                 }
             }
+            // #393: nothing listed fits the words: YouTube searched for them, the pick kept as any other.
+            if (filtering && r != null && listed.isNullOrEmpty()) {
+                val words = query.trim()
+                if (searchFor != words) Row(
+                    Modifier.fillMaxWidth().clickable { searchFor = words }.padding(horizontal = 22.dp, vertical = 12.dp).testTag(VERSIONS_SEARCH),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(PrismIcons.Search, null, Modifier.size(22.dp))
+                    Spacer(Modifier.width(14.dp))
+                    Text(tr(R.string.versions_search_youtube, words), style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                }
+                else {
+                    val s = searched
+                    when {
+                        s == null -> PrismSpinner(Modifier.padding(22.dp).size(22.dp), stroke = 2.dp)
+                        s.isFailure -> Quiet(tr(R.string.couldn_t_look_for_other_versions))
+                        s.getOrThrow().isEmpty() -> Quiet(tr(R.string.no_matches))
+                        else -> s.getOrThrow().forEach { v ->
+                            VersionRow(v, null, picked == v.id, Modifier.testTag("version:${v.id}")) { choose(SongVersions.Pick(v.id, versionLabel(v), v)) }
+                        }
+                    }
+                }
+            }
         }
     }
 }
+
+/** Test tags of the versions sheet's filter field and its "Search YouTube" row (#393). */
+internal const val VERSIONS_FILTER = "versions:filter"
+internal const val VERSIONS_SEARCH = "versions:search"
 
 /** What a version's row (and the song menu, once picked) says of it: artist, album or "Video", length. */
 fun versionLabel(v: Song): String = listOfNotNull(

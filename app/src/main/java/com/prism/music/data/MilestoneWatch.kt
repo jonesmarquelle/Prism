@@ -6,6 +6,7 @@ import com.prism.music.AppContainer
 import com.prism.music.R
 import com.prism.music.data.imports.PlayStats
 import com.prism.music.tr
+import com.prism.music.trp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -132,7 +133,7 @@ class MilestoneWatch internal constructor(
         /** What a milestone says: "You've played Song 100 times", "500 hours of music". */
         fun line(m: Milestone, songTitle: String?): String = when (m.kind) {
             MilestoneKind.SONG_PLAYS -> tr(R.string.ms_song_plays, songTitle ?: "", m.value)
-            MilestoneKind.HOURS -> tr(R.string.ms_hours, m.value)
+            MilestoneKind.HOURS -> trp(R.plurals.ms_hours, m.value)
             MilestoneKind.SONGS -> tr(R.string.ms_songs, m.value)
             MilestoneKind.STREAK -> tr(R.string.ms_streak, m.value)
             MilestoneKind.TOP_ARTIST -> tr(R.string.ms_top_artist, m.subject ?: "", m.value)

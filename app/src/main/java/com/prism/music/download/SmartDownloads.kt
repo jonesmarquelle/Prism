@@ -90,7 +90,7 @@ class SmartDownloadWorker(context: Context, params: WorkerParameters) : Coroutin
     override suspend fun doWork(): Result {
         val c = applicationContext.container
         val s = c.settings.current
-        if (!s.smartDownloads) return Result.success()
+        if (!runs(s.smartDownloads, c.isTv)) return Result.success()
         val quality = s.audioQuality
         val now = System.currentTimeMillis()
         val downloads = c.downloads.downloads.value
@@ -185,6 +185,12 @@ class SmartDownloadWorker(context: Context, params: WorkerParameters) : Coroutin
             .setRequiresBatteryNotLow(true)
             .setRequiresStorageNotLow(true)
             .build()
+
+        /**
+         * I278: never on a TV. Its settings have no Smart Downloads switch (it can come over in a phone's backup) and its
+         * room is small: a TV filled its storage with songs it downloaded by itself.
+         */
+        fun runs(smartDownloads: Boolean, isTv: Boolean): Boolean = smartDownloads && !isTv
 
         /** [cellular]: whether it may run on mobile data (the setting, unless it's just been changed). */
         fun schedule(context: Context, enabled: Boolean, cellular: Boolean = context.container.settings.current.smartDownloadsCellular) {

@@ -32,6 +32,8 @@ data class Song(
      * swapped for YouTube's own recording or given its music video.
      */
     val isUpload: Boolean = false,
+    /** Not out yet / unavailable on YouTube Music (I169): shown dimmed on the album page and skipped when queueing. */
+    val unavailable: Boolean = false,
 ) {
     val artistText: String get() = artists.joinToString(", ") { it.name }.ifBlank { UNKNOWN_ARTIST }
     val primaryArtist: String get() = artists.firstOrNull()?.name ?: ""

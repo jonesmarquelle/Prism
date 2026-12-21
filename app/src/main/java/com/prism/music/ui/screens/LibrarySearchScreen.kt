@@ -70,9 +70,14 @@ fun LibrarySearchScreen(initial: String, bottomPadding: androidx.compose.ui.unit
     val playlists by c.library.playlists.collectAsState()
     val albums by c.library.albums.collectAsState()
     val artists by c.library.artists.collectAsState()
+    val accountProfile by c.account.profile.collectAsState()
+    val signedIn = com.prism.music.ui.theme.LocalAppSettings.current.isLoggedIn
+    val shadowedCopies = remember(accountProfile, playlists, signedIn) {
+        com.prism.music.data.PrismAccount.shadowedCopies(accountProfile?.brought.orEmpty(), playlists.mapTo(HashSet()) { it.id }, signedIn)
+    }
     val spellings by c.titleSpellings.known.collectAsState()
     // Everything that's the listener's, as entries; read again when any of it changes.
-    val entries by produceState<List<LibEntry>?>(null, likedSongs, downloads, files, prismLists, playlists, albums, artists) {
+    val entries by produceState<List<LibEntry>?>(null, likedSongs, downloads, files, prismLists, playlists, albums, artists, shadowedCopies) {
         value = withContext(Dispatchers.Default) {
             val tagged = runCatching { c.db.tags().allWithSongs() }.getOrDefault(emptyList())
             val songs = LibrarySearch.songEntries(
@@ -80,7 +85,7 @@ fun LibrarySearchScreen(initial: String, bottomPadding: androidx.compose.ui.unit
                 prismLists.flatMap { it.songs } + tagged.map { it.song.toSong() },
             )
             val tags = runCatching { c.db.tags().summaries() }.getOrDefault(emptyList()).map { LibEntry(LibKind.TAG, tagItem(it), listOf(it.tag)) }
-            val lists = (prismLists.map { it.item() } + playlists.filter { it.id != "LM" }).distinctBy { it.id }.map { LibEntry(LibKind.PLAYLIST, it, listOf(it.title)) }
+            val lists = (prismLists.filterNot { it.id in shadowedCopies }.map { it.item() } + playlists.filter { it.id != "LM" }).distinctBy { it.id }.map { LibEntry(LibKind.PLAYLIST, it, listOf(it.title)) }
             val people = artists.distinctBy { it.id }.map { LibEntry(LibKind.ARTIST, it, listOf(it.title)) }
             val records = albums.distinctBy { it.id }.map { LibEntry(LibKind.ALBUM, it, listOf(it.title) + albumNames(it.subtitle, tr(R.string.single))) }
             songs + tags + lists + people + records
@@ -137,8 +142,8 @@ fun LibrarySearchScreen(initial: String, bottomPadding: androidx.compose.ui.unit
                 last = e.kind
                 item("${e.kind.name}:${e.item.id}") {
                     val s = (e.item as? SongItem)?.song
-                    if (s != null) SongRow(s) { c.player.playQueue(songs, songs.indexOfFirst { it.id == s.id }.coerceAtLeast(0), source) }
-                    else ResultRow(e.item) { nav.open(e.item) { c.player.playSingle(it.song) } }
+                    if (s != null) SongRow(s) { c.player.playTapped(songs, songs.indexOfFirst { it.id == s.id }.coerceAtLeast(0), source) }
+                    else ResultRow(e.item) { nav.open(e.item) { c.player.playTappedSingle(it.song) } }
                 }
             }
         }

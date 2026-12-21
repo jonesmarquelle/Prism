@@ -124,6 +124,14 @@ class HistoryTabTest {
         assertEquals("the same rows back", before, events())
     }
 
+    /** u/JaguarOld648 (1.8.8.5): History can be shuffled, from a button beside its search. */
+    @Test fun historyShuffles() {
+        seedTurns()
+        showTurns()
+        compose.onNode(androidx.compose.ui.test.hasTestTag("historyShuffle")).performClick()
+        compose.waitUntil(5_000) { c.queue.source.value?.title == "History" }
+    }
+
     @Test fun nothingFoundSaysWhatWasTyped() {
         seed()
         show()

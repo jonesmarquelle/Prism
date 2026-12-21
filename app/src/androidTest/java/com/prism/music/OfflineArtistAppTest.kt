@@ -71,6 +71,10 @@ class OfflineArtistAppTest {
         RecordedNetwork.pages.clear()
         shell("cmd media_session volume --stream 3 --set 0")
         shell("cmd connectivity airplane-mode disable")
+        // A real phone can take over a minute to rejoin Wi-Fi after the last test's airplane mode (A16, 9 Dec 2026):
+        // the tests that start online wait for it here instead of failing their "starts online" check.
+        val end = System.currentTimeMillis() + 120_000
+        while (!(c.network.isOnline() && c.network.online.value) && System.currentTimeMillis() < end) Thread.sleep(250)
     }
 
     @After fun end() {

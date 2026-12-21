@@ -33,6 +33,28 @@ class PlaylistMoveTest {
     }
 
     @Test
+    fun undoMovesOnlyThatSongBackAfterAnotherMove() {
+        val start = list("a", "b", "c", "d")
+        // Move c to the top, then (a drag) move d up to second.
+        val afterMove = moveSongTo(start, "c", 0)!!
+        assertEquals(listOf("c", "a", "b", "d"), afterMove.map { it.id })
+        val afterDrag = moveSongTo(afterMove, "d", 1)!!
+        assertEquals(listOf("c", "d", "a", "b"), afterDrag.map { it.id })
+        // Undo of the first move: c back to index 2, the drag stays.
+        val undone = moveSongTo(afterDrag, "c", 2)!!
+        assertEquals(listOf("d", "a", "c", "b"), undone.map { it.id })
+        // movedSong can tell which one moved, so the one-song move is always valid.
+        assertEquals("c", movedSong(afterDrag, undone)?.id)
+    }
+
+    @Test
+    fun moveSongToIsNullWhenNothingToDo() {
+        assertNull(moveSongTo(list("a", "b"), "a", 0))
+        assertNull(moveSongTo(list("a", "b"), "x", 1))
+        assertNull(moveSongTo(list("a", "b"), "a", 5))
+    }
+
+    @Test
     fun nothingMovedIsNothing() {
         assertNull(movedSong(list("a", "b"), list("a", "b")))
         assertNull(movedSong(list("a", "b"), list("a")))

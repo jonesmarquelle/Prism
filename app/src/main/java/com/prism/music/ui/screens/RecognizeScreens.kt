@@ -284,7 +284,7 @@ fun RecognizedScreen(bottomPadding: Dp) {
             item(r.id) {
                 val song = r.song()
                 Row(
-                    Modifier.fillMaxWidth().clickable(enabled = song != null) { song?.let { c.player.playSingle(it) } }.padding(horizontal = 20.dp, vertical = 8.dp),
+                    Modifier.fillMaxWidth().clickable(enabled = song != null) { song?.let { c.player.playTappedSingle(it) } }.padding(horizontal = 20.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Artwork(r.cover, Modifier.size(52.dp), LocalUi.current.art, placeholderIcon = if (r.status == "pending") PrismIcons.Recognize else PrismIcons.Song)

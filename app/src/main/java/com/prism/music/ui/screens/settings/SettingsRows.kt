@@ -348,11 +348,14 @@ fun <T> ChoiceRow(
     )
 }
 
-/** The kit's chips, wrapping onto as many lines as they need. */
+/**
+ * The kit's chips, wrapping onto as many lines as they need. Lines 12 dp apart: a chip is 36 dp tall and its touch
+ * area 48, so any closer and one line took part of the other's (8 dp left 44, Compose's accessibility checks, 1.8.9).
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun KitChips(modifier: Modifier = Modifier, chips: @Composable () -> Unit) {
-    FlowRow(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { chips() }
+    FlowRow(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) { chips() }
 }
 
 /**

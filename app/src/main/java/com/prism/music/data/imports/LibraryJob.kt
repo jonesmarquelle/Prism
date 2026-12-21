@@ -98,7 +98,15 @@ data class LibraryJob(
     )
 
     /** What the listener chose to bring from a download's library. */
-    data class LibraryChoice(val liked: Boolean = true, val playlists: Boolean = true, val albums: Boolean = true, val artists: Boolean = true)
+    data class LibraryChoice(
+        val liked: Boolean = true, val playlists: Boolean = true, val albums: Boolean = true, val artists: Boolean = true,
+        /** #541 (1.8.8.5): the download's playlists left unticked, by their place in it (two can share a name). */
+        val skipPlaylists: Set<Int> = emptySet(),
+    ) {
+        /** [lib] without the playlists left unticked: what is brought. */
+        fun applyTo(lib: ParsedLibrary): ParsedLibrary =
+            if (skipPlaylists.isEmpty()) lib else lib.copy(playlists = lib.playlists.filterIndexed { i, _ -> i !in skipPlaylists })
+    }
 
     /** Where bringing the library happens (Prism's library, YouTube's search), apart so it can be tried without them. */
     interface Hands {

@@ -18,6 +18,8 @@ object RadioTopUp {
     const val ENOUGH = 8
     /** How many more answers it may ask YouTube for in one top-up. */
     const val MAX_ASKS = 4
+    /** #461: YouTube's share of a batch with "Your music in the mix: A little" (one song in five yours). */
+    const val LITTLE_FRESH = 0.8
 
     /** One answer of a radio. */
     class Page(val songs: List<Song>, val continuation: String?)
@@ -35,6 +37,8 @@ object RadioTopUp {
     fun batch(
         mine: List<Song>, youtube: List<Song>, songRadio: Boolean, rules: Rules,
         tune: RadioTune = RadioTune(), signals: RadioSignals = RadioSignals(), seed: Long = 0,
+        /** #461 (1.8.8.5): "Your music in the mix: A little": about one in five of yours instead of two in five. */
+        littleOwn: Boolean = false,
     ): List<Song> {
         // Not what was heard in the last few hours, nor what the listener turned down (skipped at once when a
         // suggestion): YouTube's radio for a favourite brings the same songs back day after day otherwise.
@@ -43,8 +47,9 @@ object RadioTopUp {
         val base = when {
             songRadio || own.isEmpty() -> 1.0
             theirs.isEmpty() -> 0.0
-            // Both: YouTube's radio leads, your own songs that belong with it in between (about two in five).
-            else -> 0.6
+            // Both: YouTube's radio leads, your own songs that belong with it in between (about two in five; one in
+            // five with "A little", #461).
+            else -> if (littleOwn) LITTLE_FRESH else 0.6
         }
         // An artist a few times a batch at most, never twice running.
         return Variety.arrange(own, theirs, BATCH, RadioTuner.freshShare(base, tune), PER_ARTIST) { it.primaryArtist.lowercase() }
@@ -88,8 +93,9 @@ object RadioTopUp {
         first: Page?, seed: String, continuation: String?, mine: List<Song>, songRadio: Boolean, rules: Rules,
         tune: RadioTune = RadioTune(), signals: RadioSignals = RadioSignals(), shuffle: Long = 0,
         noRepeats: NoRepeats? = null,
+        littleOwn: Boolean = false,
     ): Answer {
-        if (noRepeats == null) return Answer(batch(mine, first?.songs.orEmpty(), songRadio, rules, tune, signals, shuffle), if (first != null) first.continuation else continuation, seed)
+        if (noRepeats == null) return Answer(batch(mine, first?.songs.orEmpty(), songRadio, rules, tune, signals, shuffle, littleOwn), if (first != null) first.continuation else continuation, seed)
         val fresh: (Song) -> Boolean = { !noRepeats.heard(it) && it.id !in rules.inQueue && it.id !in rules.heardLately && !rules.turnedDown(it) && rules.allowed(it) }
         val found = LinkedHashMap<String, Song>()
         var page = first
@@ -115,7 +121,7 @@ object RadioTopUp {
             if (page == null) failed++ else { from = asking; answered = true }
         }
         val own = mine.filter { !noRepeats.heard(it) }
-        val add = batch(own, found.values.toList(), songRadio, rules, tune, signals, shuffle)
+        val add = batch(own, found.values.toList(), songRadio, rules, tune, signals, shuffle, littleOwn)
         if (add.isNotEmpty()) return Answer(add, token, from)
         val more = noRepeats.ownRadio().filter(fresh)
         val ownBatch = batch(more, emptyList(), false, rules, tune, signals, shuffle)

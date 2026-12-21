@@ -72,10 +72,16 @@ import kotlin.random.Random
 private const val LOOK_AT = 40
 private const val ENOUGH = 20
 
-/** What the game plays from: songs with saved lyrics, and the songs themselves for playing them from the result. */
-class FinishLyricPool(val lyrics: List<FinishLyric.SongLyrics>, val songs: Map<String, Song>) {
-    val playable: Boolean by lazy { FinishLyric.canPlay(lyrics) }
-}
+/**
+ * What the game plays from: songs with saved lyrics, and the songs themselves for playing them from the result.
+ * [playable] is worked out as the pool is made, which [loadFinishLyricPool] does off the main thread (1.8.9, C11: it
+ * was lazy, so the card's first composition worked it out on the main thread, a 1.5 s frame on the mid emulator).
+ */
+class FinishLyricPool(
+    val lyrics: List<FinishLyric.SongLyrics>,
+    val songs: Map<String, Song>,
+    val playable: Boolean = FinishLyric.canPlay(lyrics),
+)
 
 /**
  * The listener's most played songs between [from] and [to] with lyrics already saved on the phone. Nothing is

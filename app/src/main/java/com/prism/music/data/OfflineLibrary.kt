@@ -106,6 +106,8 @@ class OfflineLibrary(context: Context) {
             page.songs, page.playlistId, page.artists, page.owned, page.privacy, page.explicit, page.artistThumbnail,
         )
         runCatching { atomicWrite(pageFile(id), InnerTube.json.encodeToString(Page.serializer(), p)) }
+        // A fresh read: the copy is the truth now (what was taken out here is no longer subtracted from it).
+        PlaylistMembership.refreshed(id)
         trimPages()
     }
 

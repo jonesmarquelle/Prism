@@ -51,7 +51,7 @@ import kotlin.math.roundToInt
  */
 @Composable
 fun SwipeToQueue(song: Song, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    // While songs are being picked (Select many), a sideways drag shouldn't queue one of them.
+    // While songs are being picked (Select many), a sideways drag shouldn't queue it.
     if (LocalSongSelection.current?.selecting == true) { androidx.compose.foundation.layout.Box(modifier) { content() }; return }
     val c = LocalContainer.current
     val context = LocalContext.current

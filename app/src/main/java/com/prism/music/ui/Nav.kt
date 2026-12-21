@@ -65,6 +65,8 @@ object Routes {
     const val BLEND_SCAN = "blend_scan"
     /** Scanning a Look's QR code (Appearance → Looks). */
     const val LOOK_SCAN = "look_scan"
+    /** The community Looks gallery, on its own screen (Appearance → Looks → Community Looks). */
+    const val COMMUNITY_LOOKS = "community_looks"
     fun blend(who: String) = "blend/${Uri.encode(who)}"
     /** Song recognition: listening, and what it found. */
     const val RECOGNIZE = "recognize"

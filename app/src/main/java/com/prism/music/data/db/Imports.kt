@@ -99,6 +99,12 @@ SELECT origin, matchedId AS songId, timestamp, playedMs, origin AS source, 0 AS 
 /** A source's imported history at a glance. */
 data class ImportSummary(val origin: String, val plays: Int, val firstAt: Long?, val lastAt: Long?, val matched: Int, val ms: Long)
 
+/** A song's match state without its candidates (1.8.9.5, #743). */
+data class MatchState(val songKey: String, val status: String, val matchedId: String?)
+
+/** A waiting song as Needs a look lists it: no candidates (1.8.9.5, #743). */
+data class ReviewRow(val songKey: String, val title: String, val artist: String, val album: String?, val durationMs: Long)
+
 /** How many songs are in each state of matching. */
 data class StatusCount(val status: String, val n: Int)
 
@@ -131,6 +137,29 @@ interface ImportDao {
 
     @Query("SELECT * FROM import_matches WHERE status = 'REVIEW' ORDER BY title")
     fun reviewFlow(): Flow<List<ImportMatchEntity>>
+
+    /**
+     * 1.8.9.5 (#743): Needs a look's list takes only the columns its rows show. The candidates (up to three songs as JSON,
+     * kilobytes a row) stay out: thousands of them in one cursor overflowed its window and closed the app.
+     */
+    @Query("SELECT songKey, title, artist, album, durationMs FROM import_matches WHERE status = 'REVIEW' ORDER BY title")
+    fun reviewRowsFlow(): Flow<List<ReviewRow>>
+
+    /** One waiting song's candidates, read when its row is shown. */
+    @Query("SELECT candidates FROM import_matches WHERE songKey = :key")
+    suspend fun candidatesOf(key: String): String?
+
+    /** How many waiting songs have a candidate to take (counted inside SQLite: no candidate text is read). */
+    @Query("SELECT COUNT(*) FROM import_matches WHERE status = 'REVIEW' AND candidates IS NOT NULL AND candidates NOT IN ('', '[]')")
+    fun reviewWithCandidatesFlow(): Flow<Int>
+
+    /** Each key's state without its candidates (the library step reads thousands; #743). */
+    @Query("SELECT songKey, status, matchedId FROM import_matches WHERE songKey IN (:keys)")
+    suspend fun statesOf(keys: List<String>): List<MatchState>
+
+    /** The next [limit] waiting songs' keys after [after] (by key), for taking them a page at a time. */
+    @Query("SELECT songKey FROM import_matches WHERE status = 'REVIEW' AND songKey > :after ORDER BY songKey LIMIT :limit")
+    suspend fun reviewKeysAfter(after: String, limit: Int): List<String>
 
     @Query("SELECT status, COUNT(*) AS n FROM import_matches GROUP BY status")
     fun statusFlow(): Flow<List<StatusCount>>

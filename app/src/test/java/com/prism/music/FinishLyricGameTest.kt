@@ -113,6 +113,16 @@ class FinishLyricGameTest {
         compose.onNodeWithTag(FinishLyricTags.CARD).assertDoesNotExist()
     }
 
+    /**
+     * 1.8.9 (C11): whether a round can be played is worked out as the pool is made (off the main thread, in
+     * loadFinishLyricPool), never by the card as it draws: given false, the card stays hidden however many songs there are.
+     */
+    @Test fun theCardOnlyReadsWhatThePoolWorkedOut() {
+        assertEquals(true, FinishLyricPool(songs, emptyMap()).playable)
+        card(true, FinishLyricPool(songs, emptyMap(), playable = false))
+        compose.onNodeWithTag(FinishLyricTags.CARD).assertDoesNotExist()
+    }
+
     @Test fun theCardIsHiddenWhileLoading() {
         card(true, null)
         compose.onNodeWithTag(FinishLyricTags.CARD).assertDoesNotExist()

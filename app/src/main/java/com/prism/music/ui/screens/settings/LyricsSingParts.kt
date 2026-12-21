@@ -31,13 +31,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.prism.music.R
@@ -138,7 +138,15 @@ internal fun LsStyleRows(d: AppSettings) {
 
     PickCardsRow(
         tr(R.string.animation), LyricsMotion.entries, p.motionNow, { it.label }, info = tr(R.string.animation_info),
-        changed = p.motionNow != q.motionNow, onPick = { prefs.setLyricsMotion(it) },
+        changed = p.motionNow != q.motionNow || p.motionSpeed != q.motionSpeed,
+        value = if (p.motionNow != LyricsMotion.NONE && p.motionSpeed != q.motionSpeed) p.motionNow.label + " · " + lsMotionSpeedText(p.motionSpeed) else null,
+        footer = if (p.motionNow == LyricsMotion.NONE) null else ({
+            SliderRow(
+                tr(R.string.lyrics_motion_speed), p.motionSpeed, 0.5f..2f, ::lsMotionSpeedText,
+                steps = 14, info = tr(R.string.lyrics_motion_speed_info), changed = p.motionSpeed != q.motionSpeed,
+            ) { prefs.setLyricsMotionSpeed((it * 10).roundToInt() / 10f) }
+        }),
+        onPick = { prefs.setLyricsMotion(it) },
     ) { motion -> LyricsSample(lookFor(p.copy(motion = motion)), Modifier.fillMaxWidth(), size = 0.7f, lines = 2) }
 
     if (p.motionNow != LyricsMotion.NONE) SwitchRow(
@@ -377,6 +385,11 @@ internal fun LsLanguageRows(d: AppSettings) {
         changed = translate != translateToMerged(d.lyrics.translate, d.lyrics.translateTo), searchable = true,
         onPick = { code -> if (code == LS_TRANSLATE_OFF) prefs.setLyricsTranslate(false) else { prefs.setLyricsTranslateTo(code); prefs.setLyricsTranslate(true) } },
     )
+    if (s.lyrics.translate) SwitchRow(
+        tr(R.string.show_only_the_translation), s.lyrics.translateOnly,
+        info = tr(R.string.show_only_the_translation_info),
+        changed = s.lyrics.translateOnly != d.lyrics.translateOnly,
+    ) { prefs.setLyricsTranslateOnly(it) }
     val romanize = romanizeToMerged(s.romanize, s.romanizeAll)
     PickListRow(
         tr(R.string.romanize_lyrics), romanizeOptions(s.romanizeAll), romanize, ::romanizeLabel,
@@ -444,6 +457,37 @@ internal fun LsSourceRows(d: AppSettings) {
         tr(R.string.ls_offset), offset.toFloat(), LS_OFFSET_RANGE, { lyricsOffsetText(lyricsOffsetSnap(it)) }, steps = LS_OFFSET_STEPS,
         info = tr(R.string.ls_offset_info), changed = offset != d.behavior.lyricsOffsetMs,
     ) { prefs.setLyricsOffsetMs(lyricsOffsetSnap(it)) }
+    LsWhereLyricsShow(d)
+}
+
+/** The "Where lyrics show" sheet's value in words: the places it has on, else "Only on the player". */
+internal fun lsWhereValue(s: AppSettings): String =
+    listOfNotNull(
+        if (s.lyrics.onVideos) tr(R.string.ls_where_value_videos) else null,
+        if (s.lyrics.floating) tr(R.string.floating_lyrics) else null,
+    ).joinToString(" · ").ifBlank { tr(R.string.ls_where_value_none) }
+
+/**
+ * 1.8.9.5 (plan §12.1): one sheet for the places lyrics can show besides the lyrics page, so the page's six groups stay
+ * within their room. It takes more rows (floating lyrics adds its own); "Lyrics on music videos" (L1) and "Floating lyrics" (L2).
+ */
+@Composable
+internal fun LsWhereLyricsShow(d: AppSettings) {
+    val s = LocalAppSettings.current
+    val prefs = LocalContainer.current.settings
+    SheetRow(
+        tr(R.string.ls_where_lyrics_show), lsWhereValue(s),
+        modifier = com.prism.music.ui.tour.TourAnchor.WHERE_LYRICS_SHOW.mark,
+        info = tr(R.string.ls_where_lyrics_show_info),
+        changed = s.lyrics.onVideos != d.lyrics.onVideos || s.lyrics.floating != d.lyrics.floating,
+    ) {
+        SwitchRow(
+            tr(R.string.look_lyrics_on_videos), s.lyrics.onVideos, info = tr(R.string.lyrics_on_videos_info),
+            changed = s.lyrics.onVideos != d.lyrics.onVideos,
+        ) { prefs.setLyricsOnVideos(it) }
+        // L2: explains first, then asks for "Display over other apps"; no row on a TV (FloatingLyricsRow.kt).
+        FloatingLyricsRow(s.lyrics.floating, changed = s.lyrics.floating != d.lyrics.floating) { prefs.setFloatingLyrics(it) }
+    }
 }
 
 /**
@@ -490,7 +534,9 @@ private fun LsSourceOrder(d: AppSettings) {
                 PrismSwitch(
                     on, { v -> if (src == LyricsSource.EMBEDDED) prefs.setEmbeddedLyrics(v) else prefs.setLyricsOff(if (v) s.lyrics.off - src else s.lyrics.off + src) },
                     enabled = !on || s.lyrics.order.count(s::lyricsSourceOn) > 1,
-                    modifier = Modifier.scale(0.8f).testTag("lyricsSing:source:" + src.name),
+                    drawnAt = 0.8f,
+                    // The name is in the sibling text, which a screen reader doesn't join to the switch (C47, 1.8.9.5).
+                    modifier = Modifier.semantics { contentDescription = src.label }.testTag("lyricsSing:source:" + src.name),
                 )
                 DragGrip(Modifier.dragHandle().padding(start = 2.dp), tr(R.string.drag, src.label))
             }

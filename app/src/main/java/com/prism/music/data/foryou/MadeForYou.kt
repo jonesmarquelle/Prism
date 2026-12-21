@@ -179,6 +179,25 @@ object MadeForYou {
         return top.takeIf { count * 2 > known.size }
     }
 
+    /**
+     * I38 (#625): playlists made for the listener (YouTube Music's mixes like My Supermix, Discover Mix, Daily Mixes,
+     * and Prism's own mixes), where disliked songs shouldn't show or play. The listener's own playlists (`PL…`, `LM`,
+     * `SE`, `prism:…`), podcast lists (`RDPN`), albums, and YouTube's curated featured playlists (`RDCLAK…`) stay as they are.
+     */
+    fun isMadeForYouPlaylist(id: String): Boolean =
+        (com.prism.music.data.PrismLibrary.isMix(id) && !com.prism.music.data.innertube.YouTubeMusic.isEpisodeList(id)) ||
+            ForYou.isMixId(id) ||
+            com.prism.music.data.seasonal.HolidayMixes.byId(id) != null
+
+    /** Leaves disliked songs out of made-for-you playlists, keeping the listener's own playlists untouched. */
+    fun filterDisliked(playlistId: String, songs: List<com.prism.music.data.model.Song>, disliked: Set<String>): List<com.prism.music.data.model.Song> =
+        if (disliked.isEmpty() || !isMadeForYouPlaylist(playlistId)) songs
+        else songs.filterNot { it.id in disliked }
+
+    /** A radio's queue without disliked songs; the first song stays when [keepFirst] (the listener asked for it). */
+    fun filterRadio(songs: List<com.prism.music.data.model.Song>, disliked: Set<String>, keepFirst: Boolean): List<com.prism.music.data.model.Song> =
+        if (disliked.isEmpty()) songs else songs.filterIndexed { i, s -> (keepFirst && i == 0) || s.id !in disliked }
+
     const val DAY = 86_400_000.0
     private const val SITTING_GAP_MS = 30 * 60_000L
     /**

@@ -675,6 +675,9 @@ internal fun PlayerBackgroundSample(bg: com.prism.music.data.prefs.PlayerBackgro
             com.prism.music.data.prefs.PlayerBackground.GRADIENT -> com.prism.music.ui.player.CoverGradientBackdrop(
                 com.prism.music.ui.player.rememberCoverGradient(art) ?: SAMPLE_GRADIENT, s.view.gradientDepth,
             )
+            com.prism.music.data.prefs.PlayerBackground.ONE_COLOR -> com.prism.music.ui.player.CoverGradientBackdrop(
+                (com.prism.music.ui.player.rememberCoverGradient(art) ?: SAMPLE_GRADIENT).oneColor(), s.view.gradientDepth,
+            )
         }
         val white = bg == com.prism.music.data.prefs.PlayerBackground.WHITE
         val ink = if (white) Color(0xFF1C1C1E) else Color.White

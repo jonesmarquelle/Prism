@@ -28,20 +28,32 @@ object VisualizerTap : TeeAudioProcessor.AudioBufferSink {
     private val ring = FloatArray(RING)
     @Volatile private var written = 0L
     @Volatile private var lastAt = 0L
+    /** The rate of the samples last kept, for [Spectrum]. */
     @Volatile private var rate = 44_100
-    @Volatile private var channels = 2
-    @Volatile private var encoding = C.ENCODING_PCM_16BIT
+    // The format Prism's chain (the Tee) last announced. The Lossless float path ([VisualizerSink]) passes its own with
+    // each buffer, so neither can mislabel the other's samples while the sink switches between them.
+    @Volatile private var teeRate = 44_100
+    @Volatile private var teeChannels = 2
+    @Volatile private var teeEncoding = C.ENCODING_PCM_16BIT
 
     /** A visualizer came on screen; [stop] when it goes. */
     fun listen() { listeners.incrementAndGet() }
     fun stop() { listeners.decrementAndGet() }
 
+    /** Whether a visualizer is on screen: nothing is read from the audio otherwise. */
+    val listening: Boolean get() = listeners.get() > 0
+
     val sampleRate: Int get() = rate
 
+    /** How many frames it has kept so far (tests). */
+    val framesHeard: Long get() = written
+
     override fun flush(sampleRateHz: Int, channelCount: Int, encoding: Int) {
-        rate = sampleRateHz.takeIf { it > 0 } ?: 44_100
-        channels = channelCount.coerceAtLeast(1)
-        this.encoding = encoding
+        teeRate = sampleRateHz.takeIf { it > 0 } ?: 44_100
+        teeChannels = channelCount.coerceAtLeast(1)
+        teeEncoding = encoding
+        // Kept current even when nobody listens (an earlier float feed left its own rate here).
+        rate = teeRate
     }
 
     /**
@@ -51,34 +63,58 @@ object VisualizerTap : TeeAudioProcessor.AudioBufferSink {
     @Volatile var testTap: ((ByteBuffer, Int, Int) -> Unit)? = null
 
     override fun handleBuffer(buffer: ByteBuffer) {
-        testTap?.invoke(buffer.duplicate().order(ByteOrder.nativeOrder()), encoding, channels)
+        testTap?.invoke(buffer.duplicate().order(ByteOrder.nativeOrder()), teeEncoding, teeChannels)
+        if (rate != teeRate) rate = teeRate
         if (listeners.get() <= 0) return
-        val b = buffer.duplicate().order(ByteOrder.nativeOrder())
-        val ch = channels
-        var w = written
-        when (encoding) {
-            C.ENCODING_PCM_16BIT -> {
-                val frames = b.remaining() / (2 * ch)
-                var at = b.position()
-                repeat(frames) {
-                    var sum = 0f
-                    for (c in 0 until ch) { sum += b.getShort(at) / 32768f; at += 2 }
-                    ring[(w % RING).toInt()] = sum / ch
-                    w++
-                }
-            }
-            C.ENCODING_PCM_FLOAT -> {
-                val frames = b.remaining() / (4 * ch)
-                var at = b.position()
-                repeat(frames) {
-                    var sum = 0f
-                    for (c in 0 until ch) { sum += b.getFloat(at); at += 4 }
-                    ring[(w % RING).toInt()] = sum / ch
-                    w++
-                }
-            }
+        take(buffer, buffer.position(), buffer.limit(), teeEncoding, teeChannels, teeRate)
+    }
+
+    /**
+     * I106 (#673): samples that skip Prism's chain (Lossless float output), with their own format. Reads [buffer]
+     * from [from] to [to] without moving its position or limit, and only while a visualizer is on screen.
+     */
+    fun feed(buffer: ByteBuffer, from: Int, to: Int, encoding: Int, channelCount: Int, sampleRateHz: Int) {
+        if (listeners.get() <= 0 || channelCount <= 0) return
+        take(buffer, from, to, encoding, channelCount, sampleRateHz.takeIf { it > 0 } ?: 44_100)
+    }
+
+    private fun take(buffer: ByteBuffer, from: Int, to: Int, encoding: Int, ch: Int, sampleRateHz: Int) {
+        val bytes = when (encoding) {
+            C.ENCODING_PCM_16BIT -> 2
+            C.ENCODING_PCM_24BIT, C.ENCODING_PCM_24BIT_BIG_ENDIAN -> 3
+            C.ENCODING_PCM_32BIT, C.ENCODING_PCM_32BIT_BIG_ENDIAN,
+            C.ENCODING_PCM_FLOAT, C.ENCODING_PCM_FLOAT_BIG_ENDIAN -> 4
+            C.ENCODING_PCM_DOUBLE, C.ENCODING_PCM_DOUBLE_BIG_ENDIAN -> 8
             else -> return
         }
+        val big = encoding == C.ENCODING_PCM_24BIT_BIG_ENDIAN || encoding == C.ENCODING_PCM_32BIT_BIG_ENDIAN ||
+            encoding == C.ENCODING_PCM_FLOAT_BIG_ENDIAN || encoding == C.ENCODING_PCM_DOUBLE_BIG_ENDIAN
+        // Absolute reads only, so the caller's buffer is untouched; the duplicate just carries the byte order.
+        val b = buffer.duplicate().order(if (big) ByteOrder.BIG_ENDIAN else ByteOrder.LITTLE_ENDIAN)
+        val frames = (to - from) / (bytes * ch)
+        var at = from
+        var w = written
+        repeat(frames) {
+            var sum = 0f
+            for (c in 0 until ch) {
+                sum += when (encoding) {
+                    C.ENCODING_PCM_16BIT -> b.getShort(at) / 32768f
+                    // Media3 hands PCM to its sink little-endian; the big-endian 24-bit one reads its bytes the other way.
+                    C.ENCODING_PCM_24BIT -> ((b.get(at).toInt() and 0xFF) or ((b.get(at + 1).toInt() and 0xFF) shl 8) or
+                        (b.get(at + 2).toInt() shl 16)) / 8_388_608f
+                    C.ENCODING_PCM_24BIT_BIG_ENDIAN -> ((b.get(at + 2).toInt() and 0xFF) or ((b.get(at + 1).toInt() and 0xFF) shl 8) or
+                        (b.get(at).toInt() shl 16)) / 8_388_608f
+                    C.ENCODING_PCM_32BIT, C.ENCODING_PCM_32BIT_BIG_ENDIAN -> b.getInt(at) / 2_147_483_648f
+                    C.ENCODING_PCM_DOUBLE, C.ENCODING_PCM_DOUBLE_BIG_ENDIAN -> b.getDouble(at).toFloat()
+                    else -> b.getFloat(at)
+                }
+                at += bytes
+            }
+            ring[(w % RING).toInt()] = sum / ch
+            w++
+        }
+        if (frames == 0) return
+        rate = sampleRateHz
         written = w
         lastAt = SystemClock.uptimeMillis()
     }

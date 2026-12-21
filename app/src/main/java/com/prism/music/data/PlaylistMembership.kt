@@ -12,6 +12,9 @@ object PlaylistMembership {
     /** Songs added to a YouTube Music playlist from this phone since Prism started (its kept copy may not have them yet). */
     private val added = ConcurrentHashMap<String, MutableSet<String>>()
 
+    /** Songs taken out of a YouTube Music playlist from this phone (its kept copy may still list them). */
+    private val removed = ConcurrentHashMap<String, MutableSet<String>>()
+
     /** One playlist, however its id is written ("VLPL…" opened from the library, "PL…" for adding). */
     internal fun key(id: String): String = id.removePrefix("VL")
 
@@ -19,10 +22,25 @@ object PlaylistMembership {
     fun noteAdded(playlistId: String, ids: Collection<String>) {
         if (ids.isEmpty()) return
         added.getOrPut(key(playlistId)) { ConcurrentHashMap.newKeySet() }.addAll(ids)
+        removed[key(playlistId)]?.removeAll(ids.toSet())
     }
 
+    /** [ids] were taken out of the playlist [playlistId] (an Undo, or a tap on its ✓): they no longer count as in it. */
+    fun noteRemoved(playlistId: String, ids: Collection<String>) {
+        if (ids.isEmpty()) return
+        added[key(playlistId)]?.removeAll(ids.toSet())
+        removed.getOrPut(key(playlistId)) { ConcurrentHashMap.newKeySet() }.addAll(ids)
+    }
+
+    /**
+     * The kept copy of [playlistId] was just read afresh from YouTube Music: it says what the playlist holds now, so what was
+     * taken out from this phone no longer needs subtracting from it (a song put back from the site or another device
+     * would otherwise show unticked until restart).
+     */
+    fun refreshed(playlistId: String) { removed.remove(key(playlistId)) }
+
     /** Forgets this session's additions (signing out, switching accounts; tests). */
-    fun forget() = added.clear()
+    fun forget() { added.clear(); removed.clear() }
 
     /**
      * How many of [ids] each playlist in [contents] (playlist id → its songs' ids) holds, with this session's additions;
@@ -32,7 +50,7 @@ object PlaylistMembership {
         val wanted = ids.toSet()
         if (wanted.isEmpty()) return emptyMap()
         return contents.keys.mapNotNull { id ->
-            val has = (contents[id].orEmpty().toSet() + added[key(id)].orEmpty()).count { it in wanted }
+            val has = ((contents[id].orEmpty().toSet() - removed[key(id)].orEmpty()) + added[key(id)].orEmpty()).count { it in wanted }
             if (has > 0) id to has else null
         }.toMap()
     }

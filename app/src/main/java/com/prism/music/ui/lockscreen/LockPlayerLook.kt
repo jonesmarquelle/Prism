@@ -98,7 +98,7 @@ internal fun rememberLockPlayerLook(s: AppSettings, art: String?, hidden: Boolea
     val bg = s.player.background
     // Only the one that's up is worked out, as on the player.
     val mesh = rememberArtworkMesh(cover.takeIf { bg == PlayerBackground.MESH || bg == PlayerBackground.WHITE })
-    val gradient = rememberCoverGradient(cover.takeIf { bg == PlayerBackground.GRADIENT })
+    val gradient = rememberCoverGradient(cover.takeIf { bg == PlayerBackground.GRADIENT || bg == PlayerBackground.ONE_COLOR })
     val blur = rememberFullArtworkBlur(cover.takeIf { bg == PlayerBackground.BLUR || (bg == PlayerBackground.APPEARANCE && appearanceFromCover(s)) }, s.player.blur)
     val fill = scrubberFill(s.scrubberColor, cover)
     return LockPlayerLook(
@@ -138,6 +138,7 @@ internal fun LockPlayerGround(s: AppSettings, mesh: ArtworkMesh?, blur: ImageBit
             PlayerBackground.THEME -> ThemeBackdrop()
             PlayerBackground.BLACK -> {}
             PlayerBackground.GRADIENT -> if (!hidden) CoverGradientBackdrop(gradient, s.view.gradientDepth)
+            PlayerBackground.ONE_COLOR -> if (!hidden) CoverGradientBackdrop(gradient?.oneColor(), s.view.gradientDepth)
         }
     }
 }

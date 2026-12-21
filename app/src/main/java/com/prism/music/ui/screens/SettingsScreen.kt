@@ -71,6 +71,7 @@ import com.prism.music.ui.screens.settings.PlayerGroups
 import com.prism.music.ui.screens.settings.PlayerLayoutRows
 import com.prism.music.ui.screens.settings.PlayerOnItRows
 import com.prism.music.ui.screens.settings.PlayerProgressRows
+import com.prism.music.ui.screens.settings.PlayerTitleRows
 import com.prism.music.ui.screens.settings.PlayerVisualizerRows
 import com.prism.music.ui.screens.settings.SettingsGroup
 import com.prism.music.ui.screens.settings.SettingsMap
@@ -514,16 +515,7 @@ private fun CustomizeSheetContent(target: com.prism.music.ui.components.Customiz
                 com.prism.music.ui.components.CustomizeTarget.MINI_PLAYER -> SettingsGroup(tr(R.string.mini_player)) { TabsMiniPlayerMiniRows() }
                 // "Swipe between tabs" isn't here: its one home is Gestures & buttons.
                 com.prism.music.ui.components.CustomizeTarget.TAB_BAR -> SettingsGroup(tr(R.string.navigation_bar)) { TabsMiniPlayerBarRows() }
-                com.prism.music.ui.components.CustomizeTarget.PLAYER -> {
-                    SettingsGroup(PlayerGroups.layout) { PlayerLayoutRows() }
-                    SettingsGroup(PlayerGroups.progress) { PlayerProgressRows() }
-                    // Cover animation is in Modes on the page (1.8.6); here, where Modes isn't, it stays with the cover.
-                    SettingsGroup(PlayerGroups.cover) { PlayerCoverRows(); com.prism.music.ui.screens.settings.PlayerCoverAnimationRow() }
-                    SettingsGroup(PlayerGroups.onIt) { PlayerOnItRows() }
-                    SettingsGroup(tr(R.string.visualizer)) { PlayerVisualizerRows() }
-                    // "Lyrics" and not "Style": here the group's name has to say whose.
-                    SettingsGroup(tr(R.string.lyrics)) { LsStyleRows(asPrismComes) }
-                }
+                com.prism.music.ui.components.CustomizeTarget.PLAYER -> CustomizePlayerGroups(asPrismComes)
                 com.prism.music.ui.components.CustomizeTarget.HOME_SECTION -> {
                     if (section != null) SettingsGroup(tr(R.string.this_section)) {
                         // As Customize Home's menu: a style shows the section in it, so a pin drawn as one tile stops being one.
@@ -561,4 +553,18 @@ private fun CustomizeSheetContent(target: com.prism.music.ui.components.Customiz
             }
         }
     }
+}
+
+/** The Player settings groups shown when opening Player settings from the player (#676: includes Title). */
+@Composable
+internal fun CustomizePlayerGroups(asPrismComes: AppSettings = remember { AppSettings() }) {
+    SettingsGroup(PlayerGroups.layout) { PlayerLayoutRows() }
+    SettingsGroup(PlayerGroups.progress) { PlayerProgressRows() }
+    SettingsGroup(PlayerGroups.title) { PlayerTitleRows() }
+    // Cover animation is in Modes on the page (1.8.6); here, where Modes isn't, it stays with the cover.
+    SettingsGroup(PlayerGroups.cover) { PlayerCoverRows(); com.prism.music.ui.screens.settings.PlayerCoverAnimationRow() }
+    SettingsGroup(PlayerGroups.onIt) { PlayerOnItRows() }
+    SettingsGroup(tr(R.string.visualizer)) { PlayerVisualizerRows() }
+    // "Lyrics" and not "Style": here the group's name has to say whose.
+    SettingsGroup(tr(R.string.lyrics)) { LsStyleRows(asPrismComes) }
 }

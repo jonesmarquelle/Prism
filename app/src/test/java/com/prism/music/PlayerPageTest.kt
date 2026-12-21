@@ -39,6 +39,7 @@ import com.prism.music.ui.screens.settings.SettingsRowValue
 import com.prism.music.ui.screens.settings.SettingsTags
 import com.prism.music.ui.screens.settings.playerLookKeys
 import com.prism.music.ui.screens.settings.playerSettings
+import com.prism.music.ui.screens.settings.screenWords
 import com.prism.music.ui.theme.LocalContainer
 import com.prism.music.ui.theme.PrismTheme
 import org.junit.Assert.assertEquals
@@ -139,7 +140,9 @@ class PlayerPageTest {
         assertTrue("at most 7 rows a group, and no group without kit rows: $counts", counts.all { it in 1..7 })
         assertEquals(listOf("Layout and controls", "Progress bar and times", "Title", "Cover", "On the player", "Modes"), groups.map { firstText(it) })
         // 1.8.6: Animated covers and Canvas are two rows of Cover; Cover animation moved to Modes to make room.
-        assertEquals("the ledger's fit: 7 · 7 · 5 · 7 · 7 · 5", listOf(7, 7, 5, 7, 7, 5), counts)
+        // 1.8.8.5 (#484, #422): "Keep the screen on in the player" and "Videos go full screen when sideways" share one
+        // "Screen" row, Modes' sixth, so the lock screen's options row still fits.
+        assertEquals("the ledger's fit: 7 · 7 · 5 · 7 · 7 · 6", listOf(7, 7, 5, 7, 7, 6), counts)
         assertTrue("no group is named after the page", groups.none { firstText(it) == SettingsPageId.PLAYER.title })
         // Only the five row types, each saying its value (a switch or a link may do without a value line).
         val all = groups.flatMap { rowsIn(it) }
@@ -204,12 +207,12 @@ class PlayerPageTest {
 
     /** Every stored key the ledger gives Player (release-1.8.4/ledger.md, "### Player"), in its order. */
     private val ledgerKeys = listOf(
-        "player_layout", "vinyl_tonearm", "player_background", "player_backdrop_show", "player_gradient_depth", "mesh_speed", "mesh_intensity", "player_blur",
+        "player_layout", "vinyl_tonearm", "vinyl_tonearm_style", "player_background", "player_backdrop_show", "player_gradient_depth", "mesh_speed", "mesh_intensity", "player_blur",
         "transport_style", "play_ring", "player_buttons_pill", "video_controls_hide", "video_buttons_hide",
         "scrubber_style", "scrubber_color", "scrubber_thickness", "scrubber_thumb", "crossfade_shape", "volume_matches_progress", "player_times", "show_track_length",
         "player_title_align", "player_title_size", "player_title_weight", "player_title_scroll", "player_artist_links",
         "cover_size", "player_art_corners", "cover_shape_player", "full_bleed_artwork", "video_full_bleed", "bleed_fit", "bleed_roomy", "art_shrink_on_pause",
-        "cover_flight", "cover_flight_back", "canvas_enabled", "canvas_fills_background",
+        "cover_flight", "cover_flight_back", "canvas_enabled", "canvas_fills_background", "canvas_brightness",
         "player_hidden_parts", "player_handle", "show_playing_from", "lyrics_on_player", "show_quality", "best_part_button", "player_shuffle_repeat", "hide_volume_bar",
         "show_output_device", "player_nav_band", "crossfade_mark", "blend_covers", "player_deck", "player_buttons", "show_video_switch", "volume_control",
         "player_menu_hidden", "player_menu_tiles", "panel_player", "scroll_shows_controls", "player_remembers_page", "lyrics_steady",
@@ -225,6 +228,14 @@ class PlayerPageTest {
         "canvas_covers",
         // 1.8.7.6: Spotify's canvas first, in Canvas's sheet (set by hand, its one-time offer counts as answered).
         "canvas_spotify_first", "canvas_spotify_offered",
+        // 1.8.8.5 (#550): Canvas moving in battery saver, in Canvas's sheet.
+        "canvas_moves_in_saver",
+        // 1.8.8.5 (#484): the screen kept on in the player, in Modes.
+        "player_screen_on",
+        // 1.8.8.5 (#596): Immersive's canvas source, in its sheet.
+        "canvas_immersive_source",
+        // 1.8.8.5 (#422): whether a sideways video fills the screen by itself, in Modes.
+        "sideways_video_full",
     )
 
     /** Signed in to Spotify with the session sign-in (its mark in the connection's own file), or not. */
@@ -290,7 +301,7 @@ class PlayerPageTest {
             inSheet[sheet] = rowsIn(compose.onNodeWithTag(SettingsTags.SHEET, useUnmergedTree = true).fetchSemanticsNode()).mapNotNull { firstText(it) }.toSet()
             closeSheet()
         }
-        assertEquals(setOf("Immersive options", "Lock screen options", "Canvas"), inSheet.keys)
+        assertEquals(setOf("Immersive options", "Lock screen options", "Canvas", "Screen"), inSheet.keys)
         val missing = playerSettings.filter { p -> if (p.sheet == null) p.row !in onPage else p.row !in inSheet.getValue(p.sheet!!) }
         assertTrue("no row for: ${missing.map { it.keys to it.row }}", missing.isEmpty())
         assertTrue("the sheet's rows open from a row of the page", inSheet.keys.all { it in onPage })
@@ -377,6 +388,21 @@ class PlayerPageTest {
         assertTrue(rows().getValue("Right-hand time").config[SettingsRowChanged])
     }
 
+    /** 1.8.8.5: the two screen switches (#484, #422) live in the "Screen" row's sheet, not on the page. */
+    @Test fun theScreenRowHoldsBothScreenSwitches() {
+        showPage()
+        assertFalse("Keep the screen on in the player" in rows())
+        assertFalse("Videos go full screen when sideways" in rows())
+        assertEquals("Sideways videos fill it", rows().getValue("Screen").config[SettingsRowValue])
+        tap("Screen")
+        compose.waitUntil(10_000) { tagged(SettingsTags.SHEET).isNotEmpty() }
+        tap("Keep the screen on in the player")
+        until("screen on") { it.behavior.playerScreenOn }
+        tap("Videos go full screen when sideways")
+        until("sideways off") { !it.behavior.sidewaysVideoFull }
+        assertEquals("Stays on · Sideways videos stay in the player", screenWords(true, false))
+    }
+
     @Test fun theLockScreensOptionsOpenInASheetWithSameLookAsThePlayer() {
         showPage()
         assertFalse("off: no options row", "Lock screen options" in rows())
@@ -442,16 +468,16 @@ class PlayerPageTest {
         assertFalse("Cover animation is in Modes now", "Cover animation" in coverRows())
         assertTrue("Cover animation" in rows())
 
-        // Canvas's sheet with only Animated covers on: its switch (off) and nothing else (an animated cover is not placed here).
+        // Canvas's sheet with only Animated covers on: its switch (off) and, for the covers, "Move in battery saver" (#550).
         tap("Canvas")
         sheetOpen()
-        assertEquals(listOf("Canvas"), sheetRows().keys.toList())
-        assertEquals(SettingsTags.ROW_SWITCH, sheetRows().getValue("Canvas").config[SemanticsProperties.TestTag])
+        assertEquals(listOf("Loops from music videos", "Move in battery saver"), sheetRows().keys.toList())
+        assertEquals(SettingsTags.ROW_SWITCH, sheetRows().getValue("Loops from music videos").config[SemanticsProperties.TestTag])
 
         // Canvas on: the loops' rows come, and "When a song has both" (both are on).
-        tapInSheet("Canvas")
+        tapInSheet("Loops from music videos")
         until("canvas on") { it.behavior.canvas.enabled && it.behavior.canvas.covers && it.behavior.canvas.useVideos }
-        assertEquals(listOf("Canvas", "Use mobile data", "When a song has both", "Lighter loops", "Where it shows"), sheetRows().keys.toList())
+        assertEquals(listOf("Loops from music videos", "Use mobile data", "When a song has both", "Lighter loops", "Where it shows", "Move in battery saver"), sheetRows().keys.toList())
         assertEquals("On the cover", sheetRows().getValue("Where it shows").config[SettingsRowValue])
         // Two choices, no Off: the two switches are what turn things off.
         val inWhere = androidx.compose.ui.test.hasAnyAncestor(SettingsTags.rowTypes.map { hasTestTag(it) }.reduce { a, b -> a or b } and hasAnyDescendant(hasText("Where it shows")))
@@ -483,9 +509,9 @@ class PlayerPageTest {
         assertTrue("Lighter loops" in sheetRows() && "Where it shows" in sheetRows() && "Keep controls showing" in sheetRows() && "Keep lyrics showing" in sheetRows())
 
         // Canvas off too, the last one: Canvas as a whole is off, and what the rows hold is kept.
-        tapInSheet("Canvas")
+        tapInSheet("Loops from music videos")
         until("all off") { !it.behavior.canvas.enabled }
-        assertEquals(listOf("Canvas"), sheetRows().keys.toList())
+        assertEquals(listOf("Loops from music videos"), sheetRows().keys.toList())
         assertTrue(stored.behavior.canvas.useVideos && stored.behavior.canvas.lighter && stored.behavior.canvas.fillsBackground)
         closeSheet()
         assertEquals("Off", rows().getValue("Canvas").config[SettingsRowValue])
@@ -516,12 +542,12 @@ class PlayerPageTest {
         tap("Canvas")
         sheetOpen()
         // Only Animated covers on (Prism as it comes): Canvas's switch, then Spotify's (off); no mobile-data row yet.
-        assertEquals(listOf("Canvas", title), sheetRows().keys.toList())
+        assertEquals(listOf("Loops from music videos", title, "Move in battery saver"), sheetRows().keys.toList())
         assertEquals(SettingsTags.ROW_SWITCH, sheetRows().getValue(title).config[SemanticsProperties.TestTag])
         assertFalse(stored.behavior.canvas.spotifyFirst)
         tapInSheet(title)
         until("spotify first on, the offer answered") { it.behavior.canvas.spotifyFirst && it.behavior.canvas.spotifyOffered }
-        assertEquals(listOf("Canvas", title, "Use mobile data"), sheetRows().keys.toList())
+        assertEquals(listOf("Loops from music videos", title, "Use mobile data", "Move in battery saver"), sheetRows().keys.toList())
         assertTrue(sheetRows().getValue(title).config[SettingsRowChanged])
         closeSheet()
         assertTrue("the Canvas row says something changed in its sheet", rows().getValue("Canvas").config[SettingsRowChanged])
@@ -535,7 +561,7 @@ class PlayerPageTest {
             tap("Canvas")
             sheetOpen()
             val keys = sheetRows().keys.toList()
-            assertEquals("covers $covers, videos $videos: $keys", listOf("Canvas", title, "Use mobile data"), keys.take(3))
+            assertEquals("covers $covers, videos $videos: $keys", listOf("Loops from music videos", title, "Use mobile data"), keys.take(3))
             assertTrue(stored.behavior.canvas.spotifyFirst)
             tapInSheet(title)
             until("off") { !it.behavior.canvas.spotifyFirst }
@@ -557,6 +583,27 @@ class PlayerPageTest {
     }
 
     private val CanvasPrefsAll = com.prism.music.data.prefs.CanvasPrefs(useVideos = true, videoFirst = true, keepControls = true, lyrics = true, lighter = true, videosOnCellular = true, fillsBackground = true)
+
+    /** #550 (1.8.8.5): battery saver holding Canvas still is said on its rows, until "Move in battery saver" is on. */
+    @Test fun theCanvasRowsSayWhenBatterySaverHoldsThemStill() {
+        val power = RuntimeEnvironment.getApplication().getSystemService(android.os.PowerManager::class.java)
+        org.robolectric.Shadows.shadowOf(power).setIsPowerSaveMode(true)
+        try {
+            prefs.setCanvasUseVideos(true)
+            until("videos") { it.behavior.canvas.useVideos }
+            showPage()
+            assertEquals("On the cover · Still in battery saver", rows().getValue("Canvas").config[SettingsRowValue])
+            assertEquals("Still in battery saver", rows().getValue("Animated covers").config[SettingsRowValue])
+            prefs.setCanvasMovesInSaver(true)
+            until("moves in saver") { it.behavior.canvas.movesInSaver }
+            compose.waitForIdle()
+            assertEquals("On the cover", rows().getValue("Canvas").config[SettingsRowValue])
+            assertTrue(rows().getValue("Canvas").config[SettingsRowChanged])
+            assertFalse("not part of a Look", "canvas_moves_in_saver" in prefs.lookKinds.keys)
+        } finally {
+            org.robolectric.Shadows.shadowOf(power).setIsPowerSaveMode(false)
+        }
+    }
 
     @Test fun theCanvasRowSaysWhereItShows() {
         prefs.setCanvasFillsBackground(true); prefs.setCanvasUseVideos(true)
