@@ -68,7 +68,7 @@ fun ExploreScreen(bottomPadding: Dp) {
     val explore = rememberLoad("explore") { c.ytm.explore() }
     val charts = rememberLoad("charts:$country") { c.ytm.charts(country) }
     val nav = LocalNavigator.current
-    val open: (BrowseItem) -> Unit = { item -> nav.open(item) { c.player.playSingle(it.song) } }
+    val open: (BrowseItem) -> Unit = { item -> nav.open(item) { c.player.playTappedSingle(it.song) } }
     val failedBoth = explore.state is Load.Err && charts.state is Load.Err
 
     SubPage(tr(R.string.explore), bottomPadding, Modifier.testTag("explore")) {
@@ -139,7 +139,7 @@ private fun LazyListScope.exploreShelves(shelves: List<Shelf>, name: String, ope
         if (songs.size == shelf.items.size && songs.none { it.isVideo }) {
             items(songs.take(SONG_ROWS).size, key = { i -> "$name:$place:$i:" + songs[i].id }) { i ->
                 val c = LocalContainer.current
-                SongRow(songs[i]) { c.player.playQueue(songs, i, QueueSource(QueueKind.OTHER, shelf.title)) }
+                SongRow(songs[i]) { c.player.playTapped(songs, i, QueueSource(QueueKind.OTHER, shelf.title)) }
             }
         } else {
             item(key = "$name:$place:c") { ItemCarousel(shelf.items, open) }

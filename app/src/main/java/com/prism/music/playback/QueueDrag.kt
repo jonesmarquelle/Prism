@@ -29,6 +29,22 @@ data class QueueDrag(
             return if (at + next in section.indices) drag.copy(offset = next) else null
         }
 
+        /**
+         * I116 (1.8.9): how far the queue scrolls in a frame while a row at [top]..[bottom] is held near the list's seen
+         * top or bottom ([start], [end]): nothing outside the [zone] there, faster the further in, at most [max].
+         * Negative scrolls up.
+         */
+        fun edgeScroll(top: Float, bottom: Float, start: Float, end: Float, zone: Float, max: Float): Float {
+            fun speed(into: Float) = max * (0.15f + 0.85f * (into / zone).coerceIn(0f, 1f))
+            val low = bottom - (end - zone)
+            val high = (start + zone) - top
+            return when {
+                low > 0 && low >= high -> speed(low)
+                high > 0 -> -speed(high)
+                else -> 0f
+            }
+        }
+
         /** The song the dragged one ends up beside (in its place, pushed on by one), or null when it didn't move. */
         fun <T> target(section: List<T>, drag: QueueDrag, uid: (T) -> String): T? {
             if (drag.offset == 0) return null

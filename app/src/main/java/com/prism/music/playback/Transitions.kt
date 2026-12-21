@@ -89,6 +89,15 @@ object Transitions {
         return FittedTransition(start, inMs, len, shortened = len < asked)
     }
 
+    /**
+     * C3 (1.8.8.5): what plays, for the engine and the editor alike. The first song is as long as the player has it
+     * ([fromPlayedMs], its file without the silence at its ends) once that's known, else as long as it's listed
+     * ([fromListedMs]); the second as long as it's listed ([toListedMs]; the player hasn't opened it yet). The editor
+     * said "Plays 8.8 s" from the listed lengths while the engine, with the played one, played 8.2 s.
+     */
+    fun playing(t: Transition, fromListedMs: Long, fromPlayedMs: Long?, toListedMs: Long?): FittedTransition =
+        fit(t, fromPlayedMs?.takeIf { it > 0 } ?: fromListedMs, toListedMs?.takeIf { it > 0 })
+
     /** The plain transition a pair gets before the listener moves anything: today's automatic blend's points. */
     fun automatic(from: Tempo?, to: Tempo?, fromMs: Long): Transition {
         val len = MixEngine.autoLengthMs(from, to)
@@ -152,7 +161,8 @@ object TransitionSound {
     fun gains(style: TransitionStyle, p: Float, pivot: Float = 0.5f, listener: CrossfadeCurve = CrossfadeCurve.EQUAL_POWER): Pair<Float, Float> {
         style.curve?.let { return it.gains(p) }
         val move = style.move
-        return if (move != null && playsAsMade(style)) MixMoves.gains(move, p, pivot, listener) else MixMoves.gains(Move.BLEND, p, curve = listener)
+        // As the players get them: within full scale together (#610, [MixMoves.fullScale]).
+        return if (move != null && playsAsMade(style)) MixMoves.fullScale(move, p, pivot, listener) else MixMoves.gains(Move.BLEND, p, curve = listener)
     }
 
     /** Where [style]'s move sits for [fit] ([MixMoves.scripts]' input): the pivot on the first song's beat when it has one. */

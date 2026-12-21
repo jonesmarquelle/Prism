@@ -12,15 +12,20 @@ const val VIDEO_WAIT_MAX_MS = 80_000L
 /** A video's streams are asked for afresh after an error at most this often (more errors sooner: back to the song). */
 const val VIDEO_RETRY_WINDOW_MS = 60_000L
 
-enum class VideoWatch { FINE, WAIT, GIVE_UP }
+enum class VideoWatch { FINE, WAIT, GIVE_UP, UNSEEN }
 
 /**
  * The watchdog's verdict [waitedMs] after the video was switched on: it has a picture (fine); it's still loading and
  * hasn't been waited for too long (wait); or the song plays on without a picture, or loading never ends (give up).
+ * [canShow] false (the screen is off or no video view is attached): a playing video has nowhere to draw, so having no
+ * picture says nothing about it (unseen: the wait starts again once it can show). 1.8.8.5 night hunt: with music videos
+ * on and the phone locked, every song went back to its sound ~20 s in, with a ~1 s gap and "didn't load". Loading that
+ * never ends still gives up.
  */
-fun videoWatchVerdict(hasPicture: Boolean, buffering: Boolean, waitedMs: Long): VideoWatch = when {
+fun videoWatchVerdict(hasPicture: Boolean, buffering: Boolean, waitedMs: Long, canShow: Boolean = true): VideoWatch = when {
     hasPicture -> VideoWatch.FINE
     buffering && waitedMs < VIDEO_WAIT_MAX_MS -> VideoWatch.WAIT
+    !canShow && !buffering -> VideoWatch.UNSEEN
     else -> VideoWatch.GIVE_UP
 }
 
@@ -38,11 +43,12 @@ data class VideoRetry(val forgetCachedSound: Boolean, val serverBusy: Boolean = 
  * Whether a music video that failed gets another go ([videoRetryAllowed]) and how; null: back to the song. Refused (403,
  * 410), its server busy (5xx, #514), unreadable or a network failure is worth one. [unreadable] (#411): its bytes couldn't
  * be read, so its sound's cached part goes too, as a song's does: asking afresh alone read the same cached bytes again and
- * failed at once.
+ * failed at once. [noWayLeft] (#558): its lookup found no way YouTube hadn't just refused it by, so it's back to the song
+ * at once (asked again, it would find none again).
  */
-fun videoRetry(httpCode: Int?, unreadable: Boolean, network: Boolean, lastRetryAt: Long?, now: Long): VideoRetry? {
+fun videoRetry(httpCode: Int?, unreadable: Boolean, network: Boolean, lastRetryAt: Long?, now: Long, noWayLeft: Boolean = false): VideoRetry? {
     val busy = com.prism.music.data.stream.serverBusy(httpCode)
-    return if (videoRetryAllowed(lastRetryAt, now) && (httpCode == 403 || httpCode == 410 || busy || unreadable || network)) {
+    return if (!noWayLeft && videoRetryAllowed(lastRetryAt, now) &&(httpCode == 403 || httpCode == 410 || busy || unreadable || network)) {
         VideoRetry(forgetCachedSound = unreadable, serverBusy = busy)
     } else null
 }

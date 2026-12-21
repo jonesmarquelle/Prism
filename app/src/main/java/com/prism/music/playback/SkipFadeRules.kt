@@ -2,6 +2,7 @@ package com.prism.music.playback
 
 import com.prism.music.data.prefs.CrossfadeCurve
 import kotlin.math.abs
+import kotlin.math.pow
 
 /** How a skip asked for its song (1.8.8, "Blend when I skip"): Next, Previous (or the song before), or a place in the queue. */
 enum class SkipKind { NEXT, PREVIOUS, JUMP }
@@ -57,6 +58,9 @@ data class SkipNow(
     val headFailed: Boolean = false,
     /** The listener's own playback speed: positions move this fast, and the nudges are shares of it. */
     val speed: Float = 1f,
+    /** 1.8.8.5: how loud each one's sound is now (dBFS, before its volume, [LevelMeter]); NaN when not known. */
+    val mainDb: Float = Float.NaN,
+    val headDb: Float = Float.NaN,
 )
 
 /** What to do now; null and false fields leave things as they are. */
@@ -102,14 +106,19 @@ data class SkipEnd(
  *
  * - LOADING: a second player (the head) loads the chosen song at its first sound; the old song plays on. 4 s at most, then
  *   a plain skip ([LOAD_LIMIT_MS]).
- * - FADING: the head comes up and the main player goes down along the listener's crossfade curve, over [FADE_MS] of music
- *   (a pause holds it). At its end the main player, now silent, moves to the chosen song a learned lead ahead of the head
+ * - FADING: the head comes up and (after [HOLD_SHARE] of it) the main player goes down along the listener's crossfade
+ *   curve, over [FADE_MS] of music
+ *   (a pause holds it). 1.8.8.5: the head comes in at the level of the song it leaves, as heard then ([matchGain]: a
+ *   louder chosen song is turned down, up to [MAX_MATCH_DB]), rising to its own level by the fade's end. At its end the main player, now silent, moves to the chosen song a learned lead ahead of the head
  *   ([moveMs]): the session, history, lyrics and notification follow from here, as after any skip.
  * - CATCHING: the silent main player is measured against the head over [WINDOW_MS] windows and brought in step by playing
  *   5 to 20 % fast or slow for as long as the gap needs (never by seeks, which on the A16 took 0.24 to 1 s to restart and
- *   overshot), a seek only when over [SEEK_OVER_MS] off. Leads are learned apart for warmed (or downloaded) and cold songs.
- * - HANDOVER: within [IN_STEP_MS] (Mix's own limit for its quick cross-over), head → main over [HANDOVER_MS]; after
- *   [MAX_TRIES] tries, over [SLOW_HANDOVER_MS] within [LAST_CHANCE_MS], else a [DIP_MS] dip. Then the head goes.
+ *   overshot), a seek only when over [SEEK_OVER_MS] off (1.8.9: or over [LAST_CHANCE_MS] when speed can't close it before
+ *   the limit, [seekRatherThanNudge]). Leads are learned apart for warmed (or downloaded) and cold songs.
+ * - HANDOVER: within [IN_STEP_MS], head → main over [HANDOVER_MS]; after [MAX_TRIES] tries, over [NEAR_HANDOVER_MS]
+ *   within [NEAR_STEP_MS], over [SLOW_HANDOVER_MS] within [LAST_CHANCE_MS], else a [DIP_MS] dip. Then the head goes.
+ *   (1.8.8.5: the two play the same sound a little apart while they cross, which sounds robotic for as long as it lasts:
+ *   in step now means 10 ms, not 45, and the cross-over is 40 ms, not 120.)
  * - FADE_OUT: Performance mode, battery saver and a new queue: the song fades out over [FADE_OUT_MS], then the cut.
  *
  * Whatever happens, [LIMIT_MS] after the press the main player is on the chosen song at full volume and the head is gone
@@ -164,6 +173,9 @@ class SkipFadeRules(private val curve: () -> CrossfadeCurve = { CrossfadeCurve.E
     private var lastWasMove = false
     private var lastErr: Long? = null
     private var offsetAtHand: Long? = null
+    /** The head's level match (a share of full volume, 1 = none) as it glides ([matchStep]). */
+    private var match = 1f
+    private var lastMatchAt = 0L
 
     /** Starts a skip-blend to [target] at [now]. */
     fun start(now: Long, target: Int, warm: Boolean) {
@@ -191,6 +203,7 @@ class SkipFadeRules(private val curve: () -> CrossfadeCurve = { CrossfadeCurve.E
         handAt = 0L; handMs = HANDOVER_MS; handHow = ""; handClean = true
         tries = 0; seeks = 0; windows = 0; windowFrom = 0L; mainLead = Long.MIN_VALUE; headLead = Long.MIN_VALUE
         seekLeadMs = 0L; lastWasMove = false; lastErr = null; offsetAtHand = null
+        match = 1f; lastMatchAt = 0L
     }
 
     /** One step at [r]. */
@@ -199,8 +212,8 @@ class SkipFadeRules(private val curve: () -> CrossfadeCurve = { CrossfadeCurve.E
         s.target = target
         if (phase == Phase.IDLE) { s.waitMs = 1000; return s }
         val age = r.now - pressAt
-        // Whatever happened, 8 s after the press all is normal.
-        if (age >= LIMIT_MS) return finishNow(r, "the 8 s limit (${phase.name.lowercase()})", s)
+        // Whatever happened, [LIMIT_MS] after the press all is normal.
+        if (age >= LIMIT_MS) return finishNow(r, "the ${LIMIT_MS / 1000.0} s limit (${phase.name.lowercase()})", s)
         when (phase) {
             Phase.IDLE -> Unit
             Phase.FADE_OUT -> {
@@ -223,6 +236,8 @@ class SkipFadeRules(private val curve: () -> CrossfadeCurve = { CrossfadeCurve.E
                         heardAt = r.now
                         lastAt = r.now
                         fadedMs = 0L
+                        match = matchGain(r.mainDb, r.headDb)
+                        lastMatchAt = r.now
                         s.headVolume = 0f
                     }
                 }
@@ -236,8 +251,12 @@ class SkipFadeRules(private val curve: () -> CrossfadeCurve = { CrossfadeCurve.E
                 lastAt = r.now
                 val p = (fadedMs.toFloat() / FADE_MS).coerceIn(0f, 1f)
                 progress = p
-                val (incoming, outgoing) = curve().gains(p)
-                s.headVolume = incoming
+                val incoming = curve().gains(p).first
+                // The song left stays full while the chosen one comes up, then goes down (the owner: it "gets too quiet too quick").
+                val outgoing = curve().gains(holdOut(p)).second
+                match = matchStep(match, matchGain(r.mainDb, r.headDb), r.now - lastMatchAt)
+                lastMatchAt = r.now
+                s.headVolume = incoming * (match + (1f - match) * p)
                 s.mainVolume = outgoing
                 if (p >= 1f) {
                     s.headVolume = 1f
@@ -267,8 +286,11 @@ class SkipFadeRules(private val curve: () -> CrossfadeCurve = { CrossfadeCurve.E
                 // Near the limit, handed over however it stands (within a quarter second slowly, else a dip).
                 if (age >= LIMIT_MS - FINAL_MS) {
                     val e = lastErr
-                    return if (e != null && abs(e) <= LAST_CHANCE_MS) handover(s, r, SLOW_HANDOVER_MS, "slow hand-over near the limit ($e ms)", e, clean = false)
-                    else handover(s, r, DIP_MS, "dip near the limit (${e ?: "?"} ms)", e, clean = false)
+                    return when {
+                        e != null && abs(e) <= NEAR_STEP_MS -> handover(s, r, NEAR_HANDOVER_MS, "near step at the limit ($e ms)", e, clean = false)
+                        e != null && abs(e) <= LAST_CHANCE_MS -> handover(s, r, SLOW_HANDOVER_MS, "slow hand-over near the limit ($e ms)", e, clean = false)
+                        else -> handover(s, r, DIP_MS, "dip near the limit (${e ?: "?"} ms)", e, clean = false)
+                    }
                 }
                 if (nudgeUntil != 0L) {
                     if (r.now < nudgeUntil) { s.waitMs = 5; return s }
@@ -289,10 +311,16 @@ class SkipFadeRules(private val curve: () -> CrossfadeCurve = { CrossfadeCurve.E
                 }
                 when {
                     abs(err) <= IN_STEP_MS -> return handover(s, r, HANDOVER_MS, "in step", err, clean = true)
-                    tries >= MAX_TRIES ->
-                        return if (abs(err) <= LAST_CHANCE_MS) handover(s, r, SLOW_HANDOVER_MS, "slow hand-over ($err ms apart after $tries tries)", err, clean = false)
-                        else handover(s, r, DIP_MS, "dip ($err ms apart after $tries tries)", err, clean = false)
-                    abs(err) > SEEK_OVER_MS && seeks < MAX_SEEKS -> {
+                    tries >= MAX_TRIES -> return when {
+                        abs(err) <= NEAR_STEP_MS -> handover(s, r, NEAR_HANDOVER_MS, "near step ($err ms apart after $tries tries)", err, clean = true)
+                        abs(err) <= LAST_CHANCE_MS -> handover(s, r, SLOW_HANDOVER_MS, "slow hand-over ($err ms apart after $tries tries)", err, clean = false)
+                        else -> handover(s, r, DIP_MS, "dip ($err ms apart after $tries tries)", err, clean = false)
+                    }
+                    // 1.8.9: also when speed can't close the gap before the limit (the main player's restart after the
+                    // move far slower than the lead: the mid emulator's output ran 1.15 s behind late in the suite). It
+                    // used to nudge for 5.75 s and end in a dip at the limit; the main player is silent, so the one seek,
+                    // sent ahead by the lead just learned, costs nothing heard.
+                    seeks < MAX_SEEKS && (abs(err) > SEEK_OVER_MS || seekRatherThanNudge(err, r.speed, LIMIT_MS - FINAL_MS - age)) -> {
                         seeks++; tries++
                         s.seekMs = r.headPos + (seekLeadMs * r.speed).toLong()
                         lastWasMove = true
@@ -354,6 +382,22 @@ class SkipFadeRules(private val curve: () -> CrossfadeCurve = { CrossfadeCurve.E
      * corrective seek: [SkipFade] tells those apart.
      */
     fun seeked(r: SkipNow): SkipStep = finishNow(r, "the listener seeked")
+
+    /**
+     * 1.8.8.5 check: the listener moved in the chosen song while the player showed it, before the main player had moved
+     * to it (its bar shows the chosen song from the press, Q0): finished at once with the main player on the chosen song
+     * at [ms], where they put it. Their seek used to go to the song being left, and the run then finished where the head
+     * was (around 0:03). Nothing to do (an empty step) once the main player has moved: a seek on it is then [seeked].
+     */
+    fun seekedChosen(r: SkipNow, ms: Long): SkipStep {
+        if (!pending) return SkipStep()
+        val s = SkipStep()
+        s.target = target
+        s.moveMs = ms.coerceAtLeast(0L)
+        s.mainVolume = 1f
+        s.nudge = 1f
+        return end(s, r, "the listener seeked the chosen song", clean = false)
+    }
 
     private fun handover(s: SkipStep, r: SkipNow, ms: Long, how: String, err: Long?, clean: Boolean): SkipStep {
         // At the listener's own speed from here: the two play the same audio side by side for the cross-over.
@@ -417,25 +461,69 @@ class SkipFadeRules(private val curve: () -> CrossfadeCurve = { CrossfadeCurve.E
         /** For how long (real ms) a nudge of [rate] at the listener's [speed] closes [err] ms of song. */
         fun nudgeMs(err: Long, rate: Float, speed: Float): Long = (abs(err) / (rate * speed)).toLong().coerceAtLeast(1)
 
-        /** The fade, over this much music (plan-mix §10, decision 3: fixed, no slider). */
-        const val FADE_MS = 1_500L
+        /**
+         * 1.8.9: [err] ms apart with [leftMs] real ms before the limit's last stretch: a nudge closing it, its settle and a
+         * window of readings wouldn't end in time, but a seek's settle and window would. Then the seek. Only past
+         * [LAST_CHANCE_MS]: closer than that the limit's slow hand-over sounds fine, and a seek could overshoot.
+         */
+        fun seekRatherThanNudge(err: Long, speed: Float, leftMs: Long): Boolean =
+            abs(err) > LAST_CHANCE_MS && leftMs >= SETTLE_SEEK_MS + WINDOW_MS &&
+                nudgeMs(err, nudgeRate(err), speed) + SETTLE_NUDGE_MS + WINDOW_MS > leftMs
+
+        /**
+         * The head's level match at the fade's start (a share of full volume): the song left's level over the chosen one's,
+         * never louder than full, never below [MAX_MATCH_DB] down. Not known: the song left's level unknown, no match (1);
+         * the chosen song's unknown yet, the lowest (it's measured within its first 0.15 s, while the fade is near silent).
+         */
+        fun matchGain(mainDb: Float, headDb: Float): Float {
+            val floor = 10f.pow(-MAX_MATCH_DB / 20f)
+            if (mainDb.isNaN()) return 1f
+            if (headDb.isNaN()) return floor
+            return 10f.pow((mainDb - headDb) / 20f).coerceIn(floor, 1f)
+        }
+
+        /** [from] glides toward [to] over [MATCH_GLIDE_MS] ([dtMs] since the last step): the match follows the music slowly. */
+        fun matchStep(from: Float, to: Float, dtMs: Long): Float =
+            from + (to - from) * (dtMs.toFloat() / MATCH_GLIDE_MS).coerceIn(0f, 1f)
+
+        /**
+         * The fade, over this much music (plan-mix §10, decision 3: fixed, no slider). 1.8.8.5, the owner's listen: 1.5 s
+         * was "too sudden"; 3 s, and again "too quick, the first song gets too quiet too quick": 6 s, the song left held
+         * full for its first [HOLD_SHARE] ([holdOut]).
+         */
+        const val FADE_MS = 6_000L
+
+        /** The share of the fade the song left stays at full volume before it goes down. */
+        const val HOLD_SHARE = 0.35f
+
+        /** Where the song left is on the curve at the fade's [p]: at its start until [HOLD_SHARE], then over the rest. */
+        fun holdOut(p: Float): Float = ((p - HOLD_SHARE) / (1f - HOLD_SHARE)).coerceIn(0f, 1f)
+        /** The level match's limit (dB down) and how slowly it follows the music. */
+        const val MAX_MATCH_DB = 12f
+        const val MATCH_GLIDE_MS = 600L
         /** The chosen song not playing by this long after the press: a plain skip. */
         const val LOAD_LIMIT_MS = 4_000L
-        /** All is normal this long after the press. */
-        const val LIMIT_MS = 8_000L
+        /** All is normal this long after the press (8 s with the 1.5 s fade; 4.5 s more with the 6 s one). */
+        const val LIMIT_MS = 12_500L
         /** Still catching up this close to the limit: handed over as it stands. */
         const val FINAL_MS = 500L
         /** Performance mode, battery saver, a new queue: the fade-out before the cut. */
         const val FADE_OUT_MS = 200L
-        /** Closer than this the two are heard as one: the quick hand-over (Mix's IN_STEP_DOUBLING_MS). */
-        const val IN_STEP_MS = 45L
-        const val HANDOVER_MS = 120L
+        /**
+         * Closer than this the two are in step: the quick hand-over (Mix's [MixEngine.QUICK_HANDOVER_WITHIN_MS]). 1.8.8.5: was
+         * 45 ms over 120 ms; two copies of the sound that far apart sound robotic while they cross.
+         */
+        const val IN_STEP_MS = 10L
+        const val HANDOVER_MS = 40L
+        /** Not in step after [MAX_TRIES] but within this: the old quick hand-over. */
+        const val NEAR_STEP_MS = 45L
+        const val NEAR_HANDOVER_MS = 120L
         const val SLOW_HANDOVER_MS = 350L
         /** Not in step after [MAX_TRIES]: within this, the slow hand-over; further apart, the dip. */
         const val LAST_CHANCE_MS = 250L
         const val DIP_MS = 60L
-        const val MAX_TRIES = 2
-        /** Only this far off is a seek worth its restart. */
+        const val MAX_TRIES = 3
+        /** Only this far off is a seek worth its restart (or closer, when speed can't close it in time: [seekRatherThanNudge]). */
         const val SEEK_OVER_MS = 1_500L
         const val MAX_SEEKS = 1
         const val WINDOW_MS = 450L

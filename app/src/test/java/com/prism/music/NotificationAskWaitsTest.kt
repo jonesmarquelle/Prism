@@ -23,7 +23,9 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34], application = android.app.Application::class)
 class NotificationAskWaitsTest {
     private val app = RuntimeEnvironment.getApplication()
-    private val c by lazy { AppContainer(app) }
+    private val made = lazy { AppContainer(app) }
+    private val c by made
+    @org.junit.After fun close() = made.closeAfterTest()
     private val asked get() = app.getSharedPreferences("prompts", Context.MODE_PRIVATE).getBoolean("notifications_asked", false)
 
     @After fun tearDown() { Coach.run?.let { Coach.skip() } }

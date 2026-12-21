@@ -289,6 +289,7 @@ internal fun openOwn(
         val id = item.id.removePrefix(TV_HOLIDAY)
         launch {
             val songs = withContext(Dispatchers.IO) { runCatching { c.seasonal.mix(id)?.songs }.getOrNull() }.orEmpty()
+                .let { com.prism.music.data.foryou.MadeForYou.filterDisliked(id, it, c.library.dislikedIds.value) }
             if (songs.isNotEmpty()) {
                 c.player.playQueue(songs, 0, QueueSource(QueueKind.PLAYLIST, item.title, originId = id))
                 nav.go(TvRoute.Player)
@@ -298,7 +299,15 @@ internal fun openOwn(
     }
     if (!item.id.startsWith(TV_PLAY)) return false
     val list = plays[item.id]?.takeIf { it.songs.isNotEmpty() } ?: return false
-    c.player.playQueue(list.songs, 0, QueueSource(QueueKind.PLAYLIST, list.title, originId = item.id))
+    val songs = tvPlaySongs(item.id, list.songs, c.library.dislikedIds.value)
+    if (songs.isEmpty()) return false
+    c.player.playQueue(songs, 0, QueueSource(QueueKind.PLAYLIST, list.title, originId = item.id))
     nav.go(TvRoute.Player)
     return true
+}
+
+/** I38 (#625): a [TV_PLAY] "mix:" card's songs without disliked ones (other own lists stay as they are). */
+internal fun tvPlaySongs(cardId: String, songs: List<Song>, disliked: Set<String>): List<Song> {
+    val mixPrefix = TV_PLAY + "mix:"
+    return if (cardId.startsWith(mixPrefix)) com.prism.music.data.foryou.MadeForYou.filterDisliked(cardId.removePrefix(mixPrefix), songs, disliked) else songs
 }

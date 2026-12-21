@@ -411,6 +411,8 @@ class SettingsMapTest {
         R.string.love_when_i_like_a_song to "only once Last.fm is connected",
         R.string.cn_disconnect_lastfm to "only once Last.fm is connected",
         R.string.sign_out_of_discord to "only once Discord is signed in",
+        // #597 (1.8.8.5): only after Discord stopped trying to connect.
+        R.string.try_again to "only once Discord has stopped trying to connect",
     )
 
     @Test fun everyPageDrawsAndHoldsWhatSearchSaysItDoes() {

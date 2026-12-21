@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.click
 import androidx.compose.material3.Text
 import androidx.compose.ui.platform.testTag
@@ -326,9 +327,12 @@ class SettingsKitTest {
         assertEquals("the preview is told it's a strip", true, strips.last())
         // Still there, under the bar.
         compose.onNodeWithTag(SettingsTags.PREVIEW).assertExists()
+        // As a strip it's a button with a name (Compose's accessibility checks, 1.8.9); whole, it's no control at all.
+        compose.onNodeWithTag(SettingsTags.PREVIEW).assert(androidx.compose.ui.test.hasContentDescription(tr(R.string.settings_show_preview)) and androidx.compose.ui.test.hasClickAction())
         compose.onNodeWithTag(SettingsTags.PREVIEW).performClick()
         compose.waitForIdle()
         compose.onNodeWithTag(SettingsTags.PREVIEW).assertHeightIsEqualTo(200.dp)
+        compose.onNodeWithTag(SettingsTags.PREVIEW).assert(!androidx.compose.ui.test.hasClickAction())
         assertEquals(false, strips.last())
     }
 

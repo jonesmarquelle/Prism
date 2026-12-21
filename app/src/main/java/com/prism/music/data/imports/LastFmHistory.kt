@@ -37,6 +37,13 @@ object LastFmHistory {
     /** [readAll]'s answer: the scrobbles read, and whether every page was ([finished] false: one kept failing). */
     data class Read(val plays: Int, val finished: Boolean)
 
+    /** Last.fm's own API error (`{"error": 17, "message": "..."}`), or null when [text] isn't one. */
+    fun errorOf(text: String): Pair<Int, String>? {
+        val root = runCatching { ImportFiles.json.parseToJsonElement(text) as? JsonObject }.getOrNull() ?: return null
+        val code = (root["error"] as? JsonPrimitive)?.contentOrNull?.toIntOrNull() ?: return null
+        return code to (root.str("message") ?: "error")
+    }
+
     /** One page of `user.getRecentTracks` (JSON); [laterAt]: the time of the play read before this page's first. */
     fun page(text: String, laterAt: Long? = null): Page? {
         val root = runCatching { ImportFiles.json.parseToJsonElement(text) as? JsonObject }.getOrNull() ?: return null

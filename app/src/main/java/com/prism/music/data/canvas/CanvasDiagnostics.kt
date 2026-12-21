@@ -39,7 +39,7 @@ fun canvasSettingLine(stored: AppSettings): String {
         append(", music videos ").append(onOff(p.useVideos))
         if (p.useVideos && extras.isNotEmpty()) append(" (").append(extras.joinToString(", ")).append(')')
         append(", videos on mobile data ").append(onOff(p.videosOnCellular))
-        append(", performance mode ").append(if (stored.performanceMode) "on (Canvas paused)" else "off")
+        append(", performance mode ").append(if (!stored.performanceMode) "off" else if (stored.performancePauses(com.prism.music.data.prefs.PerformancePart.CANVAS)) "on (Canvas paused)" else "on (Canvas kept)")
         if (p.spotifyFirst) append(", Spotify's canvas first on")
     }
 }
@@ -51,7 +51,7 @@ private fun canvasNow(
 ): String {
     if (song == null) return "nothing playing"
     // 1.8.7.6: Spotify's canvas is asked with Prism's own Canvas off too.
-    if (!used.behavior.canvas.enabled && !spotify) return "still cover (" + (if (stored.performanceMode && (stored.behavior.canvas.enabled || stored.behavior.canvas.spotifyFirst)) "Canvas paused by performance mode" else "Canvas off") + ")"
+    if (!used.behavior.canvas.enabled && !spotify) return "still cover (" + (if (stored.performancePauses(com.prism.music.data.prefs.PerformancePart.CANVAS) && (stored.behavior.canvas.enabled || stored.behavior.canvas.spotifyFirst)) "Canvas paused by performance mode" else "Canvas off") + ")"
     if (videoMode) return "the music video plays (video mode), no canvas"
     // An animated cover that may not play counts as none ([canvasCoverWanted]), as in the player.
     val coverWanted = canvasCoverWanted(used, coverHidden, spotify, spotifyHidden)

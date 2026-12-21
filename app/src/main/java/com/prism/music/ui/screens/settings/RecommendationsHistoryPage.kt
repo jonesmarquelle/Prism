@@ -16,6 +16,7 @@ import com.prism.music.data.HistoryPause
 import com.prism.music.data.PlayCount
 import com.prism.music.data.imports.CountSources
 import com.prism.music.data.imports.ImportSource
+import com.prism.music.data.imports.LiveGuard
 import com.prism.music.data.prefs.AppSettings
 import com.prism.music.data.spotify.SpotifyStore
 import com.prism.music.tr
@@ -210,11 +211,18 @@ private fun RhCountHistoryFrom(sources: List<CountSources.Row>, value: String, c
     var open by rememberSaveable(title, "count-history") { mutableStateOf(false) }
     PickRow(title, value, info = tr(R.string.imp_count_history_info), changed = changed) { open = true }
     if (open) RowsSheet(title, { open = false }) {
+        // YouTube Music (live) says where it stands, as Bring your history does (on, last checked, paused).
+        val live = c.imports.youtubeLive
+        val liveOn by live.on.collectAsState()
+        val liveLast by live.lastCheck.collectAsState()
+        val liveGuard by live.guard.state.collectAsState()
         sources.forEach { row ->
             val source = row.source
             if (row.state == CountSources.State.COUNTABLE) SwitchRow(
                 source.label, row.counted,
-                value = if (row.plays > 0) tr(R.string.imp_n_plays, count.format(row.plays)) else tr(R.string.imp_live_no_plays),
+                value = if (source == ImportSource.YOUTUBE_LIVE) youTubeLiveRowValue(row.plays, liveOn, liveGuard, liveLast, System.currentTimeMillis())
+                else if (row.plays > 0) tr(R.string.imp_n_plays, count.format(row.plays)) else tr(R.string.imp_live_no_plays),
+                info = if (source == ImportSource.YOUTUBE_LIVE) tr(R.string.imp_live_count_info) else null,
             ) { c.imports.setCounted(source, it) }
             // Leaves for another screen: the sheet goes with it.
             else LinkRow(source.label, value = if (source.isLive) tr(R.string.off) else tr(R.string.imp_not_brought_in)) {
@@ -222,6 +230,24 @@ private fun RhCountHistoryFrom(sources: List<CountSources.Row>, value: String, c
                 if (source == ImportSource.SPOTIFY_LIVE) nav.go(Routes.settings(SettingsSection.SPOTIFY.key)) else nav.go(Routes.BRING_HISTORY)
             }
         }
+    }
+}
+
+/**
+ * YouTube Music (live)'s line in "Count history from": its plays and when it last looked at the History page, or that
+ * it's paused, retrying or only just started. It only ever brings plays from elsewhere made since it was turned on, so
+ * "No plays yet" alone left a listener who plays only in Prism wondering whether it worked.
+ */
+internal fun youTubeLiveRowValue(plays: Int, on: Boolean, guard: LiveGuard.State, last: Long?, now: Long): String {
+    val n = java.text.NumberFormat.getIntegerInstance().format(plays)
+    val ago = last?.let { android.text.format.DateUtils.getRelativeTimeSpanString(it, now, android.text.format.DateUtils.MINUTE_IN_MILLIS).toString() }
+    return when {
+        !on -> if (plays > 0) tr(R.string.imp_n_plays, n) else tr(R.string.off)
+        guard == LiveGuard.State.PAUSED -> tr(R.string.ytlive_sub_paused)
+        guard == LiveGuard.State.NOT_ANSWERING -> tr(R.string.ytlive_sub_retry)
+        ago == null -> tr(R.string.ytlive_sub_first)
+        plays > 0 -> tr(R.string.imp_live_plays_checked, n, ago)
+        else -> tr(R.string.imp_live_none_checked, ago)
     }
 }
 
@@ -238,7 +264,7 @@ private fun RhReplayNotices(rewindChanged: Boolean, recapChanged: Boolean, miles
     val title = tr(R.string.replay_notices)
     // The ones on, by name ("Rewind · Monthly recap"), or Off.
     val on = listOfNotNull(
-        if (s.rewindNotification) tr(R.string.rewind_3) else null,
+        if (s.rewindNotification) tr(R.string.rewind_on_december_1) else null,
         if (b.recapNotify) tr(R.string.replay_notice_recap_short) else null,
         if (b.milestoneNotify) tr(R.string.milestones) else null,
     )

@@ -254,6 +254,38 @@ class HistoryImporter(private val db: PrismDatabase) {
     suspend fun fix(m: ImportMatchEntity, song: Song?) =
         applyMatch(m, MatchResult(if (song != null) MatchStatus.FIXED else MatchStatus.SKIPPED, song, candidatesOf(m)))
 
+    /**
+     * #541 (1.8.8.5): each of [waiting] (Needs a look) takes its first candidate, the matcher's best, as if picked there
+     * by hand; one with no candidate stays waiting. Returns how many were taken.
+     */
+    suspend fun takeBest(waiting: List<ImportMatchEntity>): Int {
+        var n = 0
+        for (m in waiting) {
+            val best = candidatesOf(m).firstOrNull() ?: continue
+            fix(m, best)
+            n++
+        }
+        return n
+    }
+
+    /**
+     * 1.8.9.5 (#743): [takeBest] for every song in Needs a look, [PAGE] songs at a time, each page in one transaction, so
+     * thousands of waiting songs never sit in memory (or one cursor window) together. Returns how many were taken.
+     */
+    suspend fun takeBestPaged(): Int {
+        val dao = db.imports()
+        var after = ""
+        var n = 0
+        while (true) {
+            val keys = dao.reviewKeysAfter(after, PAGE)
+            if (keys.isEmpty()) break
+            after = keys.last()
+            // Still waiting when its page is taken: one picked by hand meanwhile is left as picked.
+            n += db.withTransaction { takeBest(dao.matches(keys).filter { it.status == MatchStatus.REVIEW.name }) }
+        }
+        return n
+    }
+
     /** Takes one source's plays away; matches nothing refers to any more go too (except [keep] and the listener's picks). */
     suspend fun remove(source: ImportSource, keep: Set<String>): Int = db.withTransaction {
         val n = db.imports().deletePlays(source.key)
@@ -263,6 +295,8 @@ class HistoryImporter(private val db: PrismDatabase) {
 
     companion object {
         const val BATCH = 2_000
+        /** Songs per page of "Take the best match for all" (1.8.9.5). */
+        const val PAGE = 200
         /** 11 columns each: 990 values, under SQLite's 999 on older Android versions. */
         private const val ROWS_PER_STATEMENT = 90
         private const val MAX_TEXT = 300
@@ -270,7 +304,8 @@ class HistoryImporter(private val db: PrismDatabase) {
 
         private val songs = ListSerializer(Song.serializer())
         fun candidatesJson(list: List<Song>): String = ImportFiles.json.encodeToString(songs, list)
-        fun candidatesOf(m: ImportMatchEntity): List<Song> = m.candidates?.let { runCatching { ImportFiles.json.decodeFromString(songs, it) }.getOrNull() }.orEmpty()
+        fun candidatesOf(m: ImportMatchEntity): List<Song> = candidatesOf(m.candidates)
+        fun candidatesOf(json: String?): List<Song> = json?.let { runCatching { ImportFiles.json.decodeFromString(songs, it) }.getOrNull() }.orEmpty()
     }
 }
 

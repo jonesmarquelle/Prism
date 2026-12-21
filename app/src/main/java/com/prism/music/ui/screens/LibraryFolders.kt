@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -21,22 +22,31 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.prism.music.data.PrismLibrary
 import com.prism.music.data.model.BrowseItem
+import com.prism.music.data.model.Song
+import com.prism.music.playback.QueueKind
+import com.prism.music.playback.QueueSource
 import com.prism.music.ui.LocalNavigator
 import com.prism.music.ui.components.EmptyState
+import com.prism.music.ui.components.PrismButton
+import com.prism.music.ui.components.PrismOutlinedButton
 import com.prism.music.ui.components.PrismTextButton
 import com.prism.music.ui.components.RoundAction
 import com.prism.music.ui.components.SubPage
 import com.prism.music.ui.theme.LocalAppSettings
 import com.prism.music.ui.theme.LocalContainer
 import com.prism.music.ui.theme.PrismIcons
+import kotlinx.coroutines.launch
 
 /**
  * Every playlist Library lists (Prism's own, saved ones signed out, the account's), by id: what a folder's ids point at.
@@ -49,34 +59,116 @@ internal fun rememberLibraryPlaylists(): List<BrowseItem> {
     val playlists by c.library.playlists.collectAsState()
     val prismLists by c.prismLibrary.lists.collectAsState()
     val saved by c.prismLibrary.playlists.collectAsState()
-    return remember(playlists, prismLists, saved, settings.isLoggedIn) {
-        prismLists.map { it.item() } + (if (settings.isLoggedIn) emptyList() else saved.map { it.item() }) + playlists.filter { it.id != "LM" }
+    val profile by c.account.profile.collectAsState()
+    val shadowed = remember(profile, playlists, settings.isLoggedIn) {
+        com.prism.music.data.PrismAccount.shadowedCopies(profile?.brought.orEmpty(), playlists.mapTo(HashSet()) { it.id }, settings.isLoggedIn)
+    }
+    return remember(playlists, prismLists, saved, shadowed, settings.isLoggedIn) {
+        prismLists.filterNot { it.id in shadowed }.map { it.item() } + (if (settings.isLoggedIn) emptyList() else saved.map { it.item() }) + playlists.filter { it.id != "LM" }
     }
 }
 
-/** A folder of playlists in Library (1.7.6): its playlists as rows; renamed or taken apart from the top bar. */
+/**
+ * All songs of a folder's playlists in folder order, each song once (I170, #713).
+ * [loadSongs] resolves each playlist id's songs (Prism's own lists or YouTube's via [com.prism.music.data.PlaylistSongs]).
+ */
+internal suspend fun loadFolderSongs(
+    playlists: List<BrowseItem>,
+    max: Int = com.prism.music.data.PlaylistSongs.MAX,
+    loadSongs: suspend (String) -> List<Song>?,
+): List<Song> = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+    // Off the main thread (saved pages are read from disk), and no more than one playlist's queue takes.
+    val seen = HashSet<String>()
+    val out = ArrayList<Song>()
+    for (p in playlists) {
+        if (out.size >= max) break
+        for (s in loadSongs(p.id).orEmpty()) {
+            if (out.size >= max) break
+            if (seen.add(s.id)) out += s
+        }
+    }
+    out
+}
+
+/** A folder of playlists in Library (1.7.6): its playlists as rows; play, shuffle, queue, rename or take apart. */
 @Composable
 fun FolderScreen(id: String, bottomPadding: Dp) {
     val c = LocalContainer.current
     val nav = LocalNavigator.current
+    val scope = rememberCoroutineScope()
+    val context = LocalContext.current
     val folders by c.prismLibrary.folders.collectAsState()
     val folder = folders.firstOrNull { it.id == id }
     val all = rememberLibraryPlaylists()
     var renaming by remember { mutableStateOf(false) }
+    var menuOpen by remember { mutableStateOf(false) }
+    var loading by remember { mutableStateOf(false) }
     var menuFor by remember { mutableStateOf<BrowseItem?>(null) }
     if (folder == null) {
         SubPage(tr(R.string.folder), bottomPadding) { item { EmptyState(PrismIcons.Folder, tr(R.string.this_folder_is_gone), tr(R.string.its_playlists_are_back_in_library)) } }
         return
     }
     val inside = folder.playlists.mapNotNull { pid -> all.firstOrNull { PrismLibrary.samePlaylist(it.id, pid) } }
+    fun runFolder(action: (List<Song>, QueueSource) -> Unit) {
+        if (loading || inside.isEmpty()) return
+        loading = true
+        scope.launch {
+            try {
+                val songs = loadFolderSongs(inside) { pid -> c.prismLibrary.list(pid)?.songs ?: c.playlistSongs.songs(pid) }
+                if (songs.isEmpty()) android.widget.Toast.makeText(context, tr(R.string.nothing_to_play_in, folder.name), android.widget.Toast.LENGTH_SHORT).show()
+                else kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) { action(songs, QueueSource(QueueKind.PLAYLIST, folder.name)) }
+            } finally {
+                loading = false
+            }
+        }
+    }
     SubPage(folder.name, bottomPadding, subtitle = trp(R.plurals.n_playlists, inside.size), actions = {
         RoundAction(PrismIcons.Edit, tr(R.string.rename_folder)) { renaming = true }
         RoundAction(PrismIcons.Delete, tr(R.string.take_the_folder_apart)) { c.prismLibrary.deleteFolder(id); nav.back() }
+        if (inside.isNotEmpty()) RoundAction(PrismIcons.More, tr(R.string.more), Modifier.testTag("folderMore")) { menuOpen = true }
     }) {
         if (inside.isEmpty()) item {
             EmptyState(PrismIcons.Folder, tr(R.string.nothing_in_here_yet), tr(R.string.hold_a_playlist_in_library_playlists))
+        } else item(key = "folder-actions") {
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                PrismButton(
+                    onClick = { runFolder { songs, source -> c.player.playQueue(songs, 0, source) } },
+                    modifier = Modifier.weight(1f).testTag("folderPlay"),
+                    enabled = !loading,
+                ) {
+                    Icon(PrismIcons.Play, null, Modifier.size(18.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text(tr(R.string.widget_play))
+                }
+                PrismOutlinedButton(
+                    onClick = { runFolder { songs, source -> c.player.playQueue(songs, 0, source, shuffle = true) } },
+                    modifier = Modifier.weight(1f).testTag("folderShuffle"),
+                    enabled = !loading,
+                ) {
+                    Icon(PrismIcons.Shuffle, null, Modifier.size(18.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text(tr(R.string.shuffle))
+                }
+            }
         }
         items(inside, key = { it.id }) { p -> ResultRow(p, onLongClick = { menuFor = p }) { nav.open(p) {} } }
+    }
+    if (menuOpen) com.prism.music.ui.components.PrismSheet(onDismiss = { menuOpen = false }) { close ->
+        Text(
+            folder.name, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Medium,
+            modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 8.dp),
+        )
+        com.prism.music.ui.components.SheetAction(PrismIcons.QueueMusic, tr(R.string.add_folder_to_queue)) {
+            close { runFolder { songs, source -> c.player.addToQueue(songs, source) } }
+        }
+        com.prism.music.ui.components.SheetAction(PrismIcons.Edit, tr(R.string.rename_folder)) { close { renaming = true } }
+        com.prism.music.ui.components.SheetAction(PrismIcons.Delete, tr(R.string.take_the_folder_apart)) {
+            close { c.prismLibrary.deleteFolder(id); nav.back() }
+        }
+        Spacer(Modifier.height(16.dp))
     }
     if (renaming) FolderNameDialog(tr(R.string.rename_folder), folder.name, { renaming = false }) { c.prismLibrary.renameFolder(id, it); renaming = false }
     menuFor?.let { p ->

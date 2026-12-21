@@ -266,6 +266,7 @@ fun DiscordLoginScreen(onBack: () -> Unit) {
     fun finish(token: String) {
         if (done || token.isBlank()) return
         done = true
+        com.prism.music.playback.AudioDiagnostics.log("discord", "signed in on Discord's page")
         c.discord.signIn(token)
         c.settings.setDiscordPresence(true)
         // The page's own copy goes; Prism keeps the session in its own storage (never in backups).
@@ -326,7 +327,11 @@ fun DiscordLoginScreen(onBack: () -> Unit) {
                             override fun onPageStarted(view: WebView, url: String, favicon: Bitmap?) { failed = null }
 
                             override fun onReceivedError(view: WebView, request: android.webkit.WebResourceRequest, error: android.webkit.WebResourceError) {
-                                if (request.isForMainFrame) failed = error.description?.toString().orEmpty()
+                                if (request.isForMainFrame) {
+                                    failed = error.description?.toString().orEmpty()
+                                    // #597: why the sign-in page didn't load (the error, never the address).
+                                    com.prism.music.playback.AudioDiagnostics.log("discord", "sign-in page didn't load: ${error.errorCode} $failed")
+                                }
                             }
 
                             override fun onReceivedHttpError(view: WebView, request: android.webkit.WebResourceRequest, response: android.webkit.WebResourceResponse) {

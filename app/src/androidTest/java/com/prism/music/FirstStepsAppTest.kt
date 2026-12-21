@@ -148,6 +148,10 @@ class FirstStepsAppTest {
         newInstall()
         Fixture.launch()
         awaitCaption(R.string.first_steps_play, 30_000)
+        // #539: a tap on Skip in the coach's first moment is ignored. That moment is a delay in the coach's composition,
+        // which under the test rule runs on Compose's test clock, not the wall clock: a Thread.sleep never ends it (the
+        // tap was ignored, "1.2 s after it opened"), so the test clock is moved on past it.
+        compose.mainClock.advanceTimeBy(com.prism.music.ui.tour.SKIP_GUARD_MS + 200)
         compose.onNodeWithTag(COACH_SKIP_TAG).performClick()
         compose.waitForIdle()
         assertNull(Coach.run)

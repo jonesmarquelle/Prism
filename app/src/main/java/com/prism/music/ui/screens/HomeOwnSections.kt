@@ -28,7 +28,12 @@ import com.prism.music.ui.components.pane
 import com.prism.music.ui.theme.PrismIcons
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import com.prism.music.AppContainer
 import com.prism.music.data.PrismLibrary
 import com.prism.music.data.model.AlbumItem
@@ -60,11 +65,11 @@ object OwnSections {
     fun forget() { cache.value = emptyMap() }
 
     /** A pinned item's section: its key, name and picture. Songs play as a list, so it opens as one. */
-    fun pinOf(item: BrowseItem): HomeSectionConfig? = when (item) {
-        is AlbumItem -> HomeSectionConfig(HomeSections.pinKey("album", item.id), item.title, style = SectionStyle.LIST, art = item.thumbnail)
-        is ArtistItem -> HomeSectionConfig(HomeSections.pinKey("artist", item.id), item.title, style = SectionStyle.LIST, art = item.thumbnail)
-        is PlaylistItem -> if (item.isMix) HomeSectionConfig(HomeSections.pinKey("mix", item.id), item.title, style = SectionStyle.LIST, art = item.thumbnail)
-            else HomeSectionConfig(HomeSections.pinKey("playlist", item.id), item.title, style = SectionStyle.LIST, art = item.thumbnail)
+    fun pinOf(item: BrowseItem, cover: String? = item.thumbnail): HomeSectionConfig? = when (item) {
+        is AlbumItem -> HomeSectionConfig(HomeSections.pinKey("album", item.id), item.title, style = SectionStyle.LIST, art = cover ?: item.thumbnail)
+        is ArtistItem -> HomeSectionConfig(HomeSections.pinKey("artist", item.id), item.title, style = SectionStyle.LIST, art = cover ?: item.thumbnail)
+        is PlaylistItem -> if (item.isMix) HomeSectionConfig(HomeSections.pinKey("mix", item.id), item.title, style = SectionStyle.LIST, art = cover ?: item.thumbnail)
+            else HomeSectionConfig(HomeSections.pinKey("playlist", item.id), item.title, style = SectionStyle.LIST, art = cover ?: item.thumbnail)
         else -> null
     }
 
@@ -138,12 +143,15 @@ object OwnSections {
                     val (kind, id) = key.removePrefix(HomeSections.PIN_PREFIX).split(':', limit = 2)
                     when (kind) {
                         "album" -> c.ytm.album(id).songs
-                        "playlist" -> c.prismLibrary.list(id)?.songs ?: if (PrismLibrary.isPrismList(id)) emptyList() else c.ytm.playlistAll(id, 100).songs
+                        "playlist" -> c.prismLibrary.list(id)?.songs ?: if (PrismLibrary.isPrismList(id)) emptyList() else com.prism.music.data.foryou.MadeForYou.filterDisliked(id, c.ytm.playlistAll(id, 100).songs, c.library.dislikedIds.value)
                         "artist" -> c.ytm.artist(id).shelves.firstOrNull { s -> s.items.any { it is SongItem } }
                             ?.items?.filterIsInstance<SongItem>()?.map { it.song }.orEmpty()
                         "mix" -> c.radio(null, id).songs
                         // One of Prism's holiday mixes (1.8.0): nothing outside its season.
-                        HomeSections.HOLIDAY_PIN -> c.seasonal.mix(com.prism.music.data.seasonal.HolidayMixes.PREFIX + id)?.songs.orEmpty()
+                        HomeSections.HOLIDAY_PIN -> {
+                            val hid = com.prism.music.data.seasonal.HolidayMixes.PREFIX + id
+                            com.prism.music.data.foryou.MadeForYou.filterDisliked(hid, c.seasonal.mix(hid)?.songs.orEmpty(), c.library.dislikedIds.value)
+                        }
                         else -> emptyList()
                     }.take(50)
                 }
@@ -165,30 +173,107 @@ object OwnSections {
         }
     }
 
+    /**
+     * I211 (#745): a pinned tile's current cover. Stored YouTube URLs expire over time, so prefer the listener's
+     * picked cover, the live/local library entry, or the playlist/album's offline-saved copy before falling back to
+     * [stored].
+     */
+    fun savedArtOf(c: AppContainer, key: String, offlineCover: String? = null): String? {
+        if (!key.startsWith(HomeSections.PIN_PREFIX)) return null
+        val (kind, id) = key.removePrefix(HomeSections.PIN_PREFIX).split(':', limit = 2).takeIf { it.size == 2 } ?: return null
+        return when (kind) {
+            "playlist" -> {
+                val bare = id.removePrefix("VL")
+                c.covers.custom(id)
+                    ?: c.covers.custom(bare)
+                    ?: c.covers.custom("VL$bare")
+                    ?: c.library.playlists.value.firstOrNull { PrismLibrary.samePlaylist(it.id, id) }?.thumbnail
+                    ?: c.prismLibrary.list(id)?.songs?.firstOrNull()?.thumbnail
+                    ?: c.prismLibrary.playlists.value.firstOrNull { PrismLibrary.samePlaylist(it.id, id) }?.thumbnail
+                    ?: offlineCover
+            }
+            "album" -> {
+                c.covers.custom(c.covers.albumKey(id))
+                    ?: c.library.albums.value.firstOrNull { it.id == id }?.thumbnail
+                    ?: c.prismLibrary.albums.value.firstOrNull { it.id == id }?.thumbnail
+                    ?: offlineCover
+            }
+            "artist" -> c.covers.custom(c.covers.artistKey(id))
+            HomeSections.HOLIDAY_PIN -> offlineCover
+            else -> null
+        }
+    }
+
+    /** Primary and fallback cover URLs for a pinned Home tile (I211 #745). */
+    @Composable
+    fun rememberTileArt(key: String, stored: String?): Pair<String?, String?> {
+        val c = LocalContainer.current
+        // Collect library flows so the tile updates as soon as the library syncs or local lists change.
+        c.library.playlists.collectAsState()
+        c.library.albums.collectAsState()
+        c.prismLibrary.lists.collectAsState()
+        c.prismLibrary.playlists.collectAsState()
+        c.prismLibrary.albums.collectAsState()
+        val offlineCover by produceState<String?>(null, key) {
+            value = withContext(Dispatchers.IO) {
+                val (kind, id) = key.removePrefix(HomeSections.PIN_PREFIX).split(':', limit = 2).takeIf { it.size == 2 } ?: return@withContext null
+                when (kind) {
+                    "playlist" -> id.removePrefix("VL").let { bare -> c.offline.page(id) ?: c.offline.page(bare) ?: c.offline.page("VL$bare") }?.thumbnail
+                    "album" -> c.offline.page(id)?.thumbnail
+                    HomeSections.HOLIDAY_PIN -> c.seasonal.mix(com.prism.music.data.seasonal.HolidayMixes.PREFIX + id)?.covers?.firstOrNull()
+                    else -> null
+                }
+            }
+        }
+        val saved = savedArtOf(c, key, offlineCover)
+        return (saved ?: stored) to (offlineCover ?: stored)
+    }
+
     /** Which pull to refresh each section was last loaded for. */
     private val loadedAt = java.util.concurrent.ConcurrentHashMap<String, Int>()
 }
 
 /**
- * A pinned album or playlist as one tile (1.8.3, D48, Reddit): its cover, name and kind, and a play button. Tapping
- * the tile opens its page; nothing is loaded until Play is tapped.
+ * A pinned album or playlist as one tile (1.8.3, D48, Reddit): its cover, name and kind, and Shuffle / Play buttons
+ * (#659, 1.8.9). Tapping the tile opens its page; nothing is loaded until Play or Shuffle is tapped.
  */
 @Composable
-fun PinnedTile(title: String, kind: String?, art: String?, onOpen: () -> Unit, onPlay: () -> Unit, modifier: Modifier = Modifier) {
+fun PinnedTile(
+    title: String,
+    kind: String?,
+    art: String?,
+    onOpen: () -> Unit,
+    onPlay: () -> Unit,
+    modifier: Modifier = Modifier,
+    onShuffle: (() -> Unit)? = null,
+    fallbackArt: String? = null,
+) {
     val ui = com.prism.music.ui.theme.LocalUi.current
     val scheme = MaterialTheme.colorScheme
+    var primaryFailed by remember(art, fallbackArt) { mutableStateOf(false) }
+    val shownArt = if (!primaryFailed && !art.isNullOrBlank()) art else fallbackArt ?: art
     Row(
         modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = ui.gap(10.dp))
             .pane(ui.tile, scheme.surfaceContainerHigh.copy(alpha = 0.9f)).clickable(onClick = onOpen).padding(10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Artwork(art, Modifier.size(84.dp), shape = ui.shape(10.dp), size = 300)
+        Artwork(
+            shownArt, Modifier.size(84.dp), shape = ui.shape(10.dp), size = 300,
+            onError = { if (!primaryFailed && !fallbackArt.isNullOrBlank() && fallbackArt != art) primaryFailed = true },
+        )
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
             if (kind != null) Text(kind, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant, maxLines = 1)
         }
         Spacer(Modifier.width(8.dp))
+        if (onShuffle != null) {
+            Box(
+                Modifier.size(44.dp).clip(CircleShape).background(scheme.secondaryContainer).clickable(onClick = onShuffle).testTag("pinTileShuffle"),
+                contentAlignment = Alignment.Center,
+            ) { Icon(PrismIcons.Shuffle, tr(R.string.shuffle_2, title), Modifier.size(20.dp), tint = scheme.onSecondaryContainer) }
+            Spacer(Modifier.width(8.dp))
+        }
         Box(
             Modifier.size(48.dp).clip(CircleShape).background(scheme.primary).clickable(onClick = onPlay).testTag("pinTilePlay"),
             contentAlignment = Alignment.Center,

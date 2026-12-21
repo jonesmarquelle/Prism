@@ -52,6 +52,7 @@ class LyricsTranslator(private val http: OkHttpClient, private val dir: File? = 
         @Volatile var restingUntil = 0L
         @Volatile var rest = FIRST_REST_MS
         fun resting(now: Long) = now < restingUntil
+        fun wake() { restingUntil = 0L }
         fun refused(now: Long, code: Int) {
             restingUntil = now + rest
             AudioDiagnostics.log("translate", "$name refused (HTTP $code); resting ${rest / 1000} s")
@@ -63,27 +64,50 @@ class LyricsTranslator(private val http: OkHttpClient, private val dir: File? = 
     private val gtx = Endpoint("translate_a/single")
     private val dict = Endpoint("translate_a/t")
 
+    /** Whether either endpoint is resting after a recent refusal. */
+    fun hasResting(now: Long = System.currentTimeMillis()): Boolean = gtx.resting(now) || dict.resting(now)
+
     private class Refused(val code: Int) : IOException(tr(R.string.translate_returned_http, code))
 
-    /** Translates [lines] into [to] (a language code such as "es" or "pt-BR"). Blank lines stay null. */
-    suspend fun translate(lines: List<String>, to: String): Translation = withContext(Dispatchers.IO) {
+    /** Whether [t] translated (nearly) every non-blank line in [wanted], so it's worth keeping. */
+    private fun isUsable(wanted: List<IndexedValue<String>>, t: Translation): Boolean {
+        if (wanted.isEmpty()) return true
+        val missing = wanted.count { t.translations.getOrNull(it.index).isNullOrBlank() }
+        return missing <= wanted.size / 10
+    }
+
+    /**
+     * Translates [lines] into [to] (a language code such as "es" or "pt-BR"). Blank lines stay null.
+     * [force] (#632): asked again by the listener — skips any cached copy (including a failed/refused one) and tries
+     * resting endpoints anew.
+     */
+    suspend fun translate(lines: List<String>, to: String, force: Boolean = false): Translation = withContext(Dispatchers.IO) {
         val key = keyOf(lines, to)
-        synchronized(cache) { cache[key] }?.let { return@withContext it }
-        load(key)?.let { saved -> synchronized(cache) { cache[key] = saved }; return@withContext saved }
         val wanted = lines.withIndex().filter { it.value.isNotBlank() }
+        if (force) {
+            synchronized(cache) { cache.remove(key) }
+            delete(key)
+        } else {
+            synchronized(cache) { cache[key] }?.takeIf { isUsable(wanted, it) }?.let { return@withContext it }
+            load(key)?.takeIf { isUsable(wanted, it) }?.let { saved ->
+                synchronized(cache) { cache[key] = saved }
+                return@withContext saved
+            }
+        }
         val out = arrayOfNulls<String>(lines.size)
         var from: String? = null
         // Google takes about 5000 characters at a time; lyrics rarely need more than one request.
         for (batch in batches(wanted.map { it.value.trim() })) {
-            val (translated, detected) = ask(batch.texts, to)
+            val (translated, detected) = ask(batch.texts, to, force)
             from = from ?: detected
             translated.forEachIndexed { i, t -> out[wanted[batch.start + i].index] = t?.trim()?.takeIf { it.isNotEmpty() } }
         }
         val result = Translation(from, to, out.toList())
-        synchronized(cache) { cache[key] = result }
-        // Kept only when (nearly) every line came back, so a half-refused song is asked again next time.
-        val missing = wanted.count { out[it.index] == null }
-        if (missing <= wanted.size / 10) save(key, result)
+        // Kept only when (nearly) every line came back, so a half-refused or failed song is asked again next time.
+        if (isUsable(wanted, result)) {
+            synchronized(cache) { cache[key] = result }
+            save(key, result)
+        }
         result
     }
 
@@ -91,8 +115,12 @@ class LyricsTranslator(private val http: OkHttpClient, private val dir: File? = 
      * One batch, as lines lined up with [texts], and the language Google detected: the main endpoint first (one request,
      * lines joined by newlines), else the other one (each line its own field, so lines never merge or split).
      */
-    private suspend fun ask(texts: List<String>, to: String): Pair<List<String?>, String?> {
+    private suspend fun ask(texts: List<String>, to: String, force: Boolean = false): Pair<List<String?>, String?> {
         val now = System.currentTimeMillis()
+        if (force) {
+            gtx.wake()
+            dict.wake()
+        }
         if (!gtx.resting(now)) {
             try {
                 val (joined, detected) = requestJoined(texts, to)
@@ -188,6 +216,10 @@ class LyricsTranslator(private val http: OkHttpClient, private val dir: File? = 
         val f = dir?.let { File(it, "$key.json") }?.takeIf { it.isFile } ?: return null
         return runCatching { JSON.decodeFromString(Translation.serializer(), f.readText()) }.getOrNull()
             ?.also { f.setLastModified(System.currentTimeMillis()) }
+    }
+
+    private fun delete(key: String) {
+        dir?.let { runCatching { File(it, "$key.json").delete() } }
     }
 
     private fun save(key: String, t: Translation) {

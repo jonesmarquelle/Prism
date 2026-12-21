@@ -406,8 +406,8 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
         show()
         assertBudgets("Spotify connected")
         assertEquals(listOf(accounts, otherServices, spotify, sharing), headings())
-        // Recent plays, Top songs and artists, Your playlists, Liked Songs both ways, Disconnect Spotify.
-        assertEquals(listOf(4, 1, 5, 1, 2), groupSizes())
+        // Recent plays, Top songs and artists, Your playlists, Liked Songs both ways, Also on mobile data (I55), Disconnect Spotify.
+        assertEquals(listOf(4, 1, 6, 1, 2), groupSizes())
         for (id in listOf(R.string.spot_recent, R.string.spot_top, R.string.spot_playlists, R.string.spot_likes)) assertEquals(t(id), SettingsTags.ROW_SWITCH, type(t(id)))
         // "Keep in step" only shows with the playlists on.
         assertFalse(hasTitled(t(R.string.spot_keep_in_step)))
@@ -469,10 +469,12 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
         show()
         assertBudgets("Spotify signed in")
         assertEquals(listOf(accounts, otherServices, spotify, sharing), headings())
-        // Your playlists, Liked Songs, Disconnect Spotify.
-        assertEquals(listOf(4, 1, 3, 1, 2), groupSizes())
+        // Your playlists, Liked Songs, Followed artists (#696), Also on mobile data (I55), Disconnect Spotify.
+        assertEquals(listOf(4, 1, 5, 1, 2), groupSizes())
         assertEquals(SettingsTags.ROW_SWITCH, type(t(R.string.spot_playlists)))
         assertEquals(SettingsTags.ROW_SWITCH, type(t(R.string.spot_session_likes)))
+        assertEquals(SettingsTags.ROW_LINK, type(t(R.string.imp_artists)))
+        assertEquals(t(R.string.spot_session_followed_artists_sub), value(t(R.string.imp_artists)))
         for (id in listOf(R.string.spot_recent, R.string.spot_top, R.string.spot_likes)) assertFalse(t(id), hasTitled(t(id)))
         assertTrue(allTexts().none { "both ways" in it || it == t(R.string.spot_likes_counting) })
         // The read-only switch says so (behind its ⓘ), and every switch is off until turned on.
@@ -495,6 +497,34 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
         compose.waitForIdle()
         assertEquals(Spotify.Connection.Connected("Tester"), container.spotify.connection.value)
         assertNoSecretShown()
+    }
+
+    /** #696 (I144): the dimmed Followed artists row on the session card opens a sheet to Bring your history or How to connect. */
+    @Test fun sessionFollowedArtistsRowOpensSheetToDataDownloadOrOwnApp() {
+        signInToSpotify()
+        show()
+        val nc = navController!!
+        compose.runOnUiThread {
+            val navigator = nc.navigatorProvider.getNavigator(androidx.navigation.compose.ComposeNavigator::class.java)
+            nc.graph.addDestination(
+                androidx.navigation.compose.ComposeNavigator.Destination(navigator) { androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier) }
+                    .apply { route = com.prism.music.ui.Routes.BRING_HISTORY },
+            )
+        }
+        val row = t(R.string.imp_artists)
+        tap(row)
+        compose.waitUntil(5_000) { compose.onAllNodes(hasText(t(R.string.spot_session_followed_artists_info))).fetchSemanticsNodes().isNotEmpty() }
+        // Own developer app opens the "How to connect" sheet.
+        compose.onNodeWithText(t(R.string.spot_session_own_app)).performClick()
+        compose.waitUntil(5_000) { compose.onAllNodes(hasText(t(R.string.cn_how_to_connect))).fetchSemanticsNodes().isNotEmpty() }
+        swipeSheetAway()
+        // Data download navigates to Bring your history.
+        tap(row)
+        compose.waitUntil(5_000) { compose.onAllNodes(hasText(t(R.string.spot_session_followed_artists_data))).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText(t(R.string.spot_session_followed_artists_data)).performClick()
+        compose.waitUntil(5_000) { route() == com.prism.music.ui.Routes.BRING_HISTORY }
+        // Search finds Followed artists under Spotify.
+        assertTrue(SettingsIndex.search("followed artists").any { it.page == me && it.group == spotify })
     }
 
     /** Signed out by Spotify after the sign-in: "Sign in again" (to "Before you sign in"), not the own app's Reconnect. */

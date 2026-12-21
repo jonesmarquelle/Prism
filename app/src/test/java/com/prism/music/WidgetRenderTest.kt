@@ -64,6 +64,54 @@ class WidgetRenderTest {
     @Test
     fun whiteLightWidgets() = sheet("widgets-white.png", white = true)
 
+    /**
+     * #262 (1.8.8.5): "Wallpaper colors", through the widgets' own views (as the launcher gets them), on
+     * widget-previews/widgets-wallpaper.png; the words read on the panel; offered only from Android 12.
+     */
+    @Test
+    fun wallpaperColorWidgets() = wallpaperSheet("widgets-wallpaper.png")
+
+    /** The same in dark theme, where the panel is the wallpaper's quieter, deeper tone. */
+    @Test
+    @Config(sdk = [34], qualifiers = "night-xxhdpi")
+    fun wallpaperColorWidgetsDark() = wallpaperSheet("widgets-wallpaper-dark.png")
+
+    @Test
+    fun wallpaperColorsOnlyFromAndroid12() {
+        val w = com.prism.music.widget.WidgetBackground.WALLPAPER
+        org.junit.Assert.assertFalse(w in com.prism.music.widget.WidgetBackground.shown(30))
+        org.junit.Assert.assertTrue(w in com.prism.music.widget.WidgetBackground.shown(31))
+        org.junit.Assert.assertEquals("as it comes", com.prism.music.widget.WidgetBackground.DESIGN, com.prism.music.widget.WidgetOptions().background)
+    }
+
+    private fun wallpaperSheet(name: String) {
+        val o = com.prism.music.widget.WidgetOptions(background = com.prism.music.widget.WidgetBackground.WALLPAPER)
+        val panel = context.getColor(R.color.widget_wallpaper_panel)
+        val styles = listOf(
+            com.prism.music.widget.WidgetStyle.PRISM to (320 to 150), com.prism.music.widget.WidgetStyle.STRIP to (320 to 64),
+            com.prism.music.widget.WidgetStyle.SPOTIFY to (320 to 64), com.prism.music.widget.WidgetStyle.APPLE to (320 to 150),
+            com.prism.music.widget.WidgetStyle.DISC to (150 to 150),
+        )
+        val shots = styles.map { (style, size) ->
+            val rv = kotlinx.coroutines.runBlocking { com.prism.music.widget.Widgets.preview(context, style, o) }
+            val host = FrameLayout(context)
+            val v = rv.apply(context, host)
+            val root = if (style == com.prism.music.widget.WidgetStyle.DISC) v.findViewById<View>(R.id.widget_open) else v.findViewById<View>(android.R.id.background) ?: v
+            org.junit.Assert.assertEquals("$style: the panel takes the wallpaper's tone", panel, root.backgroundTintList?.defaultColor)
+            // White words on it, as on every Prism widget: readable (WCAG AA for large text and more).
+            v.findViewById<TextView?>(R.id.widget_title)?.takeIf { it.visibility == View.VISIBLE }?.let { t ->
+                val contrast = androidx.core.graphics.ColorUtils.calculateContrast(t.currentTextColor or 0xFF000000.toInt(), panel or 0xFF000000.toInt())
+                check(contrast >= 4.5) { "$style: title contrast $contrast on the wallpaper's panel" }
+            }
+            val w = (size.first * density).toInt()
+            val h = (size.second * density).toInt()
+            v.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY))
+            v.layout(0, 0, w, h)
+            Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).also { v.draw(Canvas(it)) }
+        }
+        drawSheet(name, shots)
+    }
+
     private fun sheet(name: String, white: Boolean) {
         val shots = listOf(
             render(R.layout.widget_prism, 320, 150, white),
@@ -73,6 +121,10 @@ class WidgetRenderTest {
             render(R.layout.widget_recognize, 320, 110, white),
             render(R.layout.widget_recognize_small, 80, 80, white),
         )
+        drawSheet(name, shots)
+    }
+
+    private fun drawSheet(name: String, shots: List<Bitmap>) {
         val gap = (16 * density).toInt()
         val width = shots.maxOf { it.width } + gap * 2
         val height = shots.sumOf { it.height + gap } + gap

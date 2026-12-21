@@ -3,6 +3,7 @@ package com.prism.music
 import androidx.test.core.app.ApplicationProvider
 import com.prism.music.data.SongWaves
 import com.prism.music.playback.MixTempo
+import com.prism.music.playback.ScanReference
 import com.prism.music.playback.SongShape
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
@@ -124,7 +125,7 @@ class SongShapeTest {
     fun theScanReadsTheShapeFromTheSameSamples() {
         // MixTempo's scan hands back the shape beside the tempo (no second pass over the song, no Tempo.VERSION bump).
         val pcm = song(Triple(100, true, 1.0), Triple(16, false, 0.3))
-        val scan = MixTempo.analyse({ MixTempo.Decoded(pcm, pcm.size, sr, 0.9f) }, step = {})
+        val scan = ScanReference.streamScan(pcm, pcm.size, sr, 0.9f)
         val shape = scan.shape
         assertNotNull(shape)
         assertEquals(117, shape!!.seconds)
@@ -169,5 +170,38 @@ class SongShapeTest {
         assertArrayEquals(shape.bass, SongWaves(ApplicationProvider.getApplicationContext()).shape("abc-123")!!.bass, 0f)
         waves.forget("abc-123")
         assertFalse(waves.hasShape("abc-123"))
+    }
+
+    @Test
+    fun theStreamMakesThe189ShapeSecondForSecond() {
+        // ScanReference.shapeOf is main's whole-song SongShape.of, verbatim: the stream (and of(), which delegates to it)
+        // must give the same seconds, in odd pieces, with a last part-second over and under half a second.
+        for (extra in listOf(0, sr / 4, sr / 2, sr * 3 / 4)) {
+            val base = song(Triple(40, true, 1.0), Triple(12, false, 0.3))
+            val pcm = base.copyOf(base.size + extra).also { for (i in base.size until it.size) it[i] = 0.2f }
+            val want = ScanReference.shapeOf(pcm, pcm.size, sr)
+            val viaOf = SongShape.of(pcm, pcm.size, sr)
+            val stream = SongShape.Stream(sr)
+            var at = 0; var ci = 0
+            val sizes = intArrayOf(997, 4096, 1, 24_000)
+            while (at < pcm.size) {
+                val len = minOf(sizes[ci++ % sizes.size], pcm.size - at)
+                stream.add(pcm.copyOfRange(at, at + len), len)
+                at += len
+            }
+            val got = stream.finish()
+            assertEquals("extra $extra: seconds", want.seconds, got.seconds)
+            assertArrayEquals("extra $extra: energy", want.energy, got.energy, 0f)
+            assertArrayEquals("extra $extra: bass", want.bass, got.bass, 0f)
+            assertArrayEquals("extra $extra: of() energy", want.energy, viaOf.energy, 0f)
+        }
+    }
+
+    @Test
+    fun anEmptyLastPieceDoesNotDivideByZero() {
+        // A rate of 1 Hz with nothing read used to emit a second of 0 / 0 = NaN.
+        val shape = SongShape.Stream(1).finish()
+        for (v in shape.energy + shape.bass) assertFalse(v.isNaN())
+        assertEquals(0, SongShape.Stream(0).finish().seconds)
     }
 }

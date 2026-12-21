@@ -48,6 +48,20 @@ object CoverFlight {
     /** Where the player's cover is, kept as it moves. */
     fun Modifier.playerCover(): Modifier = onGloballyPositioned { player = it.boundsInRoot() }
 
+    /**
+     * #562 (1.8.8.5): the song whose canvas (a loop, an animated cover or Spotify's canvas) was up in the player last,
+     * while it stays up. Opening the player on it, the cover doesn't fly: the canvas is what shows there (over the whole
+     * player in Full screen, where the cover is hidden), so the flown cover landed and was gone in one frame. The player
+     * fades in instead, the way it does over a music video (whose player has no cover to fly to either).
+     */
+    var canvasSong: String? = null
+
+    /** #562: whether opening the player on [songId] flies the cover ([canvasSong]: not when its canvas is up). */
+    fun fliesFor(songId: String?): Boolean = songId == null || songId != canvasSong
+
+    /** The player is opening on [songId]: the cover flies ([fly]) unless that song's canvas is up ([fliesFor]). */
+    suspend fun open(songId: String?) { if (fliesFor(songId)) fly() }
+
     /** The player is opening: the cover flies, if both ends are known within a moment. */
     suspend fun fly() {
         if (mini == null) return
@@ -78,6 +92,9 @@ object CoverFlight {
         flying = true
         returning = true
         try {
+            // #667 (1.8.9): if opening didn't fly (e.g. opened on a Full-screen canvas song, then skipped to a song
+            // without Canvas), progress is still 0f; start from the player cover (1f) instead of finishing in 0 ms.
+            if (progress.value <= 0f) progress.snapTo(1f)
             progress.animateTo(0f, tween(FLIGHT_MS, easing = FastOutSlowInEasing))
         } finally {
             flying = false
@@ -87,6 +104,13 @@ object CoverFlight {
 
     const val FLIGHT_MS = 420
 }
+
+/**
+ * #562 / #667: a full-screen canvas is up in the player ([behind] > 0f), hiding the album cover so no cover should fly
+ * into or out of an invisible spot. A canvas playing on the cover ([onCover]) keeps the cover's own frame, so the cover
+ * flight still lands and returns there cleanly.
+ */
+internal fun canvasUp(hasCanvas: Boolean, onCover: Float, behind: Float): Boolean = hasCanvas && behind > 0f
 
 /** The flying cover, over everything, while [CoverFlight.flying]. */
 @Composable

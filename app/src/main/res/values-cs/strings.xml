@@ -80,7 +80,7 @@
     <string name="rename">Přejmenovat</string>
     <string name="you_re_offline">Jsi offline</string>
     <string name="couldn_t_reach_github">Nepodařilo se spojit s GitHubem</string>
-    <string name="from_the_community">Od komunity</string>
+    <string name="from_the_community">Komunita</string>
     <string name="browse_community_looks">Procházet vzhledy komunity</string>
     <string name="looks_people_shared_on_github">Vzhledy, které lidé sdíleli na GitHubu</string>
     <string name="the_list_is_downloaded_from_prism">Seznam se stáhne z repozitáře Prismu na GitHubu, když ho otevřeš (GitHub vidí stažení, nic dalšího se neodesílá). Každý vzhled se nejdřív ukáže jako náhled a může změnit jen to, jak Prism vypadá.</string>
@@ -123,7 +123,7 @@
     <string name="your_background_photos_go_in_the">Tvoje fotky na pozadí budou v souboru</string>
     <string name="include_its_font">Přiložit písmo</string>
     <string name="only_if_the_font_s_license">Jen pokud licence písma dovoluje jeho sdílení</string>
-    <string name="it_looks_just_like_yours_now">Teď vypadá úplně stejně jako tvůj. </string>
+    <string name="it_looks_just_like_yours_now">"Teď vypadá úplně stejně jako tvůj. "</string>
     <string name="a_look_only_changes_how_prism">Vzhled mění jen to, jak Prism vypadá, nic jiného, a Zpět vrátí ten tvůj.</string>
     <string name="saved_to_your_looks">Uloženo do tvých vzhledů</string>
     <string name="use_it">Použít</string>
@@ -343,7 +343,7 @@
     <string name="gentle_motion">Jemný pohyb</string>
     <string name="color_fields_drift_waves_roll_and">Barevné plochy plují, vlny se valí a vlnky se pomalu šíří</string>
     <string name="reset_all_to_ambient">Vše obnovit na Ambient</string>
-    <string name="prism_backup">Záloha Prismu </string>
+    <string name="prism_backup">"Záloha Prismu "</string>
     <string name="t_1f_gb" formatted="false">%.1f GB</string>
     <string name="t_0f_mb" formatted="false">%.0f MB</string>
     <string name="backup_failed">Zálohování selhalo: %1$s</string>
@@ -351,7 +351,7 @@
     <string name="back_up_prism">Zálohovat Prism</string>
     <string name="pick_what_goes_into_the_file">Vyber, co půjde do souboru.</string>
     <string name="about_2">Asi %1$s.</string>
-    <string name="keep_it_private_it_can_sign"> Nikomu ji nedávej: dá se s ní přihlásit za tebe.</string>
+    <string name="keep_it_private_it_can_sign">" Nikomu ji nedávej: dá se s ní přihlásit za tebe."</string>
     <string name="choose_where">Vybrat umístění</string>
     <string name="backing_up">Zálohování…</string>
     <string name="restore_this_backup">Obnovit tuto zálohu?</string>
@@ -507,7 +507,7 @@
     <string name="couldn_t_move_it_here_open">Sem se to nepodařilo přesunout. Otevři playlist znovu a zkus to ještě jednou</string>
     <string name="couldn_t_move_it">Nepodařilo se přesunout: %1$s</string>
     <string name="mix_2">Mix</string>
-    <string name="as_it_was_when_you_last"> · jak to bylo, když jsi to naposledy otevřel(a)</string>
+    <string name="as_it_was_when_you_last">" · jak to bylo, když jsi to naposledy otevřel(a)"</string>
     <string name="search_in_album">Hledat v albu</string>
     <string name="search_in">Hledat v: %1$s</string>
     <string name="group_by_genre">Seskupit podle žánru</string>
@@ -516,7 +516,7 @@
     <string name="add_songs_from_any_song_s">Přidávej skladby z nabídky kterékoli skladby (⋯ nebo dlouhé podržení) → Přidat do playlistu.</string>
     <string name="songs_you_add_will_show_up">Skladby, které přidáš, se objeví tady.</string>
     <string name="sorting">Řazení…</string>
-    <string name="loading_more"> · načítání dalších…</string>
+    <string name="loading_more">" · načítání dalších…"</string>
     <string name="other_versions">Další verze</string>
     <string name="its_plays_count_towards_your_recommendations">Jeho přehrání se znovu započítávají do tvých doporučení</string>
     <string name="this_album">Toto album</string>
@@ -552,11 +552,11 @@
     <string name="recently_added">Nedávno přidané</string>
     <string name="newest_first">Nejnovější první</string>
     <string name="reverse_order">Obrácené pořadí</string>
-    <string name="with_videos"> (%1$s s videi)</string>
-    <string name="downloading_3"> · stahování: %1$s</string>
+    <string name="with_videos">" (%1$s s videi)"</string>
+    <string name="downloading_3">" · stahování: %1$s"</string>
     <string name="lossless_from_your_phone_s_music">%1$s bezztrátově z hudebních souborů v telefonu</string>
     <string name="lyrics_for_karaoke">Texty pro %1$s · karaoke %2$s</string>
-    <string name="getting_more"> · získávání dalších…</string>
+    <string name="getting_more">" · získávání dalších…"</string>
     <string name="downloading_4">Stahování: %1$s…</string>
     <string name="failed">Nezdařilo se</string>
     <string name="waiting_for_wi_fi">Čeká na Wi-Fi</string>
@@ -575,7 +575,7 @@
     <string name="try_all_again">Zkusit vše znovu</string>
     <string name="delete_the_smart_downloads_added_they">Smazat %1$s přidaných chytrých stažení? Pokud Chytré stahování zůstane zapnuté, můžou se později vrátit.</string>
     <string name="delete_the_saved_music_videos_the">Smazat %1$s uložených hudebních videí? Skladby zůstanou stažené.</string>
-    <string name="your_lossless_files_stay_on_the"> Tvých %1$s bezztrátových souborů zůstane v telefonu; jen zmizí ze Stažených.</string>
+    <string name="your_lossless_files_stay_on_the">" Tvých %1$s bezztrátových souborů zůstane v telefonu; jen zmizí ze Stažených."</string>
     <string name="light">Světlo</string>
     <string name="progress_and_play_the_playing_song">Průběh a Přehrát, hrající skladba, přepínače</string>
     <string name="accent">Zvýraznění</string>
@@ -597,7 +597,7 @@
     <string name="the_color_page">stránka barev</string>
     <string name="each_group_s_says_everything_it">ⓘ u každé skupiny říká vše, co v aplikaci mění, a každá volba ukazuje, jak vypadá. Klepni na jednu a náhled nahoře se hned změní. Obnovit barvy úplně dole vše vrátí.</string>
     <string name="spectrum">Spektrum</string>
-    <string name="the_light_the_colors_prism_lights">① Světlo: barvy, kterými Prism rozsvěcí zvýraznění.</string>
+    <string name="the_light_the_colors_prism_lights">① Tvoje světlo: barvy, kterými Prism rozsvěcí zvýraznění.</string>
     <string name="bands">Pruhy</string>
     <string name="smooth">Plynulé</string>
     <string name="stripes_of_each_color_like_the">Pruhy každé barvy, jako v logu</string>
@@ -757,6 +757,7 @@
     <string name="not_in_my_library">Není v mé knihovně</string>
     <string name="sort_by">Řadit podle</string>
     <string name="skip">Přeskočit</string>
+    <string name="coach_exit">Přeskočit</string>
     <string name="pick_artists_you_like">Vyber interprety, které máš rád(a)</string>
     <string name="they_shape_your_daily_mixes_and">Utvářejí tvoje Daily Mixy a Release Radar. Jsou označené hvězdičkou v tomto telefonu; na YouTube se nic nesleduje.</string>
     <string name="search_for_an_artist">Hledat interpreta</string>
@@ -874,7 +875,7 @@
     <string name="your_playlists_at_the_top_the">Tvoje playlisty nahoře, dlaždice za nimi</string>
     <string name="the_tiles_at_the_top_your">Dlaždice nahoře, tvoje playlisty pod nimi</string>
     <string name="t_1f_mb_used" formatted="false">Využito %.1f MB</string>
-    <string name="in_progress"> · probíhá: %1$s</string>
+    <string name="in_progress">" · probíhá: %1$s"</string>
     <string name="open_downloads">Otevřít stažené →</string>
     <string name="open_a_playlist_link">Otevřít odkaz na playlist</string>
     <string name="youtube_com_playlist_list">youtube.com/playlist?list=…</string>
@@ -1019,7 +1020,7 @@
     <string name="every_color_finds_its_way">Každá barva si najde cestu</string>
     <string name="we_follow_the_line_of_the">Jdeme za linkou zvuku</string>
     <string name="into_the_bright_of_the_day">Do jasu nového dne</string>
-    <string name="every">Každá </string>
+    <string name="every">"Každá "</string>
     <string name="paper_planes">Paper Planes</string>
     <string name="slow_tide">Slow Tide</string>
     <string name="made_for_you">Vytvořeno pro tebe</string>
@@ -1042,9 +1043,9 @@
     <string name="background_vocals">Doprovodné vokály</string>
     <string name="of_the_line">%1$s%% řádku</string>
     <string name="progress_line">Čára průběhu</string>
-    <string name="split_light_under_the_line_being">Rozložené světlo pod zpívaným řádkem</string>
+    <string name="split_light_under_the_line_being">Čára průběhu: rozložené světlo pod zpívaným řádkem.</string>
     <string name="shadow">Stín</string>
-    <string name="helps_the_words_read_over_photos">Pomáhá čitelnosti slov přes fotky a pohyblivé obaly</string>
+    <string name="helps_the_words_read_over_photos">Stín: pomáhá čitelnosti slov přes fotky a pohyblivé obaly.</string>
     <string name="capitals">Velká písmena</string>
     <string name="every_line_in_capitals">KAŽDÝ ŘÁDEK VELKÝMI PÍSMENY</string>
     <string name="the_line_being_sung">Zpívaný řádek</string>
@@ -1084,8 +1085,8 @@
     <string name="on_the_line_above_the_progress">Když je zapnuto, řádek nad lištou průběhu a pohlcující režim kreslí texty ve stylu, barvách, tloušťce a velkých písmenech vybraných tady. Když je vypnuto, mají vlastní vzhled Prismu.</string>
     <string name="moods_genres">Nálady a žánry</string>
     <string name="best_fits_for_you_first">Nejvhodnější pro tebe první</string>
-    <string name="minimal_swipe_the_cover_for_the">Minimální: přejetím po obalu přejdeš na další nebo předchozí skladbu a dvojitým klepnutím přetočíš dopředu nebo zpět (Gesta, níže). </string>
-    <string name="cover_tap_the_cover_for_the">Obal: klepnutím na obal zobrazíš ovládání; po pár sekundách se zase schová. </string>
+    <string name="minimal_swipe_the_cover_for_the">"Minimální: přejetím po obalu přejdeš na další nebo předchozí skladbu a dvojitým klepnutím přetočíš dopředu nebo zpět (Gesta, níže). "</string>
+    <string name="cover_tap_the_cover_for_the">"Obal: klepnutím na obal zobrazíš ovládání; po pár sekundách se zase schová. "</string>
     <string name="tablets_and_phones_turned_sideways_keep">Tablety a telefony otočené na šířku si nechávají přehrávač vedle sebe.</string>
     <string name="layout">Rozložení</string>
     <string name="tonearm">Přenoska</string>
@@ -1249,6 +1250,7 @@
     <string name="t_1_min">&lt;1 min</string>
     <string name="d_min" formatted="false">%,d min</string>
     <string name="dh_dm" formatted="false">%,d h %d min</string>
+    <string name="d_h" formatted="false">%,d h</string>
     <string name="show_minutes">Zobrazit minuty</string>
     <string name="show_hours">Zobrazit hodiny</string>
     <string name="prism_rewind">PRISM REWIND</string>
@@ -1258,8 +1260,8 @@
     <string name="the_30_days_before">předchozích 30 dní</string>
     <string name="this_time_yesterday">včera touto dobou</string>
     <string name="the_same_time_last_week">stejné období minulý týden</string>
-    <string name="rewind_2">Rewind · </string>
-    <string name="replay_4">Replay · </string>
+    <string name="rewind_2">"Rewind · "</string>
+    <string name="replay_4">"Replay · "</string>
     <string name="rewind_3">Rewind</string>
     <string name="my_prism">Můj Prism %1$s · %2$s</string>
     <string name="share_this_slide">Sdílet tento snímek</string>
@@ -1346,7 +1348,7 @@
     <string name="lossless_playback">Bezztrátové přehrávání</string>
     <string name="lossless_playback_always_plays_the_best">Bezztrátové přehrávání vždy hraje nejlepší zvuk; pro výběr kvality ho vypni</string>
     <string name="lossless_playback_and_data_saver">Bezztrátové přehrávání a Spořič dat</string>
-    <string name="normalize_volume_or_crossfade_songs">Normalizovat hlasitost nebo Prolínat skladby</string>
+    <string name="normalize_volume_or_crossfade_songs">Stejná hlasitost pro každou skladbu nebo Prolínat skladby</string>
     <string name="translate_lyrics">Překládat texty</string>
     <string name="pick_a_romanize_lyrics_option_first">Nejdřív vyber možnost přepisu textů do latinky</string>
     <string name="lyrics_in_the_car">Texty v autě</string>
@@ -1696,11 +1698,11 @@
     <string name="data_saver">Spořič dat</string>
     <string name="cellular_low_data">mobilní data málo dat</string>
     <string name="sound">Zvuk</string>
-    <string name="normalize_volume">Normalizovat hlasitost</string>
+    <string name="normalize_volume">Stejná hlasitost pro každou skladbu</string>
     <string name="loudness_lufs_level">hlasitost lufs úroveň</string>
     <string name="level">Úroveň</string>
-    <string name="normalize_loudness_lufs_loud_quiet_broadcast">normalizovat hlasitost lufs hlasité tiché vysílání -14 -16 -23</string>
-    <string name="normalize_volume_level">Úroveň normalizace hlasitosti</string>
+    <string name="normalize_loudness_lufs_loud_quiet_broadcast">normalizovat vyrovnat hlasitost lufs hlasité tiché vysílání -14 -16 -23</string>
+    <string name="normalize_volume_level">Úroveň hlasitosti</string>
     <string name="albums_as_they_are">Alba tak, jak jsou</string>
     <string name="album_mode_normalize_album_gain">režim alba normalizovat zesílení alba</string>
     <string name="measure_songs_on_mobile_data">Měřit skladby na mobilních datech</string>
@@ -1885,7 +1887,7 @@
     <string name="backup_about">Záloha a o aplikaci</string>
     <string name="looks_colors_fonts_the_player_and">Vzhledy, barvy, písma, přehrávač a texty, karty, Domů</string>
     <string name="lossless">Bezztrátově</string>
-    <string name="normalized">Normalizováno</string>
+    <string name="normalized">Stejná hlasitost</string>
     <string name="translated">Přeloženo</string>
     <string name="style_2">Styl %1$s · %2$s</string>
     <string name="swipes_and_taps_on_the_player">Přejetí a klepnutí v přehrávači, tlačítka v oznámení a v autě</string>
@@ -1920,7 +1922,7 @@
     <string name="a_minute_s_walk_through_prism">Minutová procházka Prismem</string>
     <string name="gpl_3_0_or_later_and">GPL-3.0-or-later a na čem je postavený</string>
     <string name="design_gallery">Galerie designu</string>
-    <string name="every_component_of_the_redesign_in">Každá součást nového designu v každém stavu</string>
+    <string name="every_component_of_the_redesign_in">Každá část designu Prism v každém stavu</string>
     <string name="on_prism_is_drawn_lightly">Zapnuto: Prism se vykresluje odlehčeně</string>
     <string name="for_slower_phones_lighter_fewer_effects">Pro pomalejší telefony: lehčí, méně efektů</string>
     <string name="pauses_every_feature_still_works_and">Pozastaví: %1$s. Všechny funkce dál fungují a tvoje vlastní volby se po vypnutí vrátí tak, jak byly.</string>
@@ -2003,7 +2005,6 @@
     <string name="playback_stops_for_a_moment">Přehrávání se na chvíli zastaví</string>
     <string name="your_launcher_may_take_a_moment">Spouštěči může chvíli trvat, než se aktualizuje.</string>
     <string name="your_font_3">Tvoje písmo…</string>
-    <string name="each_kind_of_picture_can_have">Každý druh obrázku může mít vlastní tvar: skladby v seznamech, alba a playlisty, interpreti a obal v přehrávači. Hudební video si nechává zaoblené rohy.</string>
     <string name="outlined">Obrysové</string>
     <string name="filled">Vyplněné</string>
     <string name="just_its_outline">Jen obrys</string>
@@ -2015,7 +2016,7 @@
     <string name="font_text_size_corners_spacing_navigation">Písmo, velikost textu, rohy, rozestupy, navigační lišta, karty, minipřehrávač a styl přehrávače se vrátí do výchozího stavu Prismu. Tvoje barvy, pozadí a vše ostatní zůstane, jak je.</string>
     <string name="more_room_swipe_down_from_the">Víc místa; zobrazíš ho přejetím shora dolů</string>
     <string name="the_clock_battery_and_notification_icons">Hodiny, baterie a ikony oznámení nahoře zůstanou skryté, dokud je Prism otevřený. Přejeď dolů od horního okraje a na chvíli se ukážou. Pohlcující režim a video na celou obrazovku skrývají i ostatní lišty, jako dřív.</string>
-    <string name="never_shows_only_the_icons_words">Nikdy ukazuje jen ikony; Jen slova ukazuje jen názvy.</string>
+    <string name="never_shows_only_the_icons_words">Vždy: ikony a názvy. Vybráno: název jen u aktuální karty. Nikdy: jen ikony. Jen slova: jen názvy.</string>
     <string name="see_through_lets_the_page_show">Průsvitná nechá stránku prosvítat lištou; Plná ji skryje. Samotné rozmazání pochází ze Skla (Motiv a barvy → Sklo).</string>
     <string name="slims_down_as_you_scroll">Při posouvání se ztenčí</string>
     <string name="swipe_sideways_on_a_tab_s">Přejetí do strany na stránce karty</string>
@@ -2034,7 +2035,7 @@
     <string name="from_prism_s_next_start">Od příštího spuštění Prismu.</string>
     <string name="cast_mark">Značka odesílání</string>
     <string name="they_come_back_with_a_tap">Vrátí se po klepnutí na video</string>
-    <string name="while_a_music_video_plays_the">Když hraje hudební video, ovládání pod ním po pár sekundách zmizí, aby video mělo celou obrazovku. Při pozastavení zůstane.</string>
+    <string name="while_a_music_video_plays_the">Vždy zobrazeno: ovládání pod hudebním videem zůstává. Skrýt ovládání: když hraje hudební video, po pár sekundách zmizí, aby video mělo celou obrazovku; při pozastavení zůstane. Skrýt ovládání a tlačítka: i tlačítka samotného videa čekají na klepnutí.</string>
     <string name="opening_the_player_the_mini_player">Při otevírání přehrávače do něj vyroste obal z minipřehrávače</string>
     <string name="instead_of_the_whole_player_sliding">Místo vysunutí celého přehrávače se přehrávač plynule objeví, zatímco se obal přesune z minipřehrávače na své místo. Ne s Omezit pohyb a ne u rozložení s deskou nebo kazetou, obrázku až do okrajů nebo videí.</string>
     <string name="instead_of_the_time_left">Místo zbývajícího času</string>
@@ -2076,7 +2077,7 @@
     <string name="none_yet">Zatím žádné</string>
     <string name="tap_to_remove_all">%1$s · %2$s · klepnutím odebereš vše</string>
     <string name="save_one_from_the_player_s">Ulož si ho z nabídky ⋯ přehrávače a už se nikdy nebude muset načítat.</string>
-    <string name="tap_to_clear">%1$s · klepnutím vymažeš</string>
+    <string name="tap_to_clear">%1$s · Vymazat</string>
     <string name="kept_up_to_400_mb_so">Uchované (až 400 MB), aby se příště spustily hned.</string>
     <string name="similar_music_when_the_queue_ends">Podobná hudba, když fronta skončí</string>
     <string name="prism_s_own_radio_picked_on">Vlastní rádio Prismu, vybírané v tvém telefonu podle toho, co hraješ, máš rád(a) a uchováváš</string>
@@ -2162,7 +2163,7 @@
     <string name="korean_japanese_russian_and_greek_are">Korejština, japonština, ruština a řečtina se přepisují v telefonu (slovo po slově s karaoke); ostatní písma Google Překladač, kterému se posílá jen text písně. Pro jednu skladbu to zapneš nebo vypneš v nabídce ⋯ přehrávače.</string>
     <string name="so_other_players_show_them_too">Aby je ukazovaly i jiné přehrávače</string>
     <string name="synced_lyrics_go_into_your_flac">Synchronizované texty se uloží do štítků tvých souborů FLAC, MP3 a M4A (AAC, ALAC) (jako LRC): Místní soubory a bezztrátové soubory přehrávané místo skladeb. Použijí se už uložené texty, ostatní se vyhledají. Android se jednou zeptá, než se jakýkoli soubor změní. Pro jednu skladbu použij její nabídku ⋯.</string>
-    <string name="tried_top_to_bottom_hold_one">Zkouší se shora dolů; podržením je přesuneš. Zdroj pro jednotlivou skladbu přepneš v nabídce ⋯ přehrávače.</string>
+    <string name="tried_top_to_bottom_hold_one">Zkouší se shora dolů; podržením je přesuneš. Zdroj pro jednotlivou skladbu přepneš v nabídce ⋯ přehrávače. Tam si taky můžeš text skladby sám synchronizovat.</string>
     <string name="on_the_car_s_player">V přehrávači v autě</string>
     <string name="in_place_of_the_song_title">Místo názvu skladby a obalu. Zapíná a vypíná je i tlačítko Texty v autě.</string>
     <string name="lyrics_on_the_cover_only">Texty jen na obalu</string>
@@ -2187,7 +2188,7 @@
     <string name="songs_you_ll_likely_play_ready">Skladby, které nejspíš pustíš, připravené offline</string>
     <string name="one_space_for_music_on_your">Jedno místo pro hudbu v telefonu: streamované skladby zůstanou, takže opakované přehrání začne hned a nespotřebuje data, a skladby, které nejspíš pustíš příště, se stahují dopředu, po troškách. Když je místo plné, uvolní ho skladby, ke kterým se nejméně pravděpodobně vrátíš. Učí se v tvém telefonu z toho, co hraješ, dohraješ, přeskočíš a máš rád(a). Když je vypnuto, uchovává jen skladby, které jsi hrál(a).</string>
     <string name="space_to_use_2">Místo k použití: %1$s</string>
-    <string name="it_stops_when_storage_runs_low"> (zastaví se, když dochází úložiště)</string>
+    <string name="it_stops_when_storage_runs_low">" (zastaví se, když dochází úložiště)"</string>
     <string name="your_own_downloads_stay">Tvoje vlastní stažené zůstanou</string>
     <string name="removes_the_songs_it_downloaded_ahead">Odebere skladby stažené dopředu i ty uchované ze streamování.</string>
     <string name="downloaded_songs_keep_theirs">Stažené skladby si nechají svoje</string>
@@ -2202,9 +2203,9 @@
     <string name="looked_up_as_each_song_starts">Vyhledají se při spuštění každé skladby</string>
     <string name="only_once_you_open_the_lyrics">Až když otevřeš texty</string>
     <string name="off_prism_doesn_t_look_up">Když je vypnuto, Prism na mobilních datech nevyhledává texty, dokud je neotevřeš (texty v přehrávači, Pohlcující režim nebo seznam zdrojů). Texty už uložené v telefonu se zobrazují dál a na Wi-Fi se nic nemění.</string>
-    <string name="saved_covers_play_either_way">Uložené obaly hrají tak jako tak</string>
-    <string name="otherwise_they_wait_for_wi_fi">Jinak čekají na Wi-Fi</string>
-    <string name="for_normalize_volume_and_crossfade_1">Pro Normalizovat hlasitost a Prolínání, 1–4 MB na skladbu</string>
+    <string name="saved_covers_play_either_way">Uložené obaly hrají tak jako tak.</string>
+    <string name="otherwise_they_wait_for_wi_fi">Vypnuto: čekají na Wi-Fi.</string>
+    <string name="for_normalize_volume_and_crossfade_1">Pro Stejná hlasitost pro každou skladbu a Prolínání, 1–4 MB na skladbu</string>
     <string name="normalize_volume_and_crossfade_measure_each">Stejná hlasitost a Prolínání změří každou skladbu jednou: její hlasitost, jak hudba začíná a končí, její rytmus. Skladby v telefonu se měří odtamtud. Když je vypnuto, ostatní čekají na Wi-Fi.</string>
     <string name="a_few_mb_a_song">Pár MB na skladbu</string>
     <string name="sing_needs_each_song_whole_on">Zpívání potřebuje každou skladbu celou v telefonu. Když je vypnuto, čeká na Wi-Fi, pokud skladba není stažená nebo už jednou celá přehraná.</string>
@@ -2221,7 +2222,7 @@
     <string name="this_copy_of_prism_was_built">Tato kopie Prismu byla sestavena bez Last.fm.</string>
     <string name="opens_last_fm_to_let_prism">Otevře Last.fm, abys Prismu povolil(a) scrobblovat</string>
     <string name="connected_as">Připojeno jako %1$s</string>
-    <string name="waiting_to_send"> · čeká na odeslání: %1$s</string>
+    <string name="waiting_to_send">" · čeká na odeslání: %1$s"</string>
     <string name="a_b_c_goes_to_last">„A, B a C“ jde na Last.fm jako A</string>
     <string name="last_fm_matches_one_artist_per">Last.fm přiřazuje ke skladbě jednoho interpreta; skladba s hosty se často nespáruje, dokud se nepošle jen s hlavním interpretem.</string>
     <string name="liking_here_loves_it_on_last">Označení jako oblíbené tady dá Love na Last.fm</string>
@@ -2250,7 +2251,7 @@
     <string name="software_spatial_audio_a_wider_stage">Softwarový prostorový zvuk: širší scéna, zvuk umístěný mimo hlavu a pocit prostoru. Je vestavěný v Prismu, takže nepotřebuje Dolby Atmos ani hardware pro prostorový zvuk.</string>
     <string name="t_10_bands_your_presets_headphone_correction">10 pásem, tvoje předvolby, korekce sluchátek</string>
     <string name="how_the_ending_song_goes_down">Jak končící skladba během prolnutí slábne a další sílí. Stoupající čára je další skladba.</string>
-    <string name="how_loud_normalize_volume_makes_every">Jak hlasitě je každá skladba nastavena. Hlasité se hodí do hlučných míst a k tichým sluchátkům; Vysílání nechává nejvíc prostoru pro velké momenty. Skladby se zesílí nejvýš o 6 dB.</string>
+    <string name="how_loud_normalize_volume_makes_every">Volba určuje, jak hlasitá bude každá skladba. Hlasitá se hodí do hlučných míst a k tichým sluchátkům; Vysílání nechává nejvíc prostoru pro velké momenty. Skladby se zesílí nejvýš o 6 dB.</string>
     <string name="like_spotify_and_youtube">, jako Spotify a YouTube</string>
     <string name="like_apple_music">, jako Apple Music</string>
     <string name="like_tv_and_radio">, jako televize a rádio</string>
@@ -2278,7 +2279,7 @@
     <string name="join_2">Připojit se</string>
     <string name="joining">Připojování: %1$s…</string>
     <string name="friends_open_listen_together_in_prism">Kamarádi otevřou Poslech společně v Prismu na stejné Wi-Fi, klepnou na tvoji relaci a zadají tento kód.</string>
-    <string name="not_showing_up_for_them_they">Nezobrazuje se jim? Můžou se připojit přes </string>
+    <string name="not_showing_up_for_them_they">"Nezobrazuje se jim? Můžou se připojit přes "</string>
     <string name="play_something_and_everyone_hears_it">Pusť něco a uslyší to všichni</string>
     <string name="everyone_in_the_session_hears_this">Tohle slyší všichni v relaci</string>
     <string name="listening_2">Poslouchají (%1$s)</string>
@@ -2287,7 +2288,7 @@
     <string name="play_pause_and_skip_from_their">Přehrávat, pozastavovat a přeskakovat i ze svých telefonů. Přidávat skladby můžou vždy.</string>
     <string name="end_session">Ukončit relaci</string>
     <string name="s_session">Relace: %1$s</string>
-    <string name="listening_3"> · poslouchá: %1$s</string>
+    <string name="listening_3">" · poslouchá: %1$s"</string>
     <string name="play_here_too">Hrát i tady</string>
     <string name="the_same_music_plays_on_this">Na tomto telefonu hraje stejná hudba, synchronně s %1$s. Vypnuto: jen přidávej skladby do jejich fronty.</string>
     <string name="out_of_step">Mimo synchronizaci</string>
@@ -2353,10 +2354,10 @@
     <string name="phone_speaker">Reproduktor telefonu</string>
     <string name="bluetooth">Bluetooth</string>
     <string name="wired">Kabelem</string>
-    <string name="playing"> · Hraje</string>
+    <string name="playing">" · Hraje"</string>
     <string name="prism_devices">Zařízení s Prismem</string>
     <string name="bring_here">Přenést sem</string>
-    <string name="connecting"> · Připojování…</string>
+    <string name="connecting">" · Připojování…"</string>
     <string name="none_found_they_show_here_when">Nic nenalezeno. Zařízení se tu zobrazí, když jsou na této Wi-Fi s Google Cast (Chromecast, Google TV) nebo DLNA / UPnP (často nazývané sdílení médií).</string>
     <string name="translation_unavailable_right_now_prism_will">Překlad teď není k dispozici. Prism to za chvíli zkusí znovu.</string>
     <string name="open_lyrics">Otevřít texty</string>
@@ -2369,7 +2370,7 @@
     <string name="no_lyrics_for_this_track">K této skladbě nejsou texty</string>
     <string name="change_lyrics_source">Změnit zdroj textů</string>
     <string name="lyrics_from">Texty z: %1$s</string>
-    <string name="karaoke"> · Karaoke</string>
+    <string name="karaoke">" · Karaoke"</string>
     <string name="downloading_japanese_kanji_readings">Stahování čtení japonských kandži… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">Čtení japonských kandži se nepodařilo stáhnout. Klepni a zkus to znovu</string>
     <string name="better_romaji_for_japanese_tap_to">Lepší romaji pro japonštinu: klepni a stáhni data čtení (13 MB)</string>
@@ -2383,7 +2384,7 @@
     <string name="time_synced_lines">Časově synchronizované řádky</string>
     <string name="plain_text">Prostý text</string>
     <string name="not_available_for_this_song">Pro tuto skladbu není k dispozici</string>
-    <string name="censored"> · Cenzurováno</string>
+    <string name="censored">" · Cenzurováno"</string>
     <string name="search_with_another_title">Hledat pod jiným názvem</string>
     <string name="looking_up">Hledání „%1$s“</string>
     <string name="when_the_lyrics_are_listed_under">Když jsou texty uvedené pod jiným názvem</string>
@@ -2416,17 +2417,17 @@
     <string name="source">Zdroj</string>
     <string name="video_id">ID videa</string>
     <string name="stream">Stream</string>
-    <string name="t_2f_mb" formatted="false"> · %.2f MB</string>
+    <string name="t_2f_mb" formatted="false">" · %.2f MB"</string>
     <string name="format">Formát</string>
     <string name="hz_ch">%1$s Hz · %2$s kan.</string>
     <string name="output">Výstup</string>
     <string name="hz">%1$s @ %2$s Hz</string>
-    <string name="offload"> · offload</string>
+    <string name="offload">" · offload"</string>
     <string name="device">Zařízení</string>
     <string name="spatializer">Spatializer</string>
     <string name="t_1f_lufs" formatted="false">%.1f LUFS</string>
     <string name="t_1f_db_youtube" formatted="false">%.1f dB (YouTube)</string>
-    <string name="gain_1f_db" formatted="false"> · zesílení %.1f dB</string>
+    <string name="gain_1f_db" formatted="false">" · zesílení %.1f dB"</string>
     <string name="effects">Efekty</string>
     <string name="buffer">Vyrovnávací paměť</string>
     <string name="t_1f_s_d_kbps_est" formatted="false">%.1f s · odhad %d kbps</string>
@@ -2641,7 +2642,7 @@
     <string name="settings_playback_sound">Nastavení → Přehrávání a Nastavení → Zvuk a kvalita.</string>
     <string name="speed_pitch_slowed_sped_up_or">Rychlost a výška tónu: zpomaleně, zrychleně nebo v jakékoli tónině, z ⋯ přehrávače</string>
     <string name="how_songs_cross_in_a_crossfade">Jak se skladby při prolínání kříží, značka, kde přichází další, a obaly, které se prolínají</string>
-    <string name="normalize_volume_s_level_and_albums">Úroveň Normalizovat hlasitost a alba ponechaná tak, jak jsou</string>
+    <string name="normalize_volume_s_level_and_albums">Stejná hlasitost pro každou skladbu: úroveň a alba ponechaná tak, jak jsou</string>
     <string name="your_own_equalizer_presets_shared_as">Vlastní předvolby ekvalizéru, sdílené jako kódy, jedna pro auto a jedna pro sluchátka</string>
     <string name="fades_for_the_sleep_timer_and">Přechody pro časovač spánku a pro pozastavení a přehrání</string>
     <string name="liked_how_prism_1_6_looked">Líbilo se ti, jak vypadal Prism 1.6? Je zpět, jako volba.</string>
@@ -2701,7 +2702,7 @@
     <string name="sort">Řadit</string>
     <string name="no_matches">Žádné shody</string>
     <string name="nothing_in_matches">V %1$s nic neodpovídá výrazu „%2$s“</string>
-    <string name="yet_more_songs_are_still_loading"> zatím — další skladby se ještě načítají.</string>
+    <string name="yet_more_songs_are_still_loading">" zatím — další skladby se ještě načítají."</string>
     <string name="no_songs">Žádné skladby: %1$s</string>
     <string name="nothing_here_yet">Zatím tu nic není</string>
     <string name="start_radio">Spustit rádio</string>
@@ -2827,7 +2828,7 @@
     <string name="ones_that_aren_t_connected_yet">Ta, která ještě nejsou připojená</string>
     <string name="one_moment">Okamžik…</string>
     <string name="move_the_music_there">Přesunout hudbu tam</string>
-    <string name="pairs_the_first_time"> · poprvé se spáruje</string>
+    <string name="pairs_the_first_time">" · poprvé se spáruje"</string>
     <string name="stop_casting">Zastavit odesílání</string>
     <string name="the_music_pauses_pick_this_phone">Hudba se pozastaví; pro pokračování tady vyber tento telefon</string>
     <string name="looking_on_this_wi_fi">Hledání na této Wi-Fi…</string>
@@ -2897,10 +2898,10 @@
     <string name="couldn_t_start">Nepodařilo se spustit: %1$s</string>
     <string name="point_at_a_prism_look_s">Namiř na kód vzhledu Prismu</string>
     <string name="hosting_code">Hostíš · kód %1$s</string>
-    <string name="t_1_listening"> · 1 posluchač</string>
+    <string name="t_1_listening">" · 1 posluchač"</string>
     <string name="with">S %1$s</string>
-    <string name="adding_songs"> · přidávání skladeb</string>
-    <string name="out_of_step_2"> · mimo synchronizaci</string>
+    <string name="adding_songs">" · přidávání skladeb"</string>
+    <string name="out_of_step_2">" · mimo synchronizaci"</string>
     <string name="open_listen_together">Otevřít Poslech společně</string>
     <string name="connected_to_last_fm_as">Připojeno k Last.fm jako %1$s</string>
     <string name="last_fm_didn_t_connect_try">Last.fm se nepřipojil. Zkus to znovu v Nastavení.</string>
@@ -2947,7 +2948,7 @@
     <string name="wouldn_t_play">nešla přehrát</string>
     <string name="min">%1$s min</string>
     <string name="downloaded_2">Staženo: %1$s</string>
-    <string name="pages_2">Stránky (%1$s): </string>
+    <string name="pages_2">"Stránky (%1$s): "</string>
     <string name="offline">Offline: %1$s</string>
     <string name="copy_2">Kopie: %1$s</string>
     <string name="hr">%1$s h</string>
@@ -2958,7 +2959,7 @@
     <string name="light_2">Světlo %1$s</string>
     <string name="dp">%1$s dp</string>
     <string name="kbps">%1$s %2$s kbps</string>
-    <string name="by"> od %1$s</string>
+    <string name="by">" od %1$s"</string>
     <string name="kbps_2">%1$s kbps</string>
     <string name="itag">itag %1$s</string>
     <string name="client">klient %1$s</string>
@@ -2980,11 +2981,11 @@
     <string name="normal">Normální</string>
     <string name="low">Nízká</string>
     <string name="karaoke_2">Karaoke</string>
-    <string name="the_line_on_the_cover_art">Řádek na obalu, rozsvěcovaný slovo po slově, a jako název (pokud se název neponechává)</string>
+    <string name="the_line_on_the_cover_art">Slovo po slově, na obalu</string>
     <string name="line_by_line">Po řádcích</string>
-    <string name="the_current_and_next_line_on">Aktuální a další řádek na obalu a jako název (pokud se název neponechává)</string>
+    <string name="the_current_and_next_line_on">Tento a další řádek na obalu</string>
     <string name="title_only">Jen název</string>
-    <string name="the_current_line_in_place_of">Aktuální řádek místo názvu skladby; obal zůstane, jak je</string>
+    <string name="the_current_line_in_place_of">Řádek místo názvu skladby</string>
     <string name="better_lyrics">Better Lyrics</string>
     <string name="apple_music_s_lyrics_word_by">Texty z Apple Music · slovo po slově</string>
     <string name="lyricsplus">LyricsPlus</string>
@@ -3000,7 +3001,7 @@
     <string name="unison">Unison</string>
     <string name="lyrics_listeners_submit_few_songs_so">Texty od posluchačů · zatím málo skladeb</string>
     <string name="prism_music">Prism Music</string>
-    <string name="lyricfind_lines_or_plain">Texty od LyricFind přes YouTube Music · řádky nebo prostý text</string>
+    <string name="lyricfind_lines_or_plain">Řádky nebo prostý text</string>
     <string name="genius">Genius</string>
     <string name="plain_text_also_fills_in_starred">Prostý text · také doplňuje slova skrytá hvězdičkami</string>
     <string name="both">Obojí</string>
@@ -3038,7 +3039,7 @@
     <string name="bold">Tučné</string>
     <string name="wide">Široké</string>
     <string name="ink">Prostý</string>
-    <string name="the_light">Světlo</string>
+    <string name="the_light">Tvoje světlo</string>
     <string name="when_you_leave_prism">Když opustíš Prism</string>
     <string name="only_with_its_button">Jen jeho tlačítkem</string>
     <string name="albums_playlists">Alba a playlisty</string>
@@ -3500,6 +3501,12 @@
         <item quantity="many">Vybráno %d skladby</item>
         <item quantity="other">Vybráno %d skladeb</item>
     </plurals>
+    <plurals name="n_phone_songs_left_out">
+        <item quantity="one">%d skladba z telefonu byla vynechána: YouTube Music ji neumí uložit</item>
+        <item quantity="few">%d skladby z telefonu byly vynechány: YouTube Music je neumí uložit</item>
+        <item quantity="many">%d skladby z telefonu bylo vynecháno: YouTube Music je neumí uložit</item>
+        <item quantity="other">%d skladeb z telefonu bylo vynecháno: YouTube Music je neumí uložit</item>
+    </plurals>
     <plurals name="n_downloads_failed">
         <item quantity="one">%d stahování selhalo</item>
         <item quantity="few">%d stahování selhala</item>
@@ -3590,6 +3597,12 @@
         <item quantity="many">přehrání</item>
         <item quantity="other">přehrání</item>
     </plurals>
+    <plurals name="minutes_word">
+        <item quantity="one">minuta</item>
+        <item quantity="few">minuty</item>
+        <item quantity="many">minuty</item>
+        <item quantity="other">minut</item>
+    </plurals>
     <plurals name="songs_word">
         <item quantity="one">skladba</item>
         <item quantity="few">skladby</item>
@@ -3633,10 +3646,10 @@
         <item quantity="other">Získávání textů pro %s souborů…</item>
     </plurals>
     <plurals name="n_playlists_couldn_t_be_read">
-        <item quantity="one"> (%s playlist nešel přečíst)</item>
-        <item quantity="few"> (%s playlisty nešly přečíst)</item>
-        <item quantity="many"> (%s playlistu nešlo přečíst)</item>
-        <item quantity="other"> (%s playlistů nešlo přečíst)</item>
+        <item quantity="one">" (%s playlist nešel přečíst)"</item>
+        <item quantity="few">" (%s playlisty nešly přečíst)"</item>
+        <item quantity="many">" (%s playlistu nešlo přečíst)"</item>
+        <item quantity="other">" (%s playlistů nešlo přečíst)"</item>
     </plurals>
     <plurals name="taste_match_n_songs">
         <item quantity="one">Shoda vkusu %1$s%% · %2$s skladba</item>
@@ -3881,6 +3894,12 @@
         <item quantity="many">Stahování %s skladby</item>
         <item quantity="other">Stahování %s skladeb</item>
     </plurals>
+    <plurals name="removing_n_downloads">
+        <item quantity="one">Odstraňování stažené skladby</item>
+        <item quantity="few">Odstraňování %s stažených skladeb</item>
+        <item quantity="many">Odstraňování %s stažené skladby</item>
+        <item quantity="other">Odstraňování %s stažených skladeb</item>
+    </plurals>
     <string name="kind_song">Skladba</string>
     <string name="kind_video">Video</string>
     <string name="kind_album">Album</string>
@@ -3983,10 +4002,10 @@
     <string name="lyrics_earlier">%1$s · text dříve</string>
     <string name="lyrics_later">%1$s · text později</string>
     <plurals name="on_n_screens">
-        <item quantity="one"> na %s obrazovce</item>
-        <item quantity="few"> na %s obrazovkách</item>
-        <item quantity="many"> na %s obrazovky</item>
-        <item quantity="other"> na %s obrazovkách</item>
+        <item quantity="one">" na %s obrazovce"</item>
+        <item quantity="few">" na %s obrazovkách"</item>
+        <item quantity="many">" na %s obrazovky"</item>
+        <item quantity="other">" na %s obrazovkách"</item>
     </plurals>
     <string name="on_discord">Na Discordu</string>
     <string name="it_didn_t_load">nenačetlo se</string>
@@ -4012,7 +4031,7 @@
     <string name="off_a_page_changes_at_once">Vypnuto: stránka se změní hned, takže klepnutí nemůže trefit tu, která mizí.</string>
     <string name="fades_between_screens_keywords">animace přechod prolínání obrazovka stránka karta</string>
     <string name="hide_status_bar_on_the_player">Skrýt jen v přehrávači</string>
-    <string name="only_while_the_player_its_lyrics">Jen když je otevřený přehrávač, jeho text nebo fronta</string>
+    <string name="only_while_the_player_its_lyrics">Skrytý v přehrávači: jen když je otevřený přehrávač, jeho text nebo fronta.</string>
     <string name="volume_bar_like_the_progress_bar">Lišta hlasitosti jako lišta průběhu</string>
     <string name="same_style_and_thickness">Styl a tloušťka lišty průběhu</string>
     <string name="handle_at_the_top">Úchyt nahoře</string>
@@ -4100,7 +4119,7 @@
     <string name="trim_silence_info">Skladby: vynechá se jen ticho před prvním zvukem a po posledním, nikdy pauza uvnitř skladby. Podcasty: zkracují se i dlouhé pauzy.</string>
     <string name="automatic_plain">Automaticky</string>
     <string name="fixed_length">Pevná délka</string>
-    <string name="crossfade_choice_info">Vypnuto: skladby hrají jedna po druhé. Automaticky: každé prolínání se přizpůsobí tomu, jak skladby končí a začínají. Pevná délka: pokaždé stejně dlouhé.</string>
+    <string name="crossfade_choice_info">Vypnuto: skladby hrají jedna po druhé, kromě vlastních přechodů. Automaticky: každé prolínání se přizpůsobí tomu, jak skladby končí a začínají. Pevná délka: pokaždé stejně dlouhé.</string>
     <string name="stopping_and_pausing">Zastavení a pozastavení</string>
     <string name="same_loudness_for_every_song">Stejná hlasitost pro každou skladbu</string>
     <string name="as_each_song_was_mastered">Tak, jak byla každá skladba namasterovaná</string>
@@ -4129,7 +4148,7 @@
     <string name="lines_timed_as_a_whole_move_too">Pohybují se i řádky časované jako celek</string>
     <string name="word_by_word_on_every_line_info">Některé texty jsou časované po řádcích, ne po slovech. Zapnuto: jejich slova se načasují podle své délky, tak jak karaoke obrazovka vyplňuje řádek; vypnuto: takový řádek se rozsvítí celý najednou.</string>
     <string name="with_color_fills_white_fills_with_your_light">S volbou Barva vyplňuje vyplní Bílá slova tvým světlem.</string>
-    <string name="glow_round_the_words">Jemné světlo kolem zpívaných slov</string>
+    <string name="glow_round_the_words">Záře: jemné světlo kolem zpívaných slov.</string>
     <string name="glow_needs_android_12_or_later">Záře potřebuje Android 12 nebo novější; v tomto telefonu slova nezáří.</string>
     <string name="on_the_player">V přehrávači</string>
     <string name="lyrics_animation_keywords">texty animace pohyb pohyblivé přejíždění vyplňování ztučnění tučné psací stroj karaoke nehybné žádné</string>
@@ -4343,7 +4362,7 @@
     <string name="own_files_keywords">mp3 aac m4a ogg opus místní lokální vlastní soubory hudba místo streamu offline</string>
     <string name="x_from_your_file">%1$s, z tvého souboru</string>
     <string name="n_from_your_own_song_files">%1$s z tvých vlastních souborů skladeb</string>
-    <string name="your_own_song_files_stay"> Tvoje vlastní soubory skladeb (%1$s) v telefonu také zůstanou.</string>
+    <string name="your_own_song_files_stay">" Tvoje vlastní soubory skladeb (%1$s) v telefonu také zůstanou."</string>
     <string name="mini_player_s_play_pause">Přehrát/pozastavit v minipřehrávači</string>
     <string name="play_pause_button">Tlačítko Přehrát/pozastavit</string>
     <string name="the_player_and_your_phone_s_controls_still_have_it">Přehrávač a ovládání v telefonu ho mají dál</string>
@@ -4354,7 +4373,7 @@
     <string name="crossfade_shape_info">Konec lišty má tvar toho, jak skladba zeslabuje, a lišta další skladby narůstá, jak ona zesiluje, podle typu tvého prolínání (Přehrávání → Prolínání). Jen když se blíží prolínání: ne mezi skladbami alba, při odesílání, u epizod ani živých přenosů. S automatickou délkou se zobrazí, jakmile je přechod naplánovaný. Zvuková vlna a Stuhy si místo toho nechají značku.</string>
     <string name="imp_title">Přenes si svou historii</string>
     <string name="imp_subtitle">Ze Spotify, YouTube Music a Last.fm, načteno v tomto telefonu</string>
-    <string name="imp_row_detail">Spotify, YouTube Music, Last.fm</string>
+    <string name="imp_row_detail">Ze Spotify, YouTube Music nebo Last.fm</string>
     <string name="imp_group_info">Přenes si přehrání, Oblíbené skladby a playlisty ze stažených dat ze Spotify, historii YouTube Music z Google Takeout nebo své scrobbly z Last.fm. Soubory se načítají v tomto telefonu; aby Prism našel každou skladbu, vyhledá ji, stejně jako to dělá jeho hledání.</string>
     <string name="imp_keywords">import importovat spotify stažení dat takeout google youtube music historie last.fm scrobbly oblíbené skladby playlisty přenos přesun</string>
     <string name="imp_bring_from">Přenést z</string>
@@ -4910,13 +4929,13 @@
     <string name="lock_screen_detail">Vlastní přehrávač Prism na zamykací obrazovce, dokud hraje hudba</string>
     <string name="lock_screen_info">Nahradí to, co vidíš na zamčeném telefonu, jen když něco hraje, a ovládá jen to, co hraje: nedá se z něj otevřít knihovna, hledání ani nastavení. Odemčení ho zavře a zůstaneš tam, kde jsi byl(a). Vlastní ovládání médií v Androidu zůstává, jak je. Hovory a budíky se zobrazí nad ním.</string>
     <string name="lock_screen_keywords">zamykací obrazovka přehrávač zamčeno obal texty hodiny přejetí odemknutí přes ostatní aplikace ovládání médií omezená odepřeno Informace o aplikaci</string>
-    <string name="lock_screen_needs_permission">Aby se objevil sám, když hraje hudba, potřebuje oprávnění „Zobrazení přes ostatní aplikace“. Prism s ním nikdy nekreslí přes jiné aplikace.</string>
+    <string name="lock_screen_needs_permission">Aby se zamykací obrazovka objevila sama, když hraje hudba, potřebuje oprávnění „Zobrazení přes ostatní aplikace“. Nikdy s ním ale nekreslí přes jiné aplikace.</string>
     <string name="lock_screen_allow">Povolit</string>
     <string name="lock_screen_allow_step">2. Povolit</string>
     <string name="lock_screen_allow_detail">Otevře seznam Androidu: najdi Prism a zapni ho</string>
     <string name="lock_screen_allow_info">Android dovolí spustit obrazovku na pozadí jen s tímto oprávněním. Bez něj některé telefony přehrávač i tak ukážou chvíli po probuzení, jiné ho neukážou vůbec.</string>
     <string name="lock_screen_app_info">1. Otevři Informace o aplikaci</string>
-    <string name="lock_screen_app_info_detail">⋮ vpravo nahoře → Povolit omezená nastavení. Nic tam není? Pokračuj bodem 2</string>
+    <string name="lock_screen_app_info_detail">Tři tečky vpravo nahoře → Povolit omezená nastavení. Nic tam není? Pokračuj bodem 2</string>
     <string name="lock_screen_app_info_info">Android tohle oprávnění zadržuje u aplikací, které nebyly nainstalované z obchodu, a hlásí, že aplikaci byl přístup odepřen. Povolení omezených nastavení v Informacích o aplikaci to zruší, jakmile potvrdíš, že jsi to ty.</string>
     <string name="lock_screen_layout_label">Rozložení</string>
     <string name="lock_screen_layout_cover">Obal</string>
@@ -5219,7 +5238,7 @@
     <string name="dd_use_keywords">mobilní data měřené spořič dat jen wifi cellular metered data saver wifi only načítat dopředu měření hlasitost tempo</string>
     <string name="gb_on_the_cover">Na obalu</string>
     <string name="gb_on_the_mini_player">Na minipřehrávači</string>
-    <string name="gb_swipes_and_touch">Přejetí a dotyk</string>
+    <string name="gb_swipes_and_touch">Přejetí</string>
     <string name="gb_double_tap_seeks">Dvojité klepnutí přetáčí</string>
     <string name="gb_double_tap_seeks_needs">Nejdřív nastav Dvojité klepnutí na Přetáčení podle strany</string>
     <string name="gb_gestures_work">Kde gesta fungují</string>
@@ -5235,7 +5254,7 @@
     <string name="gb_lyrics_in_notification_info">Ukazuje právě zpívaný řádek jako název na zamykací obrazovce, v oznámení a na hodinkách, s autem i bez něj.</string>
     <string name="gb_lyrics_in_notification_keywords">zamykací obrazovka oznámení hodinky texty název řádek i v tomto telefonu lock screen notification watch lyrics title</string>
     <string name="gb_value_double_tap">Dvojité klepnutí: %1$s</string>
-    <string name="car_style_info">Jak se v autě zobrazuje právě zpívaný řádek. Podle toho vypadají i texty v oznámení.</string>
+    <string name="car_style_info">Jak se v autě zobrazuje právě zpívaný řádek. Podle toho vypadají i texty v oznámení. Karaoke a Po řádcích ukazují řádek i jako název skladby, pokud není vybráno Jen název.</string>
     <string name="car_long_lines">Dlouhé řádky</string>
     <string name="car_long_lines_info">Řádek textu příliš dlouhý pro název v autě pokračuje na druhém řádku, místo názvu skladby.</string>
     <string name="car_long_lines_keywords">android auto auto texty dlouhý řádek zalomit dva řádky název podtitul car lyrics long line wrap two lines</string>
@@ -5256,7 +5275,7 @@
     <string name="hl_locate_button">Tlačítko k nalezení hrající skladby</string>
     <string name="hl_locate_button_info">V dlouhém seznamu tě malé tlačítko nad minipřehrávačem přenese ke skladbě, která hraje. Nabídka seznamu má vždy „Přejít na hrající skladbu“.</string>
     <string name="hl_locate_keywords">najít skočit posunout na aktuální právě hraje skladba v seznamu playlist locate jump scroll now playing</string>
-    <string name="hl_artist_show_info">Ty a tento interpret: tvé první přehrání, počet přehrání, čas a nejhranější skladba, počítané v tomto telefonu. Základ pro tebe: jeho nejlepší skladby, seřazené podle toho, co posloucháš. Životopis z Wikipedie: krátký životopis v tvém jazyce, když si je Prism jistý, že jde o něj.</string>
+    <string name="hl_artist_show_info">Ty a tento interpret: tvé první přehrání, počet přehrání, čas a nejhranější skladba, počítané v tomto telefonu. Základ pro tebe: jeho nejlepší skladby, seřazené podle toho, co posloucháš. Tvé oblíbené skladby: jeho skladby, které se ti líbí, když nějaké jsou. Životopis z Wikipedie: krátký životopis v tvém jazyce, když si je Prism jistý, že jde o něj.</string>
     <string name="hl_arrange_search_keywords">hledání sekce štítky pořadí nedávné tvoji interpreti nálady skrýt search sections chips order recent moods hide</string>
     <string name="hl_as_prism_comes">Jak je Prism z výroby</string>
     <string name="hl_root_library">Knihovna: %1$s</string>
@@ -5520,7 +5539,12 @@
     <string name="ms_new">Nový milník</string>
     <string name="ms_and_more">(+%1$d další)</string>
     <string name="ms_song_plays">%1$s jsi přehrál(a) %2$d×</string>
-    <string name="ms_hours">%1$d hodin hudby</string>
+    <plurals name="ms_hours">
+        <item quantity="one">%1$d hodin hudby</item>
+        <item quantity="few">%1$d hodin hudby</item>
+        <item quantity="many">%1$d hodin hudby</item>
+        <item quantity="other">%1$d hodin hudby</item>
+    </plurals>
     <string name="ms_songs">%1$d různých skladeb</string>
     <string name="ms_streak">%1$d dní v řadě</string>
     <string name="ms_top_artist">%1$s je tvůj top interpret roku %2$d</string>
@@ -5573,7 +5597,7 @@
     <string name="canvas_lyrics_keywords">text texty řádek slova celá obrazovka ovládání skryté karaoke</string>
     <!-- 1.8.7 It just plays -->
     <string name="smooth_scrolling">Plynulejší posouvání</string>
-    <string name="smooth_scrolling_info">Požádá obrazovku o nejvyšší obnovovací frekvenci, dokud je Prism otevřený. Posouvání vypadá plynuleji na obrazovkách s 90 nebo 120 Hz a spotřebuje více baterie. Na obrazovce s 60 Hz se nic nemění.</string>
+    <string name="smooth_scrolling_info">Požádá obrazovku o nejvyšší obnovovací frekvenci, dokud je Prism otevřený. Posouvání vypadá plynuleji na obrazovkách s 90 nebo 120 Hz a spotřebuje více baterie. Na obrazovce s 60 Hz se nic nemění. Režim výkonu a spořič baterie ji vypnou, dokud jsou zapnuté.</string>
     <string name="smooth_scrolling_keywords">120 hz 90 hz fps obnovovací frekvence plynulé posouvání scrollování obrazovka displej rychlé cukání</string>
     <string name="saved_copy_plays_its_format">Kopie uložená v tomto telefonu se přehraje ve formátu, ve kterém byla uložena: %1$s</string>
     <string name="premium_held_back_by_mobile_quality">Nejlepší kvalitu Premium brzdí vaše kvalita při mobilních datech (%1$s); přes Wi-Fi se přehrává</string>
@@ -5825,7 +5849,7 @@
     <string name="cover_and_title_blend_too">Obal a název se prolínají také</string>
     <string name="cover_and_title_blend_in_a_crossfade">Obal a název se prolínají při prolínání</string>
     <string name="skip_blend">Prolínat při přeskočení</string>
-    <string name="skip_blend_info">Další, Předchozí a klepnutí ve frontě se prolnou do vybrané skladby během vteřiny a půl místo useknutí: hrající skladba pokračuje, dokud není ta další připravená. Nový seznam se krátce odhlasí. Funguje i při vypnutém Prolínání. Režim výkonu a spořič baterie použijí místo toho krátké zeslabení; videa, podcasty, živé přenosy, odesílání a Poslech společně se vždy useknou.</string>
+    <string name="skip_blend_info">Další, Předchozí a klepnutí ve frontě se prolnou do vybrané skladby během několika vteřin místo useknutí a nastoupí na hlasitosti skladby, kterou opouštíte: hrající skladba pokračuje, dokud není ta další připravená. Nový seznam se krátce odhlasí. Funguje i při vypnutém Prolínání. Režim výkonu a spořič baterie použijí místo toho krátké zeslabení; videa, podcasty, živé přenosy, odesílání a Poslech společně se vždy useknou.</string>
     <string name="skip_blend_keywords">přeskočit další předchozí prolínat zeslabit useknout</string>
     <string name="transition_to_the_next_song">Přechod na další skladbu</string>
     <string name="transition_title">Přechod</string>
@@ -5873,4 +5897,410 @@
     <string name="crossfade_automix_detail">Tahy jako od DJe, přesně na doby</string>
     <string name="hear_it_on_the_next_song">Poslechnout na další skladbě</string>
     <string name="hear_it_on_the_next_song_none">Zatím nic nenásleduje, s čím by se dalo prolnout</string>
+    <!-- 1.8.8.5 Library and queue -->
+    <string name="choose_playlist">Vybrat %1$s</string>
+    <string name="already_in_those_playlists">Už v těchto playlistech</string>
+    <string name="hide_from_library">Skrýt v Knihovně</string>
+    <string name="show_in_library">Zobrazit v Knihovně</string>
+    <string name="hidden_n">Skryté (%1$d)</string>
+    <string name="folders">Složky</string>
+    <string name="video_controls_always_shown">Vždy zobrazeno</string>
+    <string name="supporters_line">Lidé, kteří pomáhají udržet Prism při životě</string>
+    <string name="lyrics_source_ytm">YouTube Music (LyricFind)</string>
+    <string name="equalizer_info">Tvaruj zvuk předvolbami nebo vlastními pásmy. Platí pro vše, co Prism přehrává.</string>
+    <string name="rewind_on_december_1">Rewind</string>
+    <plurals name="buttons_and_n_more">
+        <item quantity="one">%1$s a ještě %2$d</item>
+        <item quantity="few">%1$s a ještě %2$d</item>
+        <item quantity="many">%1$s a ještě %2$d</item>
+        <item quantity="other">%1$s a ještě %2$d</item>
+    </plurals>
+    <string name="tour_1885_queue_title">Tvoje fronta po tvém</string>
+    <string name="tour_1885_queue_about">Dvě nové volby pro frontu, obě vypnuté, dokud je nevybereš.</string>
+    <string name="tour_1885_queue_point_1">%1$s: jako další, v pořadí, v jakém je přidáš</string>
+    <string name="tour_1885_queue_point_2">%1$s: přehraje ji hned a ponechá, co následuje</string>
+    <string name="tour_1885_queue_point_3">Fronta ukazuje, kolik skladeb zbývá a jak dlouho trvají</string>
+    <string name="tour_1885_queue_point_4">Přejetím libovolné skladby v hledání ji přehraješ jako další</string>
+    <string name="tour_1885_queue_coach">Tady vyber, jak funguje Přidat do fronty. Klepnutí na skladbu je hned pod tím.</string>
+    <string name="tour_1885_also_about">Přehlednější Knihovna a opravy podle vašich hlášení.</string>
+    <string name="tour_1885_also_many">Přidat do playlistu: zaškrtni víc playlistů a přidej do všech najednou</string>
+    <string name="tour_1885_also_hide">%1$s v nabídce playlistu, bez jeho smazání</string>
+    <string name="tour_1885_also_folders">Podrž složku pro %1$s, nebo klepni na Složky a uvidíš jen složky</string>
+    <string name="tour_1885_also_likes">Skladby, které se ti líbí, zůstanou oblíbené, než je YouTube Music dožene</string>
+    <plurals name="likes_not_on_youtube">
+        <item quantity="one">YouTube Music neuložil %d z tvých označení Líbí se. Zůstává, jak je nastaveno v Prism.</item>
+        <item quantity="few">YouTube Music neuložil %d z tvých označení Líbí se. Zůstávají, jak je nastaveno v Prism.</item>
+        <item quantity="many">YouTube Music neuložil %d z tvých označení Líbí se. Zůstávají, jak je nastaveno v Prism.</item>
+        <item quantity="other">YouTube Music neuložil %d z tvých označení Líbí se. Zůstávají, jak je nastaveno v Prism.</item>
+    </plurals>
+    <plurals name="add_to_n_playlists">
+        <item quantity="one">Přidat do %d playlistu</item>
+        <item quantity="few">Přidat do %d playlistů</item>
+        <item quantity="many">Přidat do %d playlistu</item>
+        <item quantity="other">Přidat do %d playlistů</item>
+    </plurals>
+    <plurals name="added_to_n_playlists">
+        <item quantity="one">Přidáno do %d playlistu</item>
+        <item quantity="few">Přidáno do %d playlistů</item>
+        <item quantity="many">Přidáno do %d playlistu</item>
+        <item quantity="other">Přidáno do %d playlistů</item>
+    </plurals>
+    <string name="add_to_queue_puts">Přidat do fronty vkládá skladby</string>
+    <string name="add_to_queue_at_the_end">Na konec</string>
+    <string name="add_to_queue_next_in_order">Jako další, v pořadí přidání</string>
+    <string name="add_to_queue_puts_info">Na konec: za vše, co už následuje. Jako další, v pořadí přidání: první přidaná skladba hraje hned po ní, další po ní a pak pokračuje to, co hrálo. Zůstanou, i když spustíte jiný playlist. Přehrát jako další stále jde první.</string>
+    <string name="add_to_queue_keywords">fronta pořadí spotify další po tomto seznam playlist přidat</string>
+    <string name="playback_queue_and_shuffle">Fronta a náhodně</string>
+    <string name="tap_song_title">Klepnutí na skladbu v seznamu</string>
+    <string name="tap_song_plays_the_list">Přehraje seznam od této skladby</string>
+    <string name="tap_song_keeps_the_queue">Přehraje ji hned, ponechá frontu</string>
+    <string name="tap_song_info">Přehraje seznam od této skladby: seznam nahradí tvoji frontu. Přehraje ji hned, ponechá frontu: skladba hraje okamžitě a vše, co mělo následovat, jde až za ní.</string>
+    <string name="tap_song_keywords">klepnout klepnutí kliknout skladba seznam album playlist nahradit fronta ponechat</string>
+    <!-- 1.8.8.5 what Performance mode pauses -->
+    <string name="performance_mode_pauses">Co režim výkonu pozastaví</string>
+    <string name="performance_mode_pauses_info">Zrušte zaškrtnutí části, aby běžela dál i při zapnutém režimu výkonu. Animace, matné sklo za stránkami a obrázek nahoře na obrazovce Domů se pozastaví vždy.</string>
+    <string name="performance_mode_pauses_keywords">ponechat zamykací obrazovka přehrávač canvas pozadí rozmazání sklo vizualizér pozastavit</string>
+    <string name="performance_part_lock_screen">Přehrávač na zamčené obrazovce</string>
+    <string name="performance_part_backgrounds">Pohyblivá pozadí</string>
+    <string name="performance_part_glass">Rozmazání a sklo</string>
+    <!-- 1.8.8.5 Reddit fixes -->
+    <string name="hide_the_tab_line">Skrýt linku karty</string>
+    <string name="hide_the_tab_line_info">Krátká světelná linka na kartě, na které jsi. Když ji skryješ, karta se pozná jen podle světlejší ikony a názvu.</string>
+    <string name="hide_the_tab_line_keywords">lišta karet linka podtržení indikátor světlo značka aktuální karta</string>
+    <string name="hide_the_tab_line_needs">Jen s názvy pod kartami</string>
+    <string name="artist_liked_title">Tvé oblíbené skladby</string>
+    <string name="artist_liked_keywords">oblíbené skladby tohoto interpreta líbí se mi stránka interpreta</string>
+    <string name="imp_live_plays_checked">Přehrání: %1$s · naposledy zkontrolováno %2$s</string>
+    <string name="imp_live_none_checked">Zatím žádná přehrání odjinud · naposledy zkontrolováno %1$s</string>
+    <string name="imp_live_count_info">Počítá, co přehraješ v YouTube Music mimo Prism (jeho aplikace, web, reproduktor), od chvíle, kdy to zapneš. Skladby přehrané v Prism v tom nejsou: ty Prism počítá už teď. Chceš-li přenést, co jsi přehrával dřív, použij Google Takeout v Bring your history.</string>
+    <plurals name="imp_no_music_plays">
+        <item quantity="one">Tvá historie byla načtena (%1$s záznam), ale nebylo to přehrání z YouTube Music.</item>
+        <item quantity="few">Tvá historie byla načtena (%1$s záznamy), ale žádný z nich nebyl přehráním z YouTube Music.</item>
+        <item quantity="many">Tvá historie byla načtena (%1$s záznamu), ale žádný z nich nebyl přehráním z YouTube Music.</item>
+        <item quantity="other">Tvá historie byla načtena (%1$s záznamů), ale žádný z nich nebyl přehráním z YouTube Music.</item>
+    </plurals>
+    <plurals name="imp_all_prisms_own">
+        <item quantity="one">Nic nového: to přehrání bylo přímo z Prism a už je započítané.</item>
+        <item quantity="few">Nic nového: tato přehrání (%1$s) byla přímo z Prism a už jsou započítaná.</item>
+        <item quantity="many">Nic nového: těchto %1$s přehrání bylo přímo z Prism a už jsou započítaná.</item>
+        <item quantity="other">Nic nového: těchto %1$s přehrání bylo přímo z Prism a už jsou započítaná.</item>
+    </plurals>
+    <!-- 1.8.8.5 car screen on -->
+    <string name="car_bluetooth_group">Auto s Bluetooth</string>
+    <string name="car_screen_on">Nechat v autě displej zapnutý</string>
+    <string name="car_screen_on_info">Nechá displej zapnutý, když Prism hraje přes Bluetooth auta, u aut bez Android Auto. Své auto označte jednou, když jste k němu připojeni.</string>
+    <string name="car_screen_on_keywords">nechat displej zapnutý svítit auto Bluetooth autorádio bez android auto uspání obrazovka keep screen on</string>
+    <string name="car_mark">Použít zařízení, které teď hraje, jako moje auto</string>
+    <string name="car_mark_none">Zatím není označeno žádné auto</string>
+    <string name="car_marked">Vaše auto: %1$s</string>
+    <string name="car_mark_not_bluetooth">Hudba teď nehraje přes Bluetooth, nic se tedy neoznačilo</string>
+    <string name="car_mark_keywords">označit moje auto Bluetooth zařízení autorádio mark my car</string>
+    <string name="car_forget">Zapomenout moje auto</string>
+    <string name="car_forget_keywords">zapomenout odebrat auto Bluetooth zařízení forget car</string>
+    <string name="car_needs_screen_on">Nejdřív zapněte Nechat v autě displej zapnutý</string>
+    <string name="car_needs_marked">Nejdřív označte své auto</string>
+    <!-- 1.8.8.5 car screen on -->
+    <string name="search_this_show_s_episodes">Hledat v epizodách tohoto pořadu</string>
+    <string name="no_episodes_of_this_show_for">Žádná epizoda tohoto pořadu nemá \"%1$s\" v názvu ani v popisu.</string>
+    <string name="versions_filter">Filtrovat verze</string>
+    <string name="versions_search_youtube">Hledat „%1$s“ na YouTube</string>
+    <string name="own_in_mix">Tvoje hudba v mixu</string>
+    <string name="own_in_mix_some">Trochu</string>
+    <string name="own_in_mix_little">Málo</string>
+    <string name="own_in_mix_info">Když fronta skončí s možností Tvoje a nové: kolik z dalších skladeb je tvých vlastních. Trochu: asi dvě z pěti. Málo: asi jedna z pěti, zbytek je pro tebe nový.</string>
+    <string name="own_in_mix_keywords">automatické přehrávání rádio vlastní skladby knihovna známé podíl méně většinou nové</string>
+    <string name="own_in_mix_needs">Jen s možností Tvoje a nové</string>
+    <string name="rows_in_lists">Řádky v seznamech</string>
+    <string name="list_rows_plain">Jednoduché</string>
+    <string name="list_rows_lines">Čáry</string>
+    <string name="list_rows_alternating">Střídavé</string>
+    <string name="rows_in_lists_info">Jak se od sebe oddělují skladby ve frontě, playlistech, albech a knihovně: tenkými čarami mezi nimi, nebo tak, že každý druhý řádek je o odstín světlejší či tmavší.</string>
+    <string name="rows_in_lists_keywords">oddělovače čáry linky pruhy zebra střídavé řádky seznam skladeb fronta</string>
+    <string name="discord_failed_network">Discord je nedostupný. Možná ho blokuje síť.</string>
+    <string name="discord_failed_code">Discord je nedostupný. Ukončil spojení (kód %1$d).</string>
+    <string name="discord_failed_http">Discord je nedostupný. Spojení odmítl (HTTP %1$d).</string>
+    <string name="imp_take_best_for_all">Vzít nejlepší shodu pro všechny</string>
+    <string name="imp_take_best_for_all_title">Vzít nejlepší shodu pro všechny?</string>
+    <plurals name="imp_take_best_for_all_text">
+        <item quantity="one">Skladba, která tu čeká, dostane první shodu, kterou pro ni vidíš. Nejde to vrátit zpět.</item>
+        <item quantity="few">Všechny skladby, které tu čekají (%1$s), dostanou první shodu, kterou pro ně vidíš. Nejde to vrátit zpět.</item>
+        <item quantity="many">Všechny skladby, které tu čekají (%1$s), dostanou první shodu, kterou pro ně vidíš. Nejde to vrátit zpět.</item>
+        <item quantity="other">Všechny skladby, které tu čekají (%1$s), dostanou první shodu, kterou pro ně vidíš. Nejde to vrátit zpět.</item>
+    </plurals>
+    <string name="imp_take_them">Vzít je</string>
+    <plurals name="imp_took_best">
+        <item quantity="one">Spárována %1$s skladba</item>
+        <item quantity="few">Spárovány %1$s skladby</item>
+        <item quantity="many">Spárováno %1$s skladby</item>
+        <item quantity="other">Spárováno %1$s skladeb</item>
+    </plurals>
+    <string name="imp_which_playlists">Které playlisty</string>
+    <string name="imp_playlists_ticked">%1$s z %2$s</string>
+    <string name="remove_from_speed_dial">Odebrat z Rychlé volby</string>
+    <string name="smart_info_editor">Chytrý playlist se plní sám z tvých skladeb: těch, které ses označil jako oblíbené, přehrál, označil štítkem, stáhl nebo máš v tomto telefonu. Každé pravidlo z nich něco vybere. Při volbě „Splňuje všechna pravidla“ musí skladba splnit každé pravidlo, při volbě „Splňuje některé pravidlo“ stačí jedno. Při poslechu se sám aktualizuje. Příklad: BPM od 120, a Oblíbené, seřazené podle Nejvíce přehrávané.</string>
+    <string name="smart_info_bpm">Tempo skladby v úderech za minutu, jak ho Prism změřil ze zvuku. Skladby, které ještě nejsou změřené, se vynechají, dokud nebudou. Prázdné políčko znamená bez omezení. Příklad: od 120 do 140 na běhání.</string>
+    <string name="smart_info_key">Tónina skladby, jak ji Prism změřil, spolu s jejím kódem Camelot. Příklad: 8A, A minor.</string>
+    <string name="smart_info_goes_with">Skladby v tóninách, které hladce ladí s tou, kterou vybereš: stejná tónina, o krok na kole Camelot na obě strany, nebo její souběžná durová či mollová. Příklad: 8A najde i 7A, 9A a 8B.</string>
+    <string name="smart_info_energy">Jak živě skladba zní, od 0 (klidná) do 100 (intenzivní), jak ji Prism změřil. Příklad: od 70 na cvičení.</string>
+    <string name="smart_info_loudness">Jak hlasitě byla skladba vyrobena, v LUFS, jak ji Prism změřil. Většina skladeb je mezi -14 a -6, nižší hodnota znamená tišší. Příklad: od -20 do -12 pro tiché skladby.</string>
+    <string name="smart_info_liked">Skladby, které máš oblíbené. Není: ty, které oblíbené nejsou.</string>
+    <string name="smart_info_downloaded">Skladby, které jsi stáhl v Prismu k přehrávání offline. Není: ty, které jsi nestáhl.</string>
+    <string name="smart_info_on_phone">Hudební soubory uložené v tomto telefonu, ne stažené skladby. Příklad: není, jen pro skladby, které se streamují.</string>
+    <string name="smart_info_tag">Skladby s jedním z tvých vlastních štítků. Vyber štítek. Příklad: Cvičení.</string>
+    <string name="smart_info_genre">Skladby v nějakém žánru, jak ho má Prism uložený u každé skladby (nic se pro to nevyhledává). Napiš název žánru. Příklad: Jazz.</string>
+    <string name="smart_info_artist">Skladby, jejichž interpreti mají kdekoli ve jménu slova, která napíšeš. Příklad: „taylor“ najde Taylor Swift.</string>
+    <string name="smart_info_album">Skladby, jejichž album má v názvu slova, která napíšeš. Příklad: „live“ najde koncertní alba.</string>
+    <string name="smart_info_plays">Kolikrát jsi skladbu přehrál v Prismu. Prázdné políčko znamená bez omezení. Příklad: aspoň 10.</string>
+    <string name="smart_info_last_played">Kdy jsi skladbu naposledy přehrál v Prismu. V posledních: přehráno během tolika dnů. Ne v posledních: přehráno dříve, ale ne nedávno. Příklad: ne v posledních 90 dnech.</string>
+    <string name="smart_info_added">Kdy se skladba dostala do tvé knihovny: když jsi ji označil jako oblíbenou, jinak když jsi ji poprvé přehrál. Příklad: v posledních 30 dnech.</string>
+    <string name="smart_info_never_played">Tvoje skladby, které jsi v Prismu ještě nikdy nepřehrál, například ty, které jsi označil jako oblíbené nebo stáhl a ještě sis je nepustil. Není: ty, které jsi přehrál.</string>
+    <string name="canvas_moves_in_saver">Pohyb v úsporném režimu</string>
+    <string name="canvas_moves_in_saver_info">Když je vypnuto, Canvas a animované obaly při zapnutém úsporném režimu stojí, aby šetřily baterii. Když je zapnuto, hýbou se dál. Horký telefon a Omezit pohyb je stále zastaví.</string>
+    <string name="canvas_moves_in_saver_keywords">úsporný režim baterie šetření energie nehybné zamrzlé nehýbe animovaný obal canvas</string>
+    <string name="canvas_still_in_saver">Nehybné v úsporném režimu</string>
+    <string name="immersive_canvas_source">Zdroj Canvas</string>
+    <string name="immersive_canvas_source_info">Jaký pohyblivý obraz Pohlcující režim ukazuje. Skladba bez druhu, který vybereš, ukáže místo něj ten z přehrávače. Každý druh potřebuje v části Canvas svůj vlastní zapnutý přepínač.</string>
+    <string name="immersive_canvas_source_keywords">canvas animovaný obal spotify hudební video smyčka pohlcující pohyblivý obraz</string>
+    <string name="immersive_canvas_same">Stejně jako v přehrávači</string>
+    <string name="immersive_canvas_video">Smyčka hudebního videa</string>
+    <string name="player_screen_on">Nechat displej svítit v přehrávači</string>
+    <string name="player_screen_on_info">Dokud je otevřený celý přehrávač a hraje hudba, displej zůstává zapnutý. Při pozastavení nebo zavření zhasne jako obvykle. Texty a hudební videa ho drží zapnutý v obou případech.</string>
+    <string name="player_screen_on_keywords">displej obrazovka zapnuto spánek časový limit zámek probuzení</string>
+    <!-- 1.8.8.5 car screen on -->
+    <string name="tonearm_classic">Klasická</string>
+    <string name="tonearm_turntable">Gramofon</string>
+    <string name="tonearm_shape">Tvar přenosky</string>
+    <string name="tonearm_choice_info">Gramofon ohýbá hlavu raménka směrem ke středu desky, jako na skutečném gramofonu.</string>
+    <string name="mini_player_cover_color">Minipřehrávač v barvě obalu</string>
+    <string name="tint_with_the_cover_color">Obarvit barvou obalu</string>
+    <string name="tint_with_the_cover_color_info">Celý minipřehrávač převezme barvu obalu hrající skladby, se silou výplně, ať Průběh ukazuje cokoli.</string>
+    <string name="tint_with_the_cover_color_keywords">minipřehrávač barva obalu obarvit pozadí akcent album mini player cover color tint</string>
+    <string name="mini_player_fill_needs_cover">Nejdřív zvolte Vyplnit pro Průběh, nebo zapněte barvu obalu</string>
+    <string name="add_to_home_screen">Přidat na plochu</string>
+    <string name="widget_wallpaper_colors">Barvy tapety</string>
+    <string name="sideways_video_full">Videa na celou obrazovku při otočení naležato</string>
+    <string name="sideways_video_full_info">Když telefon nebo tablet otočíte naležato, hrající hudební video samo vyplní obrazovku. Když je vypnuto, zůstane v přehrávači a jeho tlačítko celé obrazovky obrazovku stále vyplní. Po opuštění celé obrazovky zůstanou v přehrávači i další videa, dokud telefon nevrátíte do svislé polohy. Přejetím dolů po videu na celou obrazovku z něj odejdete.</string>
+    <string name="sideways_video_full_keywords">naležato na šířku tablet otočit automaticky celá obrazovka hudební video landscape fullscreen</string>
+    <string name="screen_stays_on">Zůstává zapnutá</string>
+    <string name="screen_sideways_full">Videa naležato ji vyplní</string>
+    <string name="screen_sideways_in_player">Videa naležato zůstanou v přehrávači</string>
+    <!-- 1.8.9 -->
+    <string name="tour_189_lyrics_title">Texty od všech</string>
+    <string name="tour_189_lyrics_about">Skladba má jen obyčejný text, nebo synchronizovaný nesedí? Synchronizuj si ho po svém.</string>
+    <string name="tour_189_lyrics_point_1">%1$s v nabídce textu: klepni na začátku každého řádku</string>
+    <string name="tour_189_lyrics_point_2">Pak je všechny posuň dřív nebo později, nebo oprav jeden řádek</string>
+    <string name="tour_189_lyrics_point_3">%1$s, ať ho má i další člověk. Vždy se nejdřív zeptá</string>
+    <string name="tour_189_lyrics_point_4">%1$s, když text skladby nesedí v čase</string>
+    <string name="tour_189_lyrics_coach">Otevři text, pak ⋯ a %1$s.</string>
+    <string name="tour_189_also_about">Opravy podle vašich hlášení a pár věcí, o které jste si řekli.</string>
+    <string name="tour_189_also_drag">Skladby přetáhneš kamkoli ve frontě; když je podržíš u okraje, posouvá se</string>
+    <string name="tour_189_also_shuffle">%1$s: nechat zamíchané pořadí, nebo zamíchat znovu</string>
+    <string name="tour_189_also_episodes">Epizody na později jde přeskládat a epizody odebírat</string>
+    <string name="tour_189_also_widget">Tlačítka widgetu se zvětší, když widget zvětšíš</string>
+    <plurals name="your_n_artists">
+        <item quantity="one">Tvůj %d interpret</item>
+        <item quantity="few">Tvoji %d interpreti</item>
+        <item quantity="many">Tvého %d interpreta</item>
+        <item quantity="other">Tvých %d interpretů</item>
+    </plurals>
+    <string name="tv_ambient_style">Klidová obrazovka</string>
+    <string name="tv_ambient_cover">Obal a text</string>
+    <string name="tv_ambient_black">Černá</string>
+    <string name="tv_ambient_black_info">Obrazovka úplně zčerná a hudba hraje dál. Pro OLED televize nebo tmavou místnost.</string>
+    <string name="spot_mobile_data">I přes mobilní data</string>
+    <string name="spot_mobile_data_info">Jednou denně znovu načte tvoje playlisty ze Spotify a Oblíbené skladby i přes mobilní data a nečeká na Wi-Fi.</string>
+    <string name="played_tap_title">Klepnutí na přehranou skladbu při náhodném přehrávání</string>
+    <string name="played_tap_new_shuffle">Nově zamíchat od ní</string>
+    <string name="played_tap_keep_order">Zachovat pořadí</string>
+    <string name="played_tap_info">Nově zamíchat od ní: skladba se přehraje a všechny ostatní následují v novém pořadí. Zachovat pořadí: skladba se přehraje znovu a zamíchané pořadí odtud pokračuje.</string>
+    <string name="played_tap_keywords">náhodně míchání přehraná znovu zamíchat klepnutí pořadí předchozí historie</string>
+    <string name="canvas_loops_from_videos">Smyčky z hudebních videí</string>
+    <string name="sync_these_lyrics">Synchronizovat tento text</string>
+    <string name="synced_by_you">Synchronizováno tebou</string>
+    <string name="lyrics_you_synced_on_this_phone">Texty synchronizované tebou v tomto telefonu</string>
+    <string name="sync_lyrics_title">Synchronizace textu</string>
+    <string name="sync_lyrics_tap_hint">Přehraj skladbu a klepni na začátku každého řádku</string>
+    <string name="sync_lyrics_tap_line">Klepni, až začne tento řádek</string>
+    <string name="sync_lyrics_tap_last">Klepnout poslední řádek</string>
+    <string name="sync_lyrics_progress">Řádky: %1$d z %2$d</string>
+    <string name="sync_lyrics_review">Zkontrolovat</string>
+    <string name="sync_lyrics_adjust_existing">Upravit</string>
+    <string name="sync_lyrics_re_tap">Klepat znovu</string>
+    <string name="sync_lyrics_nudge_all">Posunout všechny řádky</string>
+    <string name="sync_lyrics_nudge_by">Posunuto o %1$s</string>
+    <string name="sync_lyrics_tap_line_to_adjust">Klepnutím na řádek upravíš jeho časování</string>
+    <string name="sync_lyrics_stamp_now">Nastavit na teď</string>
+    <string name="sync_lyrics_play_line">Přehrát od tohoto řádku</string>
+    <string name="sync_lyrics_restart">Skladbu od začátku</string>
+    <string name="sync_lyrics_rewind">O 5 sekund zpět</string>
+    <string name="sync_lyrics_forward">O 5 sekund vpřed</string>
+    <string name="sync_lyrics_saved">Synchronizovaný text uložen</string>
+    <string name="sync_lyrics_save_failed">Nepodařilo se uložit</string>
+    <plurals name="sync_lyrics_untimed_lines">
+        <item quantity="one">%1$d řádek ještě nemá časování</item>
+        <item quantity="few">%1$d řádky ještě nemají časování</item>
+        <item quantity="many">%1$d řádku ještě nemá časování</item>
+        <item quantity="other">%1$d řádků ještě nemá časování</item>
+    </plurals>
+    <string name="sync_lyrics_discard_title">Zahodit časování?</string>
+    <string name="sync_lyrics_discard">Zahodit</string>
+    <string name="sync_lyrics_keep_timing">Pokračovat v časování</string>
+    <string name="share_to_lrclib">Sdílet na LRCLIB</string>
+    <string name="report_wrong_lyrics">Nahlásit špatný text</string>
+    <string name="lrclib_share_saved_note">Uloženo v tomto telefonu. Sdílet tento synchronizovaný text na LRCLIB, ať ho mají i ostatní?</string>
+    <string name="lrclib_share_intro">Na LRCLIB se odešlou jen pole níže. Žádný účet, nic o tobě.</string>
+    <string name="lrclib_share_what_sent">Co se odešle</string>
+    <string name="lrclib_field_title">Název</string>
+    <string name="lrclib_field_artist">Interpret</string>
+    <string name="lrclib_field_album">Album</string>
+    <string name="lrclib_field_length">Délka</string>
+    <string name="lrclib_field_length_sec">%1$d s</string>
+    <string name="lrclib_field_synced">Synchronizovaný text</string>
+    <string name="lrclib_field_plain">Obyčejný text</string>
+    <string name="lrclib_missing_info">Téhle skladbě chybí název, interpret nebo délka, takže ji nejde sdílet na LRCLIB.</string>
+    <string name="lrclib_requesting">Příprava k odeslání…</string>
+    <string name="lrclib_solving">Řešení kontroly od LRCLIB…</string>
+    <string name="lrclib_solving_tries">Řešení kontroly od LRCLIB… pokusy: %1$s</string>
+    <string name="lrclib_publishing">Odesílání na LRCLIB…</string>
+    <string name="lrclib_shared">Sdíleno na LRCLIB</string>
+    <string name="lrclib_share_failed">Sdílení na LRCLIB se nezdařilo</string>
+    <string name="lrclib_share_failed_kept">Tvůj synchronizovaný text je pořád uložený v tomto telefonu.</string>
+    <string name="turn_off_translation">Vypnout překlad</string>
+    <string name="clear_kept_copies">Vymazat uložené kopie</string>
+    <string name="clear_kept_copies_title">Vymazat uložené kopie playlistů?</string>
+    <string name="clear_kept_copies_body">Odstraní to, co se zkopírovalo z YouTube Music do Prismu: %1$s. Tvých playlistů v YouTube Music se to nedotkne.</string>
+    <string name="cleared_kept_copies">Odstraněno: %1$s</string>
+    <string name="collection_older_copy">Nejnovější verzi se nepodařilo načíst. Tohle je kopie uložená %1$s.</string>
+    <string name="songs_covers_shape_info">Skladby v seznamech a ve frontě. Hudební video si nechává zaoblené rohy.</string>
+    <string name="albums_covers_shape_info">Alba a playlisty, všude, kde se zobrazují jejich obaly.</string>
+    <string name="artists_pictures_shape_info">Interpreti, všude, kde se zobrazují jejich obrázky.</string>
+    <string name="show_only_the_translation">Zobrazit jen překlad</string>
+    <string name="show_only_the_translation_info">Nahradí každý původní řádek textu v přehrávači jeho překladem. Řádky bez překladu zůstanou beze změny.</string>
+    <string name="sleep_timer_hours">Hodiny</string>
+    <string name="sleep_timer_minutes">Minuty</string>
+    <string name="sleep_timer_increase">Zvýšit</string>
+    <string name="sleep_timer_decrease">Snížit</string>
+    <string name="mini_player_large_cover">Větší obal v minipřehrávači</string>
+    <string name="larger_cover">Větší obal</string>
+    <string name="larger_cover_info">O něco větší obal alba v minipřehrávači ve stylu Karta.</string>
+    <string name="larger_cover_keywords">minipřehrávač větší zvětšit obal obrázek obal alba karta mini player cover</string>
+    <string name="larger_cover_needs">Styl Karta</string>
+    <string name="look_tab_bar_color">Barva panelu karet</string>
+    <string name="look_canvas_brightness">Jas plátna Canvas</string>
+    <string name="look_lyrics_on_videos">Texty na hudebních videích</string>
+    <string name="look_lyrics_motion_speed">Rychlost animace textů</string>
+    <string name="community_looks">Vzhledy od komunity</string>
+    <string name="search_community_looks">Hledej podle názvu, autora nebo poznámky</string>
+    <string name="java_apple_lossless_decoder">Java Apple Lossless Decoder (soubory Apple Lossless)</string>
+    <string name="peter_mcquillan_david_hammerton">Peter McQuillan, David Hammerton</string>
+    <string name="search_songs_hint">Hledat skladby</string>
+    <string name="compatible_equalizer">Kompatibilní ekvalizér</string>
+    <string name="compatible_equalizer_info">Zkus to, když se zapnutým ekvalizérem není slyšet zvuk. Používá obyčejný ekvalizér Androidu, který funguje na více telefonech, ale má méně pásem (většina jich má 5), takže se sousední posuvníky slučují. Prism to nikdy nezapne sám.</string>
+    <string name="compatible_equalizer_keywords">bez zvuku ticho ekvalizér kompatibilita obyčejný 5 pásem equalizer</string>
+    <string name="floating_lyrics">Plovoucí text</string>
+    <string name="floating_lyrics_detail">Právě zpívaný řádek v malé bublině přes ostatní aplikace, když Prism hraje.</string>
+    <string name="floating_lyrics_info">Přetáhni ji kamkoli a zůstane tam. Dvojitým klepnutím otevřeš Prism. Podržením zobrazíš Zavřít, které ji skryje, dokud Prism znovu neotevřeš. Sama se schová, když je Prism na obrazovce, když je obrazovka vypnutá a po 30 sekundách pauzy. Řádek ukazují jen skladby s časovaným textem.</string>
+    <string name="floating_lyrics_keywords">bublina překryv přes ostatní aplikace navrchu okno popup plovoucí zobrazení přes ostatní aplikace overlay bubble</string>
+    <string name="floating_lyrics_ask">Prism ukazuje právě zpívaný řádek v malé bublině nad aplikacemi, které používáš, když hraje hudba. K tomu Android potřebuje, abys povolil „Zobrazení přes ostatní aplikace“. Prism přes jiné aplikace nekreslí nic jiného, a jen když je tohle zapnuté: vypni to a bublina hned zmizí.</string>
+    <string name="floating_lyrics_refused">„Zobrazení přes ostatní aplikace“ nebylo povoleno, takže zůstává vypnuté.</string>
+    <string name="floating_lyrics_needs_permission">Čeká na „Zobrazení přes ostatní aplikace“: pro povolení to vypni a znovu zapni.</string>
+    <string name="floating_lyrics_open">Otevřít Prism</string>
+    <string name="dd_clear_smart_what">Odstraní se skladby, které Chytré stahování uložilo předem, a ty ponechané ze streamování.</string>
+    <string name="dd_clear_saved_covers_what">Odstraní se všechny animované obaly, které máš uložené z přehrávače.</string>
+    <string name="dd_clear_recent_covers_what">Odstraní se animované obaly ponechané z nedávno přehraných skladeb.</string>
+    <string name="ls_source_order_keywords">synchronizovat text sám sdílet LRCLIB nahlásit špatný text sync lyrics</string>
+    <string name="queue_tap_skips_title">Klepnutí dál přeskočí skladby nad ním</string>
+    <string name="queue_tap_skips_info">Při náhodném přehrávání klepnutí na skladbu níž v části Další z ji přehraje a pokračuje odtud dolů po seznamu. Skladby nad ní se počítají jako přeskočené a vrátí se do Přehráno, místo aby hrály po ní.</string>
+    <string name="queue_tap_skips_keywords">fronta další z klepnout skok přeskočit skladby výše náhodně posun queue skip</string>
+    <string name="ls_where_lyrics_show">Kde se zobrazuje text</string>
+    <string name="ls_where_lyrics_show_info">Místa, kde se text může objevit kromě stránky textů a řádku v přehrávači. Každé je vypnuté, dokud ho nezapneš.</string>
+    <string name="ls_where_lyrics_show_keywords">titulky hudební video klip karaoke na obrazovce captions subtitles</string>
+    <string name="ls_where_value_videos">Hudební videa</string>
+    <string name="ls_where_value_none">Jen v přehrávači</string>
+    <string name="lyrics_on_videos_info">Právě zpívaný řádek se zobrazuje dole v přehrávaném hudebním videu, slovo po slově, pokud to skladba umí, s překladem pod ním, když je překlad zapnutý. Klepnutím na něj otevřeš text.</string>
+    <plurals name="imp_lastfm_count">
+        <item quantity="one">%1$s scrobble</item>
+        <item quantity="few">%1$s scrobbly</item>
+        <item quantity="many">%1$s scrobblu</item>
+        <item quantity="other">%1$s scrobblů</item>
+    </plurals>
+    <string name="imp_lastfm_err_private">Last.fm skrývá tvůj nedávný poslech. V nastavení soukromí na Last.fm vypni „Hide recent listening information“ a zkus to znovu.</string>
+    <string name="imp_lastfm_err_user">Last.fm tenhle účet nenašel. Zkus Last.fm znovu připojit v Nastavení.</string>
+    <string name="imp_lastfm_err_busy">Last.fm je teď zaneprázdněný. Zkus to za chvíli znovu.</string>
+    <string name="imp_lastfm_err_api">Last.fm vrátil chybu (%1$d): %2$s</string>
+    <string name="imp_lastfm_err_network">Nepodařilo se spojit s Last.fm. Zkontroluj připojení a zkus to znovu.</string>
+    <string name="imp_lastfm_err_unreadable">Last.fm poslal neočekávanou odpověď. Zkus to za chvíli znovu.</string>
+    <string name="selftest_fix_solver_download">Nepodařilo se stáhnout skript přehrávače YouTube. Zkontroluj připojení nebo zkus jinou síť a zkontroluj to znovu.</string>
+    <string name="selftest_fix_solver_sig">Skript přehrávače YouTube neodemkl testovací odkaz. Zkontroluj, jestli není aktualizace Prism.</string>
+    <string name="lastfm_love_needs_pro">Last.fm tohle dovoluje jen s předplatným Pro.</string>
+    <string name="lyrics_motion_speed">Rychlost animace</string>
+    <string name="lyrics_motion_speed_info">Jak rychle se každé slovo animuje, když se zpívá. 1× odpovídá časování skladby.</string>
+    <string name="lyrics_motion_speed_keywords">animace rychlost rychleji pomaleji vyplňování karaoke animation speed</string>
+    <string name="car_translated_line">Přeložený řádek</string>
+    <string name="car_translated_line_info">Zobrazí v Android Auto přeložený text pod původním řádkem, když je zapnutý překlad textů.</string>
+    <string name="car_translated_line_keywords">android auto auto vůz překlad přeložený text translation</string>
+    <string name="car_needs_translation">Nejdřív zapni Texty v autě a Překládat do</string>
+    <string name="crossfade_transition_editor_hint">Chceš-li ručně upravit jeden přechod, otevři playlist, klepni u skladby na ⋯ a vyber Přechod na další skladbu.</string>
+    <string name="canvas_brightness_info">Jak jasně prosvítá canvas na celé obrazovce přes ztmavení. Nižší hodnota usnadní čtení ovládání; 100 % je obvyklý vzhled.</string>
+    <string name="canvas_brightness_keywords">canvas jas tmavý světlý ztmavení závoj viditelnost brightness</string>
+    <string name="canvas_held_battery_saver">Úsporný režim</string>
+    <string name="canvas_held_hot">Horký telefon</string>
+    <string name="nav_bar_tint_usual">Obvyklá</string>
+    <string name="nav_bar_tint_accent">Jako zvýraznění</string>
+    <string name="nav_bar_tint_info">Obarví výplň lišty karet tvou barvou zvýraznění.</string>
+    <string name="nav_bar_tint_keywords">lišta karet navigace barva zvýraznění odstín výplň tab bar</string>
+    <string name="speed_dial_rows">Řady v Rychlé volbě</string>
+    <string name="speed_dial_rows_info">Kolik řad dlaždic ukazuje každá stránka Rychlé volby na stránce Domů.</string>
+    <string name="speed_dial_rows_keywords">rychlá volba řady dlaždice domů mřížka 3 5 6 speed dial</string>
+    <string name="screen_speed">Rychlost obrazovky</string>
+    <string name="screen_speed_phone">Rozhodne telefon</string>
+    <string name="screen_speed_fastest">Nejrychlejší</string>
+    <string name="screen_speed_60">60 Hz</string>
+    <string name="screen_speed_info">Jakou obnovovací frekvenci si Prism od obrazovky vyžádá, když je otevřený. Režim výkonu a úsporný režim baterie pozastaví volbu Nejrychlejší; 60 Hz šetří baterii.</string>
+    <string name="screen_speed_keywords">obnovovací frekvence hz 60 90 120 plynulé posouvání fps baterie refresh rate</string>
+    <string name="lyric_share_count">%1$d z %2$d řádků</string>
+    <string name="lyric_share_max">Vybrat můžeš nejvýš %1$d řádků</string>
+    <string name="lyric_share_story">Příběh</string>
+    <string name="lyric_share_square">Čtverec</string>
+    <string name="lyric_share_colors">Barvy obalu</string>
+    <string name="lyric_share_blur">Rozmazaný obal</string>
+    <string name="lyric_share_button">Sdílet</string>
+    <string name="lyric_share_cancel">Zrušit</string>
+    <string name="lyric_share_chooser">Sdílet řádky textu</string>
+    <string name="lyric_share_pick">Vybrat ke sdílení</string>
+    <string name="lyric_share_failed">Obrázek se nepodařilo vytvořit</string>
+    <string name="spot_session_followed_artists_sub">Přes vlastní vývojářskou aplikaci nebo stažená data</string>
+    <string name="spot_session_followed_artists_info">Přihlášení na stránce Spotify načte jen oblíbené skladby a playlisty. Sledované interprety přenes ze stažených dat ze Spotify v části Přenes si svou historii, nebo se připoj přes vlastní vývojářskou aplikaci.</string>
+    <string name="spot_session_followed_artists_data">Stažená data ze Spotify</string>
+    <string name="spot_session_followed_artists_data_sub">Otevři Přenes si svou historii a importuj z exportu ze Spotify</string>
+    <string name="spot_session_followed_artists_own_app_sub">Připojení přes oficiální API Spotify (vyžaduje Spotify Premium)</string>
+    <string name="dd_saved_while_playing_keywords">skladby v mezipaměti cache offline uložené při přehrávání cached songs</string>
+    <string name="hl_library_tabs">Karty v Knihovně</string>
+    <string name="hl_library_tabs_info">Vyber, které karty se zobrazí nahoře v Knihovně. Playlisty jsou vidět vždy.</string>
+    <string name="hl_library_tabs_keywords">skrýt zobrazit knihovna karty skladby alba interpreti historie stažené library tabs</string>
+    <string name="folders_first">Složky: na začátku</string>
+    <string name="folders_last">Složky: na konci</string>
+    <string name="add_folder_to_queue">Přidat složku do fronty</string>
+    <string name="select_all">Vybrat vše</string>
+    <string name="select_none">Zrušit výběr</string>
+    <string name="playback_pause_on_duck">Pauza při hlasu navigace</string>
+    <string name="playback_pause_on_duck_info">Když jiná aplikace požádá o ztlumení hudby, jako to dělají hlasy navigace, hlasoví asistenti a některé zvuky oznámení, Prism hudbu místo toho pozastaví a potom ji obnoví. Platí v Android Auto i v telefonu.</string>
+    <string name="playback_pause_on_duck_keywords">navigace mapy waze android auto hlas ztlumení hlasitost pauza obnovit ducking</string>
+    <string name="gb_cover_tap">Klepnutí</string>
+    <string name="gb_cover_tap_info">Co udělá jedno klepnutí na obal v přehrávači. V rozložení Obal nebo na videu přes celou obrazovku klepnutí dál zobrazuje a skrývá ovládání.</string>
+    <string name="gb_cover_tap_keywords">klepnutí obal jedno klepnutí obrázek akce přehrát pauza text fronta líbí se až do okrajů pohlcující tap cover</string>
+    <string name="tour_1895_lyrics_title">Texty všude</string>
+    <string name="tour_1895_lyrics_about">Texty se teď můžou zobrazovat i jinde než jen na stránce textů.</string>
+    <string name="tour_1895_lyrics_point_1">%1$s: zpívaný řádek dole v hudebním videu</string>
+    <string name="tour_1895_lyrics_point_2">%1$s: řádek v malé bublině přes tvoje ostatní aplikace</string>
+    <string name="tour_1895_lyrics_point_3">Přeložený řádek pod originálem v Android Auto</string>
+    <string name="tour_1895_lyrics_point_4">Podrž řádek textu, vyber jich pár a sdílej je jako obrázek</string>
+    <string name="tour_1895_lyrics_coach">Klepnutím na %1$s je zapneš.</string>
+    <string name="tour_1895_also_speed">%1$s: slova textu se animují pomaleji nebo rychleji</string>
+    <string name="tour_1895_also_offline">Bez internetu vybírají přehrávání a míchání jen skladby, které hrají offline</string>
+    <string name="tour_1895_also_duck">%1$s: hudba se místo ztlumení pozastaví</string>
+    <string name="tour_1895_also_cover">Vyber, co udělá klepnutí na obal v přehrávači</string>
+    <string name="tv_ambient_keep_player">Nechat přehrávač zobrazený</string>
+    <string name="tv_ambient_keep_info">Nechat přehrávač zobrazený: když hraje hudba, na obrazovce zůstává přehrávač místo klidné obrazovky nebo spořiče obrazovky televize.</string>
+    <string name="moved">Přesunuto „%1$s“</string>
 </resources>

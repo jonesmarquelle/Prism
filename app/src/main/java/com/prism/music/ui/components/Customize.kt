@@ -154,6 +154,13 @@ fun ScheduleKeptBar(modifier: Modifier = Modifier) {
 }
 
 /**
+ * A bar lying over the page keeps the touches that land on it: with any pointer input of its own, what's under it gets
+ * none. It takes none of the changes, which are its buttons' to read. I148 (#702): taking them all, as both bars did,
+ * made each button give up a tap as soon as the finger moved at all, so Select many's bar seemed dead.
+ */
+internal fun Modifier.holdsTouches(): Modifier = pointerInput(Unit) {}
+
+/**
  * The surface of a short-lived bar over the page: as ever in the inverse colors, or with "Glass on more of the screen" (#326)
  * real glass, which only costs while it's up, a few seconds at a time.
  */
@@ -202,13 +209,7 @@ fun LookUndoBar(modifier: Modifier = Modifier, overPlayer: Boolean = false) {
         BarSurface(glass, RoundedCornerShape(50), Modifier.widthIn(max = 520.dp)) {
             Row(
                 // The bar takes every touch on it, so none reaches what's under it (a Look card below once got the tap too).
-                Modifier.pointerInput(Unit) {
-                    awaitEachGesture {
-                        awaitFirstDown(requireUnconsumed = false).consume()
-                        do { val e = awaitPointerEvent(); e.changes.forEach { it.consume() } } while (e.changes.any { it.pressed })
-                    }
-                }
-                    .padding(start = 18.dp, end = 6.dp, top = 2.dp, bottom = 2.dp),
+                Modifier.holdsTouches().padding(start = 18.dp, end = 6.dp, top = 2.dp, bottom = 2.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(n.label, Modifier.weight(1f, fill = false), style = MaterialTheme.typography.bodyMedium, color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis)

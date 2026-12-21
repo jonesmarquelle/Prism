@@ -21,6 +21,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.sync.Mutex
@@ -142,7 +143,13 @@ class HistoryImports(private val c: AppContainer) {
 
     val summaries: Flow<List<com.prism.music.data.db.ImportSummary>> = c.db.imports().summariesFlow()
     val statuses: Flow<List<com.prism.music.data.db.StatusCount>> = c.db.imports().statusFlow()
-    val review: Flow<List<com.prism.music.data.db.ImportMatchEntity>> = c.db.imports().reviewFlow()
+    val review: Flow<List<com.prism.music.data.db.ReviewRow>> = c.db.imports().reviewRowsFlow()
+    val reviewWithCandidates: Flow<Int> = c.db.imports().reviewWithCandidatesFlow()
+
+    /** One waiting song's candidates (read when its row shows, not with the list). */
+    suspend fun candidatesFor(key: String): List<Song> = withContext(Dispatchers.IO) {
+        HistoryImporter.candidatesOf(c.db.imports().candidatesOf(key))
+    }
 
     /** Reading files or Last.fm now: what's read so far (null when nothing is). */
     val reading = MutableStateFlow<Reading?>(null)
@@ -200,6 +207,7 @@ class HistoryImports(private val c: AppContainer) {
         var library = ParsedLibrary()
         val kinds = mutableSetOf<FileKind>()
         var skipped = 0
+        var entries = 0
         val novelty = importer.novelty(source)
         val count: (ParsedPlay) -> Unit = { p ->
             plays++; keys += ImportKeys.songKey(p.title, p.artist)
@@ -216,7 +224,7 @@ class HistoryImports(private val c: AppContainer) {
                     ImportSource.SPOTIFY -> SpotifyExport.read(nameOf(u), s, SpotifyExport.Options(accountHistory = !extended), count).let { r ->
                         library += r.library; kinds += r.kinds; skipped += r.skippedFiles
                     }
-                    ImportSource.TAKEOUT -> if (TakeoutHistory.read(nameOf(u), s, count)) kinds += FileKind.TAKEOUT_HISTORY else skipped++
+                    ImportSource.TAKEOUT -> if (TakeoutHistory.read(nameOf(u), s, onEntry = { entries++ }, onPlay = count)) kinds += FileKind.TAKEOUT_HISTORY else skipped++
                     ImportSource.LASTFM, ImportSource.SPOTIFY_LIVE, ImportSource.YOUTUBE_LIVE -> Unit
                 }
             }
@@ -227,6 +235,7 @@ class HistoryImports(private val c: AppContainer) {
             newPlays = fresh.plays, newFirstAt = fresh.firstAt, newLastAt = fresh.lastAt,
             lastImportAt = ImportReminders.lastImport(prefs, source),
             libraryNews = if (library.isEmpty) LibraryNews() else LibraryJob.load(jobFile).news(library),
+            entries = entries,
         )
     }
 
@@ -262,7 +271,7 @@ class HistoryImports(private val c: AppContainer) {
                                 SpotifyExport.read(nameOf(u), s, SpotifyExport.Options(history = choice.history, accountHistory = !extended), batched(sink, plays) { runBlocking { drain() } })
                                     .let { library += it.library }
                             }
-                            ImportSource.TAKEOUT -> if (choice.history) TakeoutHistory.read(nameOf(u), s, batched(sink, plays) { runBlocking { drain() } })
+                            ImportSource.TAKEOUT -> if (choice.history) TakeoutHistory.read(nameOf(u), s, onPlay = batched(sink, plays) { runBlocking { drain() } })
                             ImportSource.LASTFM, ImportSource.SPOTIFY_LIVE, ImportSource.YOUTUBE_LIVE -> Unit
                         }
                     }
@@ -293,14 +302,41 @@ class HistoryImports(private val c: AppContainer) {
         }
     }
 
+    /** Result of [previewLastFm]: either [peek] with the scrobble count, or [error] in plain words. */
+    data class LastFmPreview(val peek: LastFmPeek.Peek? = null, val error: String? = null)
+
     /**
      * What [bringLastFm] would bring, from two small requests ([LastFmPeek]): how many scrobbles (only the new ones
-     * after an earlier import) and their dates. Null: not connected, or Last.fm didn't answer.
+     * after an earlier import) and their dates. On failure, logs the cause to diagnostics and returns a plain-words
+     * message in [LastFmPreview.error].
      */
-    suspend fun previewLastFm(): LastFmPeek.Peek? = withContext(Dispatchers.IO) {
-        if (c.lastFm.user.value == null) return@withContext null
+    suspend fun previewLastFm(): LastFmPreview = withContext(Dispatchers.IO) {
+        if (c.lastFm.user.value == null) {
+            AudioDiagnostics.log("imports", "lastfm peek: not connected")
+            return@withContext LastFmPreview(error = com.prism.music.tr(com.prism.music.R.string.imp_lastfm_err_user))
+        }
         val from = LastFmHistory.fromSeconds(c.db.imports().newest(ImportSource.LASTFM.key), lastFmFinished())
-        runCatching { LastFmPeek.peek({ page, per -> c.lastFm.recentTracksPage(page, per, from) }, from) }.getOrNull()
+        try {
+            val peek = LastFmPeek.peek(
+                fetch = { page, per -> c.lastFm.recentTracksPage(page, per, from) },
+                fromSec = from,
+                onOldestError = { cause -> AudioDiagnostics.log("imports", "lastfm peek oldest: $cause") },
+            )
+            if (peek == null) {
+                AudioDiagnostics.log("imports", "lastfm peek: unreadable response")
+                LastFmPreview(error = com.prism.music.tr(com.prism.music.R.string.imp_lastfm_err_unreadable))
+            } else {
+                LastFmPreview(peek = peek)
+            }
+        } catch (e: com.prism.music.data.lastfm.LastFm.LastFmError) {
+            AudioDiagnostics.log("imports", "lastfm peek failed: code=${e.code} ${e.message}")
+            LastFmPreview(error = lastFmPreviewError(e))
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            AudioDiagnostics.log("imports", "lastfm peek failed: ${e::class.java.simpleName}: ${e.message}")
+            LastFmPreview(error = lastFmPreviewError(e))
+        }
     }
 
     private fun lastFmFinished() = !prefs.getBoolean(LASTFM_UNFINISHED, false)
@@ -342,7 +378,9 @@ class HistoryImports(private val c: AppContainer) {
     }
 
     /** Lines [lib] up (as far as [choice] says); returns what of it is new. */
-    private suspend fun addLibrary(lib: ParsedLibrary, choice: LibraryJob.LibraryChoice): LibraryNews {
+    private suspend fun addLibrary(all: ParsedLibrary, choice: LibraryJob.LibraryChoice): LibraryNews {
+        // #541: only the playlists left ticked.
+        val lib = choice.applyTo(all)
         val before = LibraryJob.load(jobFile)
         val news = before.news(ParsedLibrary(
             if (choice.liked) lib.liked else emptyList(), if (choice.playlists) lib.playlists else emptyList(),
@@ -384,6 +422,16 @@ class HistoryImports(private val c: AppContainer) {
             _lastImports.value = lastImportsNow()
             runCatching { ImportReminders.schedule(c.app) }
         }
+    }
+
+    /**
+     * #541 (1.8.8.5): "Take the best match for all" in Needs a look: every song waiting there takes the first match
+     * listed for it ([HistoryImporter.takeBest]), then the library follows once. Returns how many were taken.
+     */
+    suspend fun takeBestForAll(): Int = withContext(Dispatchers.IO) {
+        val n = importer.takeBestPaged()
+        if (n > 0) applyLibrary()
+        n
     }
 
     /** The listener's pick in "Needs a look" ([song] null: none of these). */
@@ -446,14 +494,14 @@ class HistoryImports(private val c: AppContainer) {
 
     private val hands = object : LibraryJob.Hands {
         override suspend fun matched(keys: Collection<String>): Map<String, Song> {
-            val ids = keys.chunked(500).flatMap { c.db.imports().matches(it) }
+            val ids = keys.chunked(500).flatMap { c.db.imports().statesOf(it) }
                 .filter { MatchStatus.of(it.status).matched && it.matchedId != null }.associate { it.songKey to it.matchedId!! }
             val songs = ids.values.distinct().chunked(500).flatMap { c.db.songs().getAll(it) }.associateBy { it.id }
             return ids.mapNotNull { (k, id) -> songs[id]?.let { k to it.toSong() } }.toMap()
         }
 
         override suspend fun pending(keys: Collection<String>): Set<String> =
-            keys.chunked(500).flatMap { c.db.imports().matches(it) }.filter { MatchStatus.of(it.status) == MatchStatus.PENDING }.map { it.songKey }.toSet()
+            keys.chunked(500).flatMap { c.db.imports().statesOf(it) }.filter { MatchStatus.of(it.status) == MatchStatus.PENDING }.map { it.songKey }.toSet()
 
         override suspend fun like(songs: List<Song>) {
             val now = System.currentTimeMillis()
@@ -512,6 +560,18 @@ class HistoryImports(private val c: AppContainer) {
         const val AT_ONCE = 3
         const val PAUSE_MS = 1_200L
         const val WEEK_MS = 7 * 86_400_000L
+
+        /** Plain-words reason a Last.fm history preview failed, for Bring your history. */
+        internal fun lastFmPreviewError(e: Throwable): String = when (e) {
+            is com.prism.music.data.lastfm.LastFm.LastFmError -> when (e.code) {
+                17 -> com.prism.music.tr(com.prism.music.R.string.imp_lastfm_err_private)
+                6 -> com.prism.music.tr(com.prism.music.R.string.imp_lastfm_err_user)
+                8, 11, 16, 29 -> com.prism.music.tr(com.prism.music.R.string.imp_lastfm_err_busy)
+                else -> com.prism.music.tr(com.prism.music.R.string.imp_lastfm_err_api, e.code, e.apiMessage)
+            }
+            is java.io.IOException -> com.prism.music.tr(com.prism.music.R.string.imp_lastfm_err_network)
+            else -> com.prism.music.tr(com.prism.music.R.string.imp_lastfm_err_unreadable)
+        }
 
         /**
          * Imported likes: each liked here ([likeHere]: false when it already was), then kept in Prism ([keep]) before

@@ -63,6 +63,9 @@ object PlaylistDownloads {
     /** How a playlist is remembered, whichever way it was opened ("VLPL…" or "PL…"). */
     fun keepKey(id: String) = id.removePrefix("VL")
 
+    /** L3 (1.8.8.5, #608): the kept list a song was just added to ([playlistId], either spelling), or null. */
+    fun keptFor(playlistId: String, kept: Set<String>): String? = keepKey(playlistId).takeIf { it in kept }
+
     /** Whether a playlist can be kept: a mix is different every time it's opened. */
     fun canKeep(id: String) = !PrismLibrary.isMix(id) && keepKey(id) != "LM"
 
@@ -184,6 +187,16 @@ class KeptPlaylists(private val c: AppContainer) {
         for (id in kept()) {
             try { sync(id, since = since) } catch (e: CancellationException) { throw e } catch (_: Exception) { /* Next time. */ }
         }
+    }
+
+    /**
+     * L3 (1.8.8.5, #608): songs just added in Prism to [playlistId]: when it's kept downloaded they come down now, not at
+     * its next read (an hour away at the least). Prism's own lists are already watched ([watch]).
+     */
+    fun added(playlistId: String, songs: List<Song>) {
+        val key = PlaylistDownloads.keptFor(playlistId, kept()) ?: return
+        if (!mayFetch() || songs.isEmpty()) return
+        runCatching { fetch(key, songs) }
     }
 
     /** The songs an open page has loaded already: no request for the playlist, just what's on it. */

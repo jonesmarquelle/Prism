@@ -60,7 +60,9 @@ import org.robolectric.annotation.GraphicsMode
 @Config(sdk = [34], qualifiers = "w360dp-h6000dp-xhdpi", application = android.app.Application::class)
 class GuidePageTest {
     @get:Rule val compose = createComposeRule()
-    private val container by lazy { AppContainer(RuntimeEnvironment.getApplication()) }
+    private val made = lazy { AppContainer(RuntimeEnvironment.getApplication()) }
+    private val container by made
+    @org.junit.After fun close() = made.closeAfterTest()
 
     private fun show(content: @Composable () -> Unit) {
         compose.setContent {

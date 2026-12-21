@@ -52,10 +52,19 @@ object LikedMerge {
 
     private fun artistKey(name: String) = name.lowercase().replace(Regex("[^\\p{L}\\p{N}]"), "")
 
+    /**
+     * Each artist a song names, whole ("Gorillaz, De La Soul" as one name is both). VEVO channels name the artist with
+     * "VEVO" on the end, and auto-made ones with " - Topic"; those go. Whole names only: a part matched before, so
+     * "Love Story" by Taylor Swift Covers was folded into Taylor Swift's (Liked songs counted fewer than the account had),
+     * and a channel called just "VEVO" matched everyone.
+     */
+    private fun artistKeys(song: Song): Set<String> = song.artists.flatMap { it.name.split(',', '&') }
+        .map { artistKey(it.replace(TOPIC, "")).removeSuffix("vevo") }.filter { it.isNotEmpty() }.toSet()
+
+    private val TOPIC = Regex("\\s+-\\s+topic\\s*$", RegexOption.IGNORE_CASE)
+
     private fun shareAnArtist(song: Song, video: Song): Boolean {
-        val mine = song.artists.map { artistKey(it.name) }.filter { it.isNotEmpty() } + artistKey(song.primaryArtist)
-        val theirs = video.artists.map { artistKey(it.name) }.filter { it.isNotEmpty() } + artistKey(video.primaryArtist)
-        // VEVO channels name the artist with "VEVO" on the end; "Gorillaz" is in "Gorillaz, De La Soul".
-        return mine.any { m -> m.isNotEmpty() && theirs.any { t -> t.isNotEmpty() && (t.removeSuffix("vevo") == m || m.contains(t.removeSuffix("vevo")) || t.contains(m)) } }
+        val theirs = artistKeys(video)
+        return artistKeys(song).any { it in theirs }
     }
 }

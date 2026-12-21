@@ -23,6 +23,7 @@ import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -56,10 +57,10 @@ import java.io.File
 /**
  * What the Theme & colors and Looks page tests share (1.8.4): a page drawn with a real [AppContainer] and its stored
  * settings (the settings store is one per process: emptied after each test), and ways to find and work the kit's rows
- * by their titles.
+ * by their titles. [compose]: a page that reads something in the background and then draws it takes the v2 rule, which
+ * comes back to the main thread as the app does (see [ComposeTestThreadTest]).
  */
-abstract class ThemeLooksPageHarness {
-    @get:Rule val compose = createComposeRule()
+abstract class ThemeLooksPageHarness(@get:Rule val compose: ComposeContentTestRule = createComposeRule()) {
 
     private val made = lazy { AppContainer(RuntimeEnvironment.getApplication()) }
     protected val container by made
@@ -105,6 +106,7 @@ abstract class ThemeLooksPageHarness {
                                 composable("page") { StoredSettings(page) }
                                 composable(Routes.BACKGROUNDS) { Box(Modifier.fillMaxSize()) }
                                 composable(Routes.LOOK_SCAN) { Box(Modifier.fillMaxSize()) }
+                                composable(Routes.COMMUNITY_LOOKS) { Box(Modifier.fillMaxSize()) }
                             } else StoredSettings(page)
                         }
                     }

@@ -55,11 +55,11 @@ class TabsMiniPlayerPageTest : TextTabsPageHarness(SettingsPageId.TABS_MINI_PLAY
     /** The ledger's rows for the page, as the page names them (with a fresh install's settings, on a phone). */
     private val expected = listOf(
         "Navigation bar › Style", "Navigation bar › Labels", "Navigation bar › Height", "Navigation bar › Background",
-        "Navigation bar › The tab you're on", "Navigation bar › Shrink while scrolling",
+        "Navigation bar › The tab you're on", "Navigation bar › Hide the tab's line", "Navigation bar › Shrink while scrolling",
         // The tabs' list starts with its first tab.
         "Tabs › Home", "Tabs › Open Prism on",
-        "Mini player › Style", "Mini player › Joined to the tab bar", "Mini player › Mini player buttons", "Mini player › Progress",
-        "Mini player › Mini player progress color",
+        "Mini player › Style", "Mini player › Larger cover", "Mini player › Joined to the tab bar", "Mini player › Mini player buttons", "Mini player › Progress",
+        "Mini player › Mini player progress color", "Mini player › Tint with the cover's color",
         "Pages › Spacing", "Pages › Page titles", "Pages › Album & playlist cards", "Pages › Status bar",
     )
 
@@ -67,8 +67,8 @@ class TabsMiniPlayerPageTest : TextTabsPageHarness(SettingsPageId.TABS_MINI_PLAY
         show()
         assertEquals(expected, rowNames())
         assertBudgets()
-        // The ledger's counts: Navigation bar 6 · Tabs 2 · Mini player 5 · Pages 4.
-        assertEquals(listOf(6, 2, 5, 4), groups().map { it.rows.size })
+        // The ledger's counts: Navigation bar 7 (1.8.8.5: Hide the tab's line) · Tabs 2 · Mini player 7 (#601) · Pages 4.
+        assertEquals(listOf(7, 2, 7, 4),groups().map { it.rows.size })
         assertEquals(1, compose.onAllNodes(hasTestTag(SettingsTags.JUMP_CHIPS)).fetchSemanticsNodes().size)
         // The old page has no bar-and-mini-player sample to reuse: no pinned preview.
         assertEquals(0, compose.onAllNodes(hasTestTag(SettingsTags.PREVIEW)).fetchSemanticsNodes().size)
@@ -82,15 +82,19 @@ class TabsMiniPlayerPageTest : TextTabsPageHarness(SettingsPageId.TABS_MINI_PLAY
         show()
         fun type(group: String, title: String) = typeOf(rowNode(group, title))
         for ((g, t) in listOf(
-            bar to "Style", bar to "Height", bar to "Background", bar to "The tab you're on",
+            bar to "Style", bar to "Height", bar to "The tab you're on",
             tabs to "Open Prism on", mini to "Style", mini to "Mini player buttons", mini to "Progress", mini to "Mini player progress color",
             pages to "Spacing", pages to "Page titles", pages to "Album & playlist cards", pages to "Status bar",
         )) assertEquals("$g › $t", SettingsTags.ROW_CHOICE, type(g, t))
+        assertEquals(SettingsTags.ROW_LINK, type(bar, "Background"))
         // Four choices in words: a Pick with its list (as one capsule of chips, "Words only" was cut short at 360 dp).
         assertEquals(SettingsTags.ROW_PICK, type(bar, "Labels"))
         assertEquals("Always", valueOf(rowNode(bar, "Labels")))
         assertEquals(SettingsTags.ROW_SWITCH, type(bar, "Shrink while scrolling"))
+        assertEquals(SettingsTags.ROW_SWITCH, type(bar, "Hide the tab's line"))
+        assertEquals(SettingsTags.ROW_SWITCH, type(mini, "Larger cover"))
         assertEquals(SettingsTags.ROW_SWITCH, type(mini, "Joined to the tab bar"))
+        assertEquals(SettingsTags.ROW_SWITCH, type(mini, "Tint with the cover's color"))
         assertEquals(listTag, type(tabs, "Home"))
         assertEquals("Floating", valueOf(rowNode(bar, "Style")))
         assertEquals("Plain", valueOf(rowNode(bar, "The tab you're on")))
@@ -104,12 +108,13 @@ class TabsMiniPlayerPageTest : TextTabsPageHarness(SettingsPageId.TABS_MINI_PLAY
 
     @Test fun navigationBarRowsChangeWhatIsStored() {
         show()
+        // Before Labels: with no names under the tabs there's no line to hide, and the row goes.
+        tap(bar, "Hide the tab's line")
+        await("tab_line_hidden") { stored.shapes.tabLineHidden }
         pick(bar, "Labels", "Never")
         await("nav_labels") { stored.navLabels == NavLabels.NEVER }
         chip(bar, "Height", "Tall")
         await("nav_bar_size") { stored.navBarSize == NavBarSize.TALL }
-        chip(bar, "Background", "Solid")
-        await("nav_bar_fill") { stored.navBarFill == NavBarFill.SOLID }
         chip(bar, "The tab you're on", "Accent")
         await("tab_icon_tint") { stored.shapes.tabTint == TabTint.ACCENT }
         tap(bar, "Shrink while scrolling")
@@ -120,9 +125,17 @@ class TabsMiniPlayerPageTest : TextTabsPageHarness(SettingsPageId.TABS_MINI_PLAY
         assertTrue(rowNames().none { it == "Navigation bar › Labels" || it == "Mini player › Joined to the tab bar" })
         val labels = SettingsPageId.TABS_MINI_PLAYER.index.first { it.title == "Labels" }
         assertTrue("its search line says what to pick first", labels.needs != null && !labels.needs!!.on(stored))
+        tap(bar, "Background")
+        compose.onNodeWithText("Solid", useUnmergedTree = true).performClick()
+        await("nav_bar_fill") { stored.navBarFill == NavBarFill.SOLID }
+        compose.onNodeWithText("Match the accent", useUnmergedTree = true).performClick()
+        await("nav_bar_tint") { stored.view.navBarTint == com.prism.music.data.prefs.NavBarTint.ACCENT }
     }
 
-    /** tab_bar_position only means something on a tablet or a wide window: the row is there then (the group's seventh). */
+    /**
+     * tab_bar_position only means something on a tablet or a wide window: the row is there then. Down the side the
+     * tabs draw no line, so "Hide the tab's line" goes: still seven.
+     */
     @Test fun onATabletTheTabsCanSitDownTheSide() {
         show(wide = true)
         assertEquals(7, groups().first { it.title == bar }.rows.size)
@@ -175,8 +188,15 @@ class TabsMiniPlayerPageTest : TextTabsPageHarness(SettingsPageId.TABS_MINI_PLAY
 
     @Test fun miniPlayerRowsChangeWhatIsStored() {
         show()
+        // #601 (1.8.9): slightly larger cover on Card style only.
+        assertFalse(stored.view.miniLargeCover)
+        tap(mini, "Larger cover")
+        await("mini_large_cover") { stored.view.miniLargeCover }
+        tap(mini, "Larger cover")
+        await("mini_large_cover off") { !stored.view.miniLargeCover }
         chip(mini, "Style", "Slim")
         await("mini_player_style") { stored.miniPlayerStyle == MiniPlayerStyle.SLIM }
+        assertTrue("Larger cover is Card-only", rowNames().none { it.endsWith("Larger cover") })
         assertFalse(stored.miniPlayerJoined)
         tap(mini, "Joined to the tab bar")
         await("mini_player_joined") { stored.miniPlayerJoined }
@@ -192,6 +212,15 @@ class TabsMiniPlayerPageTest : TextTabsPageHarness(SettingsPageId.TABS_MINI_PLAY
         // mini_progress_color, then mini_progress with what shows under each choice.
         chip(mini, "Mini player progress color", "Accent")
         await("mini_progress_color") { stored.view.miniProgressColor == ScrubberColor.ACCENT }
+        assertTrue(rowNames().none { it.endsWith("Fill strength") })
+        // #601 (1.8.8.5): the card in the cover's color, with Line too; its strength is Fill strength's.
+        assertFalse(stored.view.miniCoverColor)
+        tap(mini, "Tint with the cover's color")
+        await("mini_cover_color") { stored.view.miniCoverColor }
+        assertTrue("Fill strength with the cover's color", rowNames().any { it.endsWith("Fill strength") })
+        assertBudgets()
+        tap(mini, "Tint with the cover's color")
+        await("mini_cover_color off") { !stored.view.miniCoverColor }
         assertTrue(rowNames().none { it.endsWith("Fill strength") })
         chip(mini, "Progress", "Fill")
         await("mini_progress") { stored.miniProgress == MiniProgress.FILL }

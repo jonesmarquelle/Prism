@@ -73,4 +73,14 @@ class NormalizeGapsTest {
         assertEquals(6f, NormalizerProcessor.gainFor(-14f, -30f, null), 0.001f)
         assertEquals(-20f, NormalizerProcessor.gainFor(-14f, 6f, null), 0.001f)
     }
+
+    @Test fun youtubeLoudnessNeverLiftsUnmeasuredSongs() {
+        // #628: negative YouTube loudnessDb must not lift an unmeasured song; lifting waits for Prism's own scan.
+        assertTrue(NormalizerProcessor.gainForYouTube(-14f, -8f) <= 0f)
+        assertEquals(0f, NormalizerProcessor.gainForYouTube(-14f, -8f), 0.001f)
+        assertEquals(0f, NormalizerProcessor.gainForYouTube(-8f, -2f), 0.001f)
+        // Positive YouTube loudnessDb still turns loud songs down.
+        assertEquals(-6f, NormalizerProcessor.gainForYouTube(-14f, 6f), 0.001f)
+        assertEquals(-7f, NormalizerProcessor.gainForYouTube(-23f, -2f), 0.001f)
+    }
 }

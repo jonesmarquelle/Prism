@@ -205,7 +205,9 @@ class Romanizer(
             }
 
             val result = lines.mapIndexed { i, l -> out[i]?.let { rebuild(l, it) } }
-            synchronized(memory) { memory[key] = result }
+            // Only a whole answer is remembered: a try that failed (offline a moment, Google resting) kept the song
+            // without romaji for the rest of the session (#613).
+            if (complete) synchronized(memory) { memory[key] = result }
             // Saved only when every line got its spelling (a failed request is tried again next time).
             if (complete) runCatching {
                 dao.put(RomanizedEntity(key, json.encodeToString(out.toList()), System.currentTimeMillis()))
@@ -276,50 +278,81 @@ class Romanizer(
      * kana and kanji lines go together as Japanese: left to itself, Google takes a line of only kanji for Chinese (#370).
      */
     private suspend fun google(texts: List<String>, japaneseSong: Boolean): List<String> = withContext(Dispatchers.IO) {
-        val out = Array(texts.size) { "" }
+        // Each text in runs: the words already in Latin letters stay as they're written, only the rest is asked for
+        // (#613: Google spelled a Japanese song's English the Japanese way, "you fīru", "tiru the end").
+        val runs = texts.map { if (it.isBlank()) emptyList() else runsOf(it) }
+        class Ask(val text: Int, val run: Int)
+        val asks = runs.flatMapIndexed { i, rs -> rs.mapIndexedNotNull { k, r -> if (r.latin || r.text.isBlank()) null else Ask(i, k) } }
+        val spelled = HashMap<Long, String>()
+        fun at(a: Ask) = a.text.toLong() shl 32 or a.run.toLong()
         // One request per script: Google detects one language per request, and a Hindi line sent with Chinese ones
         // came back in a scholarly spelling.
-        val groups = texts.withIndex().filter { it.value.isNotBlank() }.groupBy { v ->
-            Script.foreignIn(v.value).minOrNull().let { if (japaneseSong && it == Script.HAN) Script.KANA else it }
+        val groups = asks.groupBy { a ->
+            Script.foreignIn(texts[a.text]).minOrNull().let { if (japaneseSong && it == Script.HAN) Script.KANA else it }
         }
         var single = 0
         for ((script, wanted) in groups) {
             val japanese = japaneseSong && script == Script.KANA
-            val asked = wanted.map { (if (japanese) JapaneseKanji.fromChinese(it.value) else it.value).trim() }
+            val asked = wanted.map { a -> runs[a.text][a.run].text.trim().let { if (japanese) JapaneseKanji.fromChinese(it) else it } }
             val language = if (japanese) "ja" else "auto"
-            val batched = runCatching { request(asked, language) }.getOrNull()
-            if (batched != null && batched.size == wanted.size) {
-                wanted.forEachIndexed { k, v -> out[v.index] = clean(v.value, batched[k]) }
+            val batched = runCatching { requestAll(asked, language, japanese) }.getOrNull()
+            if (batched != null) {
+                wanted.forEachIndexed { k, a -> spelled[at(a)] = batched[k] }
             } else {
-                // The lines came back run together (Google does that with some languages): one at a time instead.
-                for ((k, v) in wanted.withIndex()) {
+                // The lines came back run together either way: one at a time instead.
+                for ((k, a) in wanted.withIndex()) {
                     if (single++ >= MAX_SINGLE) break
                     // One line refused (Google resting after many requests, or no romanization in its answer) no longer
                     // sinks the whole song (#256): that line is left for next time.
-                    out[v.index] = runCatching { clean(v.value, request(listOf(asked[k]), language).joinToString(" ")) }.getOrDefault("")
+                    runCatching { request(asked[k], language).replace('\n', ' ') }.getOrNull()?.let { spelled[at(a)] = it }
                 }
             }
         }
-        out.toList()
+        texts.mapIndexed text@{ i, t ->
+            if (t.isBlank()) return@text ""
+            val parts = runs[i].mapIndexed { k, r ->
+                if (r.latin || r.text.isBlank()) r.text
+                // A part not spelled out leaves the line for next time.
+                else spelled[at(Ask(i, k))]?.takeIf { it.isNotBlank() } ?: return@text ""
+            }
+            // Runs written together ("なれるならdo it all") get a space between their spellings.
+            val joined = StringBuilder()
+            for (p in parts) {
+                if (joined.isNotEmpty() && !joined.last().isWhitespace() && p.isNotEmpty() && !p.first().isWhitespace()) joined.append(' ')
+                joined.append(p)
+            }
+            clean(t, joined.toString())
+        }
     }
 
-    private fun request(texts: List<String>, language: String): List<String> {
+    /**
+     * [texts] spelled out in one request when Google keeps them apart, else null. Google keeps lines apart by their
+     * line breaks for most scripts, but runs Japanese lines together (2026-11): a "|" line between them survives.
+     */
+    private fun requestAll(texts: List<String>, language: String, japanese: Boolean): List<String>? {
+        fun byLines() = request(texts.joinToString("\n"), language).trimEnd('\n').split("\n").takeIf { it.size == texts.size }
+        fun byBars() = if (texts.any { '|' in it }) null
+            else request(texts.joinToString("\n|\n"), language).split('|').map { it.trim() }.takeIf { it.size == texts.size }
+        return if (japanese) byBars() ?: byLines() else byLines() ?: byBars()
+    }
+
+    private fun request(text: String, language: String): String {
         val req = Request.Builder()
             // With a translation asked for too, Google spells Hindi and the like the everyday way ("mere sapnon ki
             // rani"); asked for the romanization alone, it gives the scholarly one ("mērē sapanōṁ kī rānī").
             .url("https://translate.googleapis.com/translate_a/single?client=gtx&sl=$language&tl=en&dt=t&dt=rm")
-            .post(FormBody.Builder().add("q", texts.joinToString("\n")).build())
+            .post(FormBody.Builder().add("q", text).build())
             .build()
         http.newCall(req).execute().use { resp ->
             if (!resp.isSuccessful) throw IOException(tr(R.string.translate_returned_http, resp.code))
             val root = Json.parseToJsonElement(resp.body.string()).jsonArray
             // The romanization of what was sent is the 4th field of an entry with no translation in it.
-            val text = (root.getOrNull(0) as? JsonArray).orEmpty().mapNotNull { seg ->
+            val roman = (root.getOrNull(0) as? JsonArray).orEmpty().mapNotNull { seg ->
                 (seg as? JsonArray)?.takeIf { it.getOrNull(0) !is JsonPrimitive || (it[0] as JsonPrimitive).contentOrNull == null }
                     ?.getOrNull(3)?.let { (it as? JsonPrimitive)?.contentOrNull }
             }.joinToString("")
-            if (text.isBlank()) throw IOException(tr(R.string.no_romanization_in_the_answer))
-            return text.trimEnd('\n').split("\n")
+            if (roman.isBlank()) throw IOException(tr(R.string.no_romanization_in_the_answer))
+            return roman
         }
     }
 
@@ -346,7 +379,30 @@ class Romanizer(
         /** Bumped when an engine changes, so songs romanized the old way are romanized again. */
         // 3 (1.7.9.1, #256): Japanese songs spelled by Android's transliterator as Chinese are spelled again.
         // 4 (1.8.2.1, #370): Japanese songs with kanji read as Chinese are spelled again.
-        private const val VERSION = 4
+        // 5 (1.8.8.5, #613): English inside a line is kept as written, not spelled the Japanese way.
+        private const val VERSION = 5
+
+        /** A stretch of a line: in Latin letters (kept as written) or not (spelled out). Spaces and marks go with it. */
+        class Run(val text: String, val latin: Boolean)
+
+        /** [text] cut where it changes between Latin letters and another script: "傀儡が哭く you feel?" → two runs. */
+        fun runsOf(text: String): List<Run> {
+            val out = ArrayList<Run>()
+            val current = StringBuilder()
+            var latin: Boolean? = null
+            for (ch in text) {
+                val script = Script.of(ch)
+                val isLatin = script?.let { it == Script.LATIN }
+                if (isLatin != null && latin != null && isLatin != latin) {
+                    out += Run(current.toString(), latin)
+                    current.clear()
+                }
+                if (isLatin != null) latin = isLatin
+                current.append(ch)
+            }
+            if (current.isNotEmpty()) out += Run(current.toString(), latin ?: true)
+            return out
+        }
         private const val RELEASE_AFTER_MS = 3 * 60_000L
         /** [songPrefs] keys for the listener's "this song is Japanese" word (beside the plain song-id romanize switches). */
         private const val READ_AS_PREFIX = "ja-read:"

@@ -13,6 +13,7 @@ import com.prism.music.data.prefs.AppSettings
 import com.prism.music.data.prefs.AutoplaySource
 import com.prism.music.data.prefs.CrossfadeCurve
 import com.prism.music.data.prefs.ExplicitContent
+import com.prism.music.data.prefs.OwnInMix
 import com.prism.music.data.prefs.ShuffleButton
 import com.prism.music.data.prefs.ThemeMode
 import com.prism.music.ui.screens.Crossfade
@@ -49,12 +50,15 @@ class PlaybackPageTest : ListeningPageHarness(SettingsPageId.PLAYBACK) {
 
     private val queueEnds = t(R.string.when_the_queue_ends)
     private val noRepeats = t(R.string.no_repeats_title)
+    private val ownInMix = t(R.string.own_in_mix)
     private val longest = t(R.string.longest_song_for_autoplay)
     private val videos = t(R.string.music_videos_label)
     private val keepVideos = t(R.string.keep_playing_videos)
     private val explicit = t(R.string.explicit_songs)
     private val shuffleButton = t(R.string.playback_shuffle_button)
     private val keepShuffle = t(R.string.playback_keep_shuffle)
+    private val playedTap = t(R.string.played_tap_title)
+    private val queueTapSkips = t(R.string.queue_tap_skips_title)
     private val crossfade = t(R.string.crossfade)
     private val skipBlend = t(R.string.skip_blend)
     private val length = t(R.string.length)
@@ -67,6 +71,7 @@ class PlaybackPageTest : ListeningPageHarness(SettingsPageId.PLAYBACK) {
     private val pauseFade = t(R.string.fade_on_pause_and_play)
     private val stopOnSwipe = t(R.string.stop_when_swiped_away)
     private val pauseOnMute = t(R.string.pause_when_muted)
+    private val pauseOnDuck = t(R.string.playback_pause_on_duck)
     private val faceDown = t(R.string.playback_face_down_pause)
 
     private fun groupTitles() = compose.onAllNodes(hasTestTag(SettingsTags.GROUP)).fetchSemanticsNodes()
@@ -77,10 +82,10 @@ class PlaybackPageTest : ListeningPageHarness(SettingsPageId.PLAYBACK) {
         assertBudgets("defaults")
         // The ledger's layout with a fresh install's settings.
         assertEquals(
-            listOf(t(R.string.what_plays_next), t(R.string.shuffle), t(R.string.playback_song_to_song), t(R.string.playback_speed_and_pitch), t(R.string.stopping_and_pausing)),
+            listOf(t(R.string.what_plays_next), t(R.string.playback_queue_and_shuffle), t(R.string.playback_song_to_song), t(R.string.playback_speed_and_pitch), t(R.string.stopping_and_pausing)),
             groupTitles(),
         )
-        assertEquals(listOf(6, 2, 3, 2, 5), groupSizes())
+        assertEquals(listOf(7, 6, 3, 2, 6), groupSizes())
         assertEquals("nothing differs from how Prism comes", 0, changedRows())
         // No group is named as the page, and none as one of its own rows (§2.7: "Crossfade" was both).
         assertTrue(groupTitles().none { it == SettingsPageId.PLAYBACK.title })
@@ -110,7 +115,7 @@ class PlaybackPageTest : ListeningPageHarness(SettingsPageId.PLAYBACK) {
         until("crossfade on") { it.mix.on && !it.mix.auto }
         show()
         assertBudgets("crossfade on, fixed length")
-        assertEquals(listOf(6, 2, 6, 2, 5), groupSizes())
+        assertEquals(listOf(7, 6, 6, 2, 6), groupSizes())
         assertEquals("6 s", valueOf(length))
     }
 
@@ -119,10 +124,15 @@ class PlaybackPageTest : ListeningPageHarness(SettingsPageId.PLAYBACK) {
         show()
         val d = AppSettings()
 
+        // own_in_mix (1.8.8.5, #461): only with Yours and new, Some as Prism comes.
+        assertEquals(OwnInMix.SOME.label, valueOf(ownInMix))
+        choose(ownInMix, OwnInMix.LITTLE.label)
+        until("own_in_mix") { it.behavior.ownInMix == OwnInMix.LITTLE }
         // autoplay, autoplay_source: "When the queue ends".
         pick(queueEnds, QueueEnd.STOP.label)
         until("autoplay") { !it.autoplay }
         assertFalse("its length limit only shows with Autoplay on", hasRow(longest))
+        assertFalse("its own-music share only shows with Yours and new", hasRow(ownInMix))
         pick(queueEnds, QueueEnd.YOURS.label)
         until("autoplay_source") { it.autoplay && it.autoplaySource == AutoplaySource.YOURS }
         assertEquals(QueueEnd.YOURS.label, valueOf(queueEnds))
@@ -149,6 +159,12 @@ class PlaybackPageTest : ListeningPageHarness(SettingsPageId.PLAYBACK) {
         until("shuffle_button") { it.behavior.shuffleButton == ShuffleButton.SHUFFLE_ONLY }
         tap(keepShuffle)
         until("keep_shuffle") { it.behavior.keepShuffle }
+        // played_tap (1.8.9, I96).
+        pick(playedTap, com.prism.music.data.prefs.PlayedTap.KEEP_ORDER.label)
+        until("played_tap") { it.behavior.playedTap == com.prism.music.data.prefs.PlayedTap.KEEP_ORDER }
+        // queue_tap_skips (1.8.9.5, I231).
+        tap(queueTapSkips)
+        until("queue_tap_skips") { it.behavior.queueTapSkips }
 
         // mix, mix_auto: "Crossfade"; its three rows only show with it on (the length with a fixed one).
         assertFalse(hasRow(length) || hasRow(beatMatch) || hasRow(keepAlbums))
@@ -196,21 +212,24 @@ class PlaybackPageTest : ListeningPageHarness(SettingsPageId.PLAYBACK) {
         until("stop_on_swipe_away") { it.stopOnSwipeAway }
         tap(pauseOnMute)
         until("pause_on_mute") { it.behavior.pauseOnMute }
+        // pause_on_duck (1.8.9.5, I41 #627)
+        tap(pauseOnDuck)
+        until("pause_on_duck") { it.behavior.pauseOnDuck }
         // face_down_pause (new in 1.8.5)
         tap(faceDown)
         until("face_down_pause") { it.behavior.faceDownPause }
 
         // Every row now differs from how Prism comes, says so, and the page still fits.
         assertBudgets("everything changed")
-        assertEquals(listOf(6, 2, 6, 2, 5), groupSizes())
-        assertEquals(21, changedRows())
+        assertEquals(listOf(6, 6, 6, 2, 6), groupSizes())
+        assertEquals(24, changedRows())
         // The root's line is live.
         val line = SettingsPageId.PLAYBACK.value(stored)
         assertTrue(line, tr(R.string.root_crossfade_seconds, 9) in line && noRepeats in line)
 
         // Reset this page lists each of them and puts them all back.
         val lines = resetLines(confirm = true)
-        assertEquals(lines.joinToString("\n"), 21, lines.size)
+        assertEquals(lines.joinToString("\n"), 25, lines.size)
         assertTrue(lines.toString(), lines.any { it.startsWith("$shuffleButton: ${ShuffleButton.SHUFFLE_ONLY.label} → ${ShuffleButton.SHUFFLE_AND_SMART.label}") })
         until("the reset") { it.behavior == d.behavior && it.sound == d.sound }
         until("the reset") {
@@ -219,7 +238,7 @@ class PlaybackPageTest : ListeningPageHarness(SettingsPageId.PLAYBACK) {
                 it.mix.beatMatch == d.mix.beatMatch && it.mix.keepAlbums == d.mix.keepAlbums && it.stopOnSwipeAway == d.stopOnSwipeAway
         }
         assertEquals(0, changedRows())
-        assertEquals(listOf(6, 2, 3, 2, 5), groupSizes())
+        assertEquals(listOf(7, 6, 3, 2, 6), groupSizes())
     }
 
     /** D57 and #416: the two new rows, off (as Prism was) until picked. */
@@ -234,7 +253,7 @@ class PlaybackPageTest : ListeningPageHarness(SettingsPageId.PLAYBACK) {
         for (title in listOf(shuffleButton, keepShuffle)) {
             val e = SettingsIndex.entries.single { it.title == title }
             assertEquals(SettingsPageId.PLAYBACK, e.page)
-            assertEquals(t(R.string.shuffle), e.group)
+            assertEquals(t(R.string.playback_queue_and_shuffle), e.group)
         }
         assertTrue(SettingsIndex.search("smart shuffle").any { it.title == shuffleButton })
         // The ⓘ's words, as the owner gave them.
@@ -367,6 +386,15 @@ class PlaybackPageTest : ListeningPageHarness(SettingsPageId.PLAYBACK) {
         button.performClick()
         compose.waitForIdle()
         assertEquals(188_000L, heard)
+    }
+
+    /** I80 (1.8.9): "Tapping a song in a list" opens two example cards, as the row above it does. */
+    @Test fun tappingASongHasExampleCards() {
+        show()
+        val title = t(R.string.tap_song_title)
+        assertEquals(SettingsTags.ROW_PICK, typeOf(title))
+        tap(title)
+        assertEquals(2, compose.onAllNodes(hasTestTag("tapSongSample"), useUnmergedTree = true).fetchSemanticsNodes().size)
     }
 
     /** The rows of the group holding [title], after it, top to bottom. */

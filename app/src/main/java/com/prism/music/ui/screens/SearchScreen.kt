@@ -110,6 +110,17 @@ internal object RecentSearches {
     const val SHOWN = 12
 
     fun add(list: List<String>, query: String): List<String> = (listOf(query) + list.filter { it != query }).take(KEEP)
+
+    /** The kept searches, newest first (Search's own list, and Android Auto's Recent searches, #556). */
+    fun read(context: Context): List<String> = history(context).getString("q", "")!!.split("\n").filter { it.isNotBlank() }
+}
+
+/** Bumped when the Search tab is tapped again while already on Search (#648), so the search field focuses and opens the keyboard. */
+internal object SearchTabRetap {
+    var count by androidx.compose.runtime.mutableIntStateOf(0)
+        private set
+    fun trigger() { count++ }
+    internal fun reset() { count = 0 }
 }
 
 @Composable
@@ -118,6 +129,7 @@ fun SearchScreen(bottomPadding: Dp) {
     val nav = LocalNavigator.current
     val context = LocalContext.current
     val focus = LocalFocusManager.current
+    val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
     val focusRequester = remember { FocusRequester() }
     var query by rememberSaveable { mutableStateOf("") }
     // What the results are for: follows the typing, a moment after it pauses.
@@ -135,7 +147,7 @@ fun SearchScreen(bottomPadding: Dp) {
     // What was opened from Search lately, by its picture (1.7.6).
     var opened by remember { mutableStateOf(SearchMemory.opened(context)) }
     val recents = remember {
-        mutableStateListOf<String>().apply { addAll(history(context).getString("q", "")!!.split("\n").filter { it.isNotBlank() }) }
+        mutableStateListOf<String>().apply { addAll(RecentSearches.read(context)) }
     }
     var top by remember { mutableStateOf<Load<TopSearch>?>(null) }
     var list by remember { mutableStateOf<Load<List<BrowseItem>>?>(null) }
@@ -172,6 +184,14 @@ fun SearchScreen(bottomPadding: Dp) {
         if (c.settings.current.searchKeyboard && query.isBlank()) {
             delay(250) // after the tab's own transition, or the keyboard can come up and drop again
             runCatching { focusRequester.requestFocus() }
+        }
+    }
+    // #648: tapping the Search tab again while already on Search focuses the box and opens the keyboard.
+    val initialRetap = remember { SearchTabRetap.count }
+    LaunchedEffect(SearchTabRetap.count) {
+        if (SearchTabRetap.count != initialRetap) {
+            runCatching { focusRequester.requestFocus() }
+            keyboard?.show()
         }
     }
     LaunchedEffect(query) {
@@ -233,7 +253,8 @@ fun SearchScreen(bottomPadding: Dp) {
     }
 
     val moods = rememberLoad(c.ytm.moodsLoadKey()) { c.taste.rank(runCatching { c.ytm.moodsAndGenres() }.getOrDefault(emptyList())) }
-    val onSong: (SongItem) -> Unit = { c.player.playSingle(it.song) }
+    // A song tapped in the results keeps the queue with "Plays it now, keeps your queue" (#453; C50 found the Songs chip didn't).
+    val onSong: (SongItem) -> Unit = { c.player.playTappedSingle(it.song) }
     val open: (BrowseItem) -> Unit = { item ->
         saveQuery(live); focus.clearFocus()
         SearchMemory.remember(context, item); opened = SearchMemory.opened(context)
@@ -269,12 +290,7 @@ fun SearchScreen(bottomPadding: Dp) {
     @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
     val imeUp = WindowInsets.isImeVisible
     val windowFocused = androidx.compose.ui.platform.LocalWindowInfo.current.isWindowFocused
-    var imeWasUp by remember { mutableStateOf(false) }
-    LaunchedEffect(imeUp, focused, windowFocused) {
-        val step = SearchKeyboard.step(focused, imeUp, imeWasUp, windowFocused)
-        imeWasUp = step.imeWasUp
-        if (step.showResults) focus.clearFocus()
-    }
+    KeyboardShowsResults(focused, imeUp, windowFocused) { focus.clearFocus() }
 
     val ui = com.prism.music.ui.theme.LocalUi.current
     Column(Modifier.fillMaxSize()) {
@@ -338,7 +354,7 @@ fun SearchScreen(bottomPadding: Dp) {
                 // Each once (#330/#346: a row repeated crashed the list with "Key was already used").
                 items(suggestions.filterNot { it.equals(query.trim(), true) }.distinct(), key = { "s:$it" }) { s -> SuggestionRow(PrismIcons.Search, s, onFill = { query = it }) { submit(s) } }
                 // A tap opens or plays one straight away.
-                items(suggestedItems.distinctBy { it.id }, key = { "i:" + it.id }) { item -> ResultRow(item) { saveQuery(query); open(item) } }
+                items(suggestedItems.distinctBy { it.id }, key = { "i:" + it.id }) { item -> ResultRow(item, swipe = true) { saveQuery(query); open(item) } }
             }
             return@Column
         }
@@ -359,7 +375,7 @@ fun SearchScreen(bottomPadding: Dp) {
                 is Load.Err -> ErrorState(r.message)
                 is Load.Ok -> TopResults(r.value, live, inLibrary, onPhoneHits, lyricHits, bottomPadding, onSeeAll = { filter = it }, onSeePhone = { onPhone = true }, open = open, onSongs = { songs, i ->
                     saveQuery(live); focus.clearFocus()
-                    c.player.playQueue(songs, i, com.prism.music.playback.QueueSource(com.prism.music.playback.QueueKind.OTHER, tr(R.string.search)))
+                    c.player.playTapped(songs, i, com.prism.music.playback.QueueSource(com.prism.music.playback.QueueKind.OTHER, tr(R.string.search)))
                 }, onPlay = { item ->
                     saveQuery(live)
                     focus.clearFocus()
@@ -375,7 +391,7 @@ fun SearchScreen(bottomPadding: Dp) {
                 val resultSongs = remember(r.value) { r.value.filterIsInstance<SongItem>().map { it.song }.distinctBy { it.id } }
                 com.prism.music.ui.components.SelectableSongs(resultSongs) {
                 LazyColumn(state = resultsState, contentPadding = PaddingValues(top = 4.dp, bottom = bottomPadding + 16.dp)) {
-                    items(r.value.distinctBy { it.id + it.title }, key = { it.id + it.title }) { item -> ResultRow(item) { open(item) } }
+                    items(r.value.distinctBy { it.id + it.title }, key = { it.id + it.title }) { item -> ResultRow(item, swipe = true) { open(item) } }
                     if (continuation != null) item {
                         LaunchedEffect(continuation) {
                             val token = continuation ?: return@LaunchedEffect
@@ -434,7 +450,7 @@ private fun PhoneResults(query: String, bottomPadding: Dp, onPlay: () -> Unit) {
                     com.prism.music.ui.components.SwipeToQueue(songs[i]) {
                         SongRow(songs[i], playing = current?.id == songs[i].id) {
                             onPlay()
-                            c.player.playQueue(songs, i, QueueSource(QueueKind.LIBRARY, tr(R.string.search_2, query)))
+                            c.player.playTapped(songs, i, QueueSource(QueueKind.LIBRARY, tr(R.string.search_2, query)))
                         }
                     }
                 }
@@ -480,7 +496,10 @@ private suspend fun playTop(c: com.prism.music.AppContainer, item: BrowseItem) {
         when (item) {
             is SongItem -> c.player.playSingle(item.song)
             is AlbumItem -> c.player.playQueue(c.ytm.album(item.id).songs, 0, QueueSource(QueueKind.ALBUM, item.title, originId = item.id, page = item))
-            is PlaylistItem -> c.player.playQueue(c.ytm.playlist(item.id).songs, 0, QueueSource(QueueKind.PLAYLIST, item.title, originId = item.id, page = item))
+            is PlaylistItem -> {
+                val songs = com.prism.music.data.foryou.MadeForYou.filterDisliked(item.id, c.ytm.playlist(item.id).songs, c.library.dislikedIds.value)
+                if (songs.isNotEmpty()) c.player.playQueue(songs, 0, QueueSource(QueueKind.PLAYLIST, item.title, originId = item.id, page = item))
+            }
             is ArtistItem -> {
                 val a = c.ytm.artist(item.id)
                 val list = a.shufflePlaylistId ?: a.radioPlaylistId ?: return
@@ -530,11 +549,11 @@ private fun TopResults(
         if (inLibrary.isNotEmpty()) {
             // All of it, with filters (1.8.3).
             item("lib-h") { val nav = com.prism.music.ui.LocalNavigator.current; SectionHeader(tr(R.string.in_your_library), onMore = { nav.go(com.prism.music.ui.Routes.librarySearch(query)) }) }
-            items(inLibrary, key = { "lib:" + it.id }) { item -> ResultRow(item) { open(item) } }
+            items(inLibrary, key = { "lib:" + it.id }) { item -> ResultRow(item, swipe = true) { open(item) } }
         }
         if (onPhoneHits.isNotEmpty()) {
             item("phone-h") { SectionHeader(tr(R.string.on_this_phone), onMore = onSeePhone) }
-            items(onPhoneHits, key = { "ph:" + it.id }) { s -> SongRow(s) { onSongs(onPhoneHits, onPhoneHits.indexOf(s)) } }
+            items(onPhoneHits, key = { "ph:" + it.id }) { s -> com.prism.music.ui.components.SwipeToQueue(s) { SongRow(s) { onSongs(onPhoneHits, onPhoneHits.indexOf(s)) } } }
         }
         r.sections.forEach { (f, items) ->
             item("h:${f.name}") { SectionHeader(f.label, onMore = { onSeeAll(f) }) }
@@ -542,7 +561,7 @@ private fun TopResults(
                 SearchFilter.SONGS -> {
                     val songs = items.filterIsInstance<SongItem>().map { it.song }.distinctBy { it.id }
                     items(songs.take(4), key = { "s:" + it.id }) { s ->
-                        SongRow(s) { onSongs(songs, songs.indexOf(s)) }
+                        com.prism.music.ui.components.SwipeToQueue(s) { SongRow(s) { onSongs(songs, songs.indexOf(s)) } }
                     }
                 }
                 else -> item("c:${f.name}") {
@@ -558,6 +577,8 @@ private fun TopResults(
 @Composable
 private fun LyricHitRow(hit: com.prism.music.data.lyrics.LyricSearch.Hit, onClick: () -> Unit) {
     val current by LocalContainer.current.player.currentSong.collectAsState()
+    // Q6 (1.8.8.5, #553): swiped to the queue like Search's other song rows.
+    com.prism.music.ui.components.SwipeToQueue(hit.song) {
     Column(Modifier.fillMaxWidth().clickable(onClick = onClick)) {
         SongRow(hit.song, playing = current?.id == hit.song.id, onClick = onClick)
         Text(
@@ -566,6 +587,7 @@ private fun LyricHitRow(hit: com.prism.music.data.lyrics.LyricSearch.Hit, onClic
             style = MaterialTheme.typography.bodySmall.copy(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic),
             color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis,
         )
+    }
     }
 }
 
@@ -649,9 +671,14 @@ private fun SuggestionRow(
 }
 
 @Composable
-fun ResultRow(item: BrowseItem, onLongClick: (() -> Unit)? = null, onClick: () -> Unit) {
+fun ResultRow(item: BrowseItem, onLongClick: (() -> Unit)? = null, swipe: Boolean = false, onClick: () -> Unit) {
     if (item is SongItem) {
-        SongRow(item.song, trailingInfo = if (item.song.isLive) tr(R.string.live_3) else if (item.song.isEpisode) tr(R.string.episode) else if (item.song.isVideo) tr(R.string.video) else null, onClick = onClick)
+        val row = @Composable {
+            SongRow(item.song, trailingInfo = if (item.song.isLive) tr(R.string.live_3) else if (item.song.isEpisode) tr(R.string.episode) else if (item.song.isVideo) tr(R.string.video) else null, onClick = onClick)
+        }
+        // Q6 (1.8.8.5, #553): Search's song and video rows swipe to the queue as song rows do elsewhere. Not where the
+        // row sits in a sideways-scrolling grid (Home's list shelves), where a sideways drag scrolls.
+        if (swipe) com.prism.music.ui.components.SwipeToQueue(item.song) { row() } else row()
         return
     }
     val ui = com.prism.music.ui.theme.LocalUi.current

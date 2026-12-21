@@ -135,7 +135,8 @@ object RewindBuild {
         // Last year over the same stretch (all of it, once this one's over).
         val prevFrom = RewindCalendar.bounds(year - 1, zone).first
         val prevTo = minOf(RewindCalendar.bounds(year - 1, zone).second, Instant.ofEpochMilli(to).atZone(zone).minusYears(1).toInstant().toEpochMilli())
-        val previousMs = dao.totalMs(prevFrom, prevTo).takeIf { it > 60 * 60_000L }
+        // An hour at least, and a tenth of this year (1.8.8.5 check: a recap read "24669% more" against ~1.5 minutes).
+        val previousMs = dao.totalMs(prevFrom, prevTo).takeIf { it > 60 * 60_000L && it * 10 >= totalMs }
 
         // The whole history up to the year's end, once: milestones and finds need what came before; the year's own
         // plays are its tail (in time order).
@@ -228,16 +229,29 @@ class RewindKeeper(
 
     fun finished(year: Int, now: Long = clock()) = now > RewindCalendar.bounds(year, zone()).second + FINISHED_AFTER_MS
 
+    /**
+     * Whether [year]'s Rewind, worked out now with [stats], is kept for good (Prism's own plays, a finished year). One
+     * that isn't can open before its #1 song's lyric line is in ([fillLyric], I83): that line is on a later slide.
+     */
+    fun keeps(year: Int, stats: PlayStats) = stats.sources.isEmpty() && finished(year)
+
     suspend fun snapshot(year: Int, stats: PlayStats, build: suspend (Int, PlayStats) -> RewindSnapshot): RewindSnapshot {
         // Kept Rewinds are Prism's own plays: with an imported history counted (1.8.1) the year is worked out afresh.
         val prismOnly = stats.sources.isEmpty()
         if (prismOnly) store.load(year)?.let { return it }
         val sources = stats.sources.toSet()
         recent?.takeIf { it.year == year && clock() - it.frozenAt in 0 until RECENT_MS && recentSources == sources }?.let { return it }
+        // Decided before the build: a year that wasn't kept when it began isn't kept by it, however long it took.
+        val keep = keeps(year, stats)
         val s = build(year, stats)
-        if (prismOnly && finished(year) && s.plays > 0) runCatching { store.save(s) }.onFailure { android.util.Log.w("PrismRewind", "couldn't keep Rewind $year", it) }
+        if (keep && s.plays > 0) runCatching { store.save(s) }.onFailure { android.util.Log.w("PrismRewind", "couldn't keep Rewind $year", it) }
         else { recent = s; recentSources = sources }
         return s
+    }
+
+    /** [line], the lyric line that came after [frozenAt]'s Rewind of [year] opened (I83): it's in that one from now on. */
+    fun fillLyric(year: Int, frozenAt: Long, line: String) {
+        recent?.takeIf { it.year == year && it.frozenAt == frozenAt && it.topLyric == null }?.let { recent = it.copy(topLyric = line) }
     }
 
     companion object {

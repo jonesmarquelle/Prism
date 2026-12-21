@@ -304,10 +304,11 @@ class MixPlanTest {
         val auto = TransitionSound.scripts(TransitionStyle.AUTOMATIC,
             TransitionSound.place(TransitionStyle.AUTOMATIC, Transitions.fit(Transition(170_000, 0, 8_000), 200_000, 200_000), 500.0))
         assertTrue(auto.first.ramps.isEmpty() && auto.second.ramps.isEmpty())
-        // The three effect moves: their own volume law and their own effects, Automix's (as judged by ear).
+        // The three effect moves: their own volume law (as the players get it, within full scale together: #610) and their
+        // own effects, Automix's (as judged by ear).
         for (s in listOf(TransitionStyle.BASS_SWAP, TransitionStyle.FILTER_OUT, TransitionStyle.ECHO_OUT)) {
             assertTrue(s.name, TransitionSound.playsAsMade(s))
-            for (p in listOf(0f, 0.25f, 0.5f, 0.75f, 1f)) assertEquals(s.name, MixMoves.gains(s.move!!, p, 0.5f, listener), TransitionSound.gains(s, p, 0.5f, listener))
+            for (p in listOf(0f, 0.25f, 0.5f, 0.75f, 1f)) assertEquals(s.name, MixMoves.fullScale(s.move!!, p, 0.5f, listener), TransitionSound.gains(s, p, 0.5f, listener))
             val place = TransitionSound.place(s, Transitions.fit(Transition(170_000, 0, 8_000, s), 200_000, 200_000), 500.0)
             val (a, b) = TransitionSound.scripts(s, place)
             val (ma, mb) = MixMoves.scripts(place)

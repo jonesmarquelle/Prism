@@ -87,7 +87,9 @@ class CustomizeSheetTest : TextTabsPageHarness(SettingsPageId.TABS_MINI_PLAYER) 
         assertEquals(listOf("Mini player"), groups().map { it.title })
         // The page's merged control, not the three old switches.
         assertEquals(
-            listOf("Mini player › Style", "Mini player › Joined to the tab bar", "Mini player › Mini player buttons", "Mini player › Progress", "Mini player › Mini player progress color"),
+            // 1.8.8.5 (#601): "Tint with the cover's color" joined the page's group, so the sheet shows it too.
+            // 1.8.9 (#601): "Larger cover" (the Card style's) under the style it belongs to.
+            listOf("Mini player › Style", "Mini player › Larger cover", "Mini player › Joined to the tab bar", "Mini player › Mini player buttons", "Mini player › Progress", "Mini player › Mini player progress color", "Mini player › Tint with the cover's color"),
             rowNames(),
         )
         chip("Mini player", "Style", "Slim")
@@ -112,7 +114,7 @@ class CustomizeSheetTest : TextTabsPageHarness(SettingsPageId.TABS_MINI_PLAYER) 
     @Test fun thePlayersSheetDrawsThePlayerPagesAndTheLyricsRows() {
         open(CustomizeTarget.PLAYER)
         assertKitRowsOnly(CustomizeTarget.PLAYER)
-        assertEquals(listOf("Layout and controls", "Progress bar and times", "Cover", "On the player", "Visualizer", "Lyrics"), groups().map { it.title })
+        assertEquals(listOf("Layout and controls", "Progress bar and times", "Title", "Cover", "On the player", "Visualizer", "Lyrics"), groups().map { it.title })
         // The merged controls of the page, not the old switches.
         val names = rowNames()
         assertTrue(names.toString(), "Cover › Reaches the screen's edges" in names && "Cover › Cover animation" in names)

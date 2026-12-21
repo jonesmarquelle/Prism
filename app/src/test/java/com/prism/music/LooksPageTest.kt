@@ -47,7 +47,7 @@ class LooksPageTest : ThemeLooksPageHarness() {
     private fun page() = show { LooksPage(0.dp, onSearch = {}) }
 
     private val history = "History and editing"
-    private val groupNames = listOf("Prism's Looks", "Your Looks", "From the community", "Get a Look", "Day and night", history)
+    private val groupNames = listOf("Prism's Looks", "Your Looks", "Community", "Get a Look", "Day and night", history)
 
     private fun listed() = textsOf(compose.onNodeWithTag(SettingsTags.PAGE_LIST, useUnmergedTree = true).fetchSemanticsNode())
 
@@ -60,7 +60,7 @@ class LooksPageTest : ThemeLooksPageHarness() {
         assertEquals(
             listOf(
                 emptyList(), emptyList(),
-                listOf("Browse community Looks", "Add your Look"),
+                listOf("Community Looks", "Add your Look"),
                 listOf("Scan a Look's QR code", "Paste a Look code", "Open a Look file"),
                 listOf("Change Look by time of day"),
                 listOf("Customize by tapping"),
@@ -214,6 +214,12 @@ class LooksPageTest : ThemeLooksPageHarness() {
         show(routes = true) { LooksPage(0.dp, onSearch = {}) }
         tap("Scan a Look's QR code")
         await("the scanner") { nav?.currentDestination?.route == Routes.LOOK_SCAN }
+    }
+
+    @Test fun communityLooksOpensItsOwnScreen() {
+        show(routes = true) { LooksPage(0.dp, onSearch = {}) }
+        tap("Community Looks")
+        await("the screen") { nav?.currentDestination?.route == Routes.COMMUNITY_LOOKS }
     }
 
     @Test fun oldLinksAndSearchLandOnTheGroups() {

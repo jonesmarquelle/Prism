@@ -325,12 +325,15 @@ class YouTubeLive(
         /** Which account a read was for: its number in the sign-in and its email (or channel id while that isn't known). */
         fun accountOf(authUser: Int, email: String, dataSyncId: String): String = "$authUser|" + email.ifBlank { dataSyncId }
 
-        /** The same account, or one not known well enough to say (an email still loading). */
+        /**
+         * The same account, or one not known well enough to say (an email still loading: one read named the account by
+         * its channel id, the other by its email, and the two can't be compared).
+         */
         fun sameAccount(a: String, b: String): Boolean {
             if (a.isBlank() || b.isBlank()) return true
             val (ua, da) = a.substringBefore('|') to a.substringAfter('|', "")
             val (ub, dbb) = b.substringBefore('|') to b.substringAfter('|', "")
-            return ua == ub && (da.isBlank() || dbb.isBlank() || da == dbb)
+            return ua == ub && (da.isBlank() || dbb.isBlank() || da == dbb || ('@' in da) != ('@' in dbb))
         }
 
         /**

@@ -15,7 +15,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import com.prism.music.AppContainer
@@ -76,25 +75,40 @@ fun HoldsAmbient() {
 /** How often the ambient screen checks the time since the last input. */
 private const val CHECK_MS = 5_000L
 
-/** Whether the ambient screen should show now: music playing, [allowed], and [minutes] since the last input (0: never). */
+/**
+ * Special value for [com.prism.music.data.prefs.TvPrefs.ambientMinutes]: never show the ambient screen, and keep the
+ * TV's screen on while music plays so the regular player stays up instead of the TV's screensaver.
+ */
+const val AMBIENT_KEEP_PLAYER = -1
+
+/** Whether the ambient screen should show now: music playing, [allowed], and [minutes] since the last input (0: never, [AMBIENT_KEEP_PLAYER]: keep the player on). */
 fun ambientDue(playing: Boolean, allowed: Boolean, minutes: Int, idleMs: Long): Boolean =
     playing && allowed && minutes > 0 && idleMs >= minutes * 60_000L
 
 /**
  * Whether the ambient screen may come at all (and, while music plays, the screen is kept on for it): a TV unless it's
- * set to Never ([minutes] 0: the TV's own screensaver then, never a screen kept on for good); a phone in desk mode
- * while charging. Never over a music video or Sing, which are what the listener is watching.
+ * set to Never ([minutes] 0: the TV's own screensaver then, never a screen kept on for good) or Keep the player on
+ * ([AMBIENT_KEEP_PLAYER]: no ambient screen, player kept on via [keepScreenOn]); a phone in desk mode while charging
+ * ([AMBIENT_KEEP_PLAYER] behaves like Never on a phone). Never over a music video or Sing, which are what the listener
+ * is watching.
  */
 fun ambientAllowed(onTv: Boolean, minutes: Int, deskMode: Boolean, charging: Boolean, video: Boolean, singing: Boolean): Boolean =
     minutes > 0 && (onTv || (deskMode && charging)) && !video && !singing
 
 /**
  * Whether the screen is kept on: while something plays and the ambient screen may come (it's that, not the TV's
- * screensaver, that shows), and on a TV while a music video or Sing plays, which the ambient screen never covers and the
- * TV's own screensaver or sleep timer mustn't either (the owner's TV covered the video).
+ * screensaver, that shows), and on a TV while a music video or Sing plays (which the ambient screen never covers and
+ * the TV's own screensaver or sleep timer mustn't either) or when [keepPlayer] is set ([AMBIENT_KEEP_PLAYER]).
  */
-fun keepScreenOn(playing: Boolean, allowed: Boolean, onTv: Boolean, video: Boolean, singing: Boolean): Boolean =
-    playing && (allowed || (onTv && (video || singing)))
+fun keepScreenOn(
+    playing: Boolean,
+    allowed: Boolean,
+    onTv: Boolean,
+    video: Boolean,
+    singing: Boolean,
+    keepPlayer: Boolean = false,
+): Boolean =
+    playing && (allowed || (onTv && (video || singing || keepPlayer)))
 
 /** The slow drift that keeps the ambient screen burn-in safe: a few dp, one loop every several minutes. */
 fun ambientDrift(nowMs: Long): DpOffset {
@@ -114,7 +128,6 @@ fun ambientDrift(nowMs: Long): DpOffset {
 fun AmbientHost(onTv: Boolean, content: (@Composable () -> Unit)? = null) {
     val c = LocalContainer.current
     val context = LocalContext.current
-    val view = LocalView.current
     val settings by c.settings.flow.collectAsState()
     val playing by c.player.isPlaying.collectAsState()
     val video by c.player.videoMode.collectAsState()
@@ -125,14 +138,10 @@ fun AmbientHost(onTv: Boolean, content: (@Composable () -> Unit)? = null) {
         while (desk) { value = isCharging(context); delay(CHECK_MS * 6) }
     }
     val allowed = ambientAllowed(onTv, settings.tv.ambientMinutes, settings.tv.deskMode, charging, video, singing)
-    // The window's own flag (the player sets the view's for videos, #169): neither turns the other off.
-    val window = (view.context as? android.app.Activity)?.window
-    val keepOn = keepScreenOn(playing, allowed, onTv, video, singing)
-    androidx.compose.runtime.DisposableEffect(keepOn, window) {
-        val on = keepOn
-        if (on) window?.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        onDispose { if (on) window?.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) }
-    }
+    val keepPlayer = settings.tv.ambientMinutes == AMBIENT_KEEP_PLAYER
+    // The window's own flag (the player sets the view's for videos, #169): neither turns the other off. Held by name
+    // (#616): the car's "Keep the screen on" holds the same flag, and neither lets go of the other's.
+    com.prism.music.ui.KeepScreenOnWhile(keepScreenOn(playing, allowed, onTv, video, singing, keepPlayer), "ambient")
     var shown by remember { mutableStateOf(false) }
     var input by remember { mutableLongStateOf(Idle.lastInput) }
     androidx.compose.runtime.DisposableEffect(Unit) {
@@ -166,7 +175,7 @@ fun AmbientHost(onTv: Boolean, content: (@Composable () -> Unit)? = null) {
     if (shown) {
         val ambient: @Composable () -> Unit = {
             TvTheme(settings) {
-                AmbientNow(c, Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { Idle.touched() } })
+                AmbientNow(c, Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { Idle.touched() } }, black = onTv && settings.tv.ambientBlack)
             }
         }
         // A phone: a window of its own over all of Prism (Back or a tap brings Prism back). A TV: drawn over the
@@ -182,7 +191,11 @@ fun AmbientHost(onTv: Boolean, content: (@Composable () -> Unit)? = null) {
 
 /** What the ambient screen shows now: the song, the line being sung (when it has lyrics), the time, drifting. */
 @Composable
-fun AmbientNow(c: AppContainer, modifier: Modifier = Modifier) {
+fun AmbientNow(c: AppContainer, modifier: Modifier = Modifier, black: Boolean = false) {
+    if (black) {
+        TvAmbientScreen(TvNow("", "", null, null, 0f, "", "", true), null, "", modifier, black = true)
+        return
+    }
     val now = rememberTvNow(c)
     val song by c.player.currentSong.collectAsState()
     val clock by produceState(System.currentTimeMillis()) { while (true) { value = System.currentTimeMillis(); delay(CHECK_MS * 2) } }

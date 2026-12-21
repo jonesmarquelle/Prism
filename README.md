@@ -41,13 +41,13 @@ Updates: when there's a new version, tap the banner on Home. Your downloads, his
 
 ### If Android says "App was denied access"
 
-The optional lock screen player needs a permission called "Display over other apps". From Android 13, Android may refuse it at first, because Prism doesn't come from a store. To allow it:
+The optional lock screen player and the optional floating lyrics need a permission called "Display over other apps". From Android 13, Android may refuse it at first, because Prism doesn't come from a store. To allow it:
 
 1. Open Prism's App info page, and tap ⋮ at the top right.
 2. Tap **Allow restricted settings**.
 3. Go back and allow the permission.
 
-Prism walks you through this on the setting's page. It uses the permission only to bring its player up on your lock screen, and never draws over other apps.
+Prism walks you through this on the setting's page. It uses the permission only to bring its player up on your lock screen and, if you turn on floating lyrics, to show their small bubble over other apps. Nothing else is ever drawn over other apps, and turning floating lyrics off takes the bubble away at once.
 
 ## New in 1.8.7
 
@@ -71,7 +71,7 @@ Everything is worked out on your phone. See every change in the [changelog](CHAN
 <td width="50%">
 
 ### Lyrics, word by word
-Lyrics from ten sources, with translations and pronunciation for languages like Korean, Japanese and Arabic. Pick from six styles, or turn the cover and lyrics into a full-screen lyric video.
+Lyrics from ten sources, with translations and pronunciation for languages like Korean, Japanese and Arabic. Pick from six styles, or turn the cover and lyrics into a full-screen lyric video. If you like, the sung line can also show along the bottom of music videos or in a small bubble over your other apps, and you can share a few lines as a picture.
 
 </td>
 </tr>
@@ -168,9 +168,12 @@ Prism connects directly from your phone to YouTube Music, to lyric services, and
 
 - **Song recognition** sends an audio fingerprint to Shazam, never the sound itself.
 - **Lyrics translation** and some pronunciation guides send the lyrics' text to Google Translate.
+- **Share to LRCLIB** sends lyrics you synced yourself to [LRCLIB](https://lrclib.net), only when you tap it. It shows you everything first: the song's title, artist, album, length and the lyrics. No account and nothing about you.
 - **Extras you turn on,** such as Last.fm, Spotify, Discord, Wikipedia bios and RSS podcasts, talk to those services.
 
 Listen Together, Blend and moving playback to another phone only talk to other devices on your Wi-Fi, and only while they're open.
+
+The only thing Prism draws over other apps is the floating lyrics bubble, and only while you have that setting on (it's off until you turn it on). Turn it off and the bubble goes at once.
 
 ## Support Prism
 

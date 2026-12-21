@@ -48,6 +48,10 @@ class CommunityLooksTest {
         SettingsRepository(org.robolectric.RuntimeEnvironment.getApplication(), CoroutineScope(SupervisorJob() + Dispatchers.Default))
     }
 
+    private val made = lazy { com.prism.music.AppContainer(org.robolectric.RuntimeEnvironment.getApplication()) }
+    private val container by made
+    @org.junit.After fun close() = made.closeAfterTest()
+
     private fun color(argb: Long) = "i:${argb.toInt()}"
 
     private val looks = listOf(
@@ -124,6 +128,7 @@ class CommunityLooksTest {
         val gallery = LookGallery.parse(File("../themes/index.json").readText(), kinds).map { it.look }
         val shown = gallery.filter { g -> looks.none { it.name == g.name } } + looks
         compose.setContent {
+          androidx.compose.runtime.CompositionLocalProvider(com.prism.music.ui.theme.LocalContainer provides container) {
             PrismTheme(AppSettings(themeMode = ThemeMode.DARK), artworkColor = null) {
                 androidx.compose.foundation.layout.Column(
                     Modifier.width(412.dp).background(MaterialTheme.colorScheme.background).padding(8.dp),
@@ -142,10 +147,49 @@ class CommunityLooksTest {
                     }
                 }
             }
+          }
         }
         compose.waitForIdle()
         val bmp = compose.onRoot().captureToImage().asAndroidBitmap()
         val dir = File("build/design-previews").apply { mkdirs() }
         File(dir, "community-looks.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    /**
+     * 1.8.9.5 (I210): the five Looks brought in from pull requests (Matro, Minimal Vinyl, Accent Glass, Void Pulse, Midnight+),
+     * a row each: Home, Home in light, the player and the lyrics. One picture, a row per Look: app/build/design-previews/community-1895-five.png.
+     */
+    @Test
+    fun previewsOfTheFiveFromPullRequests() {
+        val kinds = repo.lookKinds
+        val ids = listOf("matro", "minimal-vinyl", "accent-glass", "void-pulse", "midnight-plus")
+        val gallery = LookGallery.parse(File("../themes/index.json").readText(), kinds).filter { it.entry.id in ids }
+        assertEquals(ids.toSet(), gallery.map { it.entry.id }.toSet())
+        compose.setContent {
+            androidx.compose.runtime.CompositionLocalProvider(com.prism.music.ui.theme.LocalContainer provides container) {
+                PrismTheme(AppSettings(themeMode = ThemeMode.DARK), artworkColor = null) {
+                    androidx.compose.foundation.layout.Column(
+                        Modifier.width(412.dp).background(MaterialTheme.colorScheme.background).padding(8.dp),
+                        verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp),
+                    ) {
+                        gallery.forEach { g ->
+                            val s = repo.previewLook(g.look.values).copy(frostedPages = false)
+                            val dark = s.themeMode != ThemeMode.LIGHT
+                            androidx.compose.material3.Text("${g.entry.name} by ${g.entry.by}", style = MaterialTheme.typography.labelMedium)
+                            androidx.compose.foundation.layout.Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(6.dp)) {
+                                com.prism.music.ui.screens.PreviewPhone(92.dp) { com.prism.music.ui.screens.LookTheme(s, dark) { c -> com.prism.music.ui.screens.MiniHome(c, null) } }
+                                com.prism.music.ui.screens.PreviewPhone(92.dp) { com.prism.music.ui.screens.LookTheme(s, false) { c -> com.prism.music.ui.screens.MiniHome(c, null) } }
+                                com.prism.music.ui.screens.PreviewPhone(92.dp) { com.prism.music.ui.screens.LookTheme(s, true) { c -> com.prism.music.ui.screens.MiniPlayerScreen(c, null) } }
+                                com.prism.music.ui.screens.PreviewPhone(92.dp) { com.prism.music.ui.screens.LookTheme(s, true) { c -> com.prism.music.ui.screens.MiniLyrics(c, null) } }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        compose.waitForIdle()
+        val bmp = compose.onRoot().captureToImage().asAndroidBitmap()
+        val dir = File("build/design-previews").apply { mkdirs() }
+        File(dir, "community-1895-five.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 }

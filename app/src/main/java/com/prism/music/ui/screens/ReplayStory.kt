@@ -123,6 +123,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
@@ -154,8 +155,8 @@ internal class ReplayStory(
     /** Artists heard for the first time in this period (null for all time, where everyone is new). */
     val newArtists: List<ArtistPlays>?,
     val personality: Personality,
-    val topArtistImage: String?,
-    val topArtistType: ArtistType,
+    topArtistImage: String?,
+    topArtistType: ArtistType,
     /** A year's story: its Rewind, with the parts only a year has. */
     val rewind: Boolean = false,
     val months: List<com.prism.music.data.db.MonthTotal> = emptyList(),
@@ -163,7 +164,7 @@ internal class ReplayStory(
     val firstSong: com.prism.music.data.db.FirstPlay? = null,
     val seasons: List<com.prism.music.data.SeasonGenre> = emptyList(),
     val prism: com.prism.music.data.PrismYear = com.prism.music.data.PrismYear(),
-    val topLyric: String? = null,
+    topLyric: String? = null,
     val previousTopArtist: String? = null,
     val previousSongCount: Int? = null,
     /** "Includes Spotify" when an imported history is counted (1.8.1): every card says so. */
@@ -176,6 +177,13 @@ internal class ReplayStory(
     val finds: List<SongPlays> = emptyList(),
     val findCount: Int = finds.size,
 ) {
+    /** A line from the #1 song; a year's story can open before it's in and take it after ([fillRewindLater], I83). */
+    var topLyric: String? by mutableStateOf(topLyric)
+
+    /** The top artist's photo and typeface; a year's story can take them after it opened too ([fillRewindLater]). */
+    var topArtistImage: String? by mutableStateOf(topArtistImage)
+    var topArtistType: ArtistType by mutableStateOf(topArtistType)
+
     /** "PRISM REWIND" for a year, "PRISM REPLAY" otherwise. */
     val brandName: String get() = if (rewind) tr(R.string.prism_rewind) else tr(R.string.prism_replay)
     /** [brandName] and what else it counts. */
@@ -198,15 +206,25 @@ internal fun ReplayStory.shownMilestones(): List<Pair<com.prism.music.data.Rewin
 
 /** A year's Rewind as its story: kept (or just worked out) by [com.prism.music.data.Rewinds], plus the top artist's type. */
 private suspend fun loadRewindStory(c: AppContainer, year: Int): ReplayStory = withContext(Dispatchers.IO) {
+    val t0 = android.os.SystemClock.elapsedRealtime()
+    fun lap(what: String) = android.util.Log.i("PrismRewind", "$year $what at ${android.os.SystemClock.elapsedRealtime() - t0} ms")
     val s = c.rewind.snapshot(year)
+    lap("snapshot")
     val lead = s.artists.firstOrNull()
-    val leadPage = lead?.artistId?.let { id -> withTimeoutOrNull(5_000) { runCatching { c.ytm.artist(id) }.getOrNull() } }
-    val leadGenre = lead?.let { withTimeoutOrNull(3_000) { runCatching { c.meta.artistGenre(it.artistName) }.getOrNull() } }
-    val leadType = if (lead?.artistId != null) ArtistTypography.forArtist(lead.artistId, leadGenre, ArtistTypography.parseAudience(leadPage?.subscribers)) else ArtistTypography.standard
+    // The page the snapshot's photo came from, looked up once; a kept year waits for it as before, the year under way
+    // gives it a moment and takes it on the top artist's slide if it's slower (I83, [rewindArtistLater]).
+    val leadPage = lead?.artistId?.let { id ->
+        if (s.frozenAt < com.prism.music.data.RewindCalendar.bounds(year).second) withTimeoutOrNull(com.prism.music.data.Rewinds.ARTIST_WAIT_MS) { c.rewind.artistPage(id) }
+        else c.rewind.artistPage(id)
+    }
+    lap("page")
+    val leadType = leadType(c, lead, leadPage)
+    lap("genre")
     val photos = c.scope.launch {
         c.library.fetchArtistPhotos((s.artists.take(5) + (s.newArtists ?: emptyList()).take(6)).map { it.artistId to it.artistName })
     }
     withTimeoutOrNull(6_000) { photos.join() }
+    lap("photos")
     val genreSongs = s.genreSongs.mapNotNull { (g, id) -> s.songs.firstOrNull { it.songId == id }?.let { g to it } }.toMap()
     ReplayStory(
         period = Period.year(year), title = "$year",
@@ -214,7 +232,7 @@ private suspend fun loadRewindStory(c: AppContainer, year: Int): ReplayStory = w
         plays = s.plays, activeDays = s.activeDays, songCount = s.songCount, artistCount = s.artistCount,
         songs = s.songs, artists = s.artists, genres = s.genres.map { it.genre to it.ms }, genreSongs = genreSongs,
         habits = s.habits(), newArtists = s.newArtists, personality = s.personality,
-        topArtistImage = s.topArtistImage ?: leadPage?.takeIf { com.prism.music.data.ArtistPhotos.sameArtist(it.name, lead?.artistName.orEmpty()) }?.thumbnail, topArtistType = leadType,
+        topArtistImage = leadImage(s.topArtistImage, lead, leadPage), topArtistType = leadType,
         rewind = true, months = s.months, topAlbum = s.topAlbum, firstSong = s.firstSong, seasons = s.seasons, prism = s.prism,
         topLyric = s.topLyric, previousTopArtist = s.previousTopArtist, previousSongCount = s.previousSongCount,
         includes = includesLine(c),
@@ -225,6 +243,46 @@ private suspend fun loadRewindStory(c: AppContainer, year: Int): ReplayStory = w
 /** "Includes Spotify" while an imported history is counted (1.8.1). */
 private fun includesLine(c: AppContainer): String? =
     c.imports.counted.value.takeIf { it.isNotEmpty() }?.let { s -> tr(R.string.imp_includes, s.sortedBy { it.ordinal }.joinToString(", ") { it.label }) }
+
+/** The top artist's signature typeface, by their page's audience and genre (the standard one without an id). */
+private suspend fun leadType(c: AppContainer, lead: ArtistPlays?, page: com.prism.music.data.model.ArtistPage?): ArtistType {
+    if (lead?.artistId == null) return ArtistTypography.standard
+    val genre = withTimeoutOrNull(3_000) { runCatching { c.meta.artistGenre(lead.artistName) }.getOrNull() }
+    return ArtistTypography.forArtist(lead.artistId, genre, ArtistTypography.parseAudience(page?.subscribers))
+}
+
+/**
+ * The top artist's photo: the Rewind's own, else their page's (never another artist's: a song that linked the name to
+ * the wrong page, 1.8.8; a page whose title didn't read is taken as the Rewind takes it).
+ */
+internal fun leadImage(kept: String?, lead: ArtistPlays?, page: com.prism.music.data.model.ArtistPage?): String? {
+    if (kept != null || lead == null || page == null) return kept
+    return page.takeIf { com.prism.music.data.ArtistPhotos.couldBe(it.name, lead.artistName) || com.prism.music.data.ArtistPhotos.sameArtist(it.name, lead.artistName) }?.thumbnail
+}
+
+/**
+ * What a year's story that opened early still takes when it comes (I83): its #1 song's lyric line, and its top artist's
+ * photo and typeface when their page was slower than [com.prism.music.data.Rewinds.ARTIST_WAIT_MS]. Both are a slide
+ * or more in, so the story opens without waiting for them.
+ */
+internal suspend fun fillRewindLater(c: AppContainer, story: ReplayStory) {
+    if (!story.rewind) return
+    coroutineScope {
+        if (story.topLyric == null) launch {
+            runCatching { c.rewind.lyricLater(story.period.year, story.songs.firstOrNull()?.songId)?.await() }.getOrNull()?.let { story.topLyric = it }
+        }
+        val lead = story.artists.firstOrNull()
+        if (lead?.artistId != null && artistLaterNeeded(story.topArtistImage, story.topArtistType.key == ArtistTypography.standard.key)) launch {
+            val page = c.rewind.artistPage(lead.artistId) ?: return@launch
+            val type = leadType(c, lead, page)
+            if (story.topArtistImage == null) leadImage(null, lead, page)?.let { story.topArtistImage = it }
+            story.topArtistType = type
+        }
+    }
+}
+
+/** Whether the top artist's page is still worth fetching late: no photo yet, or the typeface is still the standard one. */
+internal fun artistLaterNeeded(image: String?, standardType: Boolean): Boolean = image == null || standardType
 
 internal suspend fun loadReplayStory(c: AppContainer, period: Period): ReplayStory {
     if (period.isYear) return loadRewindStory(c, period.year)
@@ -260,7 +318,7 @@ private suspend fun loadPeriodStory(c: AppContainer, period: Period): ReplayStor
             Period.Kind.YEAR, Period.Kind.ALL -> Triple(0L, -1L, null)
         }
     }
-    val previousMs = if (prevLabel != null) dao.totalMs(prevFrom, prevTo).takeIf { it > 60_000 } else null
+    val previousMs = if (prevLabel != null) comparableBefore(totalMs, dao.totalMs(prevFrom, prevTo)) else null
 
     val habits = ReplayStats.habits(dao.events(from, to))
     val artistCount = dao.artistCount(from, to)
@@ -494,6 +552,7 @@ private fun StoryContent(story: ReplayStory, onDismiss: () -> Unit) {
     }
 
     val slide = slides[index]
+    val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
     val base by animateColorAsState(slide.colors[0], tween(700), label = "base")
     val c1 by animateColorAsState(slide.colors[1], tween(700), label = "c1")
     val c2 by animateColorAsState(slide.colors[2], tween(700), label = "c2")
@@ -514,10 +573,10 @@ private fun StoryContent(story: ReplayStory, onDismiss: () -> Unit) {
         Backdrop(base, c1, c2, c3)
         Box(
             Modifier.fillMaxSize()
-                .pointerInput(slides) {
+                .pointerInput(slides, rtl) {
                     detectTapGestures(
                         onPress = { paused = true; tryAwaitRelease(); paused = false },
-                        onTap = { o -> if (o.x < size.width * 0.3f) go(index - 1) else go(index + 1) },
+                        onTap = { o -> if (storyTapGoesBack(o.x, size.width, rtl)) go(index - 1) else go(index + 1) },
                     )
                 }
                 .pointerInput(Unit) {
@@ -677,24 +736,51 @@ private val body = TextStyle(fontSize = 19.sp, lineHeight = 26.sp, fontWeight = 
  * (a figure counting up): the size stays put meanwhile.
  */
 @Composable
-private fun FitText(text: String, style: TextStyle, modifier: Modifier = Modifier, widest: String = text, oneLine: Boolean = true) {
+private fun FitText(text: String, givenStyle: TextStyle, modifier: Modifier = Modifier, widest: String = text, oneLine: Boolean = true) {
+    val style = remember(text, givenStyle) { spacedFor(text, givenStyle) }
     val measurer = androidx.compose.ui.text.rememberTextMeasurer()
     androidx.compose.foundation.layout.BoxWithConstraints(modifier) {
         val room = constraints.maxWidth
-        val size = remember(widest, style, room, oneLine) {
-            fittedSize(style.fontSize.value, room) { s ->
+        // A step down each time the drawn text still ran past its box (a glyph's overhang, letter-spacing at the end, the
+        // font drawing a hair wider than it measured: the A16's "82h 50m" lost its "m"); a little slack in the first place.
+        var steps by remember(widest, style, room, oneLine) { androidx.compose.runtime.mutableIntStateOf(0) }
+        val size = remember(widest, style, room, oneLine, steps) {
+            val slack = if (room == androidx.compose.ui.unit.Constraints.Infinity) room else (room * 0.97f).toInt()
+            fittedSize(style.fontSize.value, slack) { s ->
                 val sized = style.copy(fontSize = s.sp)
                 (if (oneLine) listOf(widest) else widest.split(Regex("\\s+")).filter { it.isNotEmpty() })
                     .maxOfOrNull { measurer.measure(it, sized, maxLines = 1, softWrap = false).size.width } ?: 0
-            }
+            } * Math.pow(0.94, steps.toDouble()).toFloat()
         }
         val scale = size / style.fontSize.value
+        val words = remember(text) { text.split(Regex("\\s+")).count { it.isNotEmpty() }.coerceAtLeast(1) }
         Text(
             text, style = style.copy(fontSize = size.sp, lineHeight = style.lineHeight * scale),
             maxLines = if (oneLine) 1 else Int.MAX_VALUE, softWrap = !oneLine,
+            // Overflowing, or (wrapping) more lines than words: a word broke inside itself.
+            onTextLayout = { if ((it.didOverflowWidth || (!oneLine && it.lineCount > words)) && steps < 12 && size > FIT_MIN_SP) steps++ },
         )
     }
 }
+
+/**
+ * Joined scripts (Arabic, the Indic ones, Thai...) take no letter-spacing: the phone draws them without it, so a display
+ * type's tight tracking made "دقيقة" measure narrower than it drew and lose its last letter on the A16 (1.8.9's check).
+ */
+internal fun spacedFor(text: String, style: TextStyle): TextStyle =
+    if (style.letterSpacing != androidx.compose.ui.unit.TextUnit.Unspecified && style.letterSpacing.value != 0f && text.any { joins(it) })
+        style.copy(letterSpacing = 0.sp) else style
+
+private val JOINED = setOf(
+    Character.UnicodeScript.ARABIC, Character.UnicodeScript.SYRIAC, Character.UnicodeScript.THAANA, Character.UnicodeScript.NKO,
+    Character.UnicodeScript.MONGOLIAN, Character.UnicodeScript.DEVANAGARI, Character.UnicodeScript.BENGALI,
+    Character.UnicodeScript.GURMUKHI, Character.UnicodeScript.GUJARATI, Character.UnicodeScript.ORIYA, Character.UnicodeScript.TAMIL,
+    Character.UnicodeScript.TELUGU, Character.UnicodeScript.KANNADA, Character.UnicodeScript.MALAYALAM, Character.UnicodeScript.SINHALA,
+    Character.UnicodeScript.THAI, Character.UnicodeScript.LAO, Character.UnicodeScript.KHMER, Character.UnicodeScript.MYANMAR,
+    Character.UnicodeScript.TIBETAN,
+)
+
+private fun joins(c: Char): Boolean = c.isLetter() && runCatching { Character.UnicodeScript.of(c.code) in JOINED }.getOrDefault(false)
 
 /** The biggest size up to [start] at which [width] fits in [room]. Type's width goes almost in step with its size. */
 internal fun fittedSize(start: Float, room: Int, width: (Float) -> Int): Float {
@@ -1073,7 +1159,10 @@ private fun Minutes(s: ReplayStory, modifier: Modifier) {
         val final = total.text(total.value)
         val longest = final.length
         FitText(text, display(if (longest > 8) 72.sp else if (longest > 6) 96.sp else 130.sp), Modifier.reveal(200), widest = final)
-        FitText(total.unit.ifEmpty { tr(R.string.of_music) }.uppercase(), display(46.sp, ArtistTypography.extended), Modifier.reveal(400), oneLine = false)
+        // One word ("MINUTES", "دقيقة") stays on one line and shrinks if it must: on the A16 the Arabic word wrapped
+        // inside itself ("دقيق" over "ة") though it measured as fitting (1.8.9's check). Words with spaces may wrap.
+        val unit = total.unit.ifEmpty { tr(R.string.of_music) }.uppercase()
+        FitText(unit, display(46.sp, ArtistTypography.extended), Modifier.reveal(400), oneLine = unit.trim().none { it.isWhitespace() })
         Spacer(Modifier.height(28.dp))
         val hours = s.totalMs / 3_600_000.0
         Text(
@@ -1088,19 +1177,45 @@ private fun Minutes(s: ReplayStory, modifier: Modifier) {
                 Text(if (change >= 0) tr(R.string.more_than, change, s.previousLabel) else tr(R.string.less_than, -change, s.previousLabel), style = body)
             }
         }
-        Row(Modifier.reveal(3_600).padding(top = 22.dp), horizontalArrangement = Arrangement.spacedBy(22.dp)) {
-            Stat(fmt(s.songCount.toLong()), trp(R.plurals.songs_word, s.songCount))
-            Stat(fmt(s.artistCount.toLong()), trp(R.plurals.artists_word, s.artistCount))
-            Stat(fmt(s.activeDays.toLong()), trp(R.plurals.days_word, s.activeDays))
+        StatRow(
+            listOf(
+                fmt(s.songCount.toLong()) to trp(R.plurals.songs_word, s.songCount),
+                fmt(s.artistCount.toLong()) to trp(R.plurals.artists_word, s.artistCount),
+                fmt(s.activeDays.toLong()) to trp(R.plurals.days_word, s.activeDays),
+            ),
+            Modifier.reveal(3_600).padding(top = 22.dp),
+        )
+    }
+}
+
+/**
+ * A row of figures with their labels. Each keeps its natural width and the row wraps to a second line when they don't all
+ * fit (German: "12 Std. 39 Min." beside "227 Wiedergaben" squeezed the labels into "Wiederga/ben"); a label is never broken
+ * inside a word (one line, an ellipsis as the last resort) and a figure wider than the row alone is set smaller.
+ */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+internal fun StatRow(stats: List<Pair<String, String>>, modifier: Modifier = Modifier, gap: androidx.compose.ui.unit.Dp = 22.dp) {
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val style = display(40.sp)
+    androidx.compose.foundation.layout.BoxWithConstraints(modifier) {
+        val room = constraints.maxWidth
+        val size = remember(stats, style, room) {
+            stats.minOfOrNull { (value, _) ->
+                fittedSize(40f, (room * 0.97f).toInt()) { s -> measurer.measure(value, style.copy(fontSize = s.sp), maxLines = 1, softWrap = false).size.width }
+            } ?: 40f
+        }
+        androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(gap), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            stats.forEach { (value, label) -> Stat(value, label, size) }
         }
     }
 }
 
 @Composable
-private fun Stat(value: String, label: String) {
+private fun Stat(value: String, label: String, size: Float = 40f) {
     Column {
-        Text(value, style = display(40.sp))
-        Text(label, style = body.copy(fontSize = 14.sp, color = Color.White.copy(alpha = 0.75f)))
+        Text(value, style = display(size.sp), maxLines = 1, softWrap = false)
+        Text(label, style = body.copy(fontSize = 14.sp, color = Color.White.copy(alpha = 0.75f)), maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -1116,8 +1231,8 @@ private fun Genres(s: ReplayStory, modifier: Modifier) {
             val w = grow(share, 700L + i * 160, 900)
             Column(Modifier.padding(vertical = 6.dp).reveal(600 + i * 160)) {
                 Row(Modifier.fillMaxWidth()) {
-                    Text(g, style = body.copy(fontSize = 17.sp, fontWeight = FontWeight.Bold), modifier = Modifier.weight(1f))
-                    Text("${(share * 100).toInt()}%", style = body.copy(fontSize = 17.sp))
+                    Text(com.prism.music.data.meta.Genres.shown(g), style = body.copy(fontSize = 17.sp, fontWeight = FontWeight.Bold), modifier = Modifier.weight(1f))
+                    Text("%d%%".format((share * 100).toInt()), style = body.copy(fontSize = 17.sp))
                 }
                 Box(Modifier.padding(top = 6.dp).fillMaxWidth().height(12.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.18f))) {
                     Box(Modifier.fillMaxHeight().fillMaxWidth(w).clip(CircleShape).background(Color.White.copy(alpha = if (i == 0) 1f else 0.7f)))
@@ -1152,12 +1267,16 @@ private fun TopArtist(s: ReplayStory, modifier: Modifier) {
                 maxLines = 3, modifier = Modifier.reveal(600),
             )
             Spacer(Modifier.height(18.dp))
-            Row(Modifier.reveal(1_200), horizontalArrangement = Arrangement.spacedBy(26.dp)) {
-                listenTotal(a.ms).let { t -> Stat(t.text(t.value), t.unit.ifEmpty { tr(R.string.listened).lowercase() }) }
-                Stat(fmt(a.plays.toLong()), trp(R.plurals.plays_word, a.plays))
-                val theirs = s.songs.count { it.mainArtist == a.artistName }
-                Stat(fmt(theirs.toLong()), trp(R.plurals.songs_word, theirs))
-            }
+            val theirs = s.songs.count { it.mainArtist == a.artistName }
+            val total = listenTotal(a.ms)
+            StatRow(
+                listOf(
+                    total.text(total.value) to total.unit.ifEmpty { tr(R.string.listened).lowercase() },
+                    fmt(a.plays.toLong()) to trp(R.plurals.plays_word, a.plays),
+                    fmt(theirs.toLong()) to trp(R.plurals.songs_word, theirs),
+                ),
+                Modifier.reveal(1_200), gap = 26.dp,
+            )
             val share = (a.ms * 100.0 / s.totalMs.coerceAtLeast(1)).toInt()
             Text(tr(R.string.of_everything_you_played_was_them, share), style = body, modifier = Modifier.reveal(1_800).padding(top = 16.dp))
         }
@@ -1173,7 +1292,7 @@ private fun TopArtists(s: ReplayStory, modifier: Modifier) {
         Spacer(Modifier.height(20.dp))
         s.artists.take(5).forEachIndexed { i, a ->
             Row(Modifier.padding(vertical = 8.dp).reveal(300 + i * 220), verticalAlignment = Alignment.CenterVertically) {
-                Text("${i + 1}", style = display(52.sp), modifier = Modifier.width(44.dp))
+                Text(com.prism.music.localNumber(i + 1), style = display(52.sp), modifier = Modifier.width(44.dp))
                 AsyncImage(
                     hiRes(lib.artistPhoto(thumbs, a.artistId, a.artistName), 300), null, contentScale = ContentScale.Crop,
                     modifier = Modifier.size(if (i == 0) 76.dp else 62.dp).clip(CircleShape).border(2.dp, Color.White.copy(alpha = 0.5f), CircleShape),
@@ -1197,7 +1316,7 @@ private fun TopSong(s: ReplayStory, modifier: Modifier) {
         // Keeps white text readable over light covers.
         Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.32f)))
         Column(modifier, verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(tr(R.string.your_1_song_2), style = kicker(), modifier = Modifier.reveal(100))
+            Text(com.prism.music.localDigits(tr(R.string.your_1_song_2)), style = kicker(), modifier = Modifier.reveal(100))
             Spacer(Modifier.height(22.dp))
             AsyncImage(
                 hiRes(song.thumbnail, 900), null, contentScale = ContentScale.Crop,
@@ -1230,7 +1349,7 @@ private fun TopSongs(s: ReplayStory, modifier: Modifier) {
         Spacer(Modifier.height(20.dp))
         s.songs.take(5).forEachIndexed { i, song ->
             Row(Modifier.padding(vertical = 7.dp).reveal(300 + i * 220), verticalAlignment = Alignment.CenterVertically) {
-                Text("${i + 1}", style = display(52.sp), modifier = Modifier.width(44.dp))
+                Text(com.prism.music.localNumber(i + 1), style = display(52.sp), modifier = Modifier.width(44.dp))
                 AsyncImage(hiRes(song.thumbnail, 226), null, Modifier.size(64.dp).clip(RoundedCornerShape(10.dp)), contentScale = ContentScale.Crop)
                 Spacer(Modifier.width(16.dp))
                 Column(Modifier.weight(1f)) {
@@ -1267,7 +1386,7 @@ private fun HabitsSlide(h: Habits, modifier: Modifier) {
             }
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(tr(R.string.prime_time), style = kicker(10.sp))
-                Text(ReplayStats.hourLabel(h.peakHour), style = display(34.sp))
+                Text(hourText(h.peakHour), style = display(34.sp))
             }
         }
         Spacer(Modifier.height(26.dp))
@@ -1467,6 +1586,19 @@ private fun PrismYearSlide(s: ReplayStory, modifier: Modifier) {
     }
 }
 
+/**
+ * The period before, if it's worth comparing with: more than a minute, and at least a tenth of this one (1.8.8.5 check:
+ * a November against an October of about 1.5 minutes read "24669% more than the month before"). Else no comparison.
+ */
+/**
+ * 1.8.8.5 check (C54, Arabic): a tap on the story's starting side goes back, the rest goes on. In a right-to-left
+ * language the story runs from the right, so the right 30% goes back (the progress bar already ran that way).
+ */
+internal fun storyTapGoesBack(x: Float, width: Int, rtl: Boolean): Boolean = if (rtl) x > width * 0.7f else x < width * 0.3f
+
+internal fun comparableBefore(totalMs: Long, previousMs: Long): Long? =
+    previousMs.takeIf { it > 60_000 && it * 10 >= totalMs }
+
 /** This year against last. */
 @Composable
 private fun YearCompare(s: ReplayStory, modifier: Modifier) {
@@ -1475,7 +1607,7 @@ private fun YearCompare(s: ReplayStory, modifier: Modifier) {
     val change = ((s.totalMs - prev) * 100.0 / prev).toInt()
     Column(modifier, verticalArrangement = Arrangement.Center) {
         Text("${year?.minus(1) ?: "LAST YEAR"} → ${s.title}", style = kicker(), modifier = Modifier.reveal(100))
-        FitText(if (change >= 0) "+$change%" else "$change%", display(130.sp), Modifier.reveal(300))
+        FitText((if (change >= 0) "+%d%%" else "%d%%").format(change), display(130.sp), Modifier.reveal(300))
         FitText(if (change >= 0) tr(R.string.more_music) else tr(R.string.less_music), display(44.sp, ArtistTypography.extended), Modifier.reveal(500), oneLine = false)
         Spacer(Modifier.height(26.dp))
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -1574,7 +1706,7 @@ internal fun SummaryCard(s: ReplayStory, image: Any?, modifier: Modifier = Modif
             s.genres.firstOrNull()?.let { (g, _) ->
                 Column(Modifier.weight(1f).padding(start = 12.dp)) {
                     Text(tr(R.string.top_genre), style = kicker(10.sp).copy(color = Color.White.copy(alpha = 0.75f)))
-                    Text(g, style = body.copy(fontSize = 20.sp, fontWeight = FontWeight.Bold), maxLines = 2)
+                    Text(com.prism.music.data.meta.Genres.shown(g), style = body.copy(fontSize = 20.sp, fontWeight = FontWeight.Bold), maxLines = 2)
                 }
             }
         }
@@ -1589,7 +1721,7 @@ private fun SummaryList(title: String, items: List<String>, modifier: Modifier) 
         Text(title.uppercase(), style = kicker(10.sp).copy(color = Color.White.copy(alpha = 0.75f)))
         Spacer(Modifier.height(4.dp))
         items.forEachIndexed { i, t ->
-            Text("${i + 1}  $t", style = body.copy(fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text("${com.prism.music.localNumber(i + 1)}  $t", style = body.copy(fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }

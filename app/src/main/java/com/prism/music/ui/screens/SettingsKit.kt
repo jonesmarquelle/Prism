@@ -5,6 +5,9 @@ import com.prism.music.tr
 import com.prism.music.ui.components.PrismSlider
 import com.prism.music.ui.components.PrismSwitch
 import com.prism.music.ui.theme.PrismIcons
+import androidx.compose.ui.layout.layout
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.indication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.relocation.bringIntoViewRequester
@@ -115,15 +118,35 @@ fun Note(text: String) {
     )
 }
 
-/** The small ⓘ that opens a setting's details (ink when open). */
+/**
+ * The small ⓘ that opens a setting's details (ink when open). Drawn 28 dp with 6 dp before it, as it takes in the row;
+ * what can be touched is a whole 48 dp around it that reaches upward, its foot level with the drawing's: reaching down
+ * as well, the content under the title (a card, a row of choices) took part of it (Compose's accessibility checks, 1.8.9).
+ */
 @Composable
 fun InfoMark(open: Boolean, about: String, onClick: () -> Unit) {
-    Icon(
-        PrismIcons.Info, if (open) tr(R.string.hide_details) else tr(R.string.more_about, about),
-        Modifier.padding(start = 6.dp).size(28.dp).clip(androidx.compose.foundation.shape.CircleShape)
-            .clickable(onClick = onClick).padding(6.dp),
-        tint = if (open) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.ink3,
-    )
+    val press = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+    val says = if (open) tr(R.string.hide_details) else tr(R.string.more_about, about)
+    Box(
+        Modifier
+            .layout { measurable, _ ->
+                val touch = 48.dp.roundToPx()
+                val lead = 6.dp.roundToPx()
+                val drawn = 28.dp.roundToPx()
+                val placeable = measurable.measure(androidx.compose.ui.unit.Constraints.fixed(touch, touch))
+                layout(lead + drawn, drawn) { placeable.placeRelative(lead + (drawn - touch) / 2, drawn - touch) }
+            }
+            .clickable(interactionSource = press, indication = null, role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
+            .semantics { contentDescription = says },
+        contentAlignment = Alignment.BottomCenter,
+    ) {
+        Icon(
+            PrismIcons.Info, null,
+            Modifier.size(28.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                .indication(press, androidx.compose.material3.ripple()).padding(6.dp),
+            tint = if (open) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.ink3,
+        )
+    }
 }
 
 /** The details an [InfoMark] opens, sliding open under it. */

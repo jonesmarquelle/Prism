@@ -88,7 +88,7 @@ fun TvSearchPlace(nav: TvNav) {
     val songs = r?.sections?.firstOrNull { it.first == SearchFilter.SONGS }?.second.orEmpty().filterIsInstance<SongItem>()
     val rows = SEARCH_ROWS.mapNotNull { f -> r?.sections?.firstOrNull { it.first == f }?.second?.takeIf { it.isNotEmpty() }?.let { f to it } }
     val openIt: (BrowseItem) -> Unit = { item ->
-        if (item is SongItem) { c.player.playSingle(item.song); nav.go(TvRoute.Player) }
+        if (item is SongItem) { c.player.playTappedSingle(item.song); nav.go(TvRoute.Player) }
         else open(c, nav, item, listOf(item), 0, query, radio = false) { scope.launch { it() } }
     }
     TvSearchScreen(

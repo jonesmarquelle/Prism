@@ -1,5 +1,6 @@
 package com.prism.music.ui.components
 
+import androidx.compose.ui.unit.sp
 import com.prism.music.R
 import com.prism.music.tr
 import com.prism.music.ui.theme.PrismIcons
@@ -91,7 +92,12 @@ fun ScreenHeader(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(title, style = pageTitleStyle(), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            val titleStyle = pageTitleStyle()
+            // I90 (1.8.9): beside several buttons a long title gets smaller rather than cut off.
+            Text(
+                title, style = titleStyle, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                autoSize = FitAutoSize(minFontSize = 16.sp, maxFontSize = titleStyle.fontSize),
+            )
             if (!subtitle.isNullOrBlank()) Text(
                 subtitle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1, overflow = TextOverflow.Ellipsis,
@@ -279,7 +285,7 @@ fun <T> Segmented(options: List<T>, selected: T, label: (T) -> String, modifier:
     val scheme = MaterialTheme.colorScheme
     val lifted = glassFill(3f)
     Row(
-        modifier.fillMaxWidth().height(44.dp).clip(CircleShape).background(glassFill(1.2f)).border(1.dp, glassEdge(), CircleShape).padding(3.dp),
+        modifier.fillMaxWidth().height(48.dp).clip(CircleShape).background(glassFill(1.2f)).border(1.dp, glassEdge(), CircleShape).padding(3.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         options.forEach { o ->

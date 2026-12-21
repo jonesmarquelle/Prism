@@ -32,6 +32,7 @@ import com.prism.music.playback.CarLyricsCard
 import com.prism.music.tr
 import com.prism.music.ui.LocalNavigator
 import com.prism.music.ui.Routes
+import com.prism.music.ui.carToMark
 import com.prism.music.ui.components.Artwork
 import com.prism.music.ui.screens.Needs
 import com.prism.music.ui.screens.SettingEntry
@@ -85,7 +86,12 @@ fun CarPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = true, o
     val styleChanged = reset.add(tr(R.string.car_lyrics_style), s.carLyricsStyle, d.carLyricsStyle, { it.label }) { prefs.setCarLyricsStyle(it) }
     val keepTitleChanged = reset.add(tr(R.string.keep_the_song_title), s.carLyricsKeepTitle, d.carLyricsKeepTitle, onOff) { prefs.setCarLyricsKeepTitle(it) }
     val linesChanged = reset.add(tr(R.string.car_long_lines), s.behavior.carLyricsLines, d.behavior.carLyricsLines, { it.label }) { prefs.setCarLyricsLines(it) }
+    val translationChanged = reset.add(tr(R.string.car_translated_line), s.behavior.carTranslation, d.behavior.carTranslation, onOff) { prefs.setCarLyricsTranslation(it) }
     val gridChanged = reset.add(tr(R.string.covers_in_a_grid), s.autoGrid, d.autoGrid, onOff) { prefs.setAutoGrid(it) }
+    val screenChanged = reset.add(tr(R.string.car_screen_on), s.behavior.carScreenOn, d.behavior.carScreenOn, onOff) { prefs.setCarScreenOn(it) }
+    val container = LocalContainer.current
+    // Said after a tap that found no Bluetooth output; gone when a car is marked or forgotten, or the page is left.
+    var notBluetooth by remember(s.behavior.carDeviceKey) { mutableStateOf(false) }
 
     SettingsPageScaffold(page.title, bottomPadding, showBack = showBack, onSearch = onSearch, find = find, reset = reset.pageReset()) {
         group(tr(R.string.android_auto)) {
@@ -106,15 +112,46 @@ fun CarPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = true, o
                     tr(R.string.car_long_lines), CarLyricsLines.entries, s.behavior.carLyricsLines, { it.label },
                     info = tr(R.string.car_long_lines_info), changed = linesChanged, enabled = carLongLinesApply(s),
                 ) { prefs.setCarLyricsLines(it) }
+                // L3 (1.8.9.5, #700): shown only while lyric translation is on.
+                if (s.lyrics.translate) SwitchRow(
+                    tr(R.string.car_translated_line), s.behavior.carTranslation,
+                    info = tr(R.string.car_translated_line_info), changed = translationChanged,
+                ) { prefs.setCarLyricsTranslation(it) }
             }
             SwitchRow(tr(R.string.covers_in_a_grid), s.autoGrid, info = tr(R.string.the_car_shows_home_s_sections), changed = gridChanged) { prefs.setAutoGrid(it) }
             // 1.8.7.5: the value is the buttons themselves (as on Gestures & buttons); the sentence moved behind the ⓘ.
             LinkRow(
-                tr(R.string.buttons_in_the_car), value = s.sessionButtons.joinToString(" · ") { it.label },
+                tr(R.string.buttons_in_the_car), value = carButtonsValue(s.sessionButtons.map { it.label }),
                 info = tr(R.string.beside_play_in_the_order_the),
             ) { nav.go(carButtonsRoute) }
         }
+        // #616 (1.8.8.5): a car without Android Auto, known by the Bluetooth device the listener marks (no permission).
+        group(tr(R.string.car_bluetooth_group)) {
+            SwitchRow(tr(R.string.car_screen_on), s.behavior.carScreenOn, info = tr(R.string.car_screen_on_info), changed = screenChanged) {
+                prefs.setCarScreenOn(it)
+            }
+            if (s.behavior.carScreenOn) {
+                LinkRow(tr(R.string.car_mark), value = carMarkValue(s, notBluetooth), action = true) {
+                    val eq = container.headphoneEq
+                    eq.refreshOutput()
+                    val mark = carToMark(eq.output.value)
+                    notBluetooth = mark == null
+                    if (mark != null) prefs.setCarDevice(mark.first, mark.second)
+                }
+                if (s.behavior.carDeviceKey.isNotBlank()) LinkRow(tr(R.string.car_forget), action = true) {
+                    notBluetooth = false
+                    prefs.setCarDevice("", "")
+                }
+            }
+        }
     }
+}
+
+/** "Use the device playing now as my car"'s line: the car marked, or none yet, or why a tap marked nothing. */
+internal fun carMarkValue(s: AppSettings, notBluetooth: Boolean): String = when {
+    notBluetooth -> tr(R.string.car_mark_not_bluetooth)
+    s.behavior.carDeviceKey.isNotBlank() -> tr(R.string.car_marked, s.behavior.carDeviceName)
+    else -> tr(R.string.car_mark_none)
 }
 
 /**
@@ -183,8 +220,21 @@ val carOldGroups: Map<String, String> = emptyMap()
 
 /** Style, Keep the song title and Long lines only show with lyrics on in the car or in the notification. */
 private val lyricsSomewhere by lazy { Needs(tr(R.string.car_needs_lyrics)) { carLyricRowsShow(it) } }
+private val carTranslationNeeded by lazy { Needs(tr(R.string.car_needs_translation)) { carLyricRowsShow(it) && it.lyrics.translate } }
+
+/** #616: marking the car shows with the switch on; forgetting it, once a car is marked too. */
+private val carScreenOnNeeded by lazy { Needs(tr(R.string.car_needs_screen_on)) { it.behavior.carScreenOn } }
+private val carMarkedNeeded by lazy { Needs(tr(R.string.car_needs_marked)) { it.behavior.carScreenOn && it.behavior.carDeviceKey.isNotBlank() } }
 
 /** The page's lines in Settings' search (each names the group it is drawn in). */
+/**
+ * 1.8.8.5 words: "Buttons in the car"'s value in one line on a small phone: two buttons named, then how many more
+ * ("Like, Start radio and 1 more"; three in a row wrapped). Two or fewer are named as before.
+ */
+internal fun carButtonsValue(labels: List<String>): String =
+    if (labels.size <= 2) labels.joinToString(" · ")
+    else com.prism.music.trp(R.plurals.buttons_and_n_more, labels.size - 2, labels.take(2).joinToString(", "), labels.size - 2)
+
 val carIndex: List<SettingEntry> by lazy {
     val auto = tr(R.string.android_auto)
     listOf(
@@ -193,7 +243,12 @@ val carIndex: List<SettingEntry> by lazy {
         // "Lyrics on the cover only" was the switch's second line.
         SettingEntry(page, auto, tr(R.string.keep_the_song_title), tr(R.string.android_auto_car) + " " + tr(R.string.lyrics_on_the_cover_only), needs = lyricsSomewhere),
         SettingEntry(page, auto, tr(R.string.car_long_lines), tr(R.string.car_long_lines_keywords), needs = lyricsSomewhere),
+        SettingEntry(page, auto, tr(R.string.car_translated_line), tr(R.string.car_translated_line_keywords), needs = carTranslationNeeded),
         SettingEntry(page, auto, tr(R.string.covers_in_a_grid), tr(R.string.android_auto_car_home_tiles_grid)),
         SettingEntry(page, auto, tr(R.string.buttons_in_the_car), tr(R.string.android_auto_car_buttons_shuffle_like)),
+        // #616: the Bluetooth car's group.
+        SettingEntry(page, tr(R.string.car_bluetooth_group), tr(R.string.car_screen_on), tr(R.string.car_screen_on_keywords)),
+        SettingEntry(page, tr(R.string.car_bluetooth_group), tr(R.string.car_mark), tr(R.string.car_mark_keywords), needs = carScreenOnNeeded),
+        SettingEntry(page, tr(R.string.car_bluetooth_group), tr(R.string.car_forget), tr(R.string.car_forget_keywords), needs = carMarkedNeeded),
     )
 }

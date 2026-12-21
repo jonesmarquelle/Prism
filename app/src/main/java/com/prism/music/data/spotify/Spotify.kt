@@ -392,10 +392,17 @@ class Spotify(private val c: AppContainer) {
 
     private val running = SpotifyFeature.entries.associateWith { Mutex() }
 
+    /** Test hooks for verifying scheduled likes runs without hitting Spotify over the network. */
+    @androidx.annotation.VisibleForTesting
+    internal var runLikesSyncForTest: (suspend (Long) -> Unit)? = null
+    @androidx.annotation.VisibleForTesting
+    internal var runLikesPlaceForTest: (suspend () -> Unit)? = null
+
     /**
      * Runs [f] once, if connected, on and not paused; its guard hears how it went. From the background job
-     * ([scheduled]): the playlists and likes are read again daily and on Wi-Fi only (songs matched since are put in
-     * their playlists at every run), the top weekly, recent plays every time.
+     * ([scheduled]): the playlists and likes are read again daily on Wi-Fi, or on mobile data too when
+     * [com.prism.music.data.prefs.BehaviorPrefs.spotifyMobileData] is on (songs matched since are put in their
+     * playlists at every run), the top weekly, recent plays every time.
      */
     suspend fun run(f: SpotifyFeature, scheduled: Boolean = false, unmetered: Boolean = true, now: Long = System.currentTimeMillis()) = running.getValue(f).withLock {
         if (!store.connected || !_options.value.on(f)) return@withLock
@@ -403,7 +410,7 @@ class Spotify(private val c: AppContainer) {
         if (store.sessionOn && (f == SpotifyFeature.RECENT || f == SpotifyFeature.TOP)) return@withLock
         val guard = guards.getValue(f)
         if (!guard.mayRun()) return@withLock
-        val daily = !scheduled || unmetered
+        val daily = dailyReReadAllowed(scheduled, unmetered, c.settings.current.behavior.spotifyMobileData)
         try {
             when (f) {
                 SpotifyFeature.RECENT -> recent.sync()
@@ -412,8 +419,8 @@ class Spotify(private val c: AppContainer) {
                     if (daily && (!scheduled || now - playlists.mirror().listedAt >= DAILY_MS)) playlists.refreshAll(store.userId.orEmpty(), now, bringAll = store.sessionOn && _options.value.followedToo, except = hiddenNow())
                     else playlists.reapply()
                 SpotifyFeature.LIKES ->
-                    if (daily && (!scheduled || now - likes.state().lastRun >= DAILY_MS)) likes.sync(now)
-                    else likes.placeMatched()
+                    if (daily && (!scheduled || now - likes.state().lastRun >= DAILY_MS)) (runLikesSyncForTest ?: { likes.sync(it) })(now)
+                    else (runLikesPlaceForTest ?: { likes.placeMatched() })()
             }
             guard.succeeded()
             matchSoon()
@@ -509,6 +516,10 @@ class Spotify(private val c: AppContainer) {
         private const val WAIT_MS = 10 * 60_000L
         /** A little under a day, so a job that runs every few hours reads them once a day. */
         const val DAILY_MS = 20 * 3_600_000L
+
+        /** I55: whether a Spotify run may re-read playlists and likes from Spotify (manual, Wi-Fi, or mobile data enabled). */
+        internal fun dailyReReadAllowed(scheduled: Boolean, unmetered: Boolean, onMobileData: Boolean): Boolean =
+            !scheduled || unmetered || onMobileData
 
         /**
          * A Prism playlist's page opened: [spotify] (AppContainer's lazy one) hears of it only when Spotify is connected,

@@ -269,6 +269,12 @@ fun DownloadsDataPage(bottomPadding: Dp, find: String? = null, showBack: Boolean
             val downloads by c.downloadState.collectAsState()
             val count = remember(downloads) { c.downloads.completedSongs().size }
             LinkRow(tr(R.string.manage_downloads), value = if (count == 0) tr(R.string.no_downloads_yet) else songCount(count)) { nav.go(Routes.DOWNLOADS) }
+            // #579 (I127): songs cached in full while playing, opened from Downloads & data as well as Library.
+            LinkRow(
+                tr(R.string.saved_while_playing),
+                value = tr(R.string.saved_while_playing_tile),
+                info = tr(R.string.saved_while_playing_info),
+            ) { nav.go(Routes.SAVED) }
             SwitchRow(tr(R.string.download_on_wi_fi_only), s.downloadWifiOnly, changed = wifiChanged) { prefs.setDownloadWifiOnly(it) }
             SwitchRow(
                 tr(R.string.download_liked_songs_automatically), s.downloadLikes,
@@ -316,9 +322,10 @@ fun DownloadsDataPage(bottomPadding: Dp, find: String? = null, showBack: Boolean
                 tr(R.string.space_to_use), sizes.indexOfFirst { it >= s.offlineGb }.let { if (it < 0) sizes.lastIndex else it }.toFloat(),
                 0f..sizes.lastIndex.toFloat(), { formatGb(size(it)) }, steps = sizes.size - 2, info = room, changed = spaceChanged,
             ) { setSpace(size(it)) }
-            LinkRow(
+            ClearRow(
                 tr(R.string.clear_smart_downloads), value = tr(R.string.dd_space_used, usedText),
-                info = tr(R.string.removes_the_songs_it_downloaded_ahead) + "\n" + tr(R.string.your_own_downloads_stay), action = true,
+                info = tr(R.string.removes_the_songs_it_downloaded_ahead) + "\n" + tr(R.string.your_own_downloads_stay),
+                what = tr(R.string.dd_clear_smart_what) + " " + tr(R.string.your_own_downloads_stay),
             ) {
                 c.downloads.clearSmartDownloads()
                 cacheBytes = c.songCacheBytes()
@@ -386,6 +393,28 @@ private fun DdOwnSongFiles(changed: Boolean) {
     if (on) LinkRow(tr(R.string.scan_your_song_files_again), info = tr(R.string.also_checked_every_few_hours), action = true) { scope.launch { c.losslessSync.sync() } }
 }
 
+/**
+ * I220 (#757): a Clear row that asks first. A tap opens a dialog naming what goes ([what]); Cancel keeps it all, and only
+ * Clear runs [onClear]. A wrong tap on a row of this page used to lose downloads or cache at once.
+ */
+@Composable
+internal fun ClearRow(title: String, value: String?, info: String?, what: String, enabled: Boolean = true, onClear: () -> Unit) {
+    var asking by remember { mutableStateOf(false) }
+    LinkRow(title, value = value, info = info, enabled = enabled, action = true) { asking = true }
+    if (asking) {
+        com.prism.music.ui.components.CountsAsOpenWindow()
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { asking = false },
+            title = { Text(title) },
+            text = { Text(what) },
+            confirmButton = {
+                com.prism.music.ui.components.PrismTextButton(onClick = { asking = false; onClear() }) { Text(tr(R.string.clear)) }
+            },
+            dismissButton = { com.prism.music.ui.components.PrismTextButton(onClick = { asking = false }) { Text(tr(R.string.cancel)) } },
+        )
+    }
+}
+
 /** Animated covers kept on the phone: the ones saved from the player, and the recently played ones. A tap empties one. */
 @Composable
 private fun DdCanvasStorage() {
@@ -400,17 +429,20 @@ private fun DdCanvasStorage() {
         }
     }
     fun mb(bytes: Long) = tr(R.string.t_0f_mb).format(bytes / 1_048_576f)
-    LinkRow(
+    ClearRow(
         tr(R.string.saved_animated_covers),
         value = if (saved.count == 0) tr(R.string.none_yet) else tr(R.string.tap_to_remove_all, saved.count, mb(sizes.first)),
-        info = tr(R.string.save_one_from_the_player_s), action = true,
+        info = tr(R.string.save_one_from_the_player_s), what = tr(R.string.dd_clear_saved_covers_what), enabled = saved.count > 0,
     ) {
         if (saved.count > 0) scope.launch {
             withContext(Dispatchers.IO) { c.canvasStore.clearSaved(); c.clipFiles.clearSaved() }
             version++
         }
     }
-    LinkRow(tr(R.string.recently_played_covers), value = tr(R.string.tap_to_clear, mb(sizes.second)), info = tr(R.string.kept_up_to_400_mb_so), action = true) {
+    ClearRow(
+        tr(R.string.recently_played_covers), value = tr(R.string.tap_to_clear, mb(sizes.second)), info = tr(R.string.kept_up_to_400_mb_so),
+        what = tr(R.string.dd_clear_recent_covers_what),
+    ) {
         scope.launch {
             withContext(Dispatchers.IO) { c.canvasStore.clearRecent(); c.clipFiles.clearRecent() }
             version++
@@ -493,6 +525,7 @@ val downloadsDataIndex: List<SettingEntry> by lazy {
     with(SettingNeeds) {
         listOf(
             SettingEntry(page, downloads, tr(R.string.manage_downloads), tr(R.string.offline_delete)),
+            SettingEntry(page, downloads, tr(R.string.saved_while_playing), tr(R.string.dd_saved_while_playing_keywords)),
             SettingEntry(page, downloads, tr(R.string.download_on_wi_fi_only), tr(R.string.cellular_mobile_data)),
             SettingEntry(page, downloads, tr(R.string.download_liked_songs_automatically), tr(R.string.offline_likes)),
             SettingEntry(page, downloads, tr(R.string.keep_playlists_downloaded), tr(R.string.keep_playlists_keywords)),

@@ -8,7 +8,10 @@ import com.prism.music.data.prefs.AppSettings
 import com.prism.music.data.prefs.SettingsRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -50,7 +53,7 @@ class NewInstallLookTest {
 
     /** The store and the Looks' files are one per JVM: start and leave them as Prism comes. */
     @Before fun fresh() = runBlocking { tidyUp() }
-    @After fun tidy() = runBlocking { tidyUp() }
+    @After fun tidy() = runBlocking { tidyUp(); scope.cancel() }
 
     private suspend fun tidyUp() {
         settings.editNow { it.clear() }
@@ -163,9 +166,13 @@ class NewInstallLookTest {
 
     @Test fun theRepairNeverThrowsOnAMissingOrBrokenHistory(): Unit = runBlocking {
         affected(null)
-        val none = LookStore(app, settings, scope)
+        // Stopped before the second part: still running, it saw the settings change again and wrote its own History over
+        // the broken file (a full run, 1.8.8.5 C1).
+        val first = CoroutineScope(SupervisorJob(scope.coroutineContext[Job]) + Dispatchers.Default)
+        val none = LookStore(app, settings, first)
         assertEquals(emptyList<LookStep>(), none.steps.value)
         withTimeout(5_000) { none.currentId.first { it == "prism" } }
+        first.coroutineContext[Job]!!.cancelAndJoin()
 
         tidyUp()
         affected(null)

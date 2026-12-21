@@ -29,8 +29,9 @@ class ScanResultsTest {
             0.0018230230920638327, 0.001941170988798352, 0.0019351473762644102, 0.0017849106803340979, 0.8558025421673281,
             0.0017831651284626535, 0.0018374285917900023,
         )
-        // As 1.8.2 worked it out (its frames each in arrays of their own), to the last digit.
-        assertArrayEquals(before, KeyDetector.chroma(pcm, RATE)!!, 0.0)
+        // As 1.8.2 worked it out (its frames each in arrays of their own). The stored spectra are Float now (C38), so the
+        // figures agree to 1e-5, not to the last digit; KeyParityTest holds the same math to the whole-song reference.
+        assertArrayEquals(before, KeyDetector.chroma(pcm, RATE)!!, 1e-5)
     }
 
     @Test fun outOfSightOnlyTheNextSongIsScanned() {
@@ -84,12 +85,6 @@ class ScanResultsTest {
         val b = VideoSync.bandFeatures(roomy, RATE, pcm.size)
         assertEquals(a.size, b.size)
         for (i in a.indices) assertArrayEquals(a[i], b[i], 0f)
-    }
-
-    @Test fun roomForASongFitsItsLength() {
-        assertEquals((240L + 2) * 11025, MixTempo.decodedSize(240_000, 11025).toLong())
-        // A song whose length isn't known starts at three minutes.
-        assertEquals((180L + 2) * 11025, MixTempo.decodedSize(0, 11025).toLong())
     }
 
     /** One sample at a time through the buffer, as the scans read it before. */

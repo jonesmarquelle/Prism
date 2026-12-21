@@ -2,7 +2,9 @@ package com.prism.music
 
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import kotlinx.coroutines.runBlocking
@@ -34,7 +36,14 @@ class HolidayMixTest {
         runBlocking { Fixture.container.seasonal.keep("season:christmas_classics", Fixture.songs(45, "Holiday song")) }
         Fixture.launch()
 
-        compose.waitUntil(20_000) { compose.onAllNodes(hasTestTag("holidaySection")).fetchSemanticsNodes().isNotEmpty() }
+        // In December Home opens with the Rewind card, so on a small screen (the Android 9 emulator) the section starts
+        // below the fold and isn't drawn until Home is scrolled to it (1.8.9's check).
+        compose.waitUntil(20_000) {
+            compose.onAllNodes(hasTestTag("holidaySection")).fetchSemanticsNodes().isNotEmpty() ||
+                compose.onAllNodes(hasScrollToNodeAction()).fetchSemanticsNodes().indices.any { i ->
+                    runCatching { compose.onAllNodes(hasScrollToNodeAction())[i].performScrollToNode(hasTestTag("holidaySection")) }.isSuccess
+                }
+        }
         compose.waitForText("Holiday music")
         compose.clickWhenFound(hasContentDescription("Christmas Classics") and hasClickAction(), 15_000)
         compose.waitForText("Holiday song 1", 15_000)

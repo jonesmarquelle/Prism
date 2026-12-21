@@ -32,6 +32,19 @@ class FinishLyricTest {
         assertEquals("tonight", FinishLyric.blank("we are dancing all tonight (tonight)")!!.ending)
     }
 
+    /** 1.8.9 (C11): the comparing forms, now with their patterns compiled once, give what they gave before. */
+    @Test fun normalizingKeepsItsResults() {
+        assertEquals("cafe", FinishLyric.norm("Café!"))
+        assertEquals("naive", FinishLyric.norm("NAÏVE"))
+        assertEquals("", FinishLyric.norm("…!?"))
+        assertEquals("we walk the road", FinishLyric.normLine("  We   walk\tthe ROAD! "))
+        assertEquals("a b", FinishLyric.normLine("a   ! b"))
+        // The same answers from many threads at once (the patterns are shared now).
+        val lines = (1..200).map { "Line number $it, déjà vu" }
+        val results = lines.parallelStream().map { FinishLyric.normLine(it) }.collect(java.util.stream.Collectors.toList())
+        assertEquals(lines.map { FinishLyric.normLine(it) }, results)
+    }
+
     @Test fun shortLinesMarkersAndJunkAreNeverAsked() {
         for (line in listOf(
             "", "   ", "Oh oh oh", "Yeah", "Na na",

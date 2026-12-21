@@ -52,7 +52,9 @@ class EqEffectsAppTest {
     private fun registered(session: Int): List<String> {
         val dump = instrumentation.uiAutomation.executeShellCommand("dumpsys media.audio_policy")
             .use { java.io.FileInputStream(it.fileDescriptor).readBytes().toString(Charsets.UTF_8) }
-        return dump.lines().filter { it.contains("Session: $session;") }
+        // "Session: 12;" from Android 10 on, "Session: 12" on Android 9 (C33, 1.8.8.5 check); never 120 for 12.
+        val line = Regex("Session: $session(\\D|$)")
+        return dump.lines().filter { line.containsMatchIn(it) }
     }
 
     /** The running service's AudioEffects, and one of its effects by field name (debug build: not minified). */

@@ -102,6 +102,12 @@ class MixEngine(
     private val shapeOf: (String) -> SongShape? = { null },
     /** Where [shapeOf] is read: never the main thread, where this engine's loop runs. */
     private val shapeReads: kotlinx.coroutines.CoroutineDispatcher = kotlinx.coroutines.Dispatchers.IO,
+    /**
+     * #761: how much further apart the tail's sound is from the main player's than their positions say (ms, the tail
+     * ahead positive), found by comparing the sound itself ([SoundAligner]); null while not known for sure. Asked often
+     * while the two play along, so it must answer at once (the comparing happens elsewhere).
+     */
+    private val soundApart: (ShiftProcessor) -> Long? = { null },
 ) {
     /** Wakes the loop early (a skip-blend just started: its first steps can't wait out a long idle look). */
     private val wakes = kotlinx.coroutines.channels.Channel<Unit>(kotlinx.coroutines.channels.Channel.CONFLATED)
@@ -151,7 +157,8 @@ class MixEngine(
 
     /** The listener's transition for the song playing into the next ([custom]), with where that next song is. */
     private class Saved(val playlistId: String, val next: MediaItem, val toIndex: Int, val t: Transition) {
-        fun fit(dur: Long): FittedTransition = Transitions.fit(t, dur, next.mediaMetadata.durationMs?.takeIf { it > 0 })
+        // C3: as the editor shows it (the next song's item carries no length of its own: its listed one).
+        fun fit(dur: Long): FittedTransition = Transitions.playing(t, 0L, dur, next.mediaMetadata.durationMs ?: next.toSong()?.durationSec?.times(1000L))
     }
 
     /**
@@ -202,11 +209,23 @@ class MixEngine(
     private var windowFrom = 0L
     /** How far the tail is ahead of the main player (ms) by the last full window since it was shifted; null until measured. */
     private var offset: Long? = null
+    /** #761: the part of the last [offset] heard in the sound and not in the positions ([soundApart]; 0 for none). */
+    private var soundLag = 0L
     /** The main player's position less the clock, by the last window (for timing the cross-over between readings). */
     private var clockLead = Long.MIN_VALUE
     /** How long the cross-over to the tail takes, settled as the blend comes up (0 until then). */
     private var handoverMs = 0L
+    /** C9: tracks when main.currentPosition last moved in [Phase.SYNCING] so a position stall holds the tail. */
+    private var mainPosSeen = -1L
+    private var mainPosAt = 0L
+    private var tailHeld = false
     private var loop: Job? = null
+
+    private fun resetMainStall() {
+        mainPosSeen = -1L
+        mainPosAt = 0L
+        tailHeld = false
+    }
 
     fun start() {
         if (loop?.isActive == true) return
@@ -388,6 +407,10 @@ class MixEngine(
         shifter = shift
         tailFx = fx
         t.volume = 0f
+        // #581: the ending song at the speed (and key) it's playing at: a speed picked with the Speed button too. At 1× the two
+        // drifted apart in the lead-in, and the ending song slowed down at the hand-over. Set before it plays (a change
+        // later flushes its sound, and the shift with it).
+        t.playbackParameters = main.playbackParameters
         t.setMediaItem(item.buildUpon().build())
         tailFromMs = (p.startMs - LEAD_MS).coerceAtLeast(0)
         t.seekTo(tailFromMs)
@@ -398,6 +421,7 @@ class MixEngine(
         mainLost.reset()
         state.mark.value = BlendMark(p.fromId, p.startMs, p.lengthMs)
         phase = Phase.PREPARED
+        soundLag = 0L
         note("planned ${p.fromId} -> ${p.toId}: blend at ${p.startMs} ms for ${p.lengthMs} ms, next from ${p.inMs} ms" +
             (if (p.beats) ", tempo ×%.3f, on the beat".format(p.ratio) else "") +
             (p.saved?.let { ", the listener's own (${it.style.key}, playlist ${it.playlistId})" } ?: "") + moveLine(p))
@@ -721,6 +745,7 @@ class MixEngine(
         handoverMs = 0
         syncActionAt = SystemClock.elapsedRealtime()
         tailStoppedAt = 0L; tailStoppedMs = 0L; tailStops = 0; nextWaitedMs = 0L
+        resetMainStall()
         phase = Phase.SYNCING
         note("the tail starts playing along, ${p.startMs - pos} ms before the blend")
         return 20
@@ -766,11 +791,11 @@ class MixEngine(
         if (planned.saved != null && nextId() != planned.toId) return abort("the saved pair is no longer next", null, again = true)
         val p = following(planned) ?: return abort("nothing next to blend into (or no longer blended here)", followingWhy)
         if (p !== planned) tailFx?.disarm()
-        t.playWhenReady = main.playWhenReady
         val pos = main.currentPosition
         if (pos > p.startMs + 500 || pos < p.startMs - LEAD_MS - 2000) return abort("seeked away", null, again = true)
         val now = SystemClock.elapsedRealtime()
         if (!main.isPlaying) {
+            t.playWhenReady = main.playWhenReady
             // 1.8.7: paused (or loading) while the two are lined up. The clock goes on and the positions don't, so what was
             // read before doesn't hold after: the main player's lead over the clock put it seconds on from where it is
             // (the hand-over came early), and the two may start again apart. Read again from scratch once it plays.
@@ -780,21 +805,61 @@ class MixEngine(
             handoverMs = 0L
             syncActionAt = now
             mainLost.reset()
+            resetMainStall()
             // Looked at ten times a second, not a hundred: a pause can last.
             return 100
         }
-        if (now - syncActionAt > SETTLE_READINGS_MS) watchTail(t, now)
         watchMain(pos, "as the tail played along")
         val drift = tailPosition(t) - pos
+        // C9: when the main player's reported position stalls while still reporting isPlaying (e.g. an AudioTrack
+        // timestamp stall on the emulator or a Bluetooth/HAL glitch), hold the muted tail paused so it doesn't race
+        // seconds ahead and abort "out of step" at the blend; once main resumes, let main catch up before unpausing.
+        if (mainPosSeen != pos) {
+            mainPosSeen = pos
+            mainPosAt = now
+        }
+        val mainStalled = mainPosAt != 0L && now - mainPosAt >= MAIN_STALL_MS
+        if (mainStalled && handoverMs == 0L) {
+            if (!tailHeld) {
+                tailHeld = true
+                note("holding the tail while the ending song's position stalls at $pos ms (tail $drift ms off)")
+            }
+            mainLead = Long.MIN_VALUE; tailLead = Long.MIN_VALUE; windowFrom = 0L
+            offset = null
+            clockLead = Long.MIN_VALUE
+            syncActionAt = now
+            if (t.playWhenReady) t.playWhenReady = false
+            return 20
+        }
+        if (tailHeld) {
+            if (drift > TAIL_CATCHUP_MS && pos < p.startMs - LONG_HANDOVER_MS - TAIL_RESUME_MS) {
+                if (t.playWhenReady) t.playWhenReady = false
+                syncActionAt = now
+                return 10
+            }
+            tailHeld = false
+            syncActionAt = now
+            mainLead = Long.MIN_VALUE; tailLead = Long.MIN_VALUE; windowFrom = 0L
+            offset = null
+            clockLead = Long.MIN_VALUE
+            note("resuming the tail at $pos ms (tail $drift ms off)")
+        }
+        if (t.playWhenReady != main.playWhenReady) t.playWhenReady = main.playWhenReady
+        if (now - syncActionAt > SETTLE_READINGS_MS) watchTail(t, now)
         // A player's reported position isn't worked out afresh on every read: it's the position as of its last update,
         // which comes every few hundred ms while it's busy loading, so a reading can be that stale (never early). Each
         // player's lead over the clock is therefore taken at its freshest over a window longer than that.
         if (t.isPlaying && main.isPlaying && now - syncActionAt > SETTLE_READINGS_MS) {
             mainLead = maxOf(mainLead, pos - now)
             tailLead = maxOf(tailLead, tailPosition(t) - now)
+            // #761: a player can be tens of ms from where it says it is (the main one after a seek, on some phones), which
+            // its position can't show; the sound can. Under [IN_STEP_MS] it's left out, so a blend in step is as before.
+            val lag = shifter?.let(soundApart)?.takeIf { abs(it) >= IN_STEP_MS } ?: 0L
             if (windowFrom == 0L) windowFrom = now
             if (now - windowFrom >= WINDOW_MS) {
-                val off = tailLead - mainLead
+                if (lag != 0L && abs(lag - soundLag) > 2) note("by their sound the tail is $lag ms further ahead of the ending song than their positions say")
+                soundLag = lag
+                val off = tailLead - mainLead + lag
                 offset = off
                 clockLead = mainLead
                 mainLead = Long.MIN_VALUE; tailLead = Long.MIN_VALUE; windowFrom = 0L
@@ -854,8 +919,7 @@ class MixEngine(
                     }
                 }
                 // (Measured: [outOfStep] says so otherwise.)
-                abs(d ?: 0L) > IN_STEP_DOUBLING_MS -> LONG_HANDOVER_MS
-                else -> HANDOVER_MS
+                else -> handoverMsFor(d ?: 0L)
             }
         }
         if (at < p.startMs) {
@@ -870,6 +934,8 @@ class MixEngine(
         main.volume = 0f
         // Automix: the next song's effects from its first frame, the seek's (in its own time, counted by its processor).
         p.fx?.second?.takeIf { it.ramps.isNotEmpty() }?.let { mainFx?.arm(it, p.inMs, afterNextFlush = true) }
+        // #610: said before the seek (the player's listeners hear of the next song's loading from inside it).
+        state.carrying.value = p.toId
         main.seekTo(p.toIndex, p.inMs)
         main.playbackParameters = at(p.ratio)
         p.move?.let { heard(if (p.plain) Move.BLEND else it) }
@@ -888,7 +954,7 @@ class MixEngine(
         blendFurthest = p.inMs
         lastProgress = 0f
         phase = Phase.BLENDING
-        note("blend ${p.fromId} -> ${p.toId} started (tail $d ms off, crossed over in $handoverMs ms, put off ${p.postponed} times; tail stopped $tailStops times in the lead-in, $tailStoppedMs ms)" + moveLine(p))
+        note("blend ${p.fromId} -> ${p.toId} started (tail $d ms off${if (soundLag != 0L) ", $soundLag ms of it by the sound" else ""}, crossed over in $handoverMs ms, put off ${p.postponed} times; tail stopped $tailStops times in the lead-in, $tailStoppedMs ms)" + moveLine(p))
         return 20
     }
 
@@ -910,6 +976,8 @@ class MixEngine(
         // The ending song has gone quiet (its music is over: a fade-out's end, a silent tail) while the next one is
         // still fading in: it comes up the rest of the way now, instead of the blend fading out over silence.
         val now = SystemClock.elapsedRealtime()
+        // The next song plays: the main player says so itself now.
+        if (main.isPlaying && state.carrying.value != null) state.carrying.value = null
         if (nextWaitedMs == 0L && main.isPlaying) {
             nextWaitedMs = now - blendStartedAt
             // Long enough to hear: the ending song carries on alone at full volume meanwhile, past where its fade should start.
@@ -971,7 +1039,8 @@ class MixEngine(
         val (incoming, outgoing) = when {
             p.plain -> curve().gains(progress)
             p.saved != null -> TransitionSound.gains(p.saved.style, progress, p.saved.pivot, curve())
-            p.move != null -> MixMoves.gains(p.move, progress, p.pivot, curve())
+            // #610: within full scale together (Android adds the two players with no limiter).
+            p.move != null -> MixMoves.fullScale(p.move, progress, p.pivot, curve())
             else -> curve().gains(progress)
         }
         main.volume = incoming
@@ -982,6 +1051,7 @@ class MixEngine(
         if (progress >= 1f || ended) {
             t.release()
             tail = null
+            state.carrying.value = null
             shifter = null
             tailFx = null
             disarmMain()
@@ -1062,10 +1132,12 @@ class MixEngine(
     private fun skipped(t: ExoPlayer): Long {
         note("blend stopped: skipped during the blend (the ending song fades out over $SKIP_FADE_MS ms)")
         state.blend.value = null
+        state.carrying.value = null
         state.mark.value = null
         state.into.value = null
         if (main.playbackParameters.speed != 1f) main.playbackParameters = at(1f)
         catchUpUntil = 0L
+        resetMainStall()
         plan = null
         // The song skipped to plays as itself; the ending song's effects go with it.
         disarmMain()
@@ -1102,9 +1174,11 @@ class MixEngine(
 
     private fun finish() {
         state.blend.value = null
+        state.carrying.value = null
         state.mark.value = null
         disarmMain()
         catchUpUntil = 0L
+        resetMainStall()
         phase = Phase.IDLE
         plan = null
         refusal = null
@@ -1134,6 +1208,7 @@ class MixEngine(
         }
         state.blend.value = null
         state.mark.value = null
+        state.carrying.value = null
         // Stopped mid-blend, the next song jumps to full volume: its bar no longer grows in.
         if (phase == Phase.BLENDING) state.into.value = null
         tail?.let { runCatching { it.release() } }
@@ -1147,6 +1222,7 @@ class MixEngine(
         if (main.playbackParameters.speed != 1f) main.playbackParameters = at(1f)
         if (!again && (phase == Phase.PREPARED || phase == Phase.SYNCING)) plan?.let { refuse(it.fromId) }
         catchUpUntil = 0L
+        resetMainStall()
         phase = Phase.IDLE
         plan = null
         if (wasOn) onSettled()
@@ -1262,6 +1338,22 @@ class MixEngine(
         /** Two copies of the song this close are heard as one (the quick cross-over's limit). */
         private const val IN_STEP_DOUBLING_MS = 45L
 
+        /**
+         * How long the two players cross over the ending song, [d] ms apart (measured, and not [outOfStep]). They play the
+         * same sound a little apart while they cross, which sounds robotic for as long as it lasts (the owner's listen,
+         * 1.8.8.5): in step, a 40 ms cross-over; a little apart, 120 ms (a jump that short isn't heard); further, 350 ms,
+         * a brief doubling rather than a jump.
+         */
+        fun handoverMsFor(d: Long): Long = when {
+            abs(d) <= QUICK_HANDOVER_WITHIN_MS -> QUICK_HANDOVER_MS
+            abs(d) <= IN_STEP_DOUBLING_MS -> HANDOVER_MS
+            else -> LONG_HANDOVER_MS
+        }
+
+        /** In step for the quickest cross-over ([SkipFadeRules.IN_STEP_MS] too). */
+        const val QUICK_HANDOVER_WITHIN_MS = 10L
+        const val QUICK_HANDOVER_MS = 40L
+
         /** A saved cut missed by more than this (a seek past it) isn't made: the song plays on. */
         private const val CUT_LATE_MS = 1_000L
 
@@ -1322,6 +1414,12 @@ class MixEngine(
         private const val PREPARE_MS = 6000L
         /** The least time before the blend a late tail may still start in: enough to measure and settle once. */
         private const val MIN_SYNC_MS = 2500L
+        /** C9: reported main position unchanged this long while playing counts as a position stall. */
+        private const val MAIN_STALL_MS = 600L
+        /** C9: after a stall, resume the held tail once main catches up within this margin. */
+        private const val TAIL_CATCHUP_MS = 80L
+        /** C9: never hold the tail paused closer than this before the cross-over begins. */
+        private const val TAIL_RESUME_MS = 400L
         /** The ending song quiet this long mid-blend means its music is over. */
         private const val QUIET_HANDOFF_MS = 400L
         /** How quickly the next song comes up the rest of the way then. */
@@ -1383,6 +1481,39 @@ class MixState {
     val into = kotlinx.coroutines.flow.MutableStateFlow<BlendIn?>(null)
     /** #493: the last time two songs weren't blended (or a blend was dropped), and why; null again once a blend happens. */
     val why = kotlinx.coroutines.flow.MutableStateFlow<MixRefusal?>(null)
+    /**
+     * #610 (1.8.8.1): the song the main player is loading at a blend's hand-over while the second player carries the sound
+     * on (the ending song plays on, so the player shows playing, not loading: [shownPlayState]); null otherwise.
+     */
+    val carrying = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
+    /**
+     * Q0 (1.8.8.5): while a skip-blend's second player plays the chosen song, its (place, length) in ms, read on the main
+     * thread ([SkipFade] sets it, [PlayerConnection.shownPosition] reads it); null otherwise.
+     */
+    @Volatile var headTime: (() -> Pair<Long, Long>)? = null
+}
+
+/**
+ * Q0 (1.8.8.5): the (place, length) the player shows for [playingId] (the main player's song). During a skip-blend out of
+ * it the player shows the chosen song, so its time comes from the second player ([head]), from 0 and the song's own
+ * length ([shownSongMs]) until that has loaded. Otherwise the main player's ([main]).
+ */
+fun shownTime(playingId: String?, blend: BlendNow?, main: Pair<Long, Long>, head: Pair<Long, Long>?, shownSongMs: Long?): Pair<Long, Long> {
+    // Only a skip-blend out of the song the main player is still on: an end-of-song blend has moved the player already.
+    if (playingId == null || blend == null || blend.fromId != playingId || blend.toId == playingId) return main
+    val position = (head?.first ?: 0L).coerceAtLeast(0L)
+    val length = head?.second?.takeIf { it > 0 } ?: shownSongMs ?: 0L
+    return position to length
+}
+
+/**
+ * #610 (1.8.8.1, "the play button shows a short loading spinner" at every crossfade): what the player shows, (playing,
+ * loading). At a blend's hand-over the main player loads the next song for a moment while Mix's second player plays the
+ * ending song on ([carried], [MixState.carrying]): that's music playing, not loading. Otherwise as the player says.
+ */
+fun shownPlayState(playbackState: Int, isPlaying: Boolean, playWhenReady: Boolean, carried: Boolean): Pair<Boolean, Boolean> {
+    val loading = playbackState == Player.STATE_BUFFERING
+    return (isPlaying || (carried && loading && playWhenReady)) to (loading && !carried)
 }
 
 /** #493 "DJ is not working": the last blend refused or dropped, [why], after [fromId] with [toId] up next (null: nothing was). */

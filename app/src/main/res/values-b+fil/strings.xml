@@ -80,7 +80,7 @@
     <string name="rename">Palitan ang pangalan</string>
     <string name="you_re_offline">Offline ka</string>
     <string name="couldn_t_reach_github">Hindi maabot ang GitHub</string>
-    <string name="from_the_community">Mula sa komunidad</string>
+    <string name="from_the_community">Komunidad</string>
     <string name="browse_community_looks">Tingnan ang mga Look ng komunidad</string>
     <string name="looks_people_shared_on_github">Mga Look na ibinahagi ng iba sa GitHub</string>
     <string name="the_list_is_downloaded_from_prism">Dina-download ang listahan mula sa GitHub repository ng Prism kapag binuksan mo ito (nakikita ng GitHub ang download, wala nang ibang ipinapadala). Preview muna ang bawat Look, at itsura lang ng Prism ang kaya nitong baguhin.</string>
@@ -123,7 +123,7 @@
     <string name="your_background_photos_go_in_the">Isasama sa file ang mga background na larawan mo</string>
     <string name="include_its_font">Isama ang font nito</string>
     <string name="only_if_the_font_s_license">Kung pinapayagan lang ng lisensya ng font na i-share ito</string>
-    <string name="it_looks_just_like_yours_now">Kamukhang-kamukha na ito ng sa iyo ngayon. </string>
+    <string name="it_looks_just_like_yours_now">"Kamukhang-kamukha na ito ng sa iyo ngayon. "</string>
     <string name="a_look_only_changes_how_prism">Itsura lang ng Prism ang binabago ng isang Look, wala nang iba, at ibinabalik ng I-undo ang sa iyo.</string>
     <string name="saved_to_your_looks">Na-save sa mga Look mo</string>
     <string name="use_it">Gamitin ito</string>
@@ -343,7 +343,7 @@
     <string name="gentle_motion">Banayad na galaw</string>
     <string name="color_fields_drift_waves_roll_and">Dahan-dahang gumagalaw ang mga kulay, umaalon ang mga alon at kumakalat ang mga ripple</string>
     <string name="reset_all_to_ambient">Ibalik lahat sa Ambient</string>
-    <string name="prism_backup">Prism backup </string>
+    <string name="prism_backup">"Prism backup "</string>
     <string name="t_1f_gb" formatted="false">%.1f GB</string>
     <string name="t_0f_mb" formatted="false">%.0f MB</string>
     <string name="backup_failed">Nabigo ang backup: %1$s</string>
@@ -351,7 +351,7 @@
     <string name="back_up_prism">I-back up ang Prism</string>
     <string name="pick_what_goes_into_the_file">Piliin kung ano ang isasama sa file.</string>
     <string name="about_2">Mga %1$s.</string>
-    <string name="keep_it_private_it_can_sign"> Panatilihin itong pribado: kaya nitong mag-sign in bilang ikaw.</string>
+    <string name="keep_it_private_it_can_sign">" Panatilihin itong pribado: kaya nitong mag-sign in bilang ikaw."</string>
     <string name="choose_where">Piliin kung saan</string>
     <string name="backing_up">Nagba-back up…</string>
     <string name="restore_this_backup">I-restore ang backup na ito?</string>
@@ -507,7 +507,7 @@
     <string name="couldn_t_move_it_here_open">Hindi ito mailipat dito. Buksan ulit ang playlist at subukan ulit</string>
     <string name="couldn_t_move_it">Hindi ito mailipat: %1$s</string>
     <string name="mix_2">Mix</string>
-    <string name="as_it_was_when_you_last"> · gaya noong huli mo itong binuksan</string>
+    <string name="as_it_was_when_you_last">" · gaya noong huli mo itong binuksan"</string>
     <string name="search_in_album">Maghanap sa album</string>
     <string name="search_in">Maghanap sa %1$s</string>
     <string name="group_by_genre">I-grupo ayon sa genre</string>
@@ -516,7 +516,7 @@
     <string name="add_songs_from_any_song_s">Magdagdag ng kanta mula sa menu ng kahit anong kanta (⋯ o pindot nang matagal) → Idagdag sa playlist.</string>
     <string name="songs_you_add_will_show_up">Dito lalabas ang mga kantang idadagdag mo.</string>
     <string name="sorting">Inaayos…</string>
-    <string name="loading_more"> · naglo-load pa…</string>
+    <string name="loading_more">" · naglo-load pa…"</string>
     <string name="other_versions">Ibang bersyon</string>
     <string name="its_plays_count_towards_your_recommendations">Binibilang na ulit ang mga play nito sa mga rekomendasyon mo</string>
     <string name="this_album">Ang album na ito</string>
@@ -552,11 +552,11 @@
     <string name="recently_added">Kamakailang idinagdag</string>
     <string name="newest_first">Pinakabago muna</string>
     <string name="reverse_order">Baligtad na ayos</string>
-    <string name="with_videos"> (%1$s may video)</string>
-    <string name="downloading_3"> · %1$s dina-download</string>
+    <string name="with_videos">" (%1$s may video)"</string>
+    <string name="downloading_3">" · %1$s dina-download"</string>
     <string name="lossless_from_your_phone_s_music">%1$s lossless mula sa mga music file sa phone mo</string>
     <string name="lyrics_for_karaoke">Lyrics para sa %1$s · %2$s karaoke</string>
-    <string name="getting_more"> · kumukuha pa…</string>
+    <string name="getting_more">" · kumukuha pa…"</string>
     <string name="downloading_4">Dina-download ang %1$s…</string>
     <string name="failed">Nabigo</string>
     <string name="waiting_for_wi_fi">Naghihintay ng Wi-Fi</string>
@@ -575,7 +575,7 @@
     <string name="try_all_again">Subukan ulit lahat</string>
     <string name="delete_the_smart_downloads_added_they">Burahin ang %1$s na idinagdag ng Smart Downloads? Baka bumalik sila mamaya kung naka-on pa rin ang Smart Downloads.</string>
     <string name="delete_the_saved_music_videos_the">Burahin ang %1$s na naka-save na music video? Mananatiling naka-download ang mga kanta.</string>
-    <string name="your_lossless_files_stay_on_the"> Mananatili sa phone ang %1$s lossless file mo; aalis lang sila sa Mga Download.</string>
+    <string name="your_lossless_files_stay_on_the">" Mananatili sa phone ang %1$s lossless file mo; aalis lang sila sa Mga Download."</string>
     <string name="light">Liwanag</string>
     <string name="progress_and_play_the_playing_song">Progress at Play, ang nagpe-play na kanta, mga switch</string>
     <string name="accent">Accent</string>
@@ -597,7 +597,7 @@
     <string name="the_color_page">ang page ng kulay</string>
     <string name="each_group_s_says_everything_it">Sinasabi ng ⓘ ng bawat grupo ang lahat ng binabago nito sa app, at ipinapakita ng bawat pagpipilian ang itsura nito. I-tap ang isa at agad magbabago ang preview sa itaas. Ibinabalik ng I-reset ang mga kulay, sa ibaba, ang lahat.</string>
     <string name="spectrum">Spectrum</string>
-    <string name="the_light_the_colors_prism_lights">① Ang liwanag: ang mga kulay na ginagamit ng Prism sa pag-highlight.</string>
+    <string name="the_light_the_colors_prism_lights">① Ang iyong liwanag: ang mga kulay na ginagamit ng Prism sa pag-highlight.</string>
     <string name="bands">Mga banda</string>
     <string name="smooth">Makinis</string>
     <string name="stripes_of_each_color_like_the">Mga guhit ng bawat kulay, gaya ng logo</string>
@@ -757,6 +757,7 @@
     <string name="not_in_my_library">Wala sa library ko</string>
     <string name="sort_by">Ayusin ayon sa</string>
     <string name="skip">Laktawan</string>
+    <string name="coach_exit">Laktawan</string>
     <string name="pick_artists_you_like">Pumili ng mga artist na gusto mo</string>
     <string name="they_shape_your_daily_mixes_and">Sila ang humuhubog sa mga Daily Mix at Release Radar mo. Naka-star sila sa phone na ito; walang ifa-follow sa YouTube.</string>
     <string name="search_for_an_artist">Maghanap ng artist</string>
@@ -874,7 +875,7 @@
     <string name="your_playlists_at_the_top_the">Ang mga playlist mo sa itaas, ang mga tile pagkatapos</string>
     <string name="the_tiles_at_the_top_your">Ang mga tile sa itaas, ang mga playlist mo sa ibaba</string>
     <string name="t_1f_mb_used" formatted="false">%.1f MB ang nagamit</string>
-    <string name="in_progress"> · %1$s ginagawa</string>
+    <string name="in_progress">" · %1$s ginagawa"</string>
     <string name="open_downloads">Buksan ang mga download →</string>
     <string name="open_a_playlist_link">Magbukas ng link ng playlist</string>
     <string name="youtube_com_playlist_list">youtube.com/playlist?list=…</string>
@@ -1019,7 +1020,7 @@
     <string name="every_color_finds_its_way">Bawat kulay ay nakakahanap ng daan</string>
     <string name="we_follow_the_line_of_the">Sinusundan natin ang guhit ng tunog</string>
     <string name="into_the_bright_of_the_day">Papasok sa liwanag ng araw</string>
-    <string name="every">Bawat </string>
+    <string name="every">"Bawat "</string>
     <string name="paper_planes">Paper Planes</string>
     <string name="slow_tide">Slow Tide</string>
     <string name="made_for_you">Ginawa para sa iyo</string>
@@ -1042,9 +1043,9 @@
     <string name="background_vocals">Background vocals</string>
     <string name="of_the_line">%1$s%% ng linya</string>
     <string name="progress_line">Progress line</string>
-    <string name="split_light_under_the_line_being">Hating liwanag sa ilalim ng linyang kinakanta</string>
+    <string name="split_light_under_the_line_being">Progress line: hating liwanag sa ilalim ng linyang kinakanta.</string>
     <string name="shadow">Anino</string>
-    <string name="helps_the_words_read_over_photos">Tumutulong para mabasa ang mga salita sa ibabaw ng larawan at gumagalaw na cover</string>
+    <string name="helps_the_words_read_over_photos">Anino: tumutulong para mabasa ang mga salita sa ibabaw ng larawan at gumagalaw na cover.</string>
     <string name="capitals">Malalaking titik</string>
     <string name="every_line_in_capitals">BAWAT LINYA SA MALALAKING TITIK</string>
     <string name="the_line_being_sung">Ang linyang kinakanta</string>
@@ -1084,8 +1085,8 @@
     <string name="on_the_line_above_the_progress">Kapag on, iguguhit ng linya sa itaas ng progress bar at ng immersive mode ang lyrics sa istilo, kulay, kapal at malalaking titik na pinili dito. Kapag off, mananatili ang sariling itsura ng Prism.</string>
     <string name="moods_genres">Mga mood at genre</string>
     <string name="best_fits_for_you_first">Pinakabagay sa iyo muna</string>
-    <string name="minimal_swipe_the_cover_for_the">Minimal: i-swipe ang cover para sa susunod o nakaraang kanta, at i-double tap ito para lumaktaw pasulong o pabalik (Mga galaw, sa ibaba). </string>
-    <string name="cover_tap_the_cover_for_the">Cover: i-tap ang cover para sa mga kontrol; nagtatago ulit sila pagkalipas ng ilang segundo. </string>
+    <string name="minimal_swipe_the_cover_for_the">"Minimal: i-swipe ang cover para sa susunod o nakaraang kanta, at i-double tap ito para lumaktaw pasulong o pabalik (Mga galaw, sa ibaba). "</string>
+    <string name="cover_tap_the_cover_for_the">"Cover: i-tap ang cover para sa mga kontrol; nagtatago ulit sila pagkalipas ng ilang segundo. "</string>
     <string name="tablets_and_phones_turned_sideways_keep">Ang mga tablet at phone na nakatagilid ay may magkatabing player pa rin.</string>
     <string name="layout">Layout</string>
     <string name="tonearm">Tonearm</string>
@@ -1249,6 +1250,7 @@
     <string name="t_1_min">&lt;1 min</string>
     <string name="d_min" formatted="false">%,d min</string>
     <string name="dh_dm" formatted="false">%,dh %dm</string>
+    <string name="d_h" formatted="false">%,dh</string>
     <string name="show_minutes">Ipakita ang minuto</string>
     <string name="show_hours">Ipakita ang oras</string>
     <string name="prism_rewind">PRISM REWIND</string>
@@ -1258,8 +1260,8 @@
     <string name="the_30_days_before">sa 30 araw bago nito</string>
     <string name="this_time_yesterday">sa ganitong oras kahapon</string>
     <string name="the_same_time_last_week">sa parehong panahon noong nakaraang linggo</string>
-    <string name="rewind_2">Rewind · </string>
-    <string name="replay_4">Replay · </string>
+    <string name="rewind_2">"Rewind · "</string>
+    <string name="replay_4">"Replay · "</string>
     <string name="rewind_3">Rewind</string>
     <string name="my_prism">Ang Prism ko %1$s · %2$s</string>
     <string name="share_this_slide">I-share ang slide na ito</string>
@@ -1346,7 +1348,7 @@
     <string name="lossless_playback">Lossless na playback</string>
     <string name="lossless_playback_always_plays_the_best">Laging ipine-play ng Lossless na playback ang pinakamagandang audio; i-off ito para pumili ng kalidad</string>
     <string name="lossless_playback_and_data_saver">Lossless na playback at Data saver</string>
-    <string name="normalize_volume_or_crossfade_songs">I-normalize ang volume o I-crossfade ang mga kanta</string>
+    <string name="normalize_volume_or_crossfade_songs">Parehong lakas para sa bawat kanta o I-crossfade ang mga kanta</string>
     <string name="translate_lyrics">Isalin ang lyrics</string>
     <string name="pick_a_romanize_lyrics_option_first">Pumili muna ng opsyon sa Romanize ang lyrics</string>
     <string name="lyrics_in_the_car">Lyrics sa kotse</string>
@@ -1696,11 +1698,11 @@
     <string name="data_saver">Data saver</string>
     <string name="cellular_low_data">cellular mobile data tipid sa data</string>
     <string name="sound">Tunog</string>
-    <string name="normalize_volume">I-normalize ang volume</string>
+    <string name="normalize_volume">Parehong lakas para sa bawat kanta</string>
     <string name="loudness_lufs_level">loudness lakas lufs level</string>
     <string name="level">Level</string>
-    <string name="normalize_loudness_lufs_loud_quiet_broadcast">normalize loudness lufs malakas mahina broadcast -14 -16 -23</string>
-    <string name="normalize_volume_level">Level ng pag-normalize ng volume</string>
+    <string name="normalize_loudness_lufs_loud_quiet_broadcast">normalize volume loudness lakas ng tunog lufs malakas mahina broadcast -14 -16 -23</string>
+    <string name="normalize_volume_level">Level ng lakas</string>
     <string name="albums_as_they_are">Mga album gaya ng dati</string>
     <string name="album_mode_normalize_album_gain">album mode normalize album gain</string>
     <string name="measure_songs_on_mobile_data">Sukatin ang mga kanta sa mobile data</string>
@@ -1885,7 +1887,7 @@
     <string name="backup_about">Backup at tungkol</string>
     <string name="looks_colors_fonts_the_player_and">Mga Look, kulay, font, ang player at lyrics, mga tab, Home</string>
     <string name="lossless">Lossless</string>
-    <string name="normalized">Naka-normalize</string>
+    <string name="normalized">Parehong lakas ng tunog</string>
     <string name="translated">Isinalin</string>
     <string name="style_2">Istilong %1$s · %2$s</string>
     <string name="swipes_and_taps_on_the_player">Mga swipe at tap sa player, mga button sa notification at kotse</string>
@@ -1920,7 +1922,7 @@
     <string name="a_minute_s_walk_through_prism">Isang minutong pasyal sa Prism</string>
     <string name="gpl_3_0_or_later_and">GPL-3.0-or-later, at ang mga ginamit sa paggawa nito</string>
     <string name="design_gallery">Design gallery</string>
-    <string name="every_component_of_the_redesign_in">Bawat component ng redesign, sa bawat estado</string>
+    <string name="every_component_of_the_redesign_in">Bawat bahagi ng disenyo ng Prism, sa bawat estado</string>
     <string name="on_prism_is_drawn_lightly">On: magaan ang pagguhit sa Prism</string>
     <string name="for_slower_phones_lighter_fewer_effects">Para sa mas mabagal na phone: mas magaan, mas kaunting effect</string>
     <string name="pauses_every_feature_still_works_and">Pinapahinto: %1$s. Gumagana pa rin ang bawat feature, at babalik ang sarili mong mga pinili gaya ng dati kapag in-off mo ito.</string>
@@ -2003,7 +2005,6 @@
     <string name="playback_stops_for_a_moment">Sandaling hihinto ang playback</string>
     <string name="your_launcher_may_take_a_moment">Baka matagalan nang kaunti bago mag-update ang launcher mo.</string>
     <string name="your_font_3">Ang font mo…</string>
-    <string name="each_kind_of_picture_can_have">Puwedeng may sariling hugis ang bawat uri ng larawan: mga kanta sa listahan, mga album at playlist, mga artist, at ang cover sa player. Bilugan pa rin ang mga sulok ng music video.</string>
     <string name="outlined">May outline</string>
     <string name="filled">Puno</string>
     <string name="just_its_outline">Outline lang nito</string>
@@ -2015,7 +2016,7 @@
     <string name="font_text_size_corners_spacing_navigation">Babalik sa default ng Prism ang font, laki ng text, mga sulok, pagitan, navigation bar, mga tab, mini player at istilo ng player. Mananatili ang mga kulay, background at lahat ng iba pa.</string>
     <string name="more_room_swipe_down_from_the">Mas maluwag; mag-swipe pababa mula sa itaas para makita ito</string>
     <string name="the_clock_battery_and_notification_icons">Nakatago ang orasan, baterya at mga icon ng notification sa itaas habang bukas ang Prism. Mag-swipe pababa mula sa gilid sa itaas at sandali silang lalabas. Itinatago rin ng immersive mode at full-screen na video ang ibang bar, gaya ng dati.</string>
-    <string name="never_shows_only_the_icons_words">Ang Hindi kailanman ay icon lang ang ipinapakita; ang Salita lang ay pangalan lang ang ipinapakita.</string>
+    <string name="never_shows_only_the_icons_words">Palagi: icon at pangalan. Napili: pangalan lang sa tab na kinaroroonan mo. Hindi kailanman: icon lang. Salita lang: pangalan lang.</string>
     <string name="see_through_lets_the_page_show">Hinahayaan ng Tagusan na makita ang page sa likod ng bar; itinatago ito ng Solid. Ang blur mismo ay galing sa Glass (Theme at mga kulay → Glass).</string>
     <string name="slims_down_as_you_scroll">Numinipis habang nag-i-scroll ka</string>
     <string name="swipe_sideways_on_a_tab_s">Mag-swipe patagilid sa page ng tab</string>
@@ -2034,7 +2035,7 @@
     <string name="from_prism_s_next_start">Simula sa susunod na pagbukas ng Prism.</string>
     <string name="cast_mark">Marka ng cast</string>
     <string name="they_come_back_with_a_tap">Bumabalik sila kapag na-tap ang video</string>
-    <string name="while_a_music_video_plays_the">Habang nagpe-play ang music video, nawawala ang mga kontrol sa ilalim nito pagkalipas ng ilang segundo, para sa video ang screen. Kapag naka-pause, nananatili sila.</string>
+    <string name="while_a_music_video_plays_the">Laging nakikita: nananatili ang mga control sa ilalim ng music video. Itago ang mga control: habang nagpe-play ang music video, nawawala ang mga ito pagkalipas ng ilang segundo, para sa video ang screen; kapag naka-pause, nananatili sila. Itago ang mga control at button: naghihintay rin ng tap ang mga button ng video.</string>
     <string name="opening_the_player_the_mini_player">Pagbukas ng player, lumalaki ang cover ng mini player papunta rito</string>
     <string name="instead_of_the_whole_player_sliding">Sa halip na dumulas pataas ang buong player, unti-unti itong lumalabas habang lumilipat ang cover mula sa mini player papunta sa puwesto nito. Hindi kapag naka-on ang Bawasan ang galaw, at hindi para sa layout ng plaka o tape, artwork na sakop ang buong gilid o mga video.</string>
     <string name="instead_of_the_time_left">Sa halip na natitirang oras</string>
@@ -2076,7 +2077,7 @@
     <string name="none_yet">Wala pa</string>
     <string name="tap_to_remove_all">%1$s · %2$s · i-tap para alisin lahat</string>
     <string name="save_one_from_the_player_s">Mag-save ng isa mula sa ⋯ menu ng player at hindi na nito kailangang mag-load ulit.</string>
-    <string name="tap_to_clear">%1$s · i-tap para i-clear</string>
+    <string name="tap_to_clear">%1$s · I-clear</string>
     <string name="kept_up_to_400_mb_so">Itinatago (hanggang 400 MB) para agad silang magsimula sa susunod.</string>
     <string name="similar_music_when_the_queue_ends">Katulad na musika kapag naubos ang queue</string>
     <string name="prism_s_own_radio_picked_on">Sariling radio ng Prism, pinili sa phone mo mula sa mga pinapakinggan, nila-like at itinatago mo</string>
@@ -2162,7 +2163,7 @@
     <string name="korean_japanese_russian_and_greek_are">Binabaybay sa phone ang Korean, Japanese, Ruso at Greek (bawat salita kapag karaoke); ang ibang sulat ay sa Google Translate, na text lang ng lyrics ang ipinapadala. I-on o i-off ito para sa isang kanta mula sa ⋯ menu ng player.</string>
     <string name="so_other_players_show_them_too">Para ipakita rin sila ng ibang player</string>
     <string name="synced_lyrics_go_into_your_flac">Napupunta ang synced na lyrics sa tags ng mga FLAC, MP3 at M4A (AAC, ALAC) file mo (bilang LRC): Mga lokal na file, at mga lossless file na pine-play para sa mga kanta. Ginagamit ang lyrics na naka-save na, hinahanap ang iba. Magtatanong ang Android nang isang beses bago baguhin ang anumang file. Para sa isang kanta, gamitin ang ⋯ menu nito.</string>
-    <string name="tried_top_to_bottom_hold_one">Sinusubukan mula itaas pababa; pindutin nang matagal ang isa para ilipat. Magpalit ng source bawat kanta mula sa ⋯ ng player.</string>
+    <string name="tried_top_to_bottom_hold_one">Sinusubukan mula itaas pababa; pindutin nang matagal ang isa para ilipat. Magpalit ng source bawat kanta mula sa ⋯ ng player. Puwede mo ring i-sync mismo roon ang lyrics ng kanta.</string>
     <string name="on_the_car_s_player">Sa player ng kotse</string>
     <string name="in_place_of_the_song_title">Kapalit ng pamagat at cover ng kanta. Ino-on at off din sila ng button na Lyrics ng kotse.</string>
     <string name="lyrics_on_the_cover_only">Lyrics sa cover lang</string>
@@ -2187,7 +2188,7 @@
     <string name="songs_you_ll_likely_play_ready">Mga kantang malamang na pakikinggan mo, handa offline</string>
     <string name="one_space_for_music_on_your">Iisang puwang para sa musika sa phone mo: nananatili ang mga kantang ini-stream mo, kaya agad nagsisimula ang mga replay at walang nagagamit na data, at ang mga kantang malamang na susunod mong pakikinggan ay dina-download nang maaga, unti-unti. Kapag puno na, magbibigay-daan ang mga kantang malamang na hindi mo na babalikan. Natututo sa phone mo mula sa mga pinapakinggan, tinatapos, nilalaktawan at nila-like mo. Kapag off, mga kantang napakinggan mo lang ang itinatago nito.</string>
     <string name="space_to_use_2">Puwang na gagamitin: %1$s</string>
-    <string name="it_stops_when_storage_runs_low"> (humihinto ito kapag paubos na ang storage)</string>
+    <string name="it_stops_when_storage_runs_low">" (humihinto ito kapag paubos na ang storage)"</string>
     <string name="your_own_downloads_stay">Mananatili ang sarili mong mga download</string>
     <string name="removes_the_songs_it_downloaded_ahead">Inaalis ang mga kantang na-download nito nang maaga at ang mga itinago mula sa pag-stream.</string>
     <string name="downloaded_songs_keep_theirs">Itinatago ng mga na-download na kanta ang sa kanila</string>
@@ -2202,9 +2203,9 @@
     <string name="looked_up_as_each_song_starts">Hinahanap pagsimula ng bawat kanta</string>
     <string name="only_once_you_open_the_lyrics">Kapag binuksan mo lang ang lyrics</string>
     <string name="off_prism_doesn_t_look_up">Kapag off, hindi naghahanap ng lyrics ang Prism sa mobile data hangga\'t hindi mo sila binubuksan (ang lyrics ng player, Immersive mode o ang listahan ng source). Lalabas pa rin ang lyrics na naka-save na sa phone, at walang nagbabago sa Wi-Fi.</string>
-    <string name="saved_covers_play_either_way">Nagpe-play ang mga naka-save na cover alinman ang piliin</string>
-    <string name="otherwise_they_wait_for_wi_fi">Kung hindi, maghihintay sila ng Wi-Fi</string>
-    <string name="for_normalize_volume_and_crossfade_1">Para sa I-normalize ang volume at Crossfade, 1–4 MB bawat kanta</string>
+    <string name="saved_covers_play_either_way">Nagpe-play ang mga naka-save na cover alinman ang piliin.</string>
+    <string name="otherwise_they_wait_for_wi_fi">Naka-off: maghihintay sila ng Wi-Fi.</string>
+    <string name="for_normalize_volume_and_crossfade_1">Para sa Parehong lakas para sa bawat kanta at Crossfade, 1–4 MB bawat kanta</string>
     <string name="normalize_volume_and_crossfade_measure_each">Isang beses sinusukat ng Parehong lakas at Crossfade ang bawat kanta: ang lakas nito, kung paano nagsisimula at nagtatapos ang musika nito, ang beat nito. Ang mga kanta sa phone mo ay doon sinusukat. Kapag off, naghihintay ng Wi-Fi ang iba.</string>
     <string name="a_few_mb_a_song">Ilang MB bawat kanta</string>
     <string name="sing_needs_each_song_whole_on">Kailangan ng Kumanta ang bawat kanta nang buo sa phone. Kapag off, naghihintay ito ng Wi-Fi maliban kung na-download o napakinggan na nang buo ang kanta.</string>
@@ -2221,7 +2222,7 @@
     <string name="this_copy_of_prism_was_built">Ginawa ang kopyang ito ng Prism nang walang Last.fm.</string>
     <string name="opens_last_fm_to_let_prism">Binubuksan ang Last.fm para payagan ang Prism na mag-scrobble</string>
     <string name="connected_as">Nakakonekta bilang %1$s</string>
-    <string name="waiting_to_send"> · %1$s naghihintay maipadala</string>
+    <string name="waiting_to_send">" · %1$s naghihintay maipadala"</string>
     <string name="a_b_c_goes_to_last">Ang \"A, B at C\" ay ipinapadala sa Last.fm bilang A</string>
     <string name="last_fm_matches_one_artist_per">Isang artist lang bawat kanta ang itinutugma ng Last.fm; ang kantang may guest ay kadalasang hindi tumutugma hangga\'t hindi ipinapadala bilang pangunahing artist lang.</string>
     <string name="liking_here_loves_it_on_last">Ang pag-like dito ay nagla-love dito sa Last.fm</string>
@@ -2250,7 +2251,7 @@
     <string name="software_spatial_audio_a_wider_stage">Software na spatial audio: mas malawak na stage, tunog na nasa labas ng ulo mo at pakiramdam ng isang kuwarto. Nasa loob ng Prism, kaya hindi kailangan ng Dolby Atmos o hardware na pang-spatial audio.</string>
     <string name="t_10_bands_your_presets_headphone_correction">10 band, mga preset mo, correction ng headphone</string>
     <string name="how_the_ending_song_goes_down">Paano humihina ang nagtatapos na kanta at lumalakas ang susunod sa crossfade. Ang paakyat na linya ang susunod na kanta.</string>
-    <string name="how_loud_normalize_volume_makes_every">Gaano kalakas ginagawa ang bawat kanta. Bagay ang Malakas sa maiingay na lugar at mahihinang earbuds; pinakamaraming puwang ang iniiwan ng Broadcast para sa malalaking sandali. Hanggang 6 dB lang nilalakasan ang mga kanta.</string>
+    <string name="how_loud_normalize_volume_makes_every">Itinatakda ng pinili kung gaano kalakas gagawin ang bawat kanta. Bagay ang Malakas sa maiingay na lugar at mahihinang earbuds; pinakamaraming puwang ang iniiwan ng Broadcast para sa malalaking sandali. Hanggang 6 dB lang nilalakasan ang mga kanta.</string>
     <string name="like_spotify_and_youtube">, gaya ng Spotify at YouTube</string>
     <string name="like_apple_music">, gaya ng Apple Music</string>
     <string name="like_tv_and_radio">, gaya ng TV at radyo</string>
@@ -2278,7 +2279,7 @@
     <string name="join_2">Sumali</string>
     <string name="joining">Sumasali sa %1$s…</string>
     <string name="friends_open_listen_together_in_prism">Bubuksan ng mga kaibigan ang Sabay na Makinig sa Prism sa iisang Wi-Fi, ita-tap ang session mo at ilalagay ang code na ito.</string>
-    <string name="not_showing_up_for_them_they">Hindi lumalabas sa kanila? Puwede silang sumali gamit ang </string>
+    <string name="not_showing_up_for_them_they">"Hindi lumalabas sa kanila? Puwede silang sumali gamit ang "</string>
     <string name="play_something_and_everyone_hears_it">Mag-play ng kahit ano at maririnig ito ng lahat</string>
     <string name="everyone_in_the_session_hears_this">Naririnig ito ng lahat sa session</string>
     <string name="listening_2">Nakikinig (%1$s)</string>
@@ -2287,7 +2288,7 @@
     <string name="play_pause_and_skip_from_their">Mag-play, mag-pause at lumaktaw mula rin sa phone nila. Laging puwede silang magdagdag ng kanta.</string>
     <string name="end_session">Tapusin ang session</string>
     <string name="s_session">Session ni %1$s</string>
-    <string name="listening_3"> · %1$s nakikinig</string>
+    <string name="listening_3">" · %1$s nakikinig"</string>
     <string name="play_here_too">I-play din dito</string>
     <string name="the_same_music_plays_on_this">Parehong musika ang tumutugtog sa phone na ito, kasabay ng kay %1$s. Off: magdagdag lang ng kanta sa queue nila.</string>
     <string name="out_of_step">Hindi kasabay</string>
@@ -2353,10 +2354,10 @@
     <string name="phone_speaker">Speaker ng phone</string>
     <string name="bluetooth">Bluetooth</string>
     <string name="wired">May wire</string>
-    <string name="playing"> · Nagpe-play</string>
+    <string name="playing">" · Nagpe-play"</string>
     <string name="prism_devices">Mga Prism device</string>
     <string name="bring_here">Dalhin dito</string>
-    <string name="connecting"> · Kumokonekta…</string>
+    <string name="connecting">" · Kumokonekta…"</string>
     <string name="none_found_they_show_here_when">Walang nahanap. Lalabas sila dito kapag nasa Wi-Fi na ito sila na may Google Cast (Chromecast, Google TV) o DLNA / UPnP (kadalasang tinatawag na media sharing).</string>
     <string name="translation_unavailable_right_now_prism_will">Hindi available ang salin ngayon. Susubukan ulit ng Prism mamaya.</string>
     <string name="open_lyrics">Buksan ang lyrics</string>
@@ -2369,7 +2370,7 @@
     <string name="no_lyrics_for_this_track">Walang lyrics ang track na ito</string>
     <string name="change_lyrics_source">Palitan ang source ng lyrics</string>
     <string name="lyrics_from">Lyrics mula sa %1$s</string>
-    <string name="karaoke"> · Karaoke</string>
+    <string name="karaoke">" · Karaoke"</string>
     <string name="downloading_japanese_kanji_readings">Dina-download ang mga pagbasa ng Japanese kanji… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">Hindi ma-download ang mga pagbasa ng Japanese kanji. I-tap para subukan ulit</string>
     <string name="better_romaji_for_japanese_tap_to">Mas magandang romaji para sa Japanese: i-tap para i-download ang data ng pagbasa (13 MB)</string>
@@ -2383,7 +2384,7 @@
     <string name="time_synced_lines">Mga linyang naka-sync sa oras</string>
     <string name="plain_text">Simpleng text</string>
     <string name="not_available_for_this_song">Hindi available para sa kantang ito</string>
-    <string name="censored"> · May censor</string>
+    <string name="censored">" · May censor"</string>
     <string name="search_with_another_title">Maghanap gamit ang ibang pamagat</string>
     <string name="looking_up">Hinahanap ang \"%1$s\"</string>
     <string name="when_the_lyrics_are_listed_under">Kapag nakalista ang lyrics sa ibang pangalan</string>
@@ -2416,17 +2417,17 @@
     <string name="source">Source</string>
     <string name="video_id">Video ID</string>
     <string name="stream">Stream</string>
-    <string name="t_2f_mb" formatted="false"> · %.2f MB</string>
+    <string name="t_2f_mb" formatted="false">" · %.2f MB"</string>
     <string name="format">Format</string>
     <string name="hz_ch">%1$s Hz · %2$s ch</string>
     <string name="output">Output</string>
     <string name="hz">%1$s @ %2$s Hz</string>
-    <string name="offload"> · offload</string>
+    <string name="offload">" · offload"</string>
     <string name="device">Device</string>
     <string name="spatializer">Spatializer</string>
     <string name="t_1f_lufs" formatted="false">%.1f LUFS</string>
     <string name="t_1f_db_youtube" formatted="false">%.1f dB (YouTube)</string>
-    <string name="gain_1f_db" formatted="false"> · gain %.1f dB</string>
+    <string name="gain_1f_db" formatted="false">" · gain %.1f dB"</string>
     <string name="effects">Mga effect</string>
     <string name="buffer">Buffer</string>
     <string name="t_1f_s_d_kbps_est" formatted="false">%.1f s · %d kbps tantya</string>
@@ -2641,7 +2642,7 @@
     <string name="settings_playback_sound">Mga Setting → Playback, at Mga Setting → Tunog at kalidad.</string>
     <string name="speed_pitch_slowed_sped_up_or">Bilis at pitch: slowed, sped up, o kahit anong key, mula sa ⋯ ng player</string>
     <string name="how_songs_cross_in_a_crossfade">Paano nagsasalubong ang mga kanta sa crossfade, marka kung saan papasok ang susunod, at mga cover na naghahalo</string>
-    <string name="normalize_volume_s_level_and_albums">Level ng I-normalize ang volume, at mga album na pinananatili gaya ng dati</string>
+    <string name="normalize_volume_s_level_and_albums">Parehong lakas para sa bawat kanta: ang level nito, at mga album na pinananatili gaya ng dati</string>
     <string name="your_own_equalizer_presets_shared_as">Sarili mong mga preset ng equalizer, naibabahagi bilang code, isa para sa kotse at isa para sa earbuds mo</string>
     <string name="fades_for_the_sleep_timer_and">Mga fade para sa sleep timer at para sa pause at play</string>
     <string name="liked_how_prism_1_6_looked">Nagustuhan mo ang itsura ng Prism 1.6? Bumalik na ito, bilang pagpipilian.</string>
@@ -2701,7 +2702,7 @@
     <string name="sort">Ayusin</string>
     <string name="no_matches">Walang tugma</string>
     <string name="nothing_in_matches">Walang tumutugma sa \"%2$s\" sa %1$s</string>
-    <string name="yet_more_songs_are_still_loading"> pa — naglo-load pa ang ibang kanta.</string>
+    <string name="yet_more_songs_are_still_loading">" pa — naglo-load pa ang ibang kanta."</string>
     <string name="no_songs">Walang %1$s na kanta</string>
     <string name="nothing_here_yet">Wala pang laman dito</string>
     <string name="start_radio">Simulan ang radio</string>
@@ -2827,7 +2828,7 @@
     <string name="ones_that_aren_t_connected_yet">Mga hindi pa nakakonekta</string>
     <string name="one_moment">Sandali lang…</string>
     <string name="move_the_music_there">Ilipat doon ang musika</string>
-    <string name="pairs_the_first_time"> · magpe-pair sa unang beses</string>
+    <string name="pairs_the_first_time">" · magpe-pair sa unang beses"</string>
     <string name="stop_casting">Ihinto ang pag-cast</string>
     <string name="the_music_pauses_pick_this_phone">Magpa-pause ang musika; piliin ang phone na ito para ituloy dito</string>
     <string name="looking_on_this_wi_fi">Naghahanap sa Wi-Fi na ito…</string>
@@ -2897,10 +2898,10 @@
     <string name="couldn_t_start">Hindi masimulan ang %1$s</string>
     <string name="point_at_a_prism_look_s">Itutok sa code ng isang Prism Look</string>
     <string name="hosting_code">Nagho-host · code %1$s</string>
-    <string name="t_1_listening"> · 1 nakikinig</string>
+    <string name="t_1_listening">" · 1 nakikinig"</string>
     <string name="with">Kasama si %1$s</string>
-    <string name="adding_songs"> · nagdadagdag ng kanta</string>
-    <string name="out_of_step_2"> · hindi kasabay</string>
+    <string name="adding_songs">" · nagdadagdag ng kanta"</string>
+    <string name="out_of_step_2">" · hindi kasabay"</string>
     <string name="open_listen_together">Buksan ang Sabay na Makinig</string>
     <string name="connected_to_last_fm_as">Nakakonekta sa Last.fm bilang %1$s</string>
     <string name="last_fm_didn_t_connect_try">Hindi nakakonekta ang Last.fm. Subukan ulit mula sa Mga Setting.</string>
@@ -2947,7 +2948,7 @@
     <string name="wouldn_t_play">ay ayaw mag-play</string>
     <string name="min">%1$s min</string>
     <string name="downloaded_2">%1$s na-download</string>
-    <string name="pages_2">%1$s page: </string>
+    <string name="pages_2">"%1$s page: "</string>
     <string name="offline">%1$s offline</string>
     <string name="copy_2">%1$s kopya</string>
     <string name="hr">%1$s oras</string>
@@ -2958,7 +2959,7 @@
     <string name="light_2">%1$s na liwanag</string>
     <string name="dp">%1$s dp</string>
     <string name="kbps">%1$s %2$s kbps</string>
-    <string name="by"> ni %1$s</string>
+    <string name="by">" ni %1$s"</string>
     <string name="kbps_2">%1$s kbps</string>
     <string name="itag">itag %1$s</string>
     <string name="client">client %1$s</string>
@@ -2980,11 +2981,11 @@
     <string name="normal">Normal</string>
     <string name="low">Mababa</string>
     <string name="karaoke_2">Karaoke</string>
-    <string name="the_line_on_the_cover_art">Ang linya sa cover art, umiilaw bawat salita, at bilang pamagat (maliban kung pinanatili ang pamagat)</string>
+    <string name="the_line_on_the_cover_art">Salita por salita, sa cover</string>
     <string name="line_by_line">Bawat linya</string>
-    <string name="the_current_and_next_line_on">Ang kasalukuyan at susunod na linya sa cover art, at bilang pamagat (maliban kung pinanatili ang pamagat)</string>
+    <string name="the_current_and_next_line_on">Ang linyang ito at ang susunod, sa cover</string>
     <string name="title_only">Pamagat lang</string>
-    <string name="the_current_line_in_place_of">Ang kasalukuyang linya kapalit ng pamagat ng kanta; hindi nagbabago ang cover</string>
+    <string name="the_current_line_in_place_of">Ang kasalukuyang linya kapalit ng pamagat ng kanta</string>
     <string name="better_lyrics">Better Lyrics</string>
     <string name="apple_music_s_lyrics_word_by">Lyrics ng Apple Music · bawat salita</string>
     <string name="lyricsplus">LyricsPlus</string>
@@ -3000,7 +3001,7 @@
     <string name="unison">Unison</string>
     <string name="lyrics_listeners_submit_few_songs_so">Lyrics na isinumite ng mga nakikinig · kaunti pa lang ang kanta</string>
     <string name="prism_music">Prism Music</string>
-    <string name="lyricfind_lines_or_plain">Lyrics ng LyricFind, via YouTube Music · mga linya o simple</string>
+    <string name="lyricfind_lines_or_plain">Mga linya o simpleng text</string>
     <string name="genius">Genius</string>
     <string name="plain_text_also_fills_in_starred">Simpleng text · pinupunan din ang mga salitang tinakpan ng bituin</string>
     <string name="both">Pareho</string>
@@ -3038,7 +3039,7 @@
     <string name="bold">Bold</string>
     <string name="wide">Malapad</string>
     <string name="ink">Simple</string>
-    <string name="the_light">Ang liwanag</string>
+    <string name="the_light">Ang iyong liwanag</string>
     <string name="when_you_leave_prism">Kapag umalis ka sa Prism</string>
     <string name="only_with_its_button">Gamit lang ang button nito</string>
     <string name="albums_playlists">Mga album at playlist</string>
@@ -3486,6 +3487,10 @@
         <item quantity="one">%d kantang napili</item>
         <item quantity="other">%d kantang napili</item>
     </plurals>
+    <plurals name="n_phone_songs_left_out">
+        <item quantity="one">%d kanta sa iyong phone ang hindi isinama: hindi ito kayang hawakan ng YouTube Music</item>
+        <item quantity="other">%d kanta sa iyong phone ang hindi isinama: hindi kayang hawakan ng YouTube Music ang mga ito</item>
+    </plurals>
     <plurals name="n_downloads_failed">
         <item quantity="one">%d download ang nabigo</item>
         <item quantity="other">%d download ang nabigo</item>
@@ -3546,6 +3551,10 @@
         <item quantity="one">play</item>
         <item quantity="other">play</item>
     </plurals>
+    <plurals name="minutes_word">
+        <item quantity="one">minuto</item>
+        <item quantity="other">minuto</item>
+    </plurals>
     <plurals name="songs_word">
         <item quantity="one">kanta</item>
         <item quantity="other">kanta</item>
@@ -3575,8 +3584,8 @@
         <item quantity="other">Kinukuha ang lyrics para sa %s file…</item>
     </plurals>
     <plurals name="n_playlists_couldn_t_be_read">
-        <item quantity="one"> (%s playlist ang hindi mabasa)</item>
-        <item quantity="other"> (%s playlist ang hindi mabasa)</item>
+        <item quantity="one">" (%s playlist ang hindi mabasa)"</item>
+        <item quantity="other">" (%s playlist ang hindi mabasa)"</item>
     </plurals>
     <plurals name="taste_match_n_songs">
         <item quantity="one">%1$s%% magkatugma ang panlasa · %2$s kanta</item>
@@ -3785,6 +3794,10 @@
         <item quantity="one">Nagda-download ng isang kanta</item>
         <item quantity="other">Nagda-download ng %s kanta</item>
     </plurals>
+    <plurals name="removing_n_downloads">
+        <item quantity="one">Nag-aalis ng isang download</item>
+        <item quantity="other">Nag-aalis ng %s download</item>
+    </plurals>
     <string name="kind_song">Kanta</string>
     <string name="kind_video">Video</string>
     <string name="kind_album">Album</string>
@@ -3885,8 +3898,8 @@
     <string name="lyrics_earlier">%1$s · mas maaga ang lyrics</string>
     <string name="lyrics_later">%1$s · mas huli ang lyrics</string>
     <plurals name="on_n_screens">
-        <item quantity="one"> sa %s screen</item>
-        <item quantity="other"> sa %s screen</item>
+        <item quantity="one">" sa %s screen"</item>
+        <item quantity="other">" sa %s screen"</item>
     </plurals>
     <string name="on_discord">Nasa Discord</string>
     <string name="it_didn_t_load">hindi ito nag-load</string>
@@ -3912,7 +3925,7 @@
     <string name="off_a_page_changes_at_once">Kapag naka-off, agad na nagpapalit ang page, kaya hindi tatama ang tap sa page na nawawala.</string>
     <string name="fades_between_screens_keywords">animation transition fade screen page tab</string>
     <string name="hide_status_bar_on_the_player">Itago lang sa player</string>
-    <string name="only_while_the_player_its_lyrics">Habang bukas lang ang player, ang lyrics nito o ang queue</string>
+    <string name="only_while_the_player_its_lyrics">Nakatago sa player: habang bukas lang ang player, ang lyrics nito o ang queue.</string>
     <string name="volume_bar_like_the_progress_bar">Volume bar na kagaya ng progress bar</string>
     <string name="same_style_and_thickness">Ang istilo at kapal ng progress bar</string>
     <string name="handle_at_the_top">Hawakan sa itaas</string>
@@ -4000,7 +4013,7 @@
     <string name="trim_silence_info">Mga kanta: ang katahimikan lang bago ang unang tunog at pagkatapos ng huli ang nilalaktawan, hindi kailanman ang pause sa loob ng kanta. Mga podcast: pinapaikli rin ang mahahabang pause.</string>
     <string name="automatic_plain">Awtomatiko</string>
     <string name="fixed_length">Nakapirming haba</string>
-    <string name="crossfade_choice_info">Off: sunod-sunod na nagpe-play ang mga kanta. Awtomatiko: umaangkop ang bawat crossfade sa kung paano nagtatapos at nagsisimula ang mga kanta. Nakapirming haba: parehong haba bawat beses.</string>
+    <string name="crossfade_choice_info">Off: sunod-sunod na nagpe-play ang mga kanta, maliban sa mga transition na ginawa mo mismo. Awtomatiko: umaangkop ang bawat crossfade sa kung paano nagtatapos at nagsisimula ang mga kanta. Nakapirming haba: parehong haba bawat beses.</string>
     <string name="stopping_and_pausing">Pagtigil at pag-pause</string>
     <string name="same_loudness_for_every_song">Parehong lakas para sa bawat kanta</string>
     <string name="as_each_song_was_mastered">Gaya ng pagka-master ng bawat kanta</string>
@@ -4029,7 +4042,7 @@
     <string name="lines_timed_as_a_whole_move_too">Gumagalaw din ang mga linyang buong naka-time</string>
     <string name="word_by_word_on_every_line_info">May lyrics na naka-time kada linya, hindi kada salita. Kapag on, naka-time ang mga salita nito ayon sa haba, gaya ng pagpuno ng karaoke screen sa isang linya; kapag off, sabay-sabay na umiilaw ang ganoong linya.</string>
     <string name="with_color_fills_white_fills_with_your_light">Sa Pumupuno ang kulay, pinupuno ng Puti ang mga salita ng liwanag mo.</string>
-    <string name="glow_round_the_words">Malambot na liwanag sa paligid ng mga salitang kinakanta</string>
+    <string name="glow_round_the_words">Glow: malambot na liwanag sa paligid ng mga salitang kinakanta.</string>
     <string name="glow_needs_android_12_or_later">Kailangan ng Glow ang Android 12 pataas; sa phone na ito, hindi nag-glo-glow ang mga salita.</string>
     <string name="on_the_player">Sa player</string>
     <string name="lyrics_animation_keywords">lyrics animation galaw gumagalaw sweep fill kapal bold typewriter karaoke tahimik wala</string>
@@ -4243,7 +4256,7 @@
     <string name="own_files_keywords">mp3 aac m4a ogg opus local sariling file ko musika sa halip na stream streaming</string>
     <string name="x_from_your_file">%1$s, mula sa file mo</string>
     <string name="n_from_your_own_song_files">%1$s mula sa sarili mong mga song file</string>
-    <string name="your_own_song_files_stay"> Nananatili rin sa telepono ang %1$s sarili mong song file.</string>
+    <string name="your_own_song_files_stay">" Nananatili rin sa telepono ang %1$s sarili mong song file."</string>
     <string name="mini_player_s_play_pause">I-play/i-pause ng mini player</string>
     <string name="play_pause_button">Button na I-play/i-pause</string>
     <string name="the_player_and_your_phone_s_controls_still_have_it">Mayroon pa rin nito ang player at ang mga control ng telepono mo</string>
@@ -4254,7 +4267,7 @@
     <string name="crossfade_shape_info">Kinukuha ng dulo ng bar ang hugis ng pag-fade out ng kanta, at lumalaki ang bar ng susunod na kanta habang nagfa-fade in ito, ayon sa uri ng crossfade mo (Playback → Crossfade). Kapag may paparating lang na crossfade: hindi sa pagitan ng mga track ng album, habang nagka-cast, para sa mga episode o live stream. Kapag awtomatiko ang haba, lumalabas ito kapag naplano na ang blend. Ang Waveform at Ribbons ay nananatili sa marka sa halip nito.</string>
     <string name="imp_title">Dalhin ang history mo</string>
     <string name="imp_subtitle">Mula sa Spotify, YouTube Music at Last.fm, binabasa sa teleponong ito</string>
-    <string name="imp_row_detail">Spotify, YouTube Music, Last.fm</string>
+    <string name="imp_row_detail">Mula sa Spotify, YouTube Music o Last.fm</string>
     <string name="imp_group_info">Dalhin ang mga play, Liked Songs at playlist mo mula sa data download ng Spotify, ang YouTube Music history mo mula sa Google Takeout, o ang mga Last.fm scrobble mo. Binabasa ang mga file sa teleponong ito; para mahanap ang bawat kanta, hinahanap ito ng Prism, gaya ng ginagawa ng search nito.</string>
     <string name="imp_keywords">import spotify data download takeout google youtube music history last.fm scrobble nagustuhang kanta liked songs playlist ilipat transfer</string>
     <string name="imp_bring_from">Dalhin mula sa</string>
@@ -4782,13 +4795,13 @@
     <string name="lock_screen_detail">Sariling player ng Prism sa lock screen habang nagpe-play ang musika</string>
     <string name="lock_screen_info">Pinapalitan nito ang nakikita mo habang naka-lock, habang may nagpe-play lang, at ang pinapatugtog lang ang makokontrol: walang library, paghahanap, o setting na mabubuksan mula rito. Isinasara ito ng pag-unlock at ibinabalik ka kung nasaan ka. Nananatili ang sariling media control ng Android. Nasa ibabaw nito ang mga tawag at alarm.</string>
     <string name="lock_screen_keywords">lock screen player naka-lock keyguard cover lyrics orasan swipe unlock sa ibabaw ng ibang app media control restricted denied App info</string>
-    <string name="lock_screen_needs_permission">Para kusang lumabas habang nagpe-play ang musika, kailangan nito ng \"Display over other apps\". Hindi kailanman gumuguhit ang Prism sa ibabaw ng ibang app gamit ito.</string>
+    <string name="lock_screen_needs_permission">Para kusang lumabas habang nagpe-play ang musika, kailangan nito ng \"Display over other apps\". Hindi kailanman gumuguhit ang lock screen sa ibabaw ng ibang app gamit ito.</string>
     <string name="lock_screen_allow">Payagan ito</string>
     <string name="lock_screen_allow_step">2. Payagan ito</string>
     <string name="lock_screen_allow_detail">Bubuksan ang listahan ng Android: hanapin ang Prism at i-on</string>
     <string name="lock_screen_allow_info">Pinapayagan lang ng Android na magsimula ang screen sa background gamit ang permission na ito. Kung wala ito, may ilang phone na puwede pa ring maglabas ng player ilang sandali pagkagising, at may iba namang hindi ito ipapakita kahit kailan.</string>
     <string name="lock_screen_app_info">1. Buksan ang App info</string>
-    <string name="lock_screen_app_info_detail">⋮ sa kanang itaas → Allow restricted settings. Walang lumabas? Dumiretso sa 2</string>
+    <string name="lock_screen_app_info_detail">Ang tatlong tuldok sa kanang itaas → Allow restricted settings. Walang lumabas? Dumiretso sa 2</string>
     <string name="lock_screen_app_info_info">Pinipigilan ng Android ang permission na ito para sa mga app na hindi na-install mula sa store, at sinasabi nitong tinanggihan ang app na ma-access ito. Inaalis ito ng pagpayag sa restricted settings sa App info, pagkatapos mong kumpirmahin na ikaw iyon.</string>
     <string name="lock_screen_layout_label">Layout</string>
     <string name="lock_screen_layout_cover">Cover</string>
@@ -5075,7 +5088,7 @@
     <string name="dd_use_keywords">cellular metered data saver wifi lang i-load nang maaga pagsukat lakas ng tunog tempo cellular metered data saver wifi only load ahead measuring loudness tempo</string>
     <string name="gb_on_the_cover">Sa cover</string>
     <string name="gb_on_the_mini_player">Sa mini player</string>
-    <string name="gb_swipes_and_touch">Mga swipe at pindot</string>
+    <string name="gb_swipes_and_touch">Mga swipe</string>
     <string name="gb_double_tap_seeks">Nagse-seek ang double tap</string>
     <string name="gb_double_tap_seeks_needs">Itakda muna ang Double tap sa Mag-seek ayon sa gilid</string>
     <string name="gb_gestures_work">Saan gumagana ang mga galaw</string>
@@ -5091,7 +5104,7 @@
     <string name="gb_lyrics_in_notification_info">Ipinapakita ang linyang kinakanta bilang title sa lock screen, sa notification at sa relo, may kotse man o wala.</string>
     <string name="gb_lyrics_in_notification_keywords">lock screen notification relo lyrics title linya sa phone na ito rin watch lyrics title line</string>
     <string name="gb_value_double_tap">Double tap: %1$s</string>
-    <string name="car_style_info">Kung paano lumalabas sa kotse ang linyang kinakanta. Ito rin ang hugis ng lyrics sa notification.</string>
+    <string name="car_style_info">Kung paano lumalabas sa kotse ang linyang kinakanta. Hugis din nito ang lyrics sa notification. Ipinapakita rin ng Karaoke at Bawat linya ang linya bilang pamagat ng kanta, maliban kung pinili ang Pamagat lang.</string>
     <string name="car_long_lines">Mahahabang linya</string>
     <string name="car_long_lines_info">Ang lyric na masyadong mahaba para sa title ng kotse ay tumutuloy sa ikalawang linya, kapalit ng pangalan ng kanta.</string>
     <string name="car_long_lines_keywords">android auto kotse lyrics mahabang linya i-wrap dalawang linya title subtitle car lyrics long line wrap two lines</string>
@@ -5112,7 +5125,7 @@
     <string name="hl_locate_button">Button para hanapin ang tumutugtog na kanta</string>
     <string name="hl_locate_button_info">Sa mahabang listahan, dadalhin ka ng maliit na button sa itaas ng mini player sa kantang tumutugtog. Laging may \'Pumunta sa tumutugtog na kanta\' ang menu ng listahan.</string>
     <string name="hl_locate_keywords">hanapin tumalon mag-scroll sa kasalukuyang tumutugtog na kanta sa listahan playlist locate jump scroll now playing</string>
-    <string name="hl_artist_show_info">Ikaw at ang artist na ito: ang una mong play, mga play, oras at top na kanta, binilang sa phone na ito. Mga essential para sa iyo: ang mga top na kanta nila, inayos ayon sa pinapakinggan mo. Bio mula sa Wikipedia: maikling bio sa wika mo, kapag sigurado ang Prism na sila nga.</string>
+    <string name="hl_artist_show_info">Ikaw at ang artist na ito: ang una mong play, mga play, oras at top na kanta, binilang sa phone na ito. Mga essential para sa iyo: ang mga top na kanta nila, inayos ayon sa pinapakinggan mo. Mga nagustuhan mong kanta: ang mga kanta nila na nagustuhan mo, kung mayroon. Bio mula sa Wikipedia: maikling bio sa wika mo, kapag sigurado ang Prism na sila nga.</string>
     <string name="hl_arrange_search_keywords">search section chip ayos kamakailan mga artist mo mood itago search sections chips order recent moods hide</string>
     <string name="hl_as_prism_comes">Gaya ng default ng Prism</string>
     <string name="hl_root_library">Library: %1$s</string>
@@ -5370,7 +5383,10 @@
     <string name="ms_new">Bagong milestone</string>
     <string name="ms_and_more">(+%1$d pa)</string>
     <string name="ms_song_plays">Na-play mo ang %1$s nang %2$d beses</string>
-    <string name="ms_hours">%1$d oras ng musika</string>
+    <plurals name="ms_hours">
+        <item quantity="one">%1$d oras ng musika</item>
+        <item quantity="other">%1$d oras ng musika</item>
+    </plurals>
     <string name="ms_songs">%1$d iba\'t ibang kanta</string>
     <string name="ms_streak">%1$d araw nang sunud-sunod</string>
     <string name="ms_top_artist">Si %1$s ang top artist mo ng %2$d</string>
@@ -5423,7 +5439,7 @@
     <string name="canvas_lyrics_keywords">lyrics linya salita full screen mga kontrol nakatago karaoke</string>
     <!-- 1.8.7 It just plays -->
     <string name="smooth_scrolling">Mas makinis na pag-scroll</string>
-    <string name="smooth_scrolling_info">Hinihiling sa screen ang pinakamabilis nitong refresh rate habang bukas ang Prism. Mas makinis ang scroll sa mga screen na kayang mag-90 o 120 Hz, at mas malakas ito sa baterya. Walang magbabago sa 60 Hz na screen.</string>
+    <string name="smooth_scrolling_info">Hinihiling sa screen ang pinakamabilis nitong refresh rate habang bukas ang Prism. Mas makinis ang scroll sa mga screen na kayang mag-90 o 120 Hz, at mas malakas ito sa baterya. Walang magbabago sa 60 Hz na screen. Pinapatay ito ng Performance mode at battery saver habang naka-on ang mga iyon.</string>
     <string name="smooth_scrolling_keywords">120 hz 90 hz fps refresh rate makinis smooth scroll pag-scroll screen display mabilis frame rate</string>
     <string name="saved_copy_plays_its_format">Ang kopyang naka-save sa phone na ito ay pinapatugtog sa format na ginamit sa pag-save: %1$s</string>
     <string name="premium_held_back_by_mobile_quality">Napipigilan ng kalidad ng mobile data mo (%1$s) ang pinakamahusay na quality ng Premium; sa Wi-Fi, tutugtog ito</string>
@@ -5673,7 +5689,7 @@
     <string name="cover_and_title_blend_too">Naghahalo rin ang cover at pamagat</string>
     <string name="cover_and_title_blend_in_a_crossfade">Naghahalo ang cover at pamagat sa crossfade</string>
     <string name="skip_blend">Maghalo kapag lumaktaw</string>
-    <string name="skip_blend_info">Ang Next, Previous at pag-tap sa queue ay maghahalo sa kantang pinili mo sa loob ng isa\'t kalahating segundo sa halip na biglang pumutol: tuloy ang tumutugtog na kanta hanggang handa na ang susunod. Mabilis na nagfa-fade out ang bagong listahan. Gumagana rin kahit naka-off ang Crossfade. Ang Performance mode at battery saver ay gumagamit ng maikling fade; ang mga video, podcast, live stream, pag-cast at Sabay na Makinig ay laging pumuputol.</string>
+    <string name="skip_blend_info">Ang Next, Previous at pag-tap sa queue ay maghahalo sa kantang pinili mo sa loob ng ilang segundo sa halip na biglang pumutol, at papasok sa lakas ng tunog ng kantang iniwan mo: tuloy ang tumutugtog na kanta hanggang handa na ang susunod. Mabilis na nagfa-fade out ang bagong listahan. Gumagana rin kahit naka-off ang Crossfade. Ang Performance mode at battery saver ay gumagamit ng maikling fade; ang mga video, podcast, live stream, pag-cast at Sabay na Makinig ay laging pumuputol.</string>
     <string name="skip_blend_keywords">laktaw next previous halo fade putol crossfade</string>
     <string name="transition_to_the_next_song">Transition papunta sa susunod na kanta</string>
     <string name="transition_title">Transition</string>
@@ -5721,4 +5737,388 @@
     <string name="crossfade_automix_detail">Mga galaw na pang-DJ, sa beat</string>
     <string name="hear_it_on_the_next_song">Pakinggan sa susunod na kanta</string>
     <string name="hear_it_on_the_next_song_none">Wala pang susunod na pagsasamahan ng kanta</string>
+    <!-- 1.8.8.5 Library and queue -->
+    <string name="choose_playlist">Piliin ang %1$s</string>
+    <string name="already_in_those_playlists">Nasa lahat ng playlist na iyon na ang kanta</string>
+    <string name="hide_from_library">Itago sa Library</string>
+    <string name="show_in_library">Ipakita sa Library</string>
+    <string name="hidden_n">Nakatago (%1$d)</string>
+    <string name="folders">Mga folder</string>
+    <string name="video_controls_always_shown">Laging ipinapakita</string>
+    <string name="supporters_line">Ang mga taong tumutulong para magpatuloy ang Prism</string>
+    <string name="lyrics_source_ytm">YouTube Music (LyricFind)</string>
+    <string name="equalizer_info">Hubugin ang tunog gamit ang mga preset o sarili mong band. Nalalapat ito sa lahat ng pinapatugtog ng Prism.</string>
+    <string name="rewind_on_december_1">Rewind</string>
+    <plurals name="buttons_and_n_more">
+        <item quantity="one">%1$s at %2$d pa</item>
+        <item quantity="other">%1$s at %2$d pa</item>
+    </plurals>
+    <string name="tour_1885_queue_title">Ang queue mo, sa paraang gusto mo</string>
+    <string name="tour_1885_queue_about">Dalawang bagong pagpipilian para sa queue, parehong naka-off hangga\'t hindi mo pinipili.</string>
+    <string name="tour_1885_queue_point_1">%1$s: susunod, ayon sa pagkakasunod ng pagdagdag</string>
+    <string name="tour_1885_queue_point_2">%1$s: i-play agad at panatilihin ang mga susunod pa</string>
+    <string name="tour_1885_queue_point_3">Sinasabi ng queue kung ilang kanta ang natitira at gaano katagal ang mga ito</string>
+    <string name="tour_1885_queue_point_4">I-swipe ang kahit anong kanta sa Search para i-play ito nang susunod</string>
+    <string name="tour_1885_queue_coach">Piliin dito kung paano gumagana ang Idagdag sa queue. Nasa ibaba lang ang pag-tap ng kanta.</string>
+    <string name="tour_1885_also_about">Mas maayos na Library, at mga ayos mula sa mga report ninyo.</string>
+    <string name="tour_1885_also_many">Idagdag sa playlist: lagyan ng tsek ang ilang playlist, saka idagdag sa lahat nang sabay</string>
+    <string name="tour_1885_also_hide">%1$s sa menu ng playlist, nang hindi ito binubura</string>
+    <string name="tour_1885_also_folders">Pindutin nang matagal ang folder para sa %1$s, o i-tap ang Mga folder para folder lang ang makita</string>
+    <string name="tour_1885_also_likes">Nananatiling nagustuhan ang mga kantang nagustuhan mo habang naghahabol ang YouTube Music</string>
+    <plurals name="likes_not_on_youtube">
+        <item quantity="one">Hindi na-save ng YouTube Music ang %d sa mga like mo. Nananatili ito sa itinakda mo sa Prism.</item>
+        <item quantity="other">Hindi na-save ng YouTube Music ang %d sa mga like mo. Nananatili ang mga ito sa itinakda mo sa Prism.</item>
+    </plurals>
+    <plurals name="add_to_n_playlists">
+        <item quantity="one">Idagdag sa %d playlist</item>
+        <item quantity="other">Idagdag sa %d playlist</item>
+    </plurals>
+    <plurals name="added_to_n_playlists">
+        <item quantity="one">Idinagdag sa %d playlist</item>
+        <item quantity="other">Idinagdag sa %d playlist</item>
+    </plurals>
+    <string name="add_to_queue_puts">Inilalagay ng Idagdag sa queue ang mga kanta</string>
+    <string name="add_to_queue_at_the_end">Sa dulo</string>
+    <string name="add_to_queue_next_in_order">Susunod, ayon sa pagkakasunod ng pagdagdag</string>
+    <string name="add_to_queue_puts_info">Sa dulo: pagkatapos ng lahat ng nakapila na. Susunod, ayon sa pagkakasunod ng pagdagdag: ang unang kantang idinagdag mo ang susunod na tutugtog, ang kasunod nito pagkatapos, at saka magpapatuloy ang kasalukuyang pinapatugtog. Mananatili ang mga ito kapag nagsimula ka ng ibang playlist. Nauuna pa rin ang I-play nang susunod.</string>
+    <string name="add_to_queue_keywords">queue pagkakasunod ayos spotify susunod pagkatapos listahan playlist order</string>
+    <string name="playback_queue_and_shuffle">Queue at shuffle</string>
+    <string name="tap_song_title">Pag-tap ng kanta sa listahan</string>
+    <string name="tap_song_plays_the_list">I-play ang listahan mula sa kantang iyon</string>
+    <string name="tap_song_keeps_the_queue">I-play ito ngayon, panatilihin ang queue</string>
+    <string name="tap_song_info">I-play ang listahan mula sa kantang iyon: pinapalitan ng listahan ang queue mo. I-play ito ngayon, panatilihin ang queue: agad na tutugtog ang kanta at susunod pa rin ang lahat ng nakapila na.</string>
+    <string name="tap_song_keywords">tap pindot kanta listahan album playlist palitan queue panatilihin click</string>
+    <!-- 1.8.8.5 what Performance mode pauses -->
+    <string name="performance_mode_pauses">Ang pinipigil ng Performance mode</string>
+    <string name="performance_mode_pauses_info">Tanggalin ang tsek sa isang bahagi para patuloy itong gumana habang naka-on ang Performance mode. Palaging naka-pause ang mga animation, ang frost sa likod ng mga page at ang larawan sa itaas ng Home.</string>
+    <string name="performance_mode_pauses_keywords">panatilihin lock screen player canvas background blur glass visualizer pause</string>
+    <string name="performance_part_lock_screen">Player sa lock screen</string>
+    <string name="performance_part_backgrounds">Gumagalaw na background</string>
+    <string name="performance_part_glass">Blur at glass</string>
+    <!-- 1.8.8.5 Reddit fixes -->
+    <string name="hide_the_tab_line">Itago ang linya ng tab</string>
+    <string name="hide_the_tab_line_info">Ang maikling linya ng liwanag sa tab na kinaroroonan mo. Kapag itinago, makikita lang ang tab sa mas maliwanag nitong icon at pangalan.</string>
+    <string name="hide_the_tab_line_keywords">tab bar linya underline indicator ilaw marka kasalukuyang tab</string>
+    <string name="hide_the_tab_line_needs">Kapag may mga pangalan lang sa ilalim ng mga tab</string>
+    <string name="artist_liked_title">Mga nagustuhan mong kanta</string>
+    <string name="artist_liked_keywords">mga nagustuhang kanta ng artist na ito paborito likes pahina ng artist</string>
+    <string name="imp_live_plays_checked">%1$s play · huling sinuri %2$s</string>
+    <string name="imp_live_none_checked">Wala pang play mula sa ibang lugar · huling sinuri %1$s</string>
+    <string name="imp_live_count_info">Binibilang ang pinapatugtog mo sa YouTube Music sa labas ng Prism (ang app nito, ang website, isang speaker), mula sa sandaling i-on mo ito. Wala rito ang mga kantang pinatugtog mo sa Prism: binibilang na iyon ng Prism. Para dalhin ang mga pinatugtog mo dati, gamitin ang Google Takeout sa Bring your history.</string>
+    <plurals name="imp_no_music_plays">
+        <item quantity="one">Nabasa ang history mo (%1$s entry), pero hindi ito play sa YouTube Music.</item>
+        <item quantity="other">Nabasa ang history mo (%1$s entry), pero wala ni isa sa mga ito ang play sa YouTube Music.</item>
+    </plurals>
+    <plurals name="imp_all_prisms_own">
+        <item quantity="one">Walang bago: ang play na iyon ay sa Prism mismo at nabilang na.</item>
+        <item quantity="other">Walang bago: ang %1$s play na iyon ay sa Prism mismo at nabilang na.</item>
+    </plurals>
+    <!-- 1.8.8.5 car screen on -->
+    <string name="car_bluetooth_group">Kotseng may Bluetooth</string>
+    <string name="car_screen_on">Panatilihing bukas ang screen sa kotse</string>
+    <string name="car_screen_on_info">Pinapanatiling bukas ang screen habang tumutugtog ang Prism sa Bluetooth ng kotse mo, para sa mga kotseng walang Android Auto. Markahan ang kotse mo nang isang beses habang nakakonekta ka rito.</string>
+    <string name="car_screen_on_keywords">panatilihing bukas screen gising kotse bluetooth stereo walang android auto display sleep keep screen on</string>
+    <string name="car_mark">Gamitin ang device na tumutugtog ngayon bilang kotse ko</string>
+    <string name="car_mark_none">Wala pang namarkahang kotse</string>
+    <string name="car_marked">Ang kotse mo: %1$s</string>
+    <string name="car_mark_not_bluetooth">Hindi tumutugtog sa Bluetooth ang musika ngayon, kaya walang namarkahan</string>
+    <string name="car_mark_keywords">markahan kotse ko bluetooth device stereo mark my car</string>
+    <string name="car_forget">Kalimutan ang kotse ko</string>
+    <string name="car_forget_keywords">kalimutan alisin kotse bluetooth device forget car</string>
+    <string name="car_needs_screen_on">I-on muna ang Panatilihing bukas ang screen sa kotse</string>
+    <string name="car_needs_marked">Markahan muna ang kotse mo</string>
+    <!-- 1.8.8.5 car screen on -->
+    <string name="search_this_show_s_episodes">Hanapin sa mga episode ng show na ito</string>
+    <string name="no_episodes_of_this_show_for">Walang episode ng show na ito na may \"%1$s\" sa pamagat o paglalarawan.</string>
+    <string name="versions_filter">I-filter ang mga bersyon</string>
+    <string name="versions_search_youtube">Hanapin sa YouTube ang “%1$s”</string>
+    <string name="own_in_mix">Ang musika mo sa mix</string>
+    <string name="own_in_mix_some">Ilan</string>
+    <string name="own_in_mix_little">Kaunti</string>
+    <string name="own_in_mix_info">Kapag natapos ang queue na may Iyo at bago: ilan sa mga susunod na kanta ang sa iyo. Ilan: mga dalawa sa limang kanta. Kaunti: mga isa sa limang kanta, ang iba ay bago sa iyo.</string>
+    <string name="own_in_mix_keywords">autoplay radyo sariling kanta library pamilyar bahagi mas kaunti karamihan bago</string>
+    <string name="own_in_mix_needs">Kapag Iyo at bago lang</string>
+    <string name="rows_in_lists">Mga row sa listahan</string>
+    <string name="list_rows_plain">Simple</string>
+    <string name="list_rows_lines">May linya</string>
+    <string name="list_rows_alternating">Salitan</string>
+    <string name="rows_in_lists_info">Paano pinaghihiwalay ang mga kanta sa queue, mga playlist, mga album at Library: may manipis na linya sa pagitan, o ang bawat ikalawang row ay bahagyang mas maliwanag o mas madilim.</string>
+    <string name="rows_in_lists_keywords">hati linya guhit stripes zebra salitan row listahan ng kanta queue</string>
+    <string name="discord_failed_network">Hindi maabot ang Discord. Baka hinaharang ito ng network.</string>
+    <string name="discord_failed_code">Hindi maabot ang Discord. Isinara nito ang koneksyon (code %1$d).</string>
+    <string name="discord_failed_http">Hindi maabot ang Discord. Tinanggihan nito ang koneksyon (HTTP %1$d).</string>
+    <string name="imp_take_best_for_all">Kunin ang pinakamatugma para sa lahat</string>
+    <string name="imp_take_best_for_all_title">Kunin ang pinakamatugma para sa lahat?</string>
+    <plurals name="imp_take_best_for_all_text">
+        <item quantity="one">Ang %1$s kantang naghihintay dito ay makukuha ang unang tugmang nakalista para dito. Hindi ito mababawi.</item>
+        <item quantity="other">Bawat isa sa %1$s kantang naghihintay dito ay makukuha ang unang tugmang nakalista para dito. Hindi ito mababawi.</item>
+    </plurals>
+    <string name="imp_take_them">Kunin na</string>
+    <plurals name="imp_took_best">
+        <item quantity="one">%1$s kanta ang itinugma</item>
+        <item quantity="other">%1$s kanta ang itinugma</item>
+    </plurals>
+    <string name="imp_which_playlists">Aling mga playlist</string>
+    <string name="imp_playlists_ticked">%1$s sa %2$s</string>
+    <string name="remove_from_speed_dial">Alisin sa Speed dial</string>
+    <string name="smart_info_editor">Kusang napupuno ang smart playlist mula sa mga kanta mo: yung mga nagustuhan, pinatugtog, na-tag, na-download o itinatago mo sa phone na ito. Bawat patakaran ay pumipili ng ilan sa mga iyon. Sa \"Tugma sa lahat ng patakaran\" kailangang tumugma ang kanta sa bawat patakaran, sa \"Tugma sa alinmang patakaran\" sapat na ang isa. Kusa itong nag-a-update habang nakikinig ka. Halimbawa: BPM mula 120, at Nagustuhan, nakaayos ayon sa Pinakamadalas patugtugin.</string>
+    <string name="smart_info_bpm">Ang tempo ng kanta sa beats kada minuto, ayon sa sinukat ng Prism mula sa tunog. Hindi isinasama ang mga kantang hindi pa nasusukat hangga\'t hindi pa nasusukat. Iwanang walang laman ang kahon para walang limitasyon. Halimbawa: mula 120 hanggang 140 para sa pagtakbo.</string>
+    <string name="smart_info_key">Ang key ng kanta, ayon sa sinukat ng Prism, kasama ang Camelot code nito. Halimbawa: 8A, A minor.</string>
+    <string name="smart_info_goes_with">Mga kanta sa key na bagay ihalo sa napili mo: ang parehong key, isang hakbang sa alinmang direksyon sa Camelot wheel, o ang relative major o minor nito. Halimbawa: nahahanap din ng 8A ang 7A, 9A at 8B.</string>
+    <string name="smart_info_energy">Gaano kasigla ang tunog ng kanta, mula 0 (kalmado) hanggang 100 (matindi), ayon sa sinukat ng Prism. Halimbawa: mula 70 para sa workout.</string>
+    <string name="smart_info_loudness">Gaano kalakas ginawa ang kanta, sa LUFS, ayon sa sinukat ng Prism. Karamihan ng kanta ay nasa pagitan ng -14 at -6, at mas mahina ang mas mababa. Halimbawa: mula -20 hanggang -12 para sa mahihinang kanta.</string>
+    <string name="smart_info_liked">Mga kantang nagustuhan mo. Hindi: yung mga hindi pa.</string>
+    <string name="smart_info_downloaded">Mga kantang dinownload mo sa Prism para patugtugin offline. Hindi: yung mga hindi mo dinownload.</string>
+    <string name="smart_info_on_phone">Mga music file na nasa phone na ito, hindi mga download. Halimbawa: hindi, para sa mga kantang na-stream lang.</string>
+    <string name="smart_info_tag">Mga kantang may isa sa sarili mong tag. Piliin ang tag. Halimbawa: Workout.</string>
+    <string name="smart_info_genre">Mga kanta sa isang genre, ayon sa naka-save sa Prism para sa bawat kanta (walang hinahanap para dito). I-type ang pangalan ng genre. Halimbawa: Jazz.</string>
+    <string name="smart_info_artist">Mga kantang may mga salitang tina-type mo sa kahit saang bahagi ng pangalan ng artist. Halimbawa: nahahanap ng \"taylor\" si Taylor Swift.</string>
+    <string name="smart_info_album">Mga kantang may mga salitang tina-type mo sa pangalan ng album. Halimbawa: nahahanap ng \"live\" ang mga live album.</string>
+    <string name="smart_info_plays">Ilang beses mong pinatugtog ang kanta sa Prism. Iwanang walang laman ang kahon para walang limitasyon. Halimbawa: kahit 10 man lang.</string>
+    <string name="smart_info_last_played">Kailan mo huling pinatugtog ang kanta sa Prism. Sa nakaraang: pinatugtog sa loob ng ganoong karaming araw. Hindi sa nakaraang: pinatugtog dati, pero hindi kamakailan. Halimbawa: hindi sa nakaraang 90 araw.</string>
+    <string name="smart_info_added">Kailan pumasok ang kanta sa library mo: nang nagustuhan mo ito, o kung hindi, nang una mo itong pinatugtog. Halimbawa: sa nakaraang 30 araw.</string>
+    <string name="smart_info_never_played">Mga kanta mong hindi mo pa napapatugtog sa Prism, gaya ng mga nagustuhan o dinownload mo pero hindi mo pa napupuntahan. Hindi: yung mga napatugtog mo na.</string>
+    <string name="canvas_moves_in_saver">Gumalaw sa battery saver</string>
+    <string name="canvas_moves_in_saver_info">Kapag naka-off, hindi gumagalaw ang Canvas at mga animated cover habang naka-on ang battery saver, para makatipid sa baterya. Kapag naka-on, patuloy silang gumagalaw. Pinatitigil pa rin sila ng mainit na phone at ng Bawasan ang galaw.</string>
+    <string name="canvas_moves_in_saver_keywords">battery saver tipid kuryente baterya tigil frozen hindi gumagalaw animated cover canvas</string>
+    <string name="canvas_still_in_saver">Nakatigil dahil sa battery saver</string>
+    <string name="immersive_canvas_source">Pinagmulan ng Canvas</string>
+    <string name="immersive_canvas_source_info">Aling gumagalaw na larawan ang ipinapakita ng Immersive mode. Ang kantang walang uri na pinili mo ay ipapakita na lang ang sa player. Kailangan ng bawat uri ang sarili nitong switch na naka-on sa ilalim ng Canvas.</string>
+    <string name="immersive_canvas_source_keywords">canvas animated cover spotify music video loop immersive gumagalaw na larawan</string>
+    <string name="immersive_canvas_same">Gaya ng sa player</string>
+    <string name="immersive_canvas_video">Loop ng music video</string>
+    <string name="player_screen_on">Panatilihing bukas ang screen sa player</string>
+    <string name="player_screen_on_info">Habang bukas ang buong player at tumutugtog ang musika, nananatiling bukas ang screen. Kapag naka-pause o isinara, natutulog ito gaya ng dati. Pinananatili itong bukas ng mga lyrics at music video sa dalawang kaso.</string>
+    <string name="player_screen_on_keywords">screen gising bukas tulog timeout display lock gising</string>
+    <!-- 1.8.8.5 car screen on -->
+    <string name="tonearm_classic">Classic</string>
+    <string name="tonearm_turntable">Turntable</string>
+    <string name="tonearm_shape">Hugis ng tonearm</string>
+    <string name="tonearm_choice_info">Ibinabaluktot ng Turntable ang ulo ng braso papunta sa gitna ng plaka, tulad ng sa totoong record player.</string>
+    <string name="mini_player_cover_color">Mini player na may kulay ng cover</string>
+    <string name="tint_with_the_cover_color">Kulayan ng kulay ng cover</string>
+    <string name="tint_with_the_cover_color_info">Kinukuha ng buong mini player ang kulay ng cover ng kantang tumutugtog, sa lakas ng fill, anuman ang ipinapakita ng Progress.</string>
+    <string name="tint_with_the_cover_color_keywords">mini player kulay cover kulayan background accent album art color tint</string>
+    <string name="mini_player_fill_needs_cover">Piliin muna ang Sakupin para sa Progress, o i-on ang kulay ng cover</string>
+    <string name="add_to_home_screen">Idagdag sa Home screen</string>
+    <string name="widget_wallpaper_colors">Mga kulay ng wallpaper</string>
+    <string name="sideways_video_full">Full screen ang mga video kapag nakahiga</string>
+    <string name="sideways_video_full_info">Kapag pinahiga mo ang phone o tablet, kusang sasakupin ng tumutugtog na music video ang screen. Kapag naka-off, mananatili ito sa player, at sasakupin pa rin ng full-screen button nito ang screen. Kapag lumabas ka sa full screen, mananatili rin sa player ang mga susunod na video, hanggang itayo mo ulit ang phone. Ang pag-swipe pababa sa full-screen na video ay lalabas dito.</string>
+    <string name="sideways_video_full_keywords">nakahiga landscape tablet iikot awtomatiko auto full screen fullscreen music video</string>
+    <string name="screen_stays_on">Nananatiling bukas</string>
+    <string name="screen_sideways_full">Sinasakop nito ang mga nakahigang video</string>
+    <string name="screen_sideways_in_player">Nananatili sa player ang mga nakahigang video</string>
+    <!-- 1.8.9 -->
+    <string name="tour_189_lyrics_title">Lyrics, mula sa lahat</string>
+    <string name="tour_189_lyrics_about">Plain na lyrics lang ang kanta, o mali sa oras ang synced? Ikaw mismo ang mag-sync.</string>
+    <string name="tour_189_lyrics_point_1">%1$s sa menu ng lyrics: mag-tap kapag nagsimula ang bawat linya</string>
+    <string name="tour_189_lyrics_point_2">Pagkatapos, iusog ang lahat nang mas maaga o mas huli, o ayusin ang isang linya</string>
+    <string name="tour_189_lyrics_point_3">%1$s, para makuha rin ito ng susunod na tao. Laging nagtatanong muna</string>
+    <string name="tour_189_lyrics_point_4">%1$s kapag wala sa tiyempo ang lyrics ng isang kanta</string>
+    <string name="tour_189_lyrics_coach">Buksan ang lyrics, saka ⋯ at %1$s.</string>
+    <string name="tour_189_also_about">Mga ayos mula sa mga report ninyo, at ilang bagay na hiniling ninyo.</string>
+    <string name="tour_189_also_drag">I-drag ang mga kanta kahit saan sa queue; nag-scroll ito kapag hinawakan mo sa gilid</string>
+    <string name="tour_189_also_shuffle">%1$s: panatilihin ang naka-shuffle na ayos, o mag-shuffle ulit</string>
+    <string name="tour_189_also_episodes">Puwede nang ayusin ang Mga episode para mamaya, at mag-alis ng mga episode</string>
+    <string name="tour_189_also_widget">Lumalaki ang mga button ng widget kapag pinalaki mo ang widget</string>
+    <plurals name="your_n_artists">
+        <item quantity="one">Ang %d artist mo</item>
+        <item quantity="other">Ang %d na artist mo</item>
+    </plurals>
+    <string name="tv_ambient_style">Screen habang nakapahinga</string>
+    <string name="tv_ambient_cover">Cover at lyrics</string>
+    <string name="tv_ambient_black">Itim</string>
+    <string name="tv_ambient_black_info">Ginagawang purong itim ang screen habang tumutugtog pa rin ang musika, para sa mga OLED TV o madilim na kuwarto.</string>
+    <string name="spot_mobile_data">Pati sa mobile data</string>
+    <string name="spot_mobile_data_info">Basahin ulit ang mga Spotify playlist at Liked Songs mo isang beses sa isang araw kahit sa mobile data, sa halip na maghintay ng Wi-Fi.</string>
+    <string name="played_tap_title">Pag-tap sa natugtog nang kanta habang naka-shuffle</string>
+    <string name="played_tap_new_shuffle">Bagong shuffle mula rito</string>
+    <string name="played_tap_keep_order">Panatilihin ang ayos</string>
+    <string name="played_tap_info">Bagong shuffle mula rito: tutugtog ang kanta at susunod ang lahat ng iba pang kanta sa bagong ayos. Panatilihin ang ayos: tutugtog ulit ang kanta at magpapatuloy mula roon ang naka-shuffle na ayos.</string>
+    <string name="played_tap_keywords">shuffle natugtog ulit reshuffle tap ayos pagkakasunod nakaraan history</string>
+    <string name="canvas_loops_from_videos">Mga loop mula sa music video</string>
+    <string name="sync_these_lyrics">I-sync ang lyrics na ito</string>
+    <string name="synced_by_you">Ikaw ang nag-sync</string>
+    <string name="lyrics_you_synced_on_this_phone">Lyrics na na-sync mo sa phone na ito</string>
+    <string name="sync_lyrics_title">I-sync ang lyrics</string>
+    <string name="sync_lyrics_tap_hint">I-play ang kanta at mag-tap kapag nagsimula ang bawat linya</string>
+    <string name="sync_lyrics_tap_line">Mag-tap kapag nagsimula ang linyang ito</string>
+    <string name="sync_lyrics_tap_last">I-tap ang huling linya</string>
+    <string name="sync_lyrics_progress">%1$d sa %2$d linya</string>
+    <string name="sync_lyrics_review">Suriin</string>
+    <string name="sync_lyrics_adjust_existing">Isaayos</string>
+    <string name="sync_lyrics_re_tap">Mag-tap ulit</string>
+    <string name="sync_lyrics_nudge_all">Iusog ang lahat ng linya</string>
+    <string name="sync_lyrics_nudge_by">Naiusog nang %1$s</string>
+    <string name="sync_lyrics_tap_line_to_adjust">Mag-tap ng kahit anong linya para isaayos ang oras nito</string>
+    <string name="sync_lyrics_stamp_now">Itakda sa ngayon</string>
+    <string name="sync_lyrics_play_line">I-play mula sa linyang ito</string>
+    <string name="sync_lyrics_restart">Ulitin mula simula</string>
+    <string name="sync_lyrics_rewind">Bumalik ng 5 segundo</string>
+    <string name="sync_lyrics_forward">Umabante ng 5 segundo</string>
+    <string name="sync_lyrics_saved">Na-save ang synced na lyrics</string>
+    <string name="sync_lyrics_save_failed">Hindi mai-save</string>
+    <plurals name="sync_lyrics_untimed_lines">
+        <item quantity="one">%1$d linya ang wala pang oras</item>
+        <item quantity="other">%1$d linya ang wala pang oras</item>
+    </plurals>
+    <string name="sync_lyrics_discard_title">I-discard ang iyong mga timing?</string>
+    <string name="sync_lyrics_discard">I-discard</string>
+    <string name="sync_lyrics_keep_timing">Ituloy ang pag-timing</string>
+    <string name="share_to_lrclib">I-share sa LRCLIB</string>
+    <string name="report_wrong_lyrics">I-report ang maling lyrics</string>
+    <string name="lrclib_share_saved_note">Na-save sa phone na ito. I-share ang synced na lyrics na ito sa LRCLIB para makuha rin ng iba?</string>
+    <string name="lrclib_share_intro">Ang mga field lang sa ibaba ang ipapadala sa LRCLIB. Walang account, walang anuman tungkol sa iyo.</string>
+    <string name="lrclib_share_what_sent">Ang ipapadala</string>
+    <string name="lrclib_field_title">Pamagat</string>
+    <string name="lrclib_field_artist">Artist</string>
+    <string name="lrclib_field_album">Album</string>
+    <string name="lrclib_field_length">Haba</string>
+    <string name="lrclib_field_length_sec">%1$d s</string>
+    <string name="lrclib_field_synced">Synced na lyrics</string>
+    <string name="lrclib_field_plain">Plain na lyrics</string>
+    <string name="lrclib_missing_info">Kulang ang kantang ito ng pamagat, artist, o haba, kaya hindi ito mai-share sa LRCLIB.</string>
+    <string name="lrclib_requesting">Naghahandang magpadala…</string>
+    <string name="lrclib_solving">Nilulutas ang pagsusuri ng LRCLIB…</string>
+    <string name="lrclib_solving_tries">Nilulutas ang pagsusuri ng LRCLIB… %1$s na subok</string>
+    <string name="lrclib_publishing">Ipinapadala sa LRCLIB…</string>
+    <string name="lrclib_shared">Na-share sa LRCLIB</string>
+    <string name="lrclib_share_failed">Hindi ma-share sa LRCLIB</string>
+    <string name="lrclib_share_failed_kept">Naka-save pa rin sa phone na ito ang synced na lyrics mo.</string>
+    <string name="turn_off_translation">I-off ang pagsasalin</string>
+    <string name="clear_kept_copies">I-clear ang mga itinagong kopya</string>
+    <string name="clear_kept_copies_title">I-clear ang mga itinagong kopya ng playlist?</string>
+    <string name="clear_kept_copies_body">Aalisin ang %1$s na kinopya mula sa YouTube Music papunta sa Prism. Hindi gagalawin ang mga YouTube Music playlist mo.</string>
+    <string name="cleared_kept_copies">Inalis ang %1$s</string>
+    <string name="collection_older_copy">Hindi ma-load ang pinakabago. Ito ang kopyang itinago %1$s.</string>
+    <string name="songs_covers_shape_info">Mga kanta sa mga listahan at sa queue. Nananatiling bilugan ang mga sulok ng music video.</string>
+    <string name="albums_covers_shape_info">Mga album at playlist, saanman lumabas ang mga cover nila.</string>
+    <string name="artists_pictures_shape_info">Mga artist, saanman lumabas ang mga larawan nila.</string>
+    <string name="show_only_the_translation">Ipakita lang ang salin</string>
+    <string name="show_only_the_translation_info">Pinapalitan ng salin ang bawat orihinal na linya sa lyrics ng player. Mananatili kung ano ang mga linyang walang salin.</string>
+    <string name="sleep_timer_hours">Oras</string>
+    <string name="sleep_timer_minutes">Minuto</string>
+    <string name="sleep_timer_increase">Dagdagan</string>
+    <string name="sleep_timer_decrease">Bawasan</string>
+    <string name="mini_player_large_cover">Mas malaking cover sa mini player</string>
+    <string name="larger_cover">Mas malaking cover</string>
+    <string name="larger_cover_info">Bahagyang mas malaking album cover sa mini player na Card ang istilo.</string>
+    <string name="larger_cover_keywords">mini player mas malaki palakihin larger bigger cover artwork album art card</string>
+    <string name="larger_cover_needs">Istilong Card</string>
+    <string name="look_tab_bar_color">Kulay ng tab bar</string>
+    <string name="look_canvas_brightness">Liwanag ng Canvas</string>
+    <string name="look_lyrics_on_videos">Lyrics sa mga music video</string>
+    <string name="look_lyrics_motion_speed">Bilis ng animation ng lyrics</string>
+    <string name="community_looks">Mga Look ng komunidad</string>
+    <string name="search_community_looks">Maghanap ayon sa pangalan, gumawa, o tala</string>
+    <string name="java_apple_lossless_decoder">Java Apple Lossless Decoder (mga Apple Lossless na file)</string>
+    <string name="peter_mcquillan_david_hammerton">Peter McQuillan, David Hammerton</string>
+    <string name="search_songs_hint">Maghanap ng mga kanta</string>
+    <string name="compatible_equalizer">Compatible na equalizer</string>
+    <string name="compatible_equalizer_info">Subukan ito kung walang tunog habang naka-on ang equalizer. Ginagamit nito ang simpleng equalizer ng Android, na gumagana sa mas maraming telepono pero mas kaunti ang band (5 ang karamihan), kaya pinagsasama ang magkakatabing slider. Hindi ito kailanman ino-on ng Prism nang kusa.</string>
+    <string name="compatible_equalizer_keywords">walang tunog tahimik equalizer compatibility simple 5 band no sound</string>
+    <string name="floating_lyrics">Lumulutang na lyrics</string>
+    <string name="floating_lyrics_detail">Ang linyang kinakanta, sa maliit na bubble sa ibabaw ng ibang app habang nagpe-play ang Prism.</string>
+    <string name="floating_lyrics_info">I-drag ito kahit saan at doon ito mananatili. I-double tap para buksan ang Prism. Pindutin nang matagal para sa Isara, na magtatago rito hanggang sa susunod mong buksan ang Prism. Kusa itong nagtatago habang nasa screen ang Prism, kapag naka-off ang screen, at pagkalipas ng 30 segundong naka-pause. Mga kantang may naka-time na lyrics lang ang nagpapakita ng linya.</string>
+    <string name="floating_lyrics_keywords">bubble overlay sa ibabaw ng ibang app nasa taas pop up popup window display over other apps</string>
+    <string name="floating_lyrics_ask">Ipinapakita ng Prism ang linyang kinakanta sa maliit na bubble sa ibabaw ng mga app na ginagamit mo, habang nagpe-play ang musika. Para roon, kailangan ng Android na payagan mo ang \"Display over other apps\". Wala nang ibang iguguhit ang Prism sa ibabaw ng ibang app, at habang naka-on lang ito: i-off at mawawala agad ang bubble.</string>
+    <string name="floating_lyrics_refused">Hindi pinayagan ang \"Display over other apps\", kaya nananatili itong naka-off.</string>
+    <string name="floating_lyrics_needs_permission">Naghihintay ng \"Display over other apps\": i-off at i-on ulit para payagan.</string>
+    <string name="floating_lyrics_open">Buksan ang Prism</string>
+    <string name="dd_clear_smart_what">Inaalis nito ang mga kantang na-save nang maaga ng Smart Downloads at ang mga itinago mula sa streaming.</string>
+    <string name="dd_clear_saved_covers_what">Inaalis nito ang bawat animated cover na na-save mo mula sa player.</string>
+    <string name="dd_clear_recent_covers_what">Inaalis nito ang mga animated cover na itinago mula sa mga kantang pinakinggan mo kamakailan.</string>
+    <string name="ls_source_order_keywords">sync lyrics sarili i-share LRCLIB i-report maling lyrics</string>
+    <string name="queue_tap_skips_title">Nilalaktawan ng pag-tap sa unahan ang mga kanta sa itaas</string>
+    <string name="queue_tap_skips_info">Habang naka-shuffle, kapag nag-tap ng kantang mas nasa ibaba sa Susunod mula sa, ipe-play ito at magpapatuloy pababa sa listahan mula roon. Ituturing na nilaktawan ang mga kanta sa itaas nito at babalik sa Napakinggan na, sa halip na i-play pagkatapos nito.</string>
+    <string name="queue_tap_skips_keywords">queue susunod mula sa tap talon laktawan skip kanta sa itaas shuffle cursor sulong</string>
+    <string name="ls_where_lyrics_show">Saan lumalabas ang lyrics</string>
+    <string name="ls_where_lyrics_show_info">Mga lugar na puwedeng lumabas ang lyrics bukod sa page ng lyrics at sa linya sa player. Naka-off ang bawat isa hanggang i-on mo.</string>
+    <string name="ls_where_lyrics_show_keywords">captions subtitles music video clip karaoke sa screen</string>
+    <string name="ls_where_value_videos">Mga music video</string>
+    <string name="ls_where_value_none">Sa player lang</string>
+    <string name="lyrics_on_videos_info">Lumalabas ang linyang kinakanta sa ibaba ng nagpe-play na music video, bawat salita kung mayroon ang kanta, na may salin sa ilalim kapag naka-on ang pagsasalin. I-tap para buksan ang lyrics.</string>
+    <plurals name="imp_lastfm_count">
+        <item quantity="one">%1$s scrobble</item>
+        <item quantity="other">%1$s na scrobble</item>
+    </plurals>
+    <string name="imp_lastfm_err_private">Itinatago ng Last.fm ang mga kamakailan mong pinakinggan. I-off ang \"Hide recent listening information\" sa mga setting ng privacy sa Last.fm, saka subukan ulit.</string>
+    <string name="imp_lastfm_err_user">Hindi mahanap ng Last.fm ang account na iyon. Subukang ikonekta ulit ang Last.fm sa Mga Setting.</string>
+    <string name="imp_lastfm_err_busy">Abala ang Last.fm ngayon. Subukan ulit maya-maya.</string>
+    <string name="imp_lastfm_err_api">Nagbalik ng error ang Last.fm (%1$d): %2$s</string>
+    <string name="imp_lastfm_err_network">Hindi maabot ang Last.fm. Tingnan ang koneksyon mo at subukan ulit.</string>
+    <string name="imp_lastfm_err_unreadable">Nagpadala ang Last.fm ng hindi inaasahang sagot. Subukan ulit maya-maya.</string>
+    <string name="selftest_fix_solver_download">Hindi ma-download ang player script ng YouTube. Tingnan ang koneksyon mo o sumubok ng ibang network, saka i-check ulit.</string>
+    <string name="selftest_fix_solver_sig">Hindi na-unlock ng player script ng YouTube ang test link. Tingnan kung may update ang Prism.</string>
+    <string name="lastfm_love_needs_pro">Pinapayagan lang ito ng Last.fm kapag may Pro subscription.</string>
+    <string name="lyrics_motion_speed">Bilis ng animation</string>
+    <string name="lyrics_motion_speed_info">Gaano kabilis gumalaw ang bawat salita habang kinakanta. Tumutugma ang 1× sa timing ng kanta.</string>
+    <string name="lyrics_motion_speed_keywords">animation bilis mas mabilis mas mabagal sweep karaoke speed</string>
+    <string name="car_translated_line">Isinaling linya</string>
+    <string name="car_translated_line_info">Ipinapakita ang isinaling lyric sa ilalim ng orihinal na linya sa Android Auto habang naka-on ang pagsasalin ng lyrics.</string>
+    <string name="car_translated_line_keywords">android auto kotse salin isinalin lyrics translation</string>
+    <string name="car_needs_translation">I-on muna ang Lyrics sa kotse at Isalin sa</string>
+    <string name="crossfade_transition_editor_hint">Para i-edit nang mano-mano ang isang transition, magbukas ng playlist, i-tap ang ⋯ sa isang kanta, at piliin ang Transition papunta sa susunod na kanta.</string>
+    <string name="canvas_brightness_info">Gaano kaliwanag lumalabas ang full-screen na Canvas sa likod ng pagpapadilim nito. Mas mababa, mas madaling basahin ang mga control; 100% ang karaniwang itsura.</string>
+    <string name="canvas_brightness_keywords">canvas liwanag brightness madilim maliwanag dim scrim visibility</string>
+    <string name="canvas_held_battery_saver">Battery saver</string>
+    <string name="canvas_held_hot">Mainit ang telepono</string>
+    <string name="nav_bar_tint_usual">Karaniwan</string>
+    <string name="nav_bar_tint_accent">Itugma sa accent</string>
+    <string name="nav_bar_tint_info">Kinukulayan ng accent color mo ang loob ng tab bar.</string>
+    <string name="nav_bar_tint_keywords">tab bar navigation kulay accent tint fill color</string>
+    <string name="speed_dial_rows">Mga row ng Speed dial</string>
+    <string name="speed_dial_rows_info">Ilang row ng tile ang ipinapakita ng bawat page ng Speed dial sa Home.</string>
+    <string name="speed_dial_rows_keywords">speed dial row hanay tile home grid 3 5 6</string>
+    <string name="screen_speed">Bilis ng screen</string>
+    <string name="screen_speed_phone">Telepono ang bahala</string>
+    <string name="screen_speed_fastest">Pinakamabilis</string>
+    <string name="screen_speed_60">60 Hz</string>
+    <string name="screen_speed_info">Ang refresh rate na hinihingi ng Prism sa screen mo habang bukas ito. Pino-pause ng Performance mode at battery saver ang Pinakamabilis; nakakatipid ng baterya ang 60 Hz.</string>
+    <string name="screen_speed_keywords">refresh rate hz 60 90 120 smooth makinis pag-scroll fps baterya</string>
+    <string name="lyric_share_count">%1$d sa %2$d linya</string>
+    <string name="lyric_share_max">Hanggang %1$d linya ang puwede mong piliin</string>
+    <string name="lyric_share_story">Story</string>
+    <string name="lyric_share_square">Parisukat</string>
+    <string name="lyric_share_colors">Mga kulay ng cover</string>
+    <string name="lyric_share_blur">Malabong cover</string>
+    <string name="lyric_share_button">I-share</string>
+    <string name="lyric_share_cancel">Kanselahin</string>
+    <string name="lyric_share_chooser">I-share ang mga linya ng lyrics</string>
+    <string name="lyric_share_pick">Pumili ng ise-share</string>
+    <string name="lyric_share_failed">Hindi magawa ang larawan</string>
+    <string name="spot_session_followed_artists_sub">Gamit ang sarili mong developer app o data download</string>
+    <string name="spot_session_followed_artists_info">Ang mga nagustuhang kanta at playlist mo lang ang nababasa ng pag-sign in sa page ng Spotify. Dalhin ang mga sinusundan mong artist mula sa Spotify data download sa Dalhin ang history mo, o kumonekta gamit ang sarili mong developer app.</string>
+    <string name="spot_session_followed_artists_data">Spotify data download</string>
+    <string name="spot_session_followed_artists_data_sub">Buksan ang Dalhin ang history mo para mag-import mula sa Spotify export mo</string>
+    <string name="spot_session_followed_artists_own_app_sub">Kumonekta gamit ang opisyal na API ng Spotify (kailangan ng Spotify Premium)</string>
+    <string name="dd_saved_while_playing_keywords">naka-cache na kanta cache offline na-save habang nagpe-play</string>
+    <string name="hl_library_tabs">Mga tab sa Library</string>
+    <string name="hl_library_tabs_info">Piliin kung aling mga tab ang lalabas sa itaas ng Library. Laging nakikita ang Mga Playlist.</string>
+    <string name="hl_library_tabs_keywords">itago ipakita library tab kanta album artist history download</string>
+    <string name="folders_first">Mga folder: Una</string>
+    <string name="folders_last">Mga folder: Huli</string>
+    <string name="add_folder_to_queue">Idagdag ang folder sa queue</string>
+    <string name="select_all">Piliin lahat</string>
+    <string name="select_none">Walang piliin</string>
+    <string name="playback_pause_on_duck">I-pause para sa boses ng navigation</string>
+    <string name="playback_pause_on_duck_info">Kapag may ibang app na humihiling na hinaan ang musika, gaya ng ginagawa ng boses ng navigation, mga voice assistant at ilang tunog ng notification, pino-pause ito ng Prism at itinutuloy pagkatapos. Gumagana sa Android Auto at sa telepono.</string>
+    <string name="playback_pause_on_duck_keywords">navigation maps waze android auto boses ducking hinaan volume pause ituloy</string>
+    <string name="gb_cover_tap">Tap</string>
+    <string name="gb_cover_tap_info">Ang ginagawa ng isang tap sa cover sa player. Sa layout na Cover o sa ibabaw ng full-screen na video, ipinapakita o itinatago pa rin ng tap ang mga control.</string>
+    <string name="gb_cover_tap_keywords">tap cover isang tap artwork aksyon play pause lyrics queue like full bleed immersive</string>
+    <string name="tour_1895_lyrics_title">Lyrics, kahit saan</string>
+    <string name="tour_1895_lyrics_about">Puwede nang lumabas ang lyrics sa mas maraming lugar, hindi lang sa page ng lyrics.</string>
+    <string name="tour_1895_lyrics_point_1">%1$s: ang kinakantang linya sa ibaba ng music video</string>
+    <string name="tour_1895_lyrics_point_2">%1$s: ang linya sa maliit na bubble sa ibabaw ng iba mong app</string>
+    <string name="tour_1895_lyrics_point_3">Ang isinaling linya sa ilalim ng orihinal sa Android Auto</string>
+    <string name="tour_1895_lyrics_point_4">Pindutin nang matagal ang isang linya para pumili ng ilan, saka i-share bilang larawan</string>
+    <string name="tour_1895_lyrics_coach">I-tap ang %1$s para i-on ang mga ito.</string>
+    <string name="tour_1895_also_speed">%1$s: mas mabagal o mas mabilis ang animation ng mga salita sa lyrics</string>
+    <string name="tour_1895_also_offline">Kapag walang internet, mga kantang tumutugtog offline lang ang pinipili ng play at shuffle</string>
+    <string name="tour_1895_also_duck">%1$s: nagpa-pause ang music sa halip na humina</string>
+    <string name="tour_1895_also_cover">Piliin ang gagawin ng tap sa cover ng player</string>
+    <string name="tv_ambient_keep_player">Panatilihin ang player</string>
+    <string name="tv_ambient_keep_info">Panatilihin ang player: nananatili sa screen ang player habang may tumutugtog, sa halip na ambient screen o screensaver ng TV.</string>
+    <string name="moved">Inilipat ang “%1$s”</string>
 </resources>

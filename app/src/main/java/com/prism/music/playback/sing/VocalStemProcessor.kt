@@ -27,7 +27,12 @@ import kotlin.math.sqrt
  * player doesn't announce here, the processor moves along the playlist itself.
  */
 @UnstableApi
-class VocalStemProcessor(private val sing: Source) : BaseAudioProcessor() {
+class VocalStemProcessor(
+    private val sing: Source,
+    private val allocRing: (Int) -> FloatArray = ::FloatArray,
+    /** Allocates the vocals' read buffers (tests make it run out of memory). */
+    private val allocStem: (Int) -> FloatArray = ::FloatArray,
+) : BaseAudioProcessor() {
     /** What the processor needs from Sing: whether it's on, how much voice to leave, and the vocals. */
     interface Source {
         val onNow: Boolean
@@ -54,7 +59,12 @@ class VocalStemProcessor(private val sing: Source) : BaseAudioProcessor() {
                 readerFor = id
                 retryIn = rate / 4
             }
-            if (buf.size < frames * 2) buf = FloatArray(frames * 2)
+            if (buf.size < frames * 2) {
+                buf = try { allocStem(frames * 2) } catch (_: OutOfMemoryError) {
+                    Log.w(TAG, "out of memory allocating Sing stem buffer for $id")
+                    return 0
+                }
+            }
             val r = reader
             val real = r?.read(at, frames, buf) ?: run { java.util.Arrays.fill(buf, 0, frames * 2, 0f); 0 }
             short = real < frames
@@ -90,12 +100,14 @@ class VocalStemProcessor(private val sing: Source) : BaseAudioProcessor() {
     private var fade = 0f
     private var gain = 0f
 
-    // What's been playing (mono), for the alignment thread.
+    // What's been playing (mono), for the alignment thread. Allocated lazily only while Sing is on (I75).
     private val ringLock = Any()
     private var ring = FloatArray(0)
     private var ringEnd = 0L
     private var ringSong: String? = null
     private var ringFilled = 0
+    /** Song for which allocating Sing's ring buffer hit OutOfMemoryError: Sing stays off for it rather than crashing. */
+    private var oomForSong: String? = null
 
     @Volatile private var lag = 0L
     @Volatile private var matchedFor: String? = null
@@ -114,8 +126,50 @@ class VocalStemProcessor(private val sing: Source) : BaseAudioProcessor() {
         rate = inputAudioFormat.sampleRate
         channels = inputAudioFormat.channelCount
         float = enc == C.ENCODING_PCM_FLOAT
-        synchronized(ringLock) { ring = FloatArray(rate * RING_SECONDS); ringFilled = 0 }
+        synchronized(ringLock) {
+            if (ring.isNotEmpty() && (!sing.onNow || ring.size != rate * RING_SECONDS)) {
+                ring = FloatArray(0)
+                ringSong = null
+            }
+            ringFilled = 0
+        }
+        oomForSong = null
         return inputAudioFormat
+    }
+
+    /** Allocates the alignment ring buffer lazily when Sing is enabled; returns false on OutOfMemoryError. */
+    private fun ensureRing(id: String): Boolean = synchronized(ringLock) {
+        val want = rate * RING_SECONDS
+        if (want <= 0) return@synchronized false
+        if (ring.size == want) return@synchronized true
+        try {
+            ring = allocRing(want)
+            ringFilled = 0
+            ringSong = null
+            true
+        } catch (_: OutOfMemoryError) {
+            Log.w(TAG, "out of memory allocating Sing ring buffer ($want samples) for $id; Sing off for this song")
+            ring = FloatArray(0)
+            ringFilled = 0
+            ringSong = null
+            false
+        }
+    }
+
+    private fun releaseRing() = synchronized(ringLock) {
+        if (ring.isNotEmpty()) {
+            ring = FloatArray(0)
+            ringFilled = 0
+            ringSong = null
+        }
+    }
+
+    private fun releaseSingBuffers() {
+        releaseRing()
+        if (monoBuf.isNotEmpty()) monoBuf = FloatArray(0)
+        full.close(); quick.close()
+        if (full.buf.isNotEmpty()) full.buf = FloatArray(0)
+        if (quick.buf.isNotEmpty()) quick.buf = FloatArray(0)
     }
 
     /**
@@ -138,15 +192,17 @@ class VocalStemProcessor(private val sing: Source) : BaseAudioProcessor() {
         periodUid = uid
         position = if (streamMetadata.positionOffsetUs == C.TIME_UNSET) 0 else streamMetadata.positionOffsetUs * rate / 1_000_000
         identify()
+        if (songId != oomForSong) oomForSong = null
         fade = 0f
+        if (!sing.onNow) releaseSingBuffers()
         synchronized(ringLock) { ringFilled = 0 }
         recheck = true
         Log.d(TAG, "flush: song=$songId at ${position * 1000 / rate} ms (period ${periodFrames * 1000 / rate.coerceAtLeast(1)} ms)")
     }
 
     override fun onReset() {
-        full.close(); quick.close()
-        timeline = null; periodUid = null; songId = null
+        releaseSingBuffers()
+        timeline = null; periodUid = null; songId = null; oomForSong = null
     }
 
     /** Which song [periodUid] is, and how long. */
@@ -179,6 +235,7 @@ class VocalStemProcessor(private val sing: Source) : BaseAudioProcessor() {
         if (next == C.INDEX_UNSET) { periodUid = null; songId = null; periodFrames = -1; return }
         periodUid = tl.getUidOfPeriod(next)
         identify()
+        if (songId != oomForSong) oomForSong = null
         fade = 0f
         synchronized(ringLock) { ringFilled = 0 }
         recheck = true
@@ -212,10 +269,13 @@ class VocalStemProcessor(private val sing: Source) : BaseAudioProcessor() {
 
     private fun processRun(input: ByteBuffer, out: ByteBuffer, frames: Int) {
         val id = songId
-        // Sing is off and nothing is being taken out (or gliding out): the audio goes straight through, untouched, and
-        // only the place in the song is kept. It used to go through the whole sample loop for nothing.
-        if (!sing.onNow && gain < 1e-5f && fade < 1e-4f) {
+        // Sing is off (or disabled for this song after OOM) and nothing is being taken out (or gliding out):
+        // the audio goes straight through, untouched, and Sing holds 0 bytes while off (I75).
+        val wantSing = sing.onNow && (id == null || oomForSong != id)
+        if (!wantSing && gain < 1e-5f && fade < 1e-4f) {
             gain = 0f; fade = 0f
+            if (!sing.onNow) oomForSong = null
+            releaseSingBuffers()
             val bytes = frames * (if (float) 4 else 2) * channels
             val limit = input.limit()
             input.limit(input.position() + bytes)
@@ -224,8 +284,24 @@ class VocalStemProcessor(private val sing: Source) : BaseAudioProcessor() {
             position += frames
             return
         }
-        val on = sing.onNow && id != null
-        if (alignerParked) java.util.concurrent.locks.LockSupport.unpark(aligner)
+        if (!sing.onNow) releaseRing()
+        var on = sing.onNow && id != null && oomForSong != id
+        if (on && !ensureRing(id!!)) {
+            oomForSong = id
+            on = false
+            releaseSingBuffers()
+            if (gain < 1e-5f && fade < 1e-4f) {
+                gain = 0f; fade = 0f
+                val bytes = frames * (if (float) 4 else 2) * channels
+                val limit = input.limit()
+                input.limit(input.position() + bytes)
+                out.put(input)
+                input.limit(limit)
+                position += frames
+                return
+            }
+        }
+        if (on && alignerParked) java.util.concurrent.locks.LockSupport.unpark(aligner)
         // The vocals may not exist yet when the song starts (Sing was just switched on), or be started afresh in a new
         // file: while they're missing or short of where the song is, they're looked for again every quarter second.
         // Two sets (1.8.x): the song's own (the full or light way) and the quick way's stand-ins, done first in seconds;
@@ -246,12 +322,20 @@ class VocalStemProcessor(private val sing: Source) : BaseAudioProcessor() {
         val blendTarget = if (ownHere) 1f else 0f
         val vf = full.buf
         val vq = quick.buf
+        // A buffer that couldn't grow for this block (out of memory) holds too few frames: nothing is taken out of it.
+        val stemsFit = vf.size >= frames * 2 && vq.size >= frames * 2
         val level = sing.levelNow
         val glide = 1f - exp(-1f / (0.03f * rate))
         val record = haveAny
         // One buffer kept and reused (a new array for every buffer of audio was garbage for the collector to chase).
-        if (record && monoBuf.size < frames) monoBuf = FloatArray(frames)
-        val mono = if (record) monoBuf else null
+        val mono: FloatArray? = if (record) {
+            if (monoBuf.size < frames) {
+                try { FloatArray(frames).also { monoBuf = it } } catch (_: OutOfMemoryError) {
+                    Log.w(TAG, "out of memory allocating Sing mono buffer for $id")
+                    null
+                }
+            } else monoBuf
+        } else null
         for (f in 0 until frames) {
             fade += (target - fade) * glide
             gain += ((1f - level) * fade - gain) * glide
@@ -261,7 +345,7 @@ class VocalStemProcessor(private val sing: Source) : BaseAudioProcessor() {
                 val x = if (float) input.float else input.short / 32768f
                 sum += x
                 val v = when {
-                    !haveAny || gain < 1e-5f -> 0f
+                    !haveAny || !stemsFit || gain < 1e-5f -> 0f
                     channels == 1 -> (blend * (vf[f * 2] + vf[f * 2 + 1]) + (1 - blend) * (vq[f * 2] + vq[f * 2 + 1])) * 0.5f
                     ch < 2 -> blend * vf[f * 2 + ch] + (1 - blend) * vq[f * 2 + ch]
                     else -> 0f
@@ -305,6 +389,7 @@ class VocalStemProcessor(private val sing: Source) : BaseAudioProcessor() {
             // Nothing to line up with Sing off: asleep till it's on, rather than up four times a second all day (with
             // music paused, this was the busiest thread in Prism).
             if (!sing.onNow) {
+                releaseRing()
                 alignerParked = true
                 while (!sing.onNow) {
                     java.util.concurrent.locks.LockSupport.parkNanos(PARK_NS)
@@ -314,9 +399,12 @@ class VocalStemProcessor(private val sing: Source) : BaseAudioProcessor() {
                 continue
             }
             val (id, music, end) = synchronized(ringLock) {
-                if (ringSong == null || ringFilled < rate * ALIGN_SECONDS) return@synchronized Triple(null, null, 0L)
+                if (ring.isEmpty() || ringSong == null || ringFilled < rate * ALIGN_SECONDS) return@synchronized Triple(null, null, 0L)
                 val n = rate * ALIGN_SECONDS
-                val copy = FloatArray(n)
+                val copy = try { FloatArray(n) } catch (_: OutOfMemoryError) {
+                    Log.w(TAG, "out of memory copying Sing alignment window for $ringSong")
+                    return@synchronized Triple(null, null, 0L)
+                }
                 for (i in 0 until n) copy[i] = ring[((ringEnd - n + i) % ring.size).toInt()]
                 Triple(ringSong, copy, ringEnd)
             }

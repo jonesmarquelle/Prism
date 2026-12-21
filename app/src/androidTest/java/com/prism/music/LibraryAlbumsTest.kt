@@ -24,6 +24,7 @@ class LibraryAlbumsTest {
     @Test fun albumsAndSinglesCanBeShownApart() {
         Fixture.ready()
         Fixture.launch()
+        compose.enablePrismAccessibilityChecks()
         Fixture.container.library.albums.value = listOf(
             AlbumItem("MPREb_test_album", "Test Long Player", "Album • Test Artist • 2024", null),
             AlbumItem("MPREb_test_single", "Test One Song", "Single • Test Artist • 2025", null),

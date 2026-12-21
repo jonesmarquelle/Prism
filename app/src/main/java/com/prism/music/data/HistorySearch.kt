@@ -45,6 +45,14 @@ object HistorySearch {
         return if (songIds.size <= CHUNK) all else all.sortedByDescending { it.playedAt }.take(limit)
     }
 
+    /** Live flow of the latest [limit] plays of [songIds], updating on removals and Undo (I161). */
+    fun rowsFlow(dao: PlayEventDao, songIds: List<String>, limit: Int, minMs: Long = 0): kotlinx.coroutines.flow.Flow<List<HistoryRow>> {
+        if (songIds.isEmpty()) return kotlinx.coroutines.flow.flowOf(emptyList())
+        val chunks = songIds.chunked(CHUNK).map { dao.historyOfFlow(it, limit, minMs) }
+        return if (chunks.size == 1) chunks[0]
+        else kotlinx.coroutines.flow.combine(chunks) { parts -> parts.asList().flatten().sortedByDescending { it.playedAt }.take(limit) }
+    }
+
     /**
      * One search box's worth: keeps the [Index] until the history changes ([version], the unfiltered list's latest
      * emission: a new play or a removal), so typing only matches.
@@ -53,9 +61,12 @@ object HistorySearch {
         private var index: Index? = null
         private var at: Any? = null
 
-        suspend fun find(query: String, limit: Int, version: Any?): List<HistoryRow> {
+        suspend fun matchIds(query: String, version: Any?): List<String> {
             val idx = index?.takeIf { at === version } ?: Index(dao.playedSongNames(minMs)).also { index = it; at = version }
-            return rows(dao, match(idx, query), limit, minMs)
+            return match(idx, query)
         }
+
+        suspend fun find(query: String, limit: Int, version: Any?): List<HistoryRow> =
+            rows(dao, matchIds(query, version), limit, minMs)
     }
 }

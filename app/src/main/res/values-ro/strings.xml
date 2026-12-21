@@ -80,7 +80,7 @@
     <string name="rename">Redenumește</string>
     <string name="you_re_offline">Ești offline</string>
     <string name="couldn_t_reach_github">GitHub nu a putut fi accesat</string>
-    <string name="from_the_community">De la comunitate</string>
+    <string name="from_the_community">Comunitate</string>
     <string name="browse_community_looks">Răsfoiește Look-urile comunității</string>
     <string name="looks_people_shared_on_github">Look-uri distribuite de alții pe GitHub</string>
     <string name="the_list_is_downloaded_from_prism">Lista se descarcă din depozitul GitHub al Prism când o deschizi (GitHub vede descărcarea, nu se trimite nimic altceva). Fiecare Look apare întâi ca previzualizare și poate schimba doar cum arată Prism.</string>
@@ -123,7 +123,7 @@
     <string name="your_background_photos_go_in_the">Fotografiile tale de fundal intră în fișier</string>
     <string name="include_its_font">Include fontul</string>
     <string name="only_if_the_font_s_license">Doar dacă licența fontului îți permite să-l distribui</string>
-    <string name="it_looks_just_like_yours_now">Arată exact ca al tău acum. </string>
+    <string name="it_looks_just_like_yours_now">"Arată exact ca al tău acum. "</string>
     <string name="a_look_only_changes_how_prism">Un Look schimbă doar cum arată Prism, nimic altceva, iar Anulează îl pune la loc pe al tău.</string>
     <string name="saved_to_your_looks">Salvat în Look-urile tale</string>
     <string name="use_it">Folosește-l</string>
@@ -343,7 +343,7 @@
     <string name="gentle_motion">Mișcare lină</string>
     <string name="color_fields_drift_waves_roll_and">Câmpurile de culoare plutesc, valurile se rostogolesc și undele se întind, încet</string>
     <string name="reset_all_to_ambient">Resetează tot la Ambiental</string>
-    <string name="prism_backup">Backup Prism </string>
+    <string name="prism_backup">"Backup Prism "</string>
     <string name="t_1f_gb" formatted="false">%.1f GB</string>
     <string name="t_0f_mb" formatted="false">%.0f MB</string>
     <string name="backup_failed">Backupul a eșuat: %1$s</string>
@@ -351,7 +351,7 @@
     <string name="back_up_prism">Fă backup la Prism</string>
     <string name="pick_what_goes_into_the_file">Alege ce intră în fișier.</string>
     <string name="about_2">Aproximativ %1$s.</string>
-    <string name="keep_it_private_it_can_sign"> Păstrează-l privat: cu el se poate conecta cineva în numele tău.</string>
+    <string name="keep_it_private_it_can_sign">" Păstrează-l privat: cu el se poate conecta cineva în numele tău."</string>
     <string name="choose_where">Alege unde</string>
     <string name="backing_up">Se face backup…</string>
     <string name="restore_this_backup">Restaurezi acest backup?</string>
@@ -507,7 +507,7 @@
     <string name="couldn_t_move_it_here_open">Nu s-a putut muta aici. Deschide din nou playlistul și reîncearcă</string>
     <string name="couldn_t_move_it">Nu s-a putut muta: %1$s</string>
     <string name="mix_2">Mix</string>
-    <string name="as_it_was_when_you_last"> · cum era ultima dată când l-ai deschis</string>
+    <string name="as_it_was_when_you_last">" · cum era ultima dată când l-ai deschis"</string>
     <string name="search_in_album">Caută în album</string>
     <string name="search_in">Caută în %1$s</string>
     <string name="group_by_genre">Grupează după gen</string>
@@ -516,7 +516,7 @@
     <string name="add_songs_from_any_song_s">Adaugă melodii din meniul oricărei melodii (⋯ sau apăsare lungă) → Adaugă în playlist.</string>
     <string name="songs_you_add_will_show_up">Melodiile pe care le adaugi vor apărea aici.</string>
     <string name="sorting">Se sortează…</string>
-    <string name="loading_more"> · se încarcă mai multe…</string>
+    <string name="loading_more">" · se încarcă mai multe…"</string>
     <string name="other_versions">Alte versiuni</string>
     <string name="its_plays_count_towards_your_recommendations">Redările lui contează din nou pentru recomandările tale</string>
     <string name="this_album">Acest album</string>
@@ -552,11 +552,11 @@
     <string name="recently_added">Adăugate recent</string>
     <string name="newest_first">Cele mai noi întâi</string>
     <string name="reverse_order">Ordine inversă</string>
-    <string name="with_videos"> (%1$s cu videoclipuri)</string>
-    <string name="downloading_3"> · %1$s în descărcare</string>
+    <string name="with_videos">" (%1$s cu videoclipuri)"</string>
+    <string name="downloading_3">" · %1$s în descărcare"</string>
     <string name="lossless_from_your_phone_s_music">%1$s fără pierderi, din fișierele de muzică de pe telefon</string>
     <string name="lyrics_for_karaoke">Versuri pentru %1$s · %2$s karaoke</string>
-    <string name="getting_more"> · se aduc mai multe…</string>
+    <string name="getting_more">" · se aduc mai multe…"</string>
     <string name="downloading_4">Se descarcă %1$s…</string>
     <string name="failed">Eșuat</string>
     <string name="waiting_for_wi_fi">Se așteaptă Wi-Fi</string>
@@ -575,7 +575,7 @@
     <string name="try_all_again">Reîncearcă tot</string>
     <string name="delete_the_smart_downloads_added_they">Ștergi cele %1$s adăugate de Descărcări inteligente? S-ar putea să revină mai târziu dacă Descărcări inteligente rămâne pornit.</string>
     <string name="delete_the_saved_music_videos_the">Ștergi cele %1$s videoclipuri muzicale salvate? Melodiile rămân descărcate.</string>
-    <string name="your_lossless_files_stay_on_the"> Cele %1$s fișiere fără pierderi rămân pe telefon; doar ies din Descărcări.</string>
+    <string name="your_lossless_files_stay_on_the">" Cele %1$s fișiere fără pierderi rămân pe telefon; doar ies din Descărcări."</string>
     <string name="light">Lumina</string>
     <string name="progress_and_play_the_playing_song">Progresul și Redă, melodia în redare, comutatoarele</string>
     <string name="accent">Accent</string>
@@ -597,7 +597,7 @@
     <string name="the_color_page">pagina Culoare</string>
     <string name="each_group_s_says_everything_it">ⓘ-ul fiecărui grup spune tot ce schimbă în aplicație, iar fiecare opțiune arată cum va arăta. Atinge una și previzualizarea de mai sus se schimbă imediat. Resetează culorile, jos, pune totul la loc.</string>
     <string name="spectrum">Spectru</string>
-    <string name="the_light_the_colors_prism_lights">① Lumina: culorile cu care Prism își luminează evidențierile.</string>
+    <string name="the_light_the_colors_prism_lights">① Lumina ta: culorile cu care Prism își luminează evidențierile.</string>
     <string name="bands">Benzi</string>
     <string name="smooth">Lin</string>
     <string name="stripes_of_each_color_like_the">Dungi din fiecare culoare, ca în logo</string>
@@ -757,6 +757,7 @@
     <string name="not_in_my_library">Nu sunt în biblioteca mea</string>
     <string name="sort_by">Sortează după</string>
     <string name="skip">Omite</string>
+    <string name="coach_exit">Omite</string>
     <string name="pick_artists_you_like">Alege artiști care-ți plac</string>
     <string name="they_shape_your_daily_mixes_and">Ei îți modelează Daily Mix-urile și Release Radar. Sunt marcați cu stea pe acest telefon; nimic nu e urmărit pe YouTube.</string>
     <string name="search_for_an_artist">Caută un artist</string>
@@ -874,7 +875,7 @@
     <string name="your_playlists_at_the_top_the">Playlisturile tale sus, plăcile după ele</string>
     <string name="the_tiles_at_the_top_your">Plăcile sus, playlisturile tale dedesubt</string>
     <string name="t_1f_mb_used" formatted="false">%.1f MB folosiți</string>
-    <string name="in_progress"> · %1$s în curs</string>
+    <string name="in_progress">" · %1$s în curs"</string>
     <string name="open_downloads">Deschide descărcările →</string>
     <string name="open_a_playlist_link">Deschide linkul unui playlist</string>
     <string name="youtube_com_playlist_list">youtube.com/playlist?list=…</string>
@@ -1019,7 +1020,7 @@
     <string name="every_color_finds_its_way">Every color finds its way</string>
     <string name="we_follow_the_line_of_the">We follow the line of the sound</string>
     <string name="into_the_bright_of_the_day">Into the bright of the day</string>
-    <string name="every">Every </string>
+    <string name="every">"Every "</string>
     <string name="paper_planes">Paper Planes</string>
     <string name="slow_tide">Slow Tide</string>
     <string name="made_for_you">Creat pentru tine</string>
@@ -1042,9 +1043,9 @@
     <string name="background_vocals">Voci de fundal</string>
     <string name="of_the_line">%1$s%% din rând</string>
     <string name="progress_line">Linie de progres</string>
-    <string name="split_light_under_the_line_being">Lumina descompusă sub rândul cântat</string>
+    <string name="split_light_under_the_line_being">Linie de progres: o lumină descompusă sub rândul cântat.</string>
     <string name="shadow">Umbră</string>
-    <string name="helps_the_words_read_over_photos">Ajută cuvintele să se citească peste fotografii și coperte animate</string>
+    <string name="helps_the_words_read_over_photos">Umbră: ajută cuvintele să se citească peste fotografii și coperte animate.</string>
     <string name="capitals">Majuscule</string>
     <string name="every_line_in_capitals">FIECARE RÂND CU MAJUSCULE</string>
     <string name="the_line_being_sung">Rândul cântat</string>
@@ -1084,8 +1085,8 @@
     <string name="on_the_line_above_the_progress">Pornit, rândul de deasupra barei de progres și modul imersiv desenează versurile cu stilul, culorile, grosimea și majusculele alese aici. Oprit, păstrează aspectul propriu Prism.</string>
     <string name="moods_genres">Stări și genuri</string>
     <string name="best_fits_for_you_first">Cele mai potrivite pentru tine întâi</string>
-    <string name="minimal_swipe_the_cover_for_the">Minimal: glisează pe copertă pentru melodia următoare sau anterioară și atinge-o de două ori ca să sari înainte sau înapoi (Gesturi, mai jos). </string>
-    <string name="cover_tap_the_cover_for_the">Copertă: atinge coperta pentru controale; se ascund din nou după câteva secunde. </string>
+    <string name="minimal_swipe_the_cover_for_the">"Minimal: glisează pe copertă pentru melodia următoare sau anterioară și atinge-o de două ori ca să sari înainte sau înapoi (Gesturi, mai jos). "</string>
+    <string name="cover_tap_the_cover_for_the">"Copertă: atinge coperta pentru controale; se ascund din nou după câteva secunde. "</string>
     <string name="tablets_and_phones_turned_sideways_keep">Tabletele și telefoanele ținute orizontal păstrează playerul cu panouri alăturate.</string>
     <string name="layout">Aranjament</string>
     <string name="tonearm">Braț de pick-up</string>
@@ -1249,6 +1250,7 @@
     <string name="t_1_min">&lt;1 min</string>
     <string name="d_min" formatted="false">%,d min</string>
     <string name="dh_dm" formatted="false">%,d h %d min</string>
+    <string name="d_h" formatted="false">%,d h</string>
     <string name="show_minutes">Afișează minutele</string>
     <string name="show_hours">Afișează orele</string>
     <string name="prism_rewind">PRISM REWIND</string>
@@ -1258,8 +1260,8 @@
     <string name="the_30_days_before">cele 30 de zile dinainte</string>
     <string name="this_time_yesterday">ieri la aceeași oră</string>
     <string name="the_same_time_last_week">aceeași perioadă de săptămâna trecută</string>
-    <string name="rewind_2">Rewind · </string>
-    <string name="replay_4">Replay · </string>
+    <string name="rewind_2">"Rewind · "</string>
+    <string name="replay_4">"Replay · "</string>
     <string name="rewind_3">Rewind</string>
     <string name="my_prism">Prism-ul meu %1$s · %2$s</string>
     <string name="share_this_slide">Distribuie acest diapozitiv</string>
@@ -1346,7 +1348,7 @@
     <string name="lossless_playback">Redare fără pierderi</string>
     <string name="lossless_playback_always_plays_the_best">Redarea fără pierderi redă mereu cel mai bun sunet; oprește-o ca să alegi o calitate</string>
     <string name="lossless_playback_and_data_saver">Redare fără pierderi și Economizor de date</string>
-    <string name="normalize_volume_or_crossfade_songs">Normalizează volumul sau Tranziție între melodii</string>
+    <string name="normalize_volume_or_crossfade_songs">Aceeași intensitate pentru fiecare melodie sau Tranziție între melodii</string>
     <string name="translate_lyrics">Tradu versurile</string>
     <string name="pick_a_romanize_lyrics_option_first">Alege întâi o opțiune Romanizează versurile</string>
     <string name="lyrics_in_the_car">Versuri în mașină</string>
@@ -1696,11 +1698,11 @@
     <string name="data_saver">Economizor de date</string>
     <string name="cellular_low_data">date mobile puține date</string>
     <string name="sound">Sunet</string>
-    <string name="normalize_volume">Normalizează volumul</string>
+    <string name="normalize_volume">Aceeași intensitate pentru fiecare melodie</string>
     <string name="loudness_lufs_level">intensitate lufs nivel</string>
     <string name="level">Nivel</string>
-    <string name="normalize_loudness_lufs_loud_quiet_broadcast">normalizează intensitate lufs tare încet broadcast -14 -16 -23</string>
-    <string name="normalize_volume_level">Nivelul normalizării</string>
+    <string name="normalize_loudness_lufs_loud_quiet_broadcast">normalizează normalizare volum intensitate lufs tare încet broadcast -14 -16 -23</string>
+    <string name="normalize_volume_level">Nivelul intensității</string>
     <string name="albums_as_they_are">Albumele așa cum sunt</string>
     <string name="album_mode_normalize_album_gain">mod album normalizează câștig album</string>
     <string name="measure_songs_on_mobile_data">Măsoară melodiile pe date mobile</string>
@@ -1885,7 +1887,7 @@
     <string name="backup_about">Backup și despre</string>
     <string name="looks_colors_fonts_the_player_and">Look-uri, culori, fonturi, playerul și versurile, file, Acasă</string>
     <string name="lossless">Fără pierderi</string>
-    <string name="normalized">Normalizat</string>
+    <string name="normalized">Aceeași intensitate</string>
     <string name="translated">Tradus</string>
     <string name="style_2">Stil %1$s · %2$s</string>
     <string name="swipes_and_taps_on_the_player">Glisări și atingeri pe player, butoane în notificare și în mașină</string>
@@ -1920,7 +1922,7 @@
     <string name="a_minute_s_walk_through_prism">Un tur de un minut prin Prism</string>
     <string name="gpl_3_0_or_later_and">GPL-3.0-or-later și cu ce e construit</string>
     <string name="design_gallery">Galeria de design</string>
-    <string name="every_component_of_the_redesign_in">Fiecare componentă a noului design, în fiecare stare</string>
+    <string name="every_component_of_the_redesign_in">Fiecare parte a designului Prism, în fiecare stare</string>
     <string name="on_prism_is_drawn_lightly">Pornit: Prism e desenat ușor</string>
     <string name="for_slower_phones_lighter_fewer_effects">Pentru telefoane mai lente: mai ușor, mai puține efecte</string>
     <string name="pauses_every_feature_still_works_and">Oprește: %1$s. Toate funcțiile merg în continuare, iar alegerile tale revin cum erau când îl oprești.</string>
@@ -2003,7 +2005,6 @@
     <string name="playback_stops_for_a_moment">Redarea se oprește pentru o clipă</string>
     <string name="your_launcher_may_take_a_moment">Lansatorul se poate actualiza după câteva momente.</string>
     <string name="your_font_3">Fontul tău…</string>
-    <string name="each_kind_of_picture_can_have">Fiecare tip de imagine poate avea propria formă: melodiile din liste, albumele și playlisturile, artiștii și coperta din player. Un videoclip muzical își păstrează colțurile rotunjite.</string>
     <string name="outlined">Conturat</string>
     <string name="filled">Plin</string>
     <string name="just_its_outline">Doar conturul</string>
@@ -2015,7 +2016,7 @@
     <string name="font_text_size_corners_spacing_navigation">Fontul, mărimea textului, colțurile, spațierea, bara de navigare, filele, mini playerul și stilul playerului revin la cum vine Prism. Culorile, fundalurile și tot restul rămân cum sunt.</string>
     <string name="more_room_swipe_down_from_the">Mai mult spațiu; glisează în jos de sus ca s-o vezi</string>
     <string name="the_clock_battery_and_notification_icons">Ceasul, bateria și pictogramele de notificare de sus rămân ascunse cât Prism e deschis. Glisează în jos de la marginea de sus și apar pentru o clipă. Modul imersiv și videoclipurile pe ecran complet ascund și celelalte bare, ca înainte.</string>
-    <string name="never_shows_only_the_icons_words">Niciodată arată doar pictogramele; Doar cuvinte arată doar numele.</string>
+    <string name="never_shows_only_the_icons_words">Mereu: pictograme și nume. Selectat: numele doar pe fila curentă. Niciodată: doar pictograme. Doar cuvinte: doar nume.</string>
     <string name="see_through_lets_the_page_show">Transparentă lasă pagina să se vadă prin bară; Solidă o ascunde. Estomparea vine din Sticlă (Temă și culori → Sticlă).</string>
     <string name="slims_down_as_you_scroll">Se subțiază când derulezi</string>
     <string name="swipe_sideways_on_a_tab_s">Glisează lateral pe pagina unei file</string>
@@ -2034,7 +2035,7 @@
     <string name="from_prism_s_next_start">De la următoarea pornire a Prism.</string>
     <string name="cast_mark">Semnul de proiectare</string>
     <string name="they_come_back_with_a_tap">Revin cu o atingere pe videoclip</string>
-    <string name="while_a_music_video_plays_the">Cât se redă un videoclip muzical, controalele de sub el dispar după câteva secunde, ca videoclipul să aibă ecranul. În pauză, rămân.</string>
+    <string name="while_a_music_video_plays_the">Mereu afișate: comenzile de sub un videoclip muzical rămân. Ascunde comenzile: cât se redă un videoclip muzical, dispar după câteva secunde, ca videoclipul să aibă ecranul; în pauză, rămân. Ascunde comenzile și butoanele: și butoanele videoclipului apar doar la atingere.</string>
     <string name="opening_the_player_the_mini_player">La deschiderea playerului, coperta din mini player crește în el</string>
     <string name="instead_of_the_whole_player_sliding">În loc ca tot playerul să alunece în sus, apare treptat în timp ce coperta se mută din mini player la locul ei. Nu cu Reducerea mișcării și nu pentru aranjamentele disc sau casetă, imaginea de la margine la margine sau videoclipuri.</string>
     <string name="instead_of_the_time_left">În loc de timpul rămas</string>
@@ -2076,7 +2077,7 @@
     <string name="none_yet">Încă niciuna</string>
     <string name="tap_to_remove_all">%1$s · %2$s · atinge ca să elimini tot</string>
     <string name="save_one_from_the_player_s">Salvează una din meniul ⋯ al playerului și nu va mai trebui încărcată niciodată.</string>
-    <string name="tap_to_clear">%1$s · atinge ca să ștergi</string>
+    <string name="tap_to_clear">%1$s · Șterge</string>
     <string name="kept_up_to_400_mb_so">Păstrate (până la 400 MB) ca să pornească imediat data viitoare.</string>
     <string name="similar_music_when_the_queue_ends">Muzică asemănătoare când se termină coada</string>
     <string name="prism_s_own_radio_picked_on">Radioul propriu Prism, ales pe telefonul tău din ce asculți, apreciezi și păstrezi</string>
@@ -2162,7 +2163,7 @@
     <string name="korean_japanese_russian_and_greek_are">Coreeana, japoneza, rusa și greaca sunt transcrise pe telefon (cuvânt cu cuvânt la karaoke); celelalte alfabete prin Google Translate, căruia i se trimite doar textul versurilor. Pornește-l sau oprește-l pentru o melodie din meniul ⋯ al playerului.</string>
     <string name="so_other_players_show_them_too">Ca și alte playere să le arate</string>
     <string name="synced_lyrics_go_into_your_flac">Versurile sincronizate intră în etichetele fișierelor tale FLAC, MP3 și M4A (AAC, ALAC) (ca LRC): Fișiere locale și fișierele fără pierderi redate pentru melodii. Se folosesc versurile deja salvate, celelalte se caută. Android întreabă o dată înainte să se modifice vreun fișier. Pentru o singură melodie, folosește meniul ei ⋯.</string>
-    <string name="tried_top_to_bottom_hold_one">Încercate de sus în jos; ține apăsat pe una ca s-o muți. Schimbă sursa pentru fiecare melodie din meniul ⋯ al playerului.</string>
+    <string name="tried_top_to_bottom_hold_one">Încercate de sus în jos; ține apăsat pe una ca s-o muți. Schimbă sursa pentru fiecare melodie din meniul ⋯ al playerului. Tot acolo poți sincroniza singur versurile unei melodii.</string>
     <string name="on_the_car_s_player">Pe playerul din mașină</string>
     <string name="in_place_of_the_song_title">În locul titlului și copertei melodiei. Butonul Versuri din mașină le pornește și le oprește și el.</string>
     <string name="lyrics_on_the_cover_only">Versuri doar pe copertă</string>
@@ -2187,7 +2188,7 @@
     <string name="songs_you_ll_likely_play_ready">Melodii pe care probabil le vei asculta, gata offline</string>
     <string name="one_space_for_music_on_your">Un singur spațiu pentru muzică pe telefon: melodiile ascultate în streaming rămân, ca reascultările să pornească imediat fără date, iar melodiile pe care probabil le vei asculta în continuare se descarcă în avans, puțin câte puțin. Când se umple, fac loc melodiile la care e cel mai puțin probabil să revii. Învățat pe telefonul tău din ce asculți, termini, sari și apreciezi. Oprit, păstrează doar melodiile pe care le-ai ascultat.</string>
     <string name="space_to_use_2">Spațiu de folosit: %1$s</string>
-    <string name="it_stops_when_storage_runs_low"> (se oprește când spațiul de stocare e pe terminate)</string>
+    <string name="it_stops_when_storage_runs_low">" (se oprește când spațiul de stocare e pe terminate)"</string>
     <string name="your_own_downloads_stay">Descărcările tale rămân</string>
     <string name="removes_the_songs_it_downloaded_ahead">Elimină melodiile descărcate în avans și pe cele păstrate din streaming.</string>
     <string name="downloaded_songs_keep_theirs">Melodiile descărcate o păstrează pe a lor</string>
@@ -2202,9 +2203,9 @@
     <string name="looked_up_as_each_song_starts">Căutate când începe fiecare melodie</string>
     <string name="only_once_you_open_the_lyrics">Doar după ce deschizi versurile</string>
     <string name="off_prism_doesn_t_look_up">Oprit, Prism nu caută versuri pe date mobile până nu le deschizi (versurile din player, Modul imersiv sau lista de surse). Versurile deja salvate pe telefon tot apar, iar pe Wi-Fi nu se schimbă nimic.</string>
-    <string name="saved_covers_play_either_way">Copertele salvate se redau oricum</string>
-    <string name="otherwise_they_wait_for_wi_fi">Altfel așteaptă Wi-Fi</string>
-    <string name="for_normalize_volume_and_crossfade_1">Pentru Normalizează volumul și Tranziție, 1–4 MB pe melodie</string>
+    <string name="saved_covers_play_either_way">Copertele salvate se redau oricum.</string>
+    <string name="otherwise_they_wait_for_wi_fi">Oprit: așteaptă Wi-Fi.</string>
+    <string name="for_normalize_volume_and_crossfade_1">Pentru Aceeași intensitate pentru fiecare melodie și Tranziție, 1–4 MB pe melodie</string>
     <string name="normalize_volume_and_crossfade_measure_each">Aceeași intensitate și Tranziție măsoară fiecare melodie o singură dată: intensitatea, cum începe și se termină muzica, ritmul. Melodiile de pe telefon sunt măsurate de acolo. Oprit, restul așteaptă Wi-Fi.</string>
     <string name="a_few_mb_a_song">Câțiva MB pe melodie</string>
     <string name="sing_needs_each_song_whole_on">Cântă are nevoie de fiecare melodie întreagă pe telefon. Oprit, așteaptă Wi-Fi, dacă melodia nu e descărcată sau deja ascultată până la capăt.</string>
@@ -2221,7 +2222,7 @@
     <string name="this_copy_of_prism_was_built">Această copie Prism a fost construită fără Last.fm.</string>
     <string name="opens_last_fm_to_let_prism">Deschide Last.fm ca să-i permiți lui Prism să facă scrobble</string>
     <string name="connected_as">Conectat ca %1$s</string>
-    <string name="waiting_to_send"> · %1$s așteaptă să fie trimise</string>
+    <string name="waiting_to_send">" · %1$s așteaptă să fie trimise"</string>
     <string name="a_b_c_goes_to_last">„A, B și C” ajunge pe Last.fm ca A</string>
     <string name="last_fm_matches_one_artist_per">Last.fm potrivește un singur artist pe melodie; o melodie cu invitați adesea nu se potrivește până nu e trimisă doar cu artistul principal.</string>
     <string name="liking_here_loves_it_on_last">Aprecierea de aici îi dă Love pe Last.fm</string>
@@ -2250,7 +2251,7 @@
     <string name="software_spatial_audio_a_wider_stage">Sunet spațial software: o scenă mai largă, sunet plasat în afara capului și senzația unei încăperi. Integrat în Prism, deci nu necesită Dolby Atmos sau hardware pentru sunet spațial.</string>
     <string name="t_10_bands_your_presets_headphone_correction">10 benzi, presetările tale, corecție pentru căști</string>
     <string name="how_the_ending_song_goes_down">Cum scade melodia care se termină și cum crește următoarea în timpul tranziției. Linia care urcă e melodia următoare.</string>
-    <string name="how_loud_normalize_volume_makes_every">Cât de tare este făcută fiecare melodie. Tare se potrivește locurilor zgomotoase și căștilor încete; Broadcast lasă cel mai mult loc momentelor mari. Melodiile sunt ridicate cu cel mult 6 dB.</string>
+    <string name="how_loud_normalize_volume_makes_every">Alegerea stabilește cât de tare este făcută fiecare melodie. Tare se potrivește locurilor zgomotoase și căștilor încete; Broadcast lasă cel mai mult loc momentelor mari. Melodiile sunt ridicate cu cel mult 6 dB.</string>
     <string name="like_spotify_and_youtube">, ca Spotify și YouTube</string>
     <string name="like_apple_music">, ca Apple Music</string>
     <string name="like_tv_and_radio">, ca TV-ul și radioul</string>
@@ -2278,7 +2279,7 @@
     <string name="join_2">Intră</string>
     <string name="joining">Se intră în %1$s…</string>
     <string name="friends_open_listen_together_in_prism">Prietenii deschid Ascultați împreună în Prism, pe același Wi-Fi, ating sesiunea ta și introduc acest cod.</string>
-    <string name="not_showing_up_for_them_they">Nu le apare? Pot intra cu </string>
+    <string name="not_showing_up_for_them_they">"Nu le apare? Pot intra cu "</string>
     <string name="play_something_and_everyone_hears_it">Redă ceva și toată lumea aude</string>
     <string name="everyone_in_the_session_hears_this">Toată lumea din sesiune aude asta</string>
     <string name="listening_2">Ascultă (%1$s)</string>
@@ -2287,7 +2288,7 @@
     <string name="play_pause_and_skip_from_their">Redare, pauză și salt și de pe telefoanele lor. Melodii pot adăuga oricând.</string>
     <string name="end_session">Încheie sesiunea</string>
     <string name="s_session">Sesiunea lui %1$s</string>
-    <string name="listening_3"> · %1$s ascultă</string>
+    <string name="listening_3">" · %1$s ascultă"</string>
     <string name="play_here_too">Redă și aici</string>
     <string name="the_same_music_plays_on_this">Aceeași muzică se redă pe acest telefon, sincronizată cu a lui %1$s. Oprit: doar adaugi melodii în coada lui.</string>
     <string name="out_of_step">Desincronizat</string>
@@ -2353,10 +2354,10 @@
     <string name="phone_speaker">Difuzorul telefonului</string>
     <string name="bluetooth">Bluetooth</string>
     <string name="wired">Cu fir</string>
-    <string name="playing"> · Se redă</string>
+    <string name="playing">" · Se redă"</string>
     <string name="prism_devices">Dispozitive Prism</string>
     <string name="bring_here">Adu aici</string>
-    <string name="connecting"> · Se conectează…</string>
+    <string name="connecting">" · Se conectează…"</string>
     <string name="none_found_they_show_here_when">Nu s-a găsit niciunul. Apar aici când sunt în acest Wi-Fi cu Google Cast (Chromecast, Google TV) sau DLNA / UPnP (numit adesea partajare media).</string>
     <string name="translation_unavailable_right_now_prism_will">Traducerea nu e disponibilă acum. Prism va încerca din nou peste puțin timp.</string>
     <string name="open_lyrics">Deschide versurile</string>
@@ -2369,7 +2370,7 @@
     <string name="no_lyrics_for_this_track">Nu există versuri pentru această piesă</string>
     <string name="change_lyrics_source">Schimbă sursa versurilor</string>
     <string name="lyrics_from">Versuri de la %1$s</string>
-    <string name="karaoke"> · Karaoke</string>
+    <string name="karaoke">" · Karaoke"</string>
     <string name="downloading_japanese_kanji_readings">Se descarcă citirile kanji japoneze… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">Citirile kanji japoneze nu s-au putut descărca. Atinge ca să încerci din nou</string>
     <string name="better_romaji_for_japanese_tap_to">Romaji mai bun pentru japoneză: atinge ca să descarci datele de citire (13 MB)</string>
@@ -2383,7 +2384,7 @@
     <string name="time_synced_lines">Rânduri sincronizate</string>
     <string name="plain_text">Text simplu</string>
     <string name="not_available_for_this_song">Indisponibil pentru această melodie</string>
-    <string name="censored"> · Cenzurat</string>
+    <string name="censored">" · Cenzurat"</string>
     <string name="search_with_another_title">Caută cu alt titlu</string>
     <string name="looking_up">Se caută „%1$s”</string>
     <string name="when_the_lyrics_are_listed_under">Când versurile apar sub alt nume</string>
@@ -2416,17 +2417,17 @@
     <string name="source">Sursă</string>
     <string name="video_id">ID videoclip</string>
     <string name="stream">Stream</string>
-    <string name="t_2f_mb" formatted="false"> · %.2f MB</string>
+    <string name="t_2f_mb" formatted="false">" · %.2f MB"</string>
     <string name="format">Format</string>
     <string name="hz_ch">%1$s Hz · %2$s canale</string>
     <string name="output">Ieșire</string>
     <string name="hz">%1$s la %2$s Hz</string>
-    <string name="offload"> · offload</string>
+    <string name="offload">" · offload"</string>
     <string name="device">Dispozitiv</string>
     <string name="spatializer">Spațializator</string>
     <string name="t_1f_lufs" formatted="false">%.1f LUFS</string>
     <string name="t_1f_db_youtube" formatted="false">%.1f dB (YouTube)</string>
-    <string name="gain_1f_db" formatted="false"> · câștig %.1f dB</string>
+    <string name="gain_1f_db" formatted="false">" · câștig %.1f dB"</string>
     <string name="effects">Efecte</string>
     <string name="buffer">Buffer</string>
     <string name="t_1f_s_d_kbps_est" formatted="false">%.1f s · ~%d kbps</string>
@@ -2641,7 +2642,7 @@
     <string name="settings_playback_sound">Setări → Redare și Setări → Sunet și calitate.</string>
     <string name="speed_pitch_slowed_sped_up_or">Viteză și ton: încetinit, accelerat sau orice tonalitate, din ⋯ al playerului</string>
     <string name="how_songs_cross_in_a_crossfade">Cum se îmbină melodiile într-o tranziție, un semn unde intră următoarea și coperte care se îmbină</string>
-    <string name="normalize_volume_s_level_and_albums">Nivelul pentru Normalizează volumul și albume păstrate așa cum sunt</string>
+    <string name="normalize_volume_s_level_and_albums">Aceeași intensitate: nivelul și albume păstrate așa cum sunt</string>
     <string name="your_own_equalizer_presets_shared_as">Propriile presetări de egalizator, distribuite ca coduri, una pentru mașină și una pentru căști</string>
     <string name="fades_for_the_sleep_timer_and">Estompări pentru temporizatorul de somn și pentru pauză și redare</string>
     <string name="liked_how_prism_1_6_looked">Îți plăcea cum arăta Prism 1.6? S-a întors, ca opțiune.</string>
@@ -2701,7 +2702,7 @@
     <string name="sort">Sortează</string>
     <string name="no_matches">Nicio potrivire</string>
     <string name="nothing_in_matches">Nimic din %1$s nu se potrivește cu „%2$s”</string>
-    <string name="yet_more_songs_are_still_loading"> încă — se mai încarcă melodii.</string>
+    <string name="yet_more_songs_are_still_loading">" încă — se mai încarcă melodii."</string>
     <string name="no_songs">Nicio melodie %1$s</string>
     <string name="nothing_here_yet">Încă nu e nimic aici</string>
     <string name="start_radio">Pornește radioul</string>
@@ -2827,7 +2828,7 @@
     <string name="ones_that_aren_t_connected_yet">Cele care nu sunt încă conectate</string>
     <string name="one_moment">O clipă…</string>
     <string name="move_the_music_there">Mută muzica acolo</string>
-    <string name="pairs_the_first_time"> · se asociază prima dată</string>
+    <string name="pairs_the_first_time">" · se asociază prima dată"</string>
     <string name="stop_casting">Oprește proiectarea</string>
     <string name="the_music_pauses_pick_this_phone">Muzica se întrerupe; alege acest telefon ca să continui aici</string>
     <string name="looking_on_this_wi_fi">Se caută în acest Wi-Fi…</string>
@@ -2897,10 +2898,10 @@
     <string name="couldn_t_start">%1$s nu a putut porni</string>
     <string name="point_at_a_prism_look_s">Îndreaptă camera spre codul unui Look Prism</string>
     <string name="hosting_code">Gazdă · cod %1$s</string>
-    <string name="t_1_listening"> · 1 ascultă</string>
+    <string name="t_1_listening">" · 1 ascultă"</string>
     <string name="with">Cu %1$s</string>
-    <string name="adding_songs"> · adaugă melodii</string>
-    <string name="out_of_step_2"> · desincronizat</string>
+    <string name="adding_songs">" · adaugă melodii"</string>
+    <string name="out_of_step_2">" · desincronizat"</string>
     <string name="open_listen_together">Deschide Ascultați împreună</string>
     <string name="connected_to_last_fm_as">Conectat la Last.fm ca %1$s</string>
     <string name="last_fm_didn_t_connect_try">Last.fm nu s-a conectat. Încearcă din nou din Setări.</string>
@@ -2947,7 +2948,7 @@
     <string name="wouldn_t_play">nu a putut fi redată</string>
     <string name="min">%1$s min</string>
     <string name="downloaded_2">%1$s descărcate</string>
-    <string name="pages_2">%1$s pagini: </string>
+    <string name="pages_2">"%1$s pagini: "</string>
     <string name="offline">%1$s offline</string>
     <string name="copy_2">copie %1$s</string>
     <string name="hr">%1$s h</string>
@@ -2958,7 +2959,7 @@
     <string name="light_2">Lumina %1$s</string>
     <string name="dp">%1$s dp</string>
     <string name="kbps">%1$s %2$s kbps</string>
-    <string name="by"> de %1$s</string>
+    <string name="by">" de %1$s"</string>
     <string name="kbps_2">%1$s kbps</string>
     <string name="itag">itag %1$s</string>
     <string name="client">client %1$s</string>
@@ -2980,11 +2981,11 @@
     <string name="normal">Normală</string>
     <string name="low">Scăzută</string>
     <string name="karaoke_2">Karaoke</string>
-    <string name="the_line_on_the_cover_art">Rândul pe copertă, luminându-se cuvânt cu cuvânt, și ca titlu (dacă titlul nu e păstrat)</string>
+    <string name="the_line_on_the_cover_art">Cuvânt cu cuvânt, pe copertă</string>
     <string name="line_by_line">Rând cu rând</string>
-    <string name="the_current_and_next_line_on">Rândul curent și cel următor pe copertă și ca titlu (dacă titlul nu e păstrat)</string>
+    <string name="the_current_and_next_line_on">Rândul acesta și următorul, pe copertă</string>
     <string name="title_only">Doar titlul</string>
-    <string name="the_current_line_in_place_of">Rândul curent în locul titlului melodiei; coperta rămâne cum e</string>
+    <string name="the_current_line_in_place_of">Rândul în locul titlului melodiei</string>
     <string name="better_lyrics">Better Lyrics</string>
     <string name="apple_music_s_lyrics_word_by">Versurile din Apple Music · cuvânt cu cuvânt</string>
     <string name="lyricsplus">LyricsPlus</string>
@@ -3000,7 +3001,7 @@
     <string name="unison">Unison</string>
     <string name="lyrics_listeners_submit_few_songs_so">Versuri trimise de ascultători · puține melodii deocamdată</string>
     <string name="prism_music">Prism Music</string>
-    <string name="lyricfind_lines_or_plain">Versurile LyricFind, prin YouTube Music · rânduri sau text simplu</string>
+    <string name="lyricfind_lines_or_plain">Rânduri sau text simplu</string>
     <string name="genius">Genius</string>
     <string name="plain_text_also_fills_in_starred">Text simplu · completează și cuvintele acoperite cu stele</string>
     <string name="both">Ambele</string>
@@ -3038,7 +3039,7 @@
     <string name="bold">Îngroșat</string>
     <string name="wide">Larg</string>
     <string name="ink">Simplu</string>
-    <string name="the_light">Lumina</string>
+    <string name="the_light">Lumina ta</string>
     <string name="when_you_leave_prism">Când ieși din Prism</string>
     <string name="only_with_its_button">Doar cu butonul lui</string>
     <string name="albums_playlists">Albume și playlisturi</string>
@@ -3493,6 +3494,11 @@
         <item quantity="few">%d melodii alese</item>
         <item quantity="other">%d de melodii alese</item>
     </plurals>
+    <plurals name="n_phone_songs_left_out">
+        <item quantity="one">%d melodie de pe telefon a fost omisă: YouTube Music nu o poate păstra</item>
+        <item quantity="few">%d melodii de pe telefon au fost omise: YouTube Music nu le poate păstra</item>
+        <item quantity="other">%d de melodii de pe telefon au fost omise: YouTube Music nu le poate păstra</item>
+    </plurals>
     <plurals name="n_downloads_failed">
         <item quantity="one">%d descărcare eșuată</item>
         <item quantity="few">%d descărcări eșuate</item>
@@ -3568,6 +3574,11 @@
         <item quantity="few">redări</item>
         <item quantity="other">de redări</item>
     </plurals>
+    <plurals name="minutes_word">
+        <item quantity="one">minut</item>
+        <item quantity="few">minute</item>
+        <item quantity="other">minute</item>
+    </plurals>
     <plurals name="songs_word">
         <item quantity="one">melodie</item>
         <item quantity="few">melodii</item>
@@ -3604,9 +3615,9 @@
         <item quantity="other">Se aduc versurile pentru %s de fișiere…</item>
     </plurals>
     <plurals name="n_playlists_couldn_t_be_read">
-        <item quantity="one"> (%s playlist nu a putut fi citit)</item>
-        <item quantity="few"> (%s playlisturi nu au putut fi citite)</item>
-        <item quantity="other"> (%s de playlisturi nu au putut fi citite)</item>
+        <item quantity="one">" (%s playlist nu a putut fi citit)"</item>
+        <item quantity="few">" (%s playlisturi nu au putut fi citite)"</item>
+        <item quantity="other">" (%s de playlisturi nu au putut fi citite)"</item>
     </plurals>
     <plurals name="taste_match_n_songs">
         <item quantity="one">Gusturi potrivite %1$s%% · %2$s melodie</item>
@@ -3833,6 +3844,11 @@
         <item quantity="few">Se descarcă %s melodii</item>
         <item quantity="other">Se descarcă %s de melodii</item>
     </plurals>
+    <plurals name="removing_n_downloads">
+        <item quantity="one">Se elimină o descărcare</item>
+        <item quantity="few">Se elimină %s descărcări</item>
+        <item quantity="other">Se elimină %s de descărcări</item>
+    </plurals>
     <string name="kind_song">Melodie</string>
     <string name="kind_video">Videoclip</string>
     <string name="kind_album">Album</string>
@@ -3934,9 +3950,9 @@
     <string name="lyrics_earlier">%1$s · versuri mai devreme</string>
     <string name="lyrics_later">%1$s · versuri mai târziu</string>
     <plurals name="on_n_screens">
-        <item quantity="one"> pe %s ecran</item>
-        <item quantity="few"> pe %s ecrane</item>
-        <item quantity="other"> pe %s de ecrane</item>
+        <item quantity="one">" pe %s ecran"</item>
+        <item quantity="few">" pe %s ecrane"</item>
+        <item quantity="other">" pe %s de ecrane"</item>
     </plurals>
     <string name="on_discord">Pe Discord</string>
     <string name="it_didn_t_load">nu s-a încărcat</string>
@@ -3962,7 +3978,7 @@
     <string name="off_a_page_changes_at_once">Dezactivat, pagina se schimbă imediat, așa că o atingere nu poate ajunge pe cea care dispare.</string>
     <string name="fades_between_screens_keywords">animație tranziție estompare ecran pagină filă</string>
     <string name="hide_status_bar_on_the_player">Ascunde-o doar în player</string>
-    <string name="only_while_the_player_its_lyrics">Doar cât playerul, versurile sau coada sunt deschise</string>
+    <string name="only_while_the_player_its_lyrics">Ascunsă pe player: doar cât playerul, versurile sau coada sunt deschise.</string>
     <string name="volume_bar_like_the_progress_bar">Bara de volum ca bara de progres</string>
     <string name="same_style_and_thickness">Stilul și grosimea barei de progres</string>
     <string name="handle_at_the_top">Mâner sus</string>
@@ -4050,7 +4066,7 @@
     <string name="trim_silence_info">Melodii: se omite doar liniștea dinaintea primului sunet și de după ultimul, niciodată o pauză din interiorul melodiei. Podcasturi: și pauzele lungi sunt scurtate.</string>
     <string name="automatic_plain">Automat</string>
     <string name="fixed_length">Durată fixă</string>
-    <string name="crossfade_choice_info">Oprit: melodiile se redau una după alta. Automat: fiecare tranziție se potrivește cu felul în care melodiile se termină și încep. Durată fixă: aceeași durată de fiecare dată.</string>
+    <string name="crossfade_choice_info">Oprit: melodiile se redau una după alta, în afară de tranzițiile făcute de tine. Automat: fiecare tranziție se potrivește cu felul în care melodiile se termină și încep. Durată fixă: aceeași durată de fiecare dată.</string>
     <string name="stopping_and_pausing">Oprire și pauză</string>
     <string name="same_loudness_for_every_song">Aceeași intensitate pentru fiecare melodie</string>
     <string name="as_each_song_was_mastered">Așa cum a fost masterizată fiecare melodie</string>
@@ -4079,7 +4095,7 @@
     <string name="lines_timed_as_a_whole_move_too">Se mișcă și rândurile sincronizate ca întreg</string>
     <string name="word_by_word_on_every_line_info">Unele versuri sunt sincronizate pe rânduri, nu pe cuvinte. Activat, cuvintele lor sunt sincronizate după lungime, așa cum un ecran de karaoke umple un rând; dezactivat, un astfel de rând se aprinde tot deodată.</string>
     <string name="with_color_fills_white_fills_with_your_light">Cu Culoarea umple, Alb umple cuvintele cu lumina ta.</string>
-    <string name="glow_round_the_words">O lumină fină în jurul cuvintelor cântate</string>
+    <string name="glow_round_the_words">Strălucire: o lumină fină în jurul cuvintelor cântate.</string>
     <string name="glow_needs_android_12_or_later">Strălucirea necesită Android 12 sau mai nou; pe acest telefon cuvintele nu strălucesc.</string>
     <string name="on_the_player">Pe player</string>
     <string name="lyrics_animation_keywords">versuri animație mișcare în mișcare trecere umplere îngroșare îngroșat mașină de scris karaoke nemișcat niciunul</string>
@@ -4293,7 +4309,7 @@
     <string name="own_files_keywords">mp3 aac m4a ogg opus local fișierele mele proprii muzică în loc de stream</string>
     <string name="x_from_your_file">%1$s, din fișierul tău</string>
     <string name="n_from_your_own_song_files">%1$s din fișierele tale de muzică</string>
-    <string name="your_own_song_files_stay"> Și fișierele tale de muzică (%1$s) rămân pe telefon.</string>
+    <string name="your_own_song_files_stay">" Și fișierele tale de muzică (%1$s) rămân pe telefon."</string>
     <string name="mini_player_s_play_pause">Redare/pauză în mini player</string>
     <string name="play_pause_button">Butonul Redare/pauză</string>
     <string name="the_player_and_your_phone_s_controls_still_have_it">Playerul și comenzile telefonului îl au în continuare</string>
@@ -4304,7 +4320,7 @@
     <string name="crossfade_shape_info">Capătul barei ia forma felului în care melodia se estompează, iar bara melodiei următoare crește pe măsură ce aceasta intră, după tipul tranziției tale (Redare → Tranziție). Doar când urmează o tranziție: nu între piesele unui album, în timpul proiectării, la episoade sau la transmisiuni live. Cu durata automată, apare de îndată ce îmbinarea e planificată. Forma de undă și Panglicile păstrează în schimb semnul.</string>
     <string name="imp_title">Adu-ți istoricul</string>
     <string name="imp_subtitle">De pe Spotify, YouTube Music și Last.fm, citit pe acest telefon</string>
-    <string name="imp_row_detail">Spotify, YouTube Music, Last.fm</string>
+    <string name="imp_row_detail">Din Spotify, YouTube Music sau Last.fm</string>
     <string name="imp_group_info">Adu-ți redările, melodiile apreciate și playlisturile din datele descărcate de pe Spotify, istoricul YouTube Music din Google Takeout sau scrobble-urile tale Last.fm. Fișierele sunt citite pe acest telefon; ca să găsească fiecare melodie, Prism o caută, la fel ca la căutarea lui.</string>
     <string name="imp_keywords">import spotify descărcare date takeout google youtube music istoric last.fm scrobble melodii apreciate playlisturi transfer mutare</string>
     <string name="imp_bring_from">Adu de pe</string>
@@ -4846,13 +4862,13 @@
     <string name="lock_screen_detail">Playerul Prism pe ecranul de blocare cât timp se redă muzică</string>
     <string name="lock_screen_info">Înlocuiește ce vezi când telefonul e blocat, doar cât timp se redă ceva, și poate controla doar ce se redă: din el nu se poate deschide biblioteca, căutarea sau setările. Deblocarea îl închide și te lasă unde erai. Controalele media Android rămân cum sunt. Apelurile și alarmele rămân deasupra lui.</string>
     <string name="lock_screen_keywords">ecran de blocare player blocat keyguard copertă versuri ceas glisare deblocare peste alte aplicații controale media restricționat refuzat Informații despre aplicație</string>
-    <string name="lock_screen_needs_permission">Ca să apară singur cât timp se redă muzică, are nevoie de „Afișare peste alte aplicații”. Prism nu desenează niciodată peste alte aplicații cu ea.</string>
+    <string name="lock_screen_needs_permission">Ca să apară singur cât timp se redă muzică, ecranul de blocare are nevoie de „Afișare peste alte aplicații”. Cu ea, nu desenează niciodată peste alte aplicații.</string>
     <string name="lock_screen_allow">Permite</string>
     <string name="lock_screen_allow_step">2. Permite</string>
     <string name="lock_screen_allow_detail">Deschide lista Android: găsește Prism și pornește-l</string>
     <string name="lock_screen_allow_info">Android lasă un ecran să pornească în fundal doar cu această permisiune. Fără ea, unele telefoane pot afișa totuși playerul la scurt timp după trezire, iar altele nu îl vor afișa deloc.</string>
     <string name="lock_screen_app_info">1. Deschide Informații despre aplicație</string>
-    <string name="lock_screen_app_info_detail">⋮ sus în dreapta → Permite setările restricționate. Nu apare? Treci la 2</string>
+    <string name="lock_screen_app_info_detail">Cele trei puncte sus în dreapta → Permite setările restricționate. Nu apare? Treci la 2</string>
     <string name="lock_screen_app_info_info">Android ține în rezervă această permisiune pentru aplicațiile care nu au fost instalate dintr-un magazin și spune că aplicației i s-a refuzat accesul. Dacă permiți setările restricționate în Informații despre aplicație, restricția se ridică, după ce confirmi că ești tu.</string>
     <string name="lock_screen_layout_label">Aspect</string>
     <string name="lock_screen_layout_cover">Copertă</string>
@@ -5147,7 +5163,7 @@
     <string name="dd_use_keywords">date mobile celular limitat economizor de date doar wifi încărcare în avans măsurare volum tempo</string>
     <string name="gb_on_the_cover">Pe copertă</string>
     <string name="gb_on_the_mini_player">Pe mini player</string>
-    <string name="gb_swipes_and_touch">Glisări și atingeri</string>
+    <string name="gb_swipes_and_touch">Glisări</string>
     <string name="gb_double_tap_seeks">Atingerea dublă derulează</string>
     <string name="gb_double_tap_seeks_needs">Setează mai întâi Atingere dublă la Derulare după latură</string>
     <string name="gb_gestures_work">Unde funcționează gesturile</string>
@@ -5163,7 +5179,7 @@
     <string name="gb_lyrics_in_notification_info">Arată versul cântat ca titlu pe ecranul de blocare, în notificare și pe ceas, cu sau fără mașină.</string>
     <string name="gb_lyrics_in_notification_keywords">ecran de blocare notificare ceas versuri titlu vers și pe acest telefon</string>
     <string name="gb_value_double_tap">Atingere dublă: %1$s</string>
-    <string name="car_style_info">Cum apare în mașină versul cântat. Modelează și versurile din notificare.</string>
+    <string name="car_style_info">Cum apare în mașină versul cântat. Modelează și versurile din notificare. Karaoke și Rând cu rând afișează rândul și ca titlu al melodiei, dacă nu e ales Doar titlul.</string>
     <string name="car_long_lines">Versuri lungi</string>
     <string name="car_long_lines_info">Un vers prea lung pentru titlul din mașină continuă pe al doilea rând, în locul numelui melodiei.</string>
     <string name="car_long_lines_keywords">android auto mașină versuri vers lung încadrare două rânduri titlu subtitlu</string>
@@ -5184,7 +5200,7 @@
     <string name="hl_locate_button">Buton pentru melodia redată</string>
     <string name="hl_locate_button_info">Într-o listă lungă, un mic buton deasupra mini playerului te duce la melodia care se redă. Meniul listei are mereu „Mergi la melodia redată”.</string>
     <string name="hl_locate_keywords">localizează sari derulează la melodia curentă redată acum în listă playlist</string>
-    <string name="hl_artist_show_info">Tu și acest artist: prima ta redare, redări, timp și melodia de top, numărate pe acest telefon. Esențiale pentru tine: melodiile lui de top, ajustate după ce asculți. Biografie de pe Wikipedia: o scurtă biografie în limba ta, când Prism e sigur că e chiar el.</string>
+    <string name="hl_artist_show_info">Tu și acest artist: prima ta redare, redări, timp și melodia de top, numărate pe acest telefon. Esențiale pentru tine: melodiile lui de top, ajustate după ce asculți. Melodiile tale apreciate: melodiile lui pe care le-ai apreciat, când există. Biografie de pe Wikipedia: o scurtă biografie în limba ta, când Prism e sigur că e chiar el.</string>
     <string name="hl_arrange_search_keywords">căutare secțiuni cipuri ordine recente artiștii tăi stări ascunde</string>
     <string name="hl_as_prism_comes">Ca în Prism la început</string>
     <string name="hl_root_library">Bibliotecă: %1$s</string>
@@ -5445,7 +5461,11 @@
     <string name="ms_new">Reper nou</string>
     <string name="ms_and_more">(încă %1$d)</string>
     <string name="ms_song_plays">Ai redat %1$s de %2$d ori</string>
-    <string name="ms_hours">%1$d ore de muzică</string>
+    <plurals name="ms_hours">
+        <item quantity="one">%1$d ore de muzică</item>
+        <item quantity="few">%1$d ore de muzică</item>
+        <item quantity="other">%1$d ore de muzică</item>
+    </plurals>
     <string name="ms_songs">%1$d melodii diferite</string>
     <string name="ms_streak">%1$d zile la rând</string>
     <string name="ms_top_artist">%1$s e artistul tău de top din %2$d</string>
@@ -5498,7 +5518,7 @@
     <string name="canvas_lyrics_keywords">versuri rând cuvinte ecran complet controale ascunse karaoke</string>
     <!-- 1.8.7 It just plays -->
     <string name="smooth_scrolling">Derulare mai fluidă</string>
-    <string name="smooth_scrolling_info">Cere ecranului cea mai mare rată de reîmprospătare cât timp Prism este deschis. Derularea arată mai fluid pe ecranele de 90 sau 120 Hz și consumă mai multă baterie. Pe un ecran de 60 Hz nu se schimbă nimic.</string>
+    <string name="smooth_scrolling_info">Cere ecranului cea mai mare rată de reîmprospătare cât timp Prism este deschis. Derularea arată mai fluid pe ecranele de 90 sau 120 Hz și consumă mai multă baterie. Pe un ecran de 60 Hz nu se schimbă nimic. Modul performanță și economisirea bateriei o dezactivează cât timp sunt pornite.</string>
     <string name="smooth_scrolling_keywords">120 hz 90 hz fps rată de reîmprospătare fluid derulare scroll ecran rapid cadre pe secundă</string>
     <string name="saved_copy_plays_its_format">Se redă copia salvată pe acest telefon, în formatul în care a fost salvată: %1$s</string>
     <string name="premium_held_back_by_mobile_quality">Cea mai bună calitate Premium este limitată de calitatea datelor mobile (%1$s); pe Wi-Fi se redă</string>
@@ -5749,7 +5769,7 @@
     <string name="cover_and_title_blend_too">Coperta și titlul se îmbină și ele</string>
     <string name="cover_and_title_blend_in_a_crossfade">Coperta și titlul se îmbină la tranziție</string>
     <string name="skip_blend">Îmbină când omit</string>
-    <string name="skip_blend_info">Următoarea, Anterioara și o atingere în coadă se îmbină cu melodia aleasă într-o secundă și jumătate, în loc să taie: melodia care cântă continuă până e gata următoarea. O listă nouă se estompează scurt. Funcționează și cu Tranziția oprită. Modul performanță și economisirea bateriei folosesc o estompare scurtă; videoclipurile, podcasturile, transmisiunile live, proiectarea și Ascultați împreună taie întotdeauna.</string>
+    <string name="skip_blend_info">Următoarea, Anterioara și o atingere în coadă se îmbină cu melodia aleasă în câteva secunde, în loc să taie, intrând la volumul melodiei pe care o părăsești: melodia care cântă continuă până e gata următoarea. O listă nouă se estompează scurt. Funcționează și cu Tranziția oprită. Modul performanță și economisirea bateriei folosesc o estompare scurtă; videoclipurile, podcasturile, transmisiunile live, proiectarea și Ascultați împreună taie întotdeauna.</string>
     <string name="skip_blend_keywords">omite următoarea anterioara îmbinare estompare tăiere</string>
     <string name="transition_to_the_next_song">Tranziție spre melodia următoare</string>
     <string name="transition_title">Trecere</string>
@@ -5797,4 +5817,399 @@
     <string name="crossfade_automix_detail">Mișcări în stil DJ, pe ritm</string>
     <string name="hear_it_on_the_next_song">Ascult-o la melodia următoare</string>
     <string name="hear_it_on_the_next_song_none">Încă nu urmează nicio melodie în care să se îmbine</string>
+    <!-- 1.8.8.5 Library and queue -->
+    <string name="choose_playlist">Alege %1$s</string>
+    <string name="already_in_those_playlists">Se află deja în aceste playlisturi</string>
+    <string name="hide_from_library">Ascunde din Bibliotecă</string>
+    <string name="show_in_library">Arată în Bibliotecă</string>
+    <string name="hidden_n">Ascunse (%1$d)</string>
+    <string name="folders">Dosare</string>
+    <string name="video_controls_always_shown">Mereu afișate</string>
+    <string name="supporters_line">Oamenii care ajută Prism să meargă mai departe</string>
+    <string name="lyrics_source_ytm">YouTube Music (LyricFind)</string>
+    <string name="equalizer_info">Modelează sunetul cu presetări sau cu benzile tale. Se aplică la tot ce redă Prism.</string>
+    <string name="rewind_on_december_1">Rewind</string>
+    <plurals name="buttons_and_n_more">
+        <item quantity="one">%1$s și încă %2$d</item>
+        <item quantity="few">%1$s și încă %2$d</item>
+        <item quantity="other">%1$s și încă %2$d</item>
+    </plurals>
+    <string name="tour_1885_queue_title">Coada ta, cum vrei tu</string>
+    <string name="tour_1885_queue_about">Două opțiuni noi pentru coadă, ambele dezactivate până le alegi.</string>
+    <string name="tour_1885_queue_point_1">%1$s: în continuare, în ordinea în care le adaugi</string>
+    <string name="tour_1885_queue_point_2">%1$s: o redă acum și păstrează ce urmează</string>
+    <string name="tour_1885_queue_point_3">Coada arată câte melodii au mai rămas și cât durează</string>
+    <string name="tour_1885_queue_point_4">Glisează orice melodie din căutare ca s-o redai în continuare</string>
+    <string name="tour_1885_queue_coach">Alege aici cum funcționează Adaugă în coadă. Atingerea unei melodii e chiar dedesubt.</string>
+    <string name="tour_1885_also_about">O Bibliotecă mai ordonată și remedieri din raportările voastre.</string>
+    <string name="tour_1885_also_many">Adaugă în playlist: bifează mai multe playlisturi și adaugă în toate deodată</string>
+    <string name="tour_1885_also_hide">%1$s în meniul unui playlist, fără să-l ștergi</string>
+    <string name="tour_1885_also_folders">Ține apăsat un dosar pentru %1$s sau atinge Dosare ca să vezi doar dosarele</string>
+    <string name="tour_1885_also_likes">Melodiile apreciate rămân apreciate cât timp YouTube Music se actualizează</string>
+    <plurals name="likes_not_on_youtube">
+        <item quantity="one">YouTube Music nu a salvat %d din aprecierile tale. Rămâne așa cum ai setat-o în Prism.</item>
+        <item quantity="few">YouTube Music nu a salvat %d din aprecierile tale. Rămân așa cum le-ai setat în Prism.</item>
+        <item quantity="other">YouTube Music nu a salvat %d din aprecierile tale. Rămân așa cum le-ai setat în Prism.</item>
+    </plurals>
+    <plurals name="add_to_n_playlists">
+        <item quantity="one">Adaugă în %d playlist</item>
+        <item quantity="few">Adaugă în %d playlisturi</item>
+        <item quantity="other">Adaugă în %d de playlisturi</item>
+    </plurals>
+    <plurals name="added_to_n_playlists">
+        <item quantity="one">Adăugat în %d playlist</item>
+        <item quantity="few">Adăugat în %d playlisturi</item>
+        <item quantity="other">Adăugat în %d de playlisturi</item>
+    </plurals>
+    <string name="add_to_queue_puts">Adaugă în coadă pune melodiile</string>
+    <string name="add_to_queue_at_the_end">La final</string>
+    <string name="add_to_queue_next_in_order">În continuare, în ordinea adăugării</string>
+    <string name="add_to_queue_puts_info">La final: după tot ce urmează deja. În continuare, în ordinea adăugării: prima melodie adăugată se redă imediat după, următoarea după ea, apoi continuă ce se reda. Rămân și când pornești alt playlist. Redă în continuare rămâne tot primul.</string>
+    <string name="add_to_queue_keywords">coadă ordine spotify urmează după listă playlist adaugă</string>
+    <string name="playback_queue_and_shuffle">Coadă și amestecare</string>
+    <string name="tap_song_title">Atingerea unei melodii dintr-o listă</string>
+    <string name="tap_song_plays_the_list">Redă lista de la acea melodie</string>
+    <string name="tap_song_keeps_the_queue">O redă acum, păstrează coada</string>
+    <string name="tap_song_info">Redă lista de la acea melodie: lista îți înlocuiește coada. O redă acum, păstrează coada: melodia începe imediat, iar tot ce aveai de redat urmează după ea.</string>
+    <string name="tap_song_keywords">atinge apasă melodie listă album playlist înlocuiește coadă păstrează</string>
+    <!-- 1.8.8.5 what Performance mode pauses -->
+    <string name="performance_mode_pauses">Ce oprește temporar modul performanță</string>
+    <string name="performance_mode_pauses_info">Debifează o parte ca să continue să funcționeze cât timp modul performanță e pornit. Animațiile, sticla mată din spatele paginilor și imaginea din partea de sus a ecranului Acasă sunt mereu oprite.</string>
+    <string name="performance_mode_pauses_keywords">păstrare ecran blocare player canvas fundaluri estompare sticlă vizualizator pauză</string>
+    <string name="performance_part_lock_screen">Playerul de pe ecranul de blocare</string>
+    <string name="performance_part_backgrounds">Fundaluri animate</string>
+    <string name="performance_part_glass">Estompare și sticlă</string>
+    <!-- 1.8.8.5 Reddit fixes -->
+    <string name="hide_the_tab_line">Ascunde linia filei</string>
+    <string name="hide_the_tab_line_info">Linia scurtă de lumină de pe fila curentă. Ascunsă, fila se vede doar prin pictograma și numele mai luminoase.</string>
+    <string name="hide_the_tab_line_keywords">bara de file linie subliniere indicator lumină marcaj filă curentă</string>
+    <string name="hide_the_tab_line_needs">Doar cu nume sub file</string>
+    <string name="artist_liked_title">Melodiile tale apreciate</string>
+    <string name="artist_liked_keywords">melodii apreciate de acest artist favorite aprecieri pe pagina artistului</string>
+    <string name="imp_live_plays_checked">%1$s redări · ultima verificare %2$s</string>
+    <string name="imp_live_none_checked">Încă nicio redare din altă parte · ultima verificare %1$s</string>
+    <string name="imp_live_count_info">Numără ce asculți în YouTube Music în afara Prism (aplicația lui, site-ul, o boxă), din momentul în care l-ai pornit. Melodiile redate în Prism nu intră aici: Prism le numără deja. Ca să aduci ce ai ascultat înainte, folosește Google Takeout în Adu-ți istoricul.</string>
+    <plurals name="imp_no_music_plays">
+        <item quantity="one">Istoricul tău a fost citit (%1$s intrare), dar nu era o redare YouTube Music.</item>
+        <item quantity="few">Istoricul tău a fost citit (%1$s intrări), dar niciuna nu era o redare YouTube Music.</item>
+        <item quantity="other">Istoricul tău a fost citit (%1$s de intrări), dar niciuna nu era o redare YouTube Music.</item>
+    </plurals>
+    <plurals name="imp_all_prisms_own">
+        <item quantity="one">Nimic nou: acea redare era chiar din Prism, deja numărată.</item>
+        <item quantity="few">Nimic nou: cele %1$s redări erau chiar din Prism, deja numărate.</item>
+        <item quantity="other">Nimic nou: cele %1$s de redări erau chiar din Prism, deja numărate.</item>
+    </plurals>
+    <!-- 1.8.8.5 car screen on -->
+    <string name="car_bluetooth_group">Mașină cu Bluetooth</string>
+    <string name="car_screen_on">Ține ecranul pornit în mașină</string>
+    <string name="car_screen_on_info">Ține ecranul pornit cât timp Prism redă prin Bluetooth-ul mașinii tale, pentru mașinile fără Android Auto. Marchează-ți mașina o dată, cât ești conectat la ea.</string>
+    <string name="car_screen_on_keywords">ține ecranul pornit aprins bluetooth mașină radio fără android auto afișaj oprire</string>
+    <string name="car_mark">Folosește dispozitivul care redă acum ca mașina mea</string>
+    <string name="car_mark_none">Nicio mașină marcată încă</string>
+    <string name="car_marked">Mașina ta: %1$s</string>
+    <string name="car_mark_not_bluetooth">Muzica nu se redă acum prin Bluetooth, așa că nu s-a marcat nimic</string>
+    <string name="car_mark_keywords">marchează mașina mea bluetooth dispozitiv radio</string>
+    <string name="car_forget">Uită mașina mea</string>
+    <string name="car_forget_keywords">uită elimină mașină bluetooth dispozitiv</string>
+    <string name="car_needs_screen_on">Pornește mai întâi Ține ecranul pornit în mașină</string>
+    <string name="car_needs_marked">Marchează mai întâi mașina ta</string>
+    <!-- 1.8.8.5 car screen on -->
+    <string name="search_this_show_s_episodes">Caută în episoadele acestei emisiuni</string>
+    <string name="no_episodes_of_this_show_for">Niciun episod al acestei emisiuni nu are \"%1$s\" în titlu sau în descriere.</string>
+    <string name="versions_filter">Filtrează versiunile</string>
+    <string name="versions_search_youtube">Caută „%1$s” pe YouTube</string>
+    <string name="own_in_mix">Muzica ta în mix</string>
+    <string name="own_in_mix_some">Câteva</string>
+    <string name="own_in_mix_little">Puține</string>
+    <string name="own_in_mix_info">Când coada se termină cu Muzica ta și noutăți: câte dintre melodiile următoare sunt ale tale. Câteva: aproximativ două din cinci. Puține: aproximativ una din cinci, restul fiind noi pentru tine.</string>
+    <string name="own_in_mix_keywords">redare automată radio melodii proprii bibliotecă cunoscute proporție mai puține mai ales noi</string>
+    <string name="own_in_mix_needs">Doar cu Muzica ta și noutăți</string>
+    <string name="rows_in_lists">Rândurile din liste</string>
+    <string name="list_rows_plain">Simple</string>
+    <string name="list_rows_lines">Linii</string>
+    <string name="list_rows_alternating">Alternate</string>
+    <string name="rows_in_lists_info">Cum sunt separate melodiile din coadă, din playlisturi, din albume și din Bibliotecă: linii subțiri între ele sau un rând da, unul nu, cu o nuanță mai deschisă sau mai închisă.</string>
+    <string name="rows_in_lists_keywords">separatoare linii dungi zebra alternate rânduri listă melodii coadă</string>
+    <string name="discord_failed_network">Nu pot ajunge la Discord. Rețeaua l-ar putea bloca.</string>
+    <string name="discord_failed_code">Nu pot ajunge la Discord. A închis conexiunea (cod %1$d).</string>
+    <string name="discord_failed_http">Nu pot ajunge la Discord. A refuzat conexiunea (HTTP %1$d).</string>
+    <string name="imp_take_best_for_all">Alege cea mai bună potrivire pentru toate</string>
+    <string name="imp_take_best_for_all_title">Alegi cea mai bună potrivire pentru toate?</string>
+    <plurals name="imp_take_best_for_all_text">
+        <item quantity="one">%1$s melodie în așteptare primește prima potrivire listată pentru ea. Nu se poate anula.</item>
+        <item quantity="few">Fiecare dintre cele %1$s melodii în așteptare primește prima potrivire listată pentru ea. Nu se poate anula.</item>
+        <item quantity="other">Fiecare dintre cele %1$s de melodii în așteptare primește prima potrivire listată pentru ea. Nu se poate anula.</item>
+    </plurals>
+    <string name="imp_take_them">Alege-le</string>
+    <plurals name="imp_took_best">
+        <item quantity="one">%1$s melodie potrivită</item>
+        <item quantity="few">%1$s melodii potrivite</item>
+        <item quantity="other">%1$s de melodii potrivite</item>
+    </plurals>
+    <string name="imp_which_playlists">Ce playlisturi</string>
+    <string name="imp_playlists_ticked">%1$s din %2$s</string>
+    <string name="remove_from_speed_dial">Elimină din Apelare rapidă</string>
+    <string name="smart_info_editor">Un playlist inteligent se umple singur cu melodiile tale: cele apreciate, ascultate, etichetate, descărcate sau păstrate pe acest telefon. Fiecare regulă alege o parte dintre ele. Cu \"Îndeplinește toate regulile\" o melodie trebuie să îndeplinească fiecare regulă, cu \"Îndeplinește o regulă\" doar una. Se actualizează singur pe măsură ce asculți. Exemplu: BPM de la 120 și Apreciate, ordonate după Cele mai ascultate.</string>
+    <string name="smart_info_bpm">Tempoul melodiei în bătăi pe minut, așa cum l-a măsurat Prism din sunet. Melodiile încă nemăsurate sunt omise până sunt măsurate. Lasă o casetă goală pentru nicio limită. Exemplu: de la 120 la 140 pentru alergare.</string>
+    <string name="smart_info_key">Tonalitatea melodiei, așa cum a măsurat-o Prism, cu codul ei Camelot. Exemplu: 8A, La minor.</string>
+    <string name="smart_info_goes_with">Melodii în tonalități care se îmbină bine cu cea aleasă de tine: aceeași tonalitate, un pas în oricare direcție pe roata Camelot sau relativa ei majoră ori minoră. Exemplu: 8A găsește și 7A, 9A și 8B.</string>
+    <string name="smart_info_energy">Cât de vioi sună melodia, de la 0 (calm) la 100 (intens), așa cum a măsurat Prism. Exemplu: de la 70 pentru antrenament.</string>
+    <string name="smart_info_loudness">Cât de tare a fost făcută melodia, în LUFS, așa cum a măsurat Prism. Majoritatea melodiilor sunt între -14 și -6, iar mai jos înseamnă mai încet. Exemplu: de la -20 la -12 pentru melodii liniștite.</string>
+    <string name="smart_info_liked">Melodii pe care le-ai apreciat. Nu este: cele pe care nu le-ai apreciat.</string>
+    <string name="smart_info_downloaded">Melodii pe care le-ai descărcat în Prism pentru redare offline. Nu este: cele pe care nu le-ai descărcat.</string>
+    <string name="smart_info_on_phone">Fișiere muzicale păstrate pe acest telefon, nu descărcări. Exemplu: nu este, pentru doar melodii în streaming.</string>
+    <string name="smart_info_tag">Melodii cu una dintre etichetele tale. Alege eticheta. Exemplu: Antrenament.</string>
+    <string name="smart_info_genre">Melodii dintr-un gen, așa cum îl are Prism salvat pentru fiecare melodie (nu se caută nimic pentru asta). Scrie numele genului. Exemplu: Jazz.</string>
+    <string name="smart_info_artist">Melodii ai căror artiști au cuvintele scrise de tine oriunde în nume. Exemplu: \"taylor\" găsește Taylor Swift.</string>
+    <string name="smart_info_album">Melodii al căror album are cuvintele scrise de tine în nume. Exemplu: \"live\" găsește albumele live.</string>
+    <string name="smart_info_plays">De câte ori ai ascultat melodia în Prism. Lasă o casetă goală pentru nicio limită. Exemplu: cel puțin 10.</string>
+    <string name="smart_info_last_played">Când ai ascultat ultima dată melodia în Prism. În ultimele: ascultată în atâtea zile. Nu în ultimele: ascultată mai demult, dar nu recent. Exemplu: nu în ultimele 90 de zile.</string>
+    <string name="smart_info_added">Când a intrat melodia în biblioteca ta: când ai apreciat-o sau, altfel, când ai ascultat-o prima dată. Exemplu: în ultimele 30 de zile.</string>
+    <string name="smart_info_never_played">Melodii de-ale tale pe care nu le-ai ascultat niciodată în Prism, cum ar fi cele apreciate sau descărcate la care nu ai ajuns. Nu este: cele pe care le-ai ascultat.</string>
+    <string name="canvas_moves_in_saver">Mișcare în economisirea bateriei</string>
+    <string name="canvas_moves_in_saver_info">Oprit, Canvas și copertele animate stau nemișcate cât timp economisirea bateriei este activă, ca să economisești bateria. Pornit, se mișcă mai departe. Un telefon fierbinte și Reducerea mișcării le țin totuși nemișcate.</string>
+    <string name="canvas_moves_in_saver_keywords">economisire baterie energie nemișcat înghețat fără mișcare blocat copertă animată</string>
+    <string name="canvas_still_in_saver">Nemișcat în economisirea bateriei</string>
+    <string name="immersive_canvas_source">Sursa Canvas</string>
+    <string name="immersive_canvas_source_info">Ce imagine în mișcare arată modul Imersiv. O melodie fără tipul ales de tine o arată pe cea a playerului. Fiecare tip are nevoie de propriul comutator pornit în Canvas.</string>
+    <string name="immersive_canvas_source_keywords">canvas copertă animată spotify videoclip buclă imersiv imagine mișcare</string>
+    <string name="immersive_canvas_same">Ca în player</string>
+    <string name="immersive_canvas_video">Bucla videoclipului</string>
+    <string name="player_screen_on">Păstrează ecranul aprins în player</string>
+    <string name="player_screen_on_info">Cât timp playerul complet este deschis și muzica se aude, ecranul rămâne aprins. În pauză sau închis, se stinge ca de obicei. Versurile și videoclipurile îl țin aprins oricum.</string>
+    <string name="player_screen_on_keywords">ecran aprins treaz timp expirare afișaj blocare deșteptare</string>
+    <!-- 1.8.8.5 car screen on -->
+    <string name="tonearm_classic">Clasic</string>
+    <string name="tonearm_turntable">Pick-up</string>
+    <string name="tonearm_shape">Forma brațului de pick-up</string>
+    <string name="tonearm_choice_info">Pick-up îndoaie capătul brațului spre mijlocul discului, ca la un pick-up adevărat.</string>
+    <string name="mini_player_cover_color">Mini player în culoarea copertei</string>
+    <string name="tint_with_the_cover_color">Colorează cu culoarea copertei</string>
+    <string name="tint_with_the_cover_color_info">Tot mini playerul preia culoarea copertei melodiei care se redă, la Intensitatea umplerii, indiferent ce arată Progresul.</string>
+    <string name="tint_with_the_cover_color_keywords">mini player copertă culoare nuanță fundal accent album</string>
+    <string name="mini_player_fill_needs_cover">Alege mai întâi Umplere la Progres sau activează culoarea copertei</string>
+    <string name="add_to_home_screen">Adaugă pe ecranul principal</string>
+    <string name="widget_wallpaper_colors">Culorile imaginii de fundal</string>
+    <string name="sideways_video_full">Videoclipuri pe ecran complet când e pe orizontală</string>
+    <string name="sideways_video_full_info">Cu telefonul sau tableta pe orizontală, un videoclip care se redă umple singur ecranul. Dezactivat, rămâne în player, iar butonul lui de ecran complet tot umple ecranul. Ieșirea din ecranul complet ține și următoarele videoclipuri în player, până ții telefonul din nou vertical. O glisare în jos pe un videoclip pe ecran complet îl închide.</string>
+    <string name="sideways_video_full_keywords">peisaj orizontal tabletă rotire rotește automat auto ecran complet videoclip</string>
+    <string name="screen_stays_on">Rămâne aprins</string>
+    <string name="screen_sideways_full">Videoclipurile pe orizontală îl umplu</string>
+    <string name="screen_sideways_in_player">Videoclipurile pe orizontală rămân în player</string>
+    <!-- 1.8.9 -->
+    <string name="tour_189_lyrics_title">Versuri de la toată lumea</string>
+    <string name="tour_189_lyrics_about">O melodie are doar versuri simple sau sincronizarea e greșită? Sincronizează-le chiar tu.</string>
+    <string name="tour_189_lyrics_point_1">„%1$s” în meniul versurilor: atinge când începe fiecare rând</string>
+    <string name="tour_189_lyrics_point_2">Apoi mută-le pe toate mai devreme sau mai târziu, ori repară un singur rând</string>
+    <string name="tour_189_lyrics_point_3">„%1$s”, ca să le primească și următoarea persoană. Întreabă mereu înainte</string>
+    <string name="tour_189_lyrics_point_4">„%1$s” când versurile unei melodii sunt decalate</string>
+    <string name="tour_189_lyrics_coach">Deschide versurile, apoi ⋯ și „%1$s”.</string>
+    <string name="tour_189_also_about">Remedieri din raportările voastre și câteva lucruri pe care le-ați cerut.</string>
+    <string name="tour_189_also_drag">Trage melodiile oriunde în coadă; se derulează când le ții la margine</string>
+    <string name="tour_189_also_shuffle">„%1$s”: păstrează ordinea amestecată sau amestecă din nou</string>
+    <string name="tour_189_also_episodes">Episoade pentru mai târziu se pot rearanja, iar episoadele se pot scoate</string>
+    <string name="tour_189_also_widget">Butoanele widgetului cresc când mărești widgetul</string>
+    <plurals name="your_n_artists">
+        <item quantity="one">%d artist al tău</item>
+        <item quantity="few">Cei %d artiști ai tăi</item>
+        <item quantity="other">Cei %d de artiști ai tăi</item>
+    </plurals>
+    <string name="tv_ambient_style">Stilul ecranului ambiental</string>
+    <string name="tv_ambient_cover">Copertă și versuri</string>
+    <string name="tv_ambient_black">Negru</string>
+    <string name="tv_ambient_black_info">Ecranul devine complet negru cât muzica merge mai departe, pentru televizoare OLED sau o cameră întunecată.</string>
+    <string name="spot_mobile_data">Și pe date mobile</string>
+    <string name="spot_mobile_data_info">Recitește playlisturile Spotify și melodiile apreciate o dată pe zi și pe date mobile, fără să aștepte Wi-Fi.</string>
+    <string name="played_tap_title">Atingerea unei melodii redate, cu amestecare</string>
+    <string name="played_tap_new_shuffle">Amestecare nouă de la ea</string>
+    <string name="played_tap_keep_order">Păstrează ordinea</string>
+    <string name="played_tap_info">Amestecare nouă de la ea: melodia se redă și toate celelalte o urmează într-o ordine nouă. Păstrează ordinea: melodia se redă din nou, iar ordinea amestecată continuă de acolo.</string>
+    <string name="played_tap_keywords">amestecare redate din nou reamestecare atingere ordine anterioare istoric</string>
+    <string name="canvas_loops_from_videos">Bucle din videoclipuri muzicale</string>
+    <string name="sync_these_lyrics">Sincronizează aceste versuri</string>
+    <string name="synced_by_you">Sincronizate de tine</string>
+    <string name="lyrics_you_synced_on_this_phone">Versuri sincronizate de tine pe acest telefon</string>
+    <string name="sync_lyrics_title">Sincronizează versurile</string>
+    <string name="sync_lyrics_tap_hint">Redă melodia și atinge când începe fiecare rând</string>
+    <string name="sync_lyrics_tap_line">Atinge când începe acest rând</string>
+    <string name="sync_lyrics_tap_last">Marchează ultimul rând</string>
+    <string name="sync_lyrics_progress">%1$d din %2$d rânduri</string>
+    <string name="sync_lyrics_review">Verifică</string>
+    <string name="sync_lyrics_adjust_existing">Ajustează</string>
+    <string name="sync_lyrics_re_tap">Atinge din nou</string>
+    <string name="sync_lyrics_nudge_all">Decalează toate rândurile</string>
+    <string name="sync_lyrics_nudge_by">Decalat cu %1$s</string>
+    <string name="sync_lyrics_tap_line_to_adjust">Atinge un rând ca să-i ajustezi sincronizarea</string>
+    <string name="sync_lyrics_stamp_now">Setează la momentul actual</string>
+    <string name="sync_lyrics_play_line">Redă de la acest rând</string>
+    <string name="sync_lyrics_restart">Reia melodia de la început</string>
+    <string name="sync_lyrics_rewind">Înapoi 5 secunde</string>
+    <string name="sync_lyrics_forward">Înainte 5 secunde</string>
+    <string name="sync_lyrics_saved">Versurile sincronizate au fost salvate</string>
+    <string name="sync_lyrics_save_failed">Nu s-a putut salva</string>
+    <plurals name="sync_lyrics_untimed_lines">
+        <item quantity="one">%1$d vers încă nesincronizat</item>
+        <item quantity="few">%1$d versuri încă nesincronizate</item>
+        <item quantity="other">%1$d de versuri încă nesincronizate</item>
+    </plurals>
+    <string name="sync_lyrics_discard_title">Renunți la sincronizările tale?</string>
+    <string name="sync_lyrics_discard">Renunță</string>
+    <string name="sync_lyrics_keep_timing">Continuă sincronizarea</string>
+    <string name="share_to_lrclib">Distribuie pe LRCLIB</string>
+    <string name="report_wrong_lyrics">Raportează versuri greșite</string>
+    <string name="lrclib_share_saved_note">Salvate pe acest telefon. Distribui aceste versuri sincronizate pe LRCLIB ca să le primească și alții?</string>
+    <string name="lrclib_share_intro">Doar câmpurile de mai jos sunt trimise la LRCLIB. Fără cont, nimic despre tine.</string>
+    <string name="lrclib_share_what_sent">Ce se va trimite</string>
+    <string name="lrclib_field_title">Titlu</string>
+    <string name="lrclib_field_artist">Artist</string>
+    <string name="lrclib_field_album">Album</string>
+    <string name="lrclib_field_length">Durată</string>
+    <string name="lrclib_field_length_sec">%1$d s</string>
+    <string name="lrclib_field_synced">Versuri sincronizate</string>
+    <string name="lrclib_field_plain">Versuri simple</string>
+    <string name="lrclib_missing_info">Acestei melodii îi lipsește titlul, artistul sau durata, așa că nu poate fi distribuită pe LRCLIB.</string>
+    <string name="lrclib_requesting">Se pregătește trimiterea…</string>
+    <string name="lrclib_solving">Se rezolvă verificarea LRCLIB…</string>
+    <string name="lrclib_solving_tries">Se rezolvă verificarea LRCLIB… încercări: %1$s</string>
+    <string name="lrclib_publishing">Se trimite la LRCLIB…</string>
+    <string name="lrclib_shared">Distribuit pe LRCLIB</string>
+    <string name="lrclib_share_failed">Nu s-a putut distribui pe LRCLIB</string>
+    <string name="lrclib_share_failed_kept">Versurile tale sincronizate sunt în continuare salvate pe acest telefon.</string>
+    <string name="turn_off_translation">Dezactivează traducerea</string>
+    <string name="clear_kept_copies">Șterge copiile păstrate</string>
+    <string name="clear_kept_copies_title">Ștergi copiile de playlisturi păstrate?</string>
+    <string name="clear_kept_copies_body">Elimină din Prism copiile preluate din YouTube Music: %1$s. Playlisturile tale din YouTube Music nu vor fi atinse.</string>
+    <string name="cleared_kept_copies">Eliminate: %1$s</string>
+    <string name="collection_older_copy">Nu s-a putut încărca cea mai nouă versiune. Aceasta e copia păstrată %1$s.</string>
+    <string name="songs_covers_shape_info">Melodiile din liste și din coadă. Un videoclip muzical își păstrează colțurile rotunjite.</string>
+    <string name="albums_covers_shape_info">Albumele și playlisturile, oriunde apar copertele lor.</string>
+    <string name="artists_pictures_shape_info">Artiștii, oriunde apar pozele lor.</string>
+    <string name="show_only_the_translation">Afișează doar traducerea</string>
+    <string name="show_only_the_translation_info">Înlocuiește fiecare vers original din versurile playerului cu traducerea lui. Versurile fără traducere rămân la fel.</string>
+    <string name="sleep_timer_hours">Ore</string>
+    <string name="sleep_timer_minutes">Minute</string>
+    <string name="sleep_timer_increase">Crește</string>
+    <string name="sleep_timer_decrease">Scade</string>
+    <string name="mini_player_large_cover">Copertă mai mare în mini player</string>
+    <string name="larger_cover">Copertă mai mare</string>
+    <string name="larger_cover_info">O copertă de album puțin mai mare în mini playerul cu stilul Card.</string>
+    <string name="larger_cover_keywords">mini player mai mare mărire copertă imagine album card cover</string>
+    <string name="larger_cover_needs">Stilul Card</string>
+    <string name="look_tab_bar_color">Culoarea barei de file</string>
+    <string name="look_canvas_brightness">Luminozitatea Canvas</string>
+    <string name="look_lyrics_on_videos">Versuri pe videoclipuri</string>
+    <string name="look_lyrics_motion_speed">Viteza animației versurilor</string>
+    <string name="community_looks">Look-uri din comunitate</string>
+    <string name="search_community_looks">Caută după nume, autor sau notă</string>
+    <string name="java_apple_lossless_decoder">Java Apple Lossless Decoder (fișiere Apple Lossless)</string>
+    <string name="peter_mcquillan_david_hammerton">Peter McQuillan, David Hammerton</string>
+    <string name="search_songs_hint">Caută melodii</string>
+    <string name="compatible_equalizer">Egalizator compatibil</string>
+    <string name="compatible_equalizer_info">Încearcă asta dacă nu se aude nimic cu egalizatorul pornit. Folosește egalizatorul simplu din Android, care merge pe mai multe telefoane, dar are mai puține benzi (majoritatea au 5), așa că glisoarele vecine sunt combinate. Prism nu pornește niciodată asta singur.</string>
+    <string name="compatible_equalizer_keywords">fără sunet mut egalizator compatibilitate simplu 5 benzi equalizer</string>
+    <string name="floating_lyrics">Versuri flotante</string>
+    <string name="floating_lyrics_detail">Rândul cântat, într-o bulă mică peste alte aplicații cât timp redă Prism.</string>
+    <string name="floating_lyrics_info">Trage-o oriunde și rămâne acolo. Atinge de două ori ca să deschizi Prism. Ține apăsat pentru Închide, care o ascunde până deschizi din nou Prism. Se ascunde singură cât Prism e pe ecran, când ecranul e stins și după 30 de secunde de pauză. Doar melodiile cu versuri sincronizate arată un rând.</string>
+    <string name="floating_lyrics_keywords">bulă suprapunere peste alte aplicații deasupra fereastră popup flotant afișare peste alte aplicații overlay bubble</string>
+    <string name="floating_lyrics_ask">Prism arată rândul cântat într-o bulă mică deasupra aplicațiilor pe care le folosești, cât timp se redă muzică. Pentru asta, Android are nevoie să permiți „Afișare peste alte aplicații”. Prism nu desenează altceva peste alte aplicații și doar cât opțiunea e pornită: oprește-o și bula dispare imediat.</string>
+    <string name="floating_lyrics_refused">„Afișare peste alte aplicații” nu a fost permisă, așa că rămâne oprit.</string>
+    <string name="floating_lyrics_needs_permission">Se așteaptă „Afișare peste alte aplicații”: oprește și pornește din nou ca să permiți.</string>
+    <string name="floating_lyrics_open">Deschide Prism</string>
+    <string name="dd_clear_smart_what">Asta elimină melodiile salvate dinainte de Descărcări inteligente și cele păstrate din streaming.</string>
+    <string name="dd_clear_saved_covers_what">Asta elimină toate copertele animate pe care le-ai salvat din player.</string>
+    <string name="dd_clear_recent_covers_what">Asta elimină copertele animate păstrate de la melodiile ascultate recent.</string>
+    <string name="ls_source_order_keywords">sincronizează versuri singur distribuie LRCLIB raportează versuri greșite sync lyrics</string>
+    <string name="queue_tap_skips_title">Atingerea mai jos sare peste melodiile de deasupra</string>
+    <string name="queue_tap_skips_info">În modul amestecat, dacă atingi o melodie mai jos în Urmează din, se redă și lista continuă de acolo. Melodiile de deasupra se consideră sărite și trec înapoi la Ascultat, în loc să se redea după ea.</string>
+    <string name="queue_tap_skips_keywords">coadă urmează din atinge salt sari melodii deasupra amestecat avans queue skip</string>
+    <string name="ls_where_lyrics_show">Unde apar versurile</string>
+    <string name="ls_where_lyrics_show_info">Locuri în care pot apărea versurile, pe lângă pagina de versuri și rândul din player. Fiecare e oprit până îl pornești.</string>
+    <string name="ls_where_lyrics_show_keywords">subtitrări videoclip muzical clip karaoke pe ecran captions subtitles</string>
+    <string name="ls_where_value_videos">Videoclipuri muzicale</string>
+    <string name="ls_where_value_none">Doar în player</string>
+    <string name="lyrics_on_videos_info">Rândul cântat apare în partea de jos a unui videoclip muzical în redare, cuvânt cu cuvânt unde melodia permite, cu traducerea dedesubt când traducerea e pornită. Atinge-l ca să deschizi versurile.</string>
+    <plurals name="imp_lastfm_count">
+        <item quantity="one">%1$s scrobble</item>
+        <item quantity="few">%1$s scrobble-uri</item>
+        <item quantity="other">%1$s de scrobble-uri</item>
+    </plurals>
+    <string name="imp_lastfm_err_private">Last.fm îți ascunde ascultările recente. Dezactivează „Hide recent listening information” în setările de confidențialitate Last.fm, apoi încearcă din nou.</string>
+    <string name="imp_lastfm_err_user">Last.fm nu a găsit contul. Încearcă să reconectezi Last.fm din Setări.</string>
+    <string name="imp_lastfm_err_busy">Last.fm e ocupat acum. Încearcă din nou peste puțin timp.</string>
+    <string name="imp_lastfm_err_api">Last.fm a returnat o eroare (%1$d): %2$s</string>
+    <string name="imp_lastfm_err_network">Nu s-a putut contacta Last.fm. Verifică-ți conexiunea și încearcă din nou.</string>
+    <string name="imp_lastfm_err_unreadable">Last.fm a trimis un răspuns neașteptat. Încearcă din nou peste puțin timp.</string>
+    <string name="selftest_fix_solver_download">Nu s-a putut descărca scriptul playerului YouTube. Verifică-ți conexiunea sau încearcă altă rețea, apoi verifică din nou.</string>
+    <string name="selftest_fix_solver_sig">Scriptul playerului YouTube nu a deblocat linkul de test. Vezi dacă există o actualizare Prism.</string>
+    <string name="lastfm_love_needs_pro">Last.fm permite asta doar cu un abonament Pro.</string>
+    <string name="lyrics_motion_speed">Viteza animației</string>
+    <string name="lyrics_motion_speed_info">Cât de repede se animă fiecare cuvânt când e cântat. 1× urmează ritmul melodiei.</string>
+    <string name="lyrics_motion_speed_keywords">animație viteză mai repede mai lent umplere karaoke animation speed</string>
+    <string name="car_translated_line">Rând tradus</string>
+    <string name="car_translated_line_info">Arată versul tradus sub rândul original în Android Auto cât timp traducerea versurilor e pornită.</string>
+    <string name="car_translated_line_keywords">android auto mașină traducere versuri traduse translation</string>
+    <string name="car_needs_translation">Pornește mai întâi Versuri în mașină și Tradu în</string>
+    <string name="crossfade_transition_editor_hint">Ca să editezi manual o tranziție, deschide un playlist, atinge ⋯ la o melodie și alege Tranziție spre melodia următoare.</string>
+    <string name="canvas_brightness_info">Cât de luminos se vede un canvas pe tot ecranul prin întunecare. Mai puțin face comenzile mai ușor de citit; 100% e aspectul obișnuit.</string>
+    <string name="canvas_brightness_keywords">canvas luminozitate întunecat luminos estompare văl vizibilitate brightness</string>
+    <string name="canvas_held_battery_saver">Economisire baterie</string>
+    <string name="canvas_held_hot">Telefon fierbinte</string>
+    <string name="nav_bar_tint_usual">Obișnuit</string>
+    <string name="nav_bar_tint_accent">Ca accentul</string>
+    <string name="nav_bar_tint_info">Colorează fundalul barei de file cu culoarea ta de accent.</string>
+    <string name="nav_bar_tint_keywords">bara de file navigare culoare accent nuanță umplere tab bar</string>
+    <string name="speed_dial_rows">Rânduri în Apelare rapidă</string>
+    <string name="speed_dial_rows_info">Câte rânduri de casete arată fiecare pagină Apelare rapidă din Acasă.</string>
+    <string name="speed_dial_rows_keywords">apelare rapidă rânduri casete acasă grilă 3 5 6 speed dial</string>
+    <string name="screen_speed">Viteza ecranului</string>
+    <string name="screen_speed_phone">Decide telefonul</string>
+    <string name="screen_speed_fastest">Maximă</string>
+    <string name="screen_speed_60">60 Hz</string>
+    <string name="screen_speed_info">Ce rată de reîmprospătare cere Prism ecranului cât e deschis. Modul performanță și economisirea bateriei opresc temporar opțiunea Maximă; 60 Hz economisește bateria.</string>
+    <string name="screen_speed_keywords">rată de reîmprospătare hz 60 90 120 derulare fluidă fps baterie refresh rate</string>
+    <string name="lyric_share_count">%1$d din %2$d rânduri</string>
+    <string name="lyric_share_max">Poți alege cel mult %1$d rânduri</string>
+    <string name="lyric_share_story">Poveste</string>
+    <string name="lyric_share_square">Pătrat</string>
+    <string name="lyric_share_colors">Culorile copertei</string>
+    <string name="lyric_share_blur">Copertă estompată</string>
+    <string name="lyric_share_button">Distribuie</string>
+    <string name="lyric_share_cancel">Anulează</string>
+    <string name="lyric_share_chooser">Distribuie rânduri din versuri</string>
+    <string name="lyric_share_pick">Alege pentru distribuire</string>
+    <string name="lyric_share_failed">Imaginea nu a putut fi creată</string>
+    <string name="spot_session_followed_artists_sub">Cu aplicația ta de dezvoltator sau cu datele descărcate</string>
+    <string name="spot_session_followed_artists_info">Conectarea pe pagina Spotify citește doar melodiile apreciate și playlisturile. Adu artiștii urmăriți din datele descărcate de pe Spotify, în Adu-ți istoricul, sau conectează-te cu propria aplicație de dezvoltator.</string>
+    <string name="spot_session_followed_artists_data">Date descărcate de pe Spotify</string>
+    <string name="spot_session_followed_artists_data_sub">Deschide Adu-ți istoricul ca să imporți din exportul Spotify</string>
+    <string name="spot_session_followed_artists_own_app_sub">Conectează-te prin API-ul oficial Spotify (necesită Spotify Premium)</string>
+    <string name="dd_saved_while_playing_keywords">melodii în cache offline salvate la redare cached songs</string>
+    <string name="hl_library_tabs">File în Bibliotecă</string>
+    <string name="hl_library_tabs_info">Alege ce file apar în partea de sus a Bibliotecii. Playlisturi apare mereu.</string>
+    <string name="hl_library_tabs_keywords">ascunde arată bibliotecă file melodii albume artiști istoric descărcări library tabs</string>
+    <string name="folders_first">Dosare: primele</string>
+    <string name="folders_last">Dosare: ultimele</string>
+    <string name="add_folder_to_queue">Adaugă dosarul în coadă</string>
+    <string name="select_all">Selectează tot</string>
+    <string name="select_none">Deselectează tot</string>
+    <string name="playback_pause_on_duck">Pauză la vocea navigației</string>
+    <string name="playback_pause_on_duck_info">Când altă aplicație cere ca muzica să se audă mai încet, cum fac vocile de navigație, asistenții vocali și unele sunete de notificare, Prism o pune în schimb pe pauză și o reia după. Se aplică în Android Auto și pe telefon.</string>
+    <string name="playback_pause_on_duck_keywords">navigație hărți waze android auto voce volum mai încet pauză reluare ducking</string>
+    <string name="gb_cover_tap">Atingere</string>
+    <string name="gb_cover_tap_info">Ce face o singură atingere pe coperta din player. În aspectul Copertă sau peste un videoclip pe tot ecranul, atingerea arată sau ascunde în continuare comenzile.</string>
+    <string name="gb_cover_tap_keywords">atingere copertă o atingere imagine acțiune redare pauză versuri coadă apreciere margine la margine imersiv tap cover</string>
+    <string name="tour_1895_lyrics_title">Versuri, peste tot</string>
+    <string name="tour_1895_lyrics_about">Versurile pot apărea acum în mai multe locuri, nu doar pe pagina de versuri.</string>
+    <string name="tour_1895_lyrics_point_1">„%1$s”: rândul cântat în partea de jos a unui videoclip muzical</string>
+    <string name="tour_1895_lyrics_point_2">„%1$s”: rândul într-o bulă mică peste celelalte aplicații</string>
+    <string name="tour_1895_lyrics_point_3">Rândul tradus sub cel original în Android Auto</string>
+    <string name="tour_1895_lyrics_point_4">Ține apăsat pe un rând din versuri ca să alegi câteva, apoi distribuie-le ca imagine</string>
+    <string name="tour_1895_lyrics_coach">Atinge „%1$s” ca să le pornești.</string>
+    <string name="tour_1895_also_speed">„%1$s”: cuvintele din versuri se animă mai lent sau mai rapid</string>
+    <string name="tour_1895_also_offline">Fără internet, redarea și amestecarea aleg doar melodii care se redau offline</string>
+    <string name="tour_1895_also_duck">„%1$s”: muzica intră în pauză în loc să se audă mai încet</string>
+    <string name="tour_1895_also_cover">Alege ce face o atingere pe coperta din player</string>
+    <string name="tv_ambient_keep_player">Păstrează playerul pe ecran</string>
+    <string name="tv_ambient_keep_info">Păstrează playerul pe ecran: playerul rămâne pe ecran cât cântă muzica, în locul ecranului ambiental sau al economizorului de ecran al televizorului.</string>
+    <string name="moved">„%1$s” a fost mutat</string>
 </resources>

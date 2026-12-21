@@ -2,6 +2,11 @@ package com.prism.music
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -153,6 +158,8 @@ class CoachTest {
             compose.runOnIdle { repeat(k) { Coach.run!!.next() } }
             compose.waitForIdle()
             assertEquals(k, index())
+            // #539: Skip waits out the coach's first moment.
+            compose.mainClock.advanceTimeBy(com.prism.music.ui.tour.SKIP_GUARD_MS + 100)
             compose.onNodeWithTag(COACH_SKIP_TAG).performClick()
             compose.waitForIdle()
             assertNull("step ${k + 1}", Coach.run)
@@ -183,6 +190,26 @@ class CoachTest {
         assertEquals("and Back passes over it too, to a step that stays though it's done", 0, index())
         compose.onNodeWithTag(COACH_NEXT_TAG).assertExists()
         assertNull(ended)
+    }
+
+    @Test fun aControlScrolledOutOfSightIsBroughtIntoView() {
+        // The 1.8.9.5 "Where lyrics show" row: drawn, but far below the window's bottom edge, so its clipped place is empty.
+        Coach.start(listOf(step("Tap it.", anchor = TourAnchor.WHERE_LYRICS_SHOW)))
+        compose.setContent {
+            PrismTheme(AppSettings(), artworkColor = null) {
+                Box(Modifier.fillMaxSize()) {
+                    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+                        Box(Modifier.fillMaxWidth().height(2_000.dp))
+                        Box(Modifier.size(120.dp, 56.dp).tourAnchor(TourAnchor.WHERE_LYRICS_SHOW))
+                        Box(Modifier.fillMaxWidth().height(600.dp))
+                    }
+                    Coach.run?.let { CoachLayer(it, state, reduceMotion = true) }
+                }
+            }
+        }
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
+        assertNotNull("the row was scrolled to, so the hole has a place", TourAnchors.boundsOf(TourAnchor.WHERE_LYRICS_SHOW))
     }
 
     @Test fun theAnchorsRecordNothingWhileNoTourRuns() {

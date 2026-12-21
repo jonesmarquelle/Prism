@@ -47,6 +47,24 @@ class ThemeGalleryTest {
         }
     }
 
+    /** 1.8.9.5 (I210): five community Looks from pull requests, each by its own author and each a Look Prism reads whole. */
+    @Test
+    fun theLooksOfTheCommunityAreAllThere() {
+        val looks = LookGallery.parse(File(folder, "index.json").readText(), kinds).associateBy { it.entry.id }
+        val authors = mapOf(
+            "matro" to "n-ce", "minimal-vinyl" to "qwRey", "accent-glass" to "ph1lar", "void-pulse" to "nylx-dev",
+            "midnight-plus" to "abdullahmirza0093-commits",
+        )
+        for ((id, by) in authors) {
+            val g = looks[id]
+            assertTrue("$id is missing from the gallery", g != null)
+            assertEquals("$id's author", by, g!!.entry.by)
+            assertTrue("$id: its settings", g.look.values.size > 10)
+        }
+        // The file stays valid JSON to its last brace (PR #533 once dropped it).
+        kotlinx.serialization.json.Json.parseToJsonElement(File(folder, "index.json").readText())
+    }
+
     @Test
     fun badEntriesAreSkipped() {
         val good = LookGallery.parse(File(folder, "index.json").readText(), kinds).first().entry.code

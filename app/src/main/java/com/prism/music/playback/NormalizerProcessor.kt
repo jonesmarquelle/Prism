@@ -102,6 +102,13 @@ class NormalizerProcessor : BaseAudioProcessor() {
             return minOf(want, room, MAX_LIFT_DB).coerceAtLeast(0f)
         }
 
+        /**
+         * #628: gain from YouTube's `loudnessDb` for a song Prism hasn't measured yet. YouTube's figure may only turn
+         * a song down (<= 0 dB), never lift it — lifting waits for Prism's own loudness measurement.
+         */
+        fun gainForYouTube(target: Float, ytLoudnessDb: Float, referenceLufs: Float = -14f): Float =
+            gainFor(target, referenceLufs + ytLoudnessDb).coerceAtMost(0f)
+
         /** The limiter's ceiling (dBFS): 0.89, as [queueInput] has it. */
         private const val CEILING_DB = -1f
         /** How much the limiter may take off a lifted song's peaks. */

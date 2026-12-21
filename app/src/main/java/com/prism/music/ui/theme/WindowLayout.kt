@@ -33,14 +33,17 @@ data class WindowLayout(
         else -> WidthClass.COMPACT
     }
 
-    /** Short and wide: a phone on its side. */
-    val shortLandscape: Boolean get() = landscape && heightDp < 480
+    /** Short and wide: a real phone on its side, not a small near-square cover screen (I178 #719). */
+    val shortLandscape: Boolean get() = landscape && heightDp < 480 && widthDp >= 480 && widthDp * 3 >= heightDp * 4
 
     /** Tabs down the side (a navigation rail) instead of along the bottom. */
     val rail: Boolean get() = width != WidthClass.COMPACT
 
     /** The player shows the cover and controls beside lyrics / up next, instead of one above the other. */
     val twoPanePlayer: Boolean get() = !tabletop && ((landscape && width != WidthClass.COMPACT) || width == WidthClass.EXPANDED)
+
+    /** Whether Now Playing uses its wide two-pane layout (matches NowPlaying.kt). */
+    val widePlayer: Boolean get() = twoPanePlayer || shortLandscape || tabletop
 
     /** A list and the page it opens fit side by side (Settings' hub and a page). */
     val listDetail: Boolean get() = width == WidthClass.EXPANDED

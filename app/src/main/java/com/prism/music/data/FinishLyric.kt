@@ -70,12 +70,17 @@ object FinishLyric {
     /** Leftovers of web pages in plain lyrics (Genius): "123 Contributors", "…Embed", "You might also like". */
     private val pageJunk = Regex("\\d+\\s*Contributors|Embed$|^You might also like|^See .* Live$|Lyrics$", RegexOption.IGNORE_CASE)
 
+    // Compiled once (1.8.9, C11): [norm] and [normLine] built a new Regex on every call, thousands per round of
+    // saved lyrics, and Replay's card spent 1.5 s of one frame compiling them on the mid emulator.
+    private val marks = Regex("\\p{M}+")
+    private val spaces = Regex("\\s+")
+
     /** A word or ending as compared: lower case, no accents or marks, letters and digits only. */
     fun norm(s: String): String = Normalizer.normalize(s.lowercase(Locale.ROOT), Normalizer.Form.NFD)
-        .replace(Regex("\\p{M}+"), "").filter { it.isLetterOrDigit() }
+        .replace(marks, "").filter { it.isLetterOrDigit() }
 
     /** A whole line as compared (for repeats): as [norm], with single spaces between the words kept. */
-    fun normLine(s: String): String = s.split(Regex("\\s+")).map(::norm).filter { it.isNotEmpty() }.joinToString(" ")
+    fun normLine(s: String): String = s.split(spaces).map(::norm).filter { it.isNotEmpty() }.joinToString(" ")
 
     private fun isMark(cp: Int): Boolean = when (Character.getType(cp).toByte()) {
         Character.NON_SPACING_MARK, Character.COMBINING_SPACING_MARK, Character.ENCLOSING_MARK -> true
@@ -136,7 +141,7 @@ object FinishLyric {
             if (prompt.none { it.isLetter() }) return null
             return Blank(prompt, body.substring(cut), Mode.CHARS, "CJK")
         }
-        val words = body.split(Regex("\\s+")).filter { it.isNotEmpty() }
+        val words = body.split(spaces).filter { it.isNotEmpty() }
         if (words.size < MIN_WORDS) return null
         // The last word without the punctuation around it ("\"home" → "home"); apostrophes inside stay ("lovin'" keeps
         // its own end, which went with the closing punctuation, so it's "lovin").

@@ -10,9 +10,12 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.drag as dragPointer
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -58,6 +61,7 @@ import coil3.compose.AsyncImage
 import com.prism.music.data.model.Song
 import com.prism.music.data.model.hiRes
 import com.prism.music.playback.QueueEntry
+import com.prism.music.ui.components.listRowLook
 import com.prism.music.ui.theme.LocalContainer
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
@@ -87,7 +91,12 @@ fun InlineQueue(onRevealPlayer: () -> Unit, onHidePlayer: () -> Unit, modifier: 
     val order = upNext.mapNotNull { queue.getOrNull(it) }
     val userQueued by c.queue.userQueued.collectAsState()
     // What the listener lined up next has its own heading; every song is listed where it plays (#368).
-    val sections = com.prism.music.playback.QueueEdit.sections(order, { it.song.id in userQueued }, { it.index >= autoplayFrom })
+    // I111: an added copy of a song the list has coming too is the one under "Next in queue", not the list's.
+    val markedAhead = order.filter { it.queuedMark }.mapTo(HashSet()) { it.song.id }
+    val sections = com.prism.music.playback.QueueEdit.sections(
+        order, { com.prism.music.playback.QueueEdit.queuedByListener(it.song.id, it.queuedMark, userQueued, markedAhead) },
+        { it.index >= autoplayFrom },
+    )
     val queued = sections.queued
     val upcoming = sections.upcoming
     val autoplay = sections.autoplay
@@ -99,6 +108,19 @@ fun InlineQueue(onRevealPlayer: () -> Unit, onHidePlayer: () -> Unit, modifier: 
     var undo by remember { mutableStateOf<Pair<String, () -> Unit>?>(null) }
     LaunchedEffect(undo) { if (undo != null) { kotlinx.coroutines.delay(8_000); undo = null } }
     val remove: (QueueEntry) -> Unit = { entry -> pc.removeForUndo(entry.index)?.let { undo = entry.song.title to it } }
+    // I242 (#771): "Not for me" from a song's ⋯ here takes it out too (the playing one: on to the next). Undo puts it back,
+    // takes the mark off, and likes it again if marking it is what unliked it.
+    val notForMe: (QueueEntry) -> Unit = { entry ->
+        val liked = c.library.isLiked(entry.song.id)
+        c.library.setDisliked(entry.song, true)
+        pc.removeForUndo(entry.index)?.let { putBack ->
+            undo = entry.song.title to {
+                putBack()
+                c.library.setDisliked(entry.song, false)
+                if (liked) c.library.setLiked(entry.song, true)
+            }
+        }
+    }
 
     // A queue made for editing (R11, #159): hold a song to pick several and move or take them out together; each song's
     // ⋯ has the same for one; "Lock" keeps the order still (no drag handles, no swiping away) while you scroll.
@@ -124,6 +146,7 @@ fun InlineQueue(onRevealPlayer: () -> Unit, onHidePlayer: () -> Unit, modifier: 
                 com.prism.music.ui.components.SheetItem(PrismIcons.Close, tr(R.string.remove_from_the_queue)) { remove(e) },
                 com.prism.music.ui.components.SheetItem(PrismIcons.Delete, tr(R.string.clear_everything_after_this), danger = true) { pc.clearAfter(e.index) },
             ),
+            onNotForMe = { notForMe(e) },
         ) { menuFor = null }
     }
     adding?.let { songs -> com.prism.music.ui.components.PlaylistPicker(songs, tr(R.string.from_your_queue)) { adding = null } }
@@ -150,17 +173,23 @@ fun InlineQueue(onRevealPlayer: () -> Unit, onHidePlayer: () -> Unit, modifier: 
     val context = androidx.compose.ui.platform.LocalContext.current
     if (saving) com.prism.music.ui.components.NewPlaylistDialog(onDismiss = { saving = false }, local = !settings.isLoggedIn) { name, privacy ->
         saving = false
-        // Signed out, the queue becomes a Prism playlist on the phone (H7).
-        if (!settings.isLoggedIn) {
-            val list = (listOfNotNull(now) + order).map { it.song }.filter { !it.isLive && !it.isEpisode }.distinctBy { it.id }
+        val queueSongs = (listOfNotNull(now) + order).map { it.song }
+        // #620: signed in, only what YouTube Music can hold goes there (a phone file in the request made the save fail).
+        val pick = com.prism.music.playback.QueueEdit.forYouTube(queueSongs)
+        // Signed out, the queue becomes a Prism playlist on the phone (H7); signed in, so does a queue of phone files only.
+        if (!settings.isLoggedIn || (pick.ids.isEmpty() && pick.phoneFilesLeftOut > 0)) {
+            val list = queueSongs.filter { !it.isLive && !it.isEpisode }.distinctBy { it.id }
             c.prismLibrary.create(name, list)
             android.widget.Toast.makeText(context, tr(R.string.saved_to, com.prism.music.data.model.songCount(list.size), name), android.widget.Toast.LENGTH_SHORT).show()
             return@NewPlaylistDialog
         }
-        val songs = (listOfNotNull(now) + order).map { it.song.id }.distinct().take(300)
+        val songs = pick.ids
         c.scope.launch(kotlinx.coroutines.Dispatchers.Main) {
-            val id = runCatching { c.ytm.createPlaylist(name, songs, privacy = privacy) }.getOrNull()
-            android.widget.Toast.makeText(context, if (id != null) tr(R.string.saved_to, com.prism.music.data.model.songCount(songs.size), name) else tr(R.string.couldn_t_save_the_queue), android.widget.Toast.LENGTH_SHORT).show()
+            val id = if (songs.isEmpty()) null else runCatching { c.ytm.createPlaylist(name, songs, privacy = privacy) }.getOrNull()
+            val left = pick.phoneFilesLeftOut
+            val text = if (id == null) tr(R.string.couldn_t_save_the_queue)
+            else tr(R.string.saved_to, com.prism.music.data.model.songCount(songs.size), name) + (if (left > 0) "\n" + trp(R.plurals.n_phone_songs_left_out, left) else "")
+            android.widget.Toast.makeText(context, text, if (id != null && left > 0) android.widget.Toast.LENGTH_LONG else android.widget.Toast.LENGTH_SHORT).show()
             if (id != null) c.library.created(id, name, songs.size)
         }
     }
@@ -197,6 +226,12 @@ fun InlineQueue(onRevealPlayer: () -> Unit, onHidePlayer: () -> Unit, modifier: 
             locked = locked, onLock = { c.settings.setQueueLocked(!locked) },
             modifier = pullToClose,
         )
+        // Q4 (1.8.8.5, #405): with "Song lengths in the queue", how many songs are still to come and how long they last.
+        if (!selecting && settings.view.queueLengths) {
+            com.prism.music.playback.QueueEdit.summary((queued + upcoming).map { it.song })?.let {
+                Text(it, style = MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.6f), maxLines = 1, modifier = Modifier.padding(top = 2.dp).testTag("queueSummary"))
+            }
+        }
         if (dj) {
             Spacer(Modifier.height(10.dp))
             Row(Modifier.horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically) {
@@ -235,11 +270,11 @@ fun InlineQueue(onRevealPlayer: () -> Unit, onHidePlayer: () -> Unit, modifier: 
         val headings = settings.view.queueHeadings
         val dragging = remember { mutableStateOf<com.prism.music.playback.QueueDrag?>(null) }
         // A dropped song shows where it was dropped until the queue comes back with it moved (or a moment has passed).
-        LaunchedEffect(queue, upNext) { if (dragging.value?.settled == true) dragging.value = null }
+        LaunchedEffect(queue, upNext, userQueued) { if (dragging.value?.settled == true) dragging.value = null }
         LaunchedEffect(dragging.value) { if (dragging.value?.settled == true) { kotlinx.coroutines.delay(1_000); dragging.value = null } }
         LazyColumn(state = listState, modifier = Modifier.fillMaxWidth().nestedScroll(controlsOnScroll), contentPadding = PaddingValues(bottom = 24.dp)) {
             if (!headings) item(key = "h-gap") { Spacer(Modifier.height(8.dp)) }
-            val rows = SectionRows(selected, toggle, startSelecting, { menuFor = it }, locked, onDragStart = onHidePlayer, settings.view.queueLengths, settings.view.queueTidy, dragging)
+            val rows = SectionRows(selected, toggle, startSelecting, { menuFor = it }, locked, onDragStart = onHidePlayer, settings.view.queueLengths, settings.view.queueTidy, dragging, listState)
             if (played.isNotEmpty()) {
                 if (headings) item(key = "h-played") { Heading(tr(R.string.played), Modifier.padding(top = 12.dp, bottom = 6.dp)) }
                 // #294, #331: "Move songs you've played": handles here too, moving only among themselves.
@@ -264,12 +299,18 @@ fun InlineQueue(onRevealPlayer: () -> Unit, onHidePlayer: () -> Unit, modifier: 
                     )
                 }
             }
+            val nextFrom: @Composable () -> Unit = {
+                Heading(tr(R.string.next_from, source.title.ifBlank { now?.song?.album?.title ?: tr(R.string.queue) }), Modifier.padding(top = 16.dp, bottom = 6.dp))
+            }
             if (queued.isNotEmpty()) {
                 if (headings) item(key = "h-queued") { Heading(tr(R.string.next_in_queue), Modifier.padding(top = 16.dp, bottom = 6.dp)) }
-                queueSection(queued, shuffled, badge = badge, onRemove = remove, rows = rows)
-            }
-            if (upcoming.isNotEmpty()) {
-                if (headings) item(key = "h-next") { Heading(tr(R.string.next_from, source.title.ifBlank { now?.song?.album?.title ?: tr(R.string.queue) }), Modifier.padding(top = 16.dp, bottom = 6.dp)) }
+                // I113 (1.8.9, #677): what's queued and what the list has coming are dragged as one, past the heading too.
+                queueSection(
+                    queued + upcoming, shuffled, badge = badge, onRemove = remove, rows = rows, queuedCount = queued.size,
+                    divider = nextFrom.takeIf { headings && upcoming.isNotEmpty() },
+                )
+            } else if (upcoming.isNotEmpty()) {
+                if (headings) item(key = "h-next") { nextFrom() }
                 queueSection(upcoming, shuffled, badge = badge, onRemove = remove, rows = rows)
             }
             if (settings.autoplay || autoplay.isNotEmpty()) {
@@ -301,7 +342,12 @@ private class SectionRows(
     val tidy: Boolean,
     /** D46 (1.8.3): the song being dragged and how far, shown on screen only until the finger lets go. */
     val drag: androidx.compose.runtime.MutableState<com.prism.music.playback.QueueDrag?>,
+    /** I116 (1.8.9): the queue's list, scrolled while a row is held at its top or bottom. */
+    val list: androidx.compose.foundation.lazy.LazyListState,
 )
+
+/** The "Next from" heading's place among the rows being dragged (I113). */
+private const val NEXT_HEADING = "h-next"
 
 /**
  * [played]: the songs already played (#294, #331): dimmed as ever, and moving only among themselves, so nothing played
@@ -314,27 +360,47 @@ private fun LazyListScope.queueSection(
     onRemove: (QueueEntry) -> Unit,
     rows: SectionRows,
     played: Boolean = false,
+    /** I113: how many of [entries] (from the first) are under "Next in queue"; 0 when it isn't in this section. */
+    queuedCount: Int = 0,
+    /** The "Next from" heading, drawn after the queued songs and dragged past like a row; null without one. */
+    divider: (@Composable () -> Unit)? = null,
 ) {
     val selecting = rows.selected != null
+    val slots: List<QueueEntry?> = if (divider == null) entries else entries.subList(0, queuedCount) + null + entries.subList(queuedCount, entries.size)
+    val slotId: (QueueEntry?) -> String = { it?.uid ?: NEXT_HEADING }
     // D46 (1.8.3): while a song is dragged its rows trade places here only; the player moves it once, on letting go.
-    val shown = com.prism.music.playback.QueueDrag.shown(entries, rows.drag.value) { it.uid }
-    items(shown, key = { (if (played) "played-" else "") + it.uid }) { entry ->
+    val shown = com.prism.music.playback.QueueDrag.shown(slots, rows.drag.value, slotId)
+    val keyOf: (QueueEntry?) -> String = { (if (played) "played-" else "") + slotId(it) }
+    val headingAt = shown.indexOf(null)
+    items(shown.size, key = { keyOf(shown[it]) }) { at ->
+        val entry = shown[at]
+        if (entry == null) { divider?.invoke(); return@items }
+        // The row's place in its own section (under whichever heading it shows).
+        val position = if (headingAt in 0 until at) at - headingAt - 1 else at
         val pc = LocalContainer.current.player
         val rowPx = with(LocalDensity.current) { 56.dp.toPx() }
+        val dragStartPx = with(LocalDensity.current) { 3.dp.toPx() }
         var drag by remember { mutableFloatStateOf(0f) }
         // Read at each step of a drag, not as they were when it started (the section as the player has it, unmoved).
-        val section by androidx.compose.runtime.rememberUpdatedState(entries)
+        val section by androidx.compose.runtime.rememberUpdatedState(slots)
+        val queuedNow by androidx.compose.runtime.rememberUpdatedState(queuedCount)
         val current by androidx.compose.runtime.rememberUpdatedState(entry)
         val shuffleOn by androidx.compose.runtime.rememberUpdatedState(shuffled)
         /** The drag so far, moved in the player in one go (in the list's order, or shuffled, in the play order). */
         fun commit() {
             val d = rows.drag.value?.takeIf { it.uid == current.uid && !it.settled } ?: return
-            val target = com.prism.music.playback.QueueDrag.target(section, d) { it.uid }
-            if (target == null) { rows.drag.value = null; return }
+            val drop = com.prism.music.playback.QueueEdit.dropped(section, d, queuedNow, slotId)
+            if (drop == null) { rows.drag.value = null; return }
             // Kept on screen as dropped until the queue comes back moved (InlineQueue lets it go then).
             rows.drag.value = d.copy(settled = true)
-            if (!shuffleOn) pc.move(current.index, target.index)
-            else pc.moveInPlayOrder(current.index, target.index, after = d.offset > 0)
+            val target = drop.target
+            var now = current.index
+            if (target != null) {
+                if (!shuffleOn) { pc.move(current.index, target.index); now = target.index }
+                else pc.moveInPlayOrder(current.index, target.index, after = drop.after)
+            }
+            // I113: across "Next in queue"'s edge, it joins the queued songs or leaves them.
+            drop.queued?.let { pc.setQueued(now, it) }
         }
         /** Moves the song one place down ([down]) or up; false where it can't go further. */
         fun step(down: Boolean): Boolean {
@@ -342,7 +408,7 @@ private fun LazyListScope.queueSection(
             // Moved in the player, not yet back in this list: the indices here are old, so nothing moves until it is.
             if (mine?.settled == true) return false
             val d = mine ?: com.prism.music.playback.QueueDrag(current.uid, 0)
-            com.prism.music.playback.QueueDrag.step(section, d, down) { it.uid }?.let { rows.drag.value = it; return true }
+            com.prism.music.playback.QueueDrag.step(section, d, down, slotId)?.let { rows.drag.value = it; return true }
             if (shuffleOn || played) return false
             // At the section's end with a drag so far: that goes into the player first, and the next step goes on from
             // where the queue then has it (moving `current.index` now would move whichever song took its old place).
@@ -352,6 +418,48 @@ private fun LazyListScope.queueSection(
             if (!down && from == 0) return false
             pc.move(from, if (down) from + 1 else from - 1)
             return true
+        }
+        val key = keyOf(entry)
+        var held by remember { mutableStateOf(false) }
+        /** The row (or heading) [down] or up of this one as the list has it laid out, and its height. */
+        fun neighbour(down: Boolean): Pair<Boolean, Float> {
+            val now = com.prism.music.playback.QueueDrag.shown(section, rows.drag.value, slotId)
+            val i = now.indexOfFirst { slotId(it) == current.uid }
+            val next = now.getOrNull(i + if (down) 1 else -1)
+            if (i < 0 || (next == null && (i + if (down) 1 else -1) !in now.indices)) return false to rowPx
+            val seen = rows.list.layoutInfo.visibleItemsInfo.firstOrNull { it.key == keyOf(next) }
+            return true to (seen?.size?.toFloat() ?: rowPx)
+        }
+        /** Trades places with a neighbour each time the row crosses one. */
+        fun cross() {
+            val down = drag > 0
+            val (inside, size) = neighbour(down)
+            if (kotlin.math.abs(drag) <= size * 0.6f) return
+            // I116: the list stays where it is while rows trade places. It follows the row at its top otherwise, which
+            // took the carried one off the screen and ended the drag (dragging upward stopped short).
+            if (inside) rows.list.requestScrollToItem(rows.list.firstVisibleItemIndex, rows.list.firstVisibleItemScrollOffset)
+            if (step(down)) drag -= if (down) size else -size
+            else drag = if (down) size * 0.6f else -size * 0.6f
+        }
+        // I116 (1.8.9, #678): held at the list's top or bottom, the queue scrolls and the song keeps moving.
+        if (held) androidx.compose.runtime.LaunchedEffect(key) {
+            while (true) {
+                androidx.compose.runtime.withFrameNanos { }
+                val info = rows.list.layoutInfo
+                val row = info.visibleItemsInfo.firstOrNull { it.key == key } ?: continue
+                val top = row.offset + drag
+                val by = com.prism.music.playback.QueueDrag.edgeScroll(
+                    top, top + row.size, info.viewportStartOffset.toFloat(), (info.viewportEndOffset - info.afterContentPadding).toFloat(),
+                    zone = rowPx * 1.5f, max = rowPx * 0.25f,
+                )
+                // Only while the song can go further that way: past its last place the list would scroll it off.
+                if (by == 0f || !neighbour(by > 0).first) continue
+                val scrolled = rows.list.scrollBy(by)
+                // Let go while it scrolled: the row is back in its place, so nothing more moves it (review).
+                if (!held) break
+                drag += scrolled
+                cross()
+            }
         }
         QueueRow(
             entry.song,
@@ -366,19 +474,30 @@ private fun LazyListScope.queueSection(
             swipeable = !rows.locked,
             showLength = rows.lengths,
             removeButton = !rows.tidy,
+            position = position,
             // Locked (or picking songs), there's nothing to grab: scrolling can't move a song.
             dragHandle = if (rows.locked || selecting) null else Modifier.pointerInput(entry.uid) {
-                detectDragGestures(
-                    // The player's controls go while a song is moved, so the list has the room (R11).
-                    onDragStart = { rows.onDragStart() },
-                    onDragEnd = { drag = 0f; commit() },
-                    onDragCancel = { drag = 0f; commit() },
-                ) { change, amount ->
-                    change.consume()
-                    drag += amount.y
-                    // Trade places with a neighbour each time the row crosses one.
-                    if (drag > rowPx * 0.6f) { if (step(down = true)) drag -= rowPx else drag = rowPx * 0.6f }
-                    else if (drag < -rowPx * 0.6f) { if (step(down = false)) drag += rowPx else drag = -rowPx * 0.6f }
+                // I199 (#734): the row follows the finger from the first pixel. detectDragGestures hands on only what is past
+                // the touch slop, so the row held back by that much and then went a place at a time behind the finger.
+                awaitEachGesture {
+                    val down = awaitFirstDown(requireUnconsumed = false)
+                    var travelled = 0f
+                    var started = false
+                    try {
+                        dragPointer(down.id) { change ->
+                            val dy = change.position.y - change.previousPosition.y
+                            travelled += kotlin.math.abs(dy)
+                            drag += dy
+                            // The player's controls go once it is a drag and not a tap (R11); until then a tap, a long
+                            // press or a sideways swipe on the row still reaches the row.
+                            if (!started && travelled >= dragStartPx) { started = true; held = true; rows.onDragStart() }
+                            if (started) change.consume()
+                            cross()
+                        }
+                    } finally {
+                        // Also when the gesture is cancelled (the queue locked, picking songs): nothing stays lifted.
+                        held = false; drag = 0f; commit()
+                    }
                 }
             },
         )
@@ -513,7 +632,7 @@ private fun AutoplayHeading(hasTracks: Boolean) {
 }
 
 @Composable
-private fun QueueRow(
+internal fun QueueRow(
     song: Song,
     isCurrent: Boolean,
     onClick: () -> Unit,
@@ -532,7 +651,10 @@ private fun QueueRow(
     showLength: Boolean = false,
     /** #294: the × ([onRemove] still goes with a swipe; the ⋯ has it too). */
     removeButton: Boolean = true,
+    /** #488, #559: the row's place in its section, for "Rows in lists" (null: plain). */
+    position: Int? = null,
 ) {
+    val listRows = com.prism.music.ui.theme.LocalAppSettings.current.view.listRows
     // Swiped left past a third of the row, it slides out and goes (#149); short of that it springs back. Moved in the
     // drawing layer, so a swipe doesn't lay the row out again each frame.
     val slide = remember { androidx.compose.animation.core.Animatable(0f) }
@@ -568,6 +690,8 @@ private fun QueueRow(
                 alpha = 1f - (-slide.value / size.width.coerceAtLeast(1f)).coerceIn(0f, 0.7f)
             }
             .clip(RoundedCornerShape(8.dp))
+            // #488, #559: the line starts under the words (after the handle or tick, and the cover).
+            .listRowLook(listRows, position, Color.White, lineStart = (if (pick != null) 30.dp else if (dragHandle != null) 24.dp else 0.dp) + 56.dp)
             .then(if (pick == true) Modifier.background(Color.White.copy(alpha = 0.1f)) else Modifier)
             .combinedClickable(onClick = onClick, onLongClick = onLongClick).padding(vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,

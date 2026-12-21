@@ -60,6 +60,20 @@ object ArtistEssentials {
     }
 }
 
+/**
+ * I23 (1.8.8.5, u/dreddykrueger): the listener's liked songs by an artist, for their page, in Liked songs' order (newest
+ * like first). By the artist's page id, or by their name where a song names them without one (YouTube has several ids
+ * for many). Whole names only: "Taylor Swift Covers" isn't Taylor Swift.
+ */
+object ArtistLiked {
+    fun of(liked: List<Song>, id: String, name: String): List<Song> {
+        val want = com.prism.music.data.innertube.SearchRank.norm(name)
+        return liked.filter { s ->
+            s.artists.any { a -> (a.id != null && a.id == id) || (want.isNotEmpty() && com.prism.music.data.innertube.SearchRank.norm(a.name) == want) }
+        }
+    }
+}
+
 /** The plays [ArtistYou] and [ArtistEssentials] read, by the artist's id or their name (YouTube has several ids for many). */
 suspend fun AppContainer.artistYou(id: String, name: String): ArtistYou? = withContext(Dispatchers.IO) {
     val o = imports.countedOrigins()

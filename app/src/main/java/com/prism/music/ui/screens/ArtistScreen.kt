@@ -182,7 +182,7 @@ private fun ArtistContent(opened: ArtistOpened, bottomPadding: Dp) {
     val nav = LocalNavigator.current
     val scope = rememberCoroutineScope()
     val context = androidx.compose.ui.platform.LocalContext.current
-    val onSong: (SongItem) -> Unit = { c.player.playSingle(it.song) }
+    val onSong: (SongItem) -> Unit = { c.player.playTappedSingle(it.song) }
     // Without a network (1.8.2): what's on the phone plays and opens; the rest is dimmed, as on album pages.
     val online by c.network.online.collectAsState()
     val offline = !online || opened.kept
@@ -276,6 +276,12 @@ private fun ArtistContent(opened: ArtistOpened, bottomPadding: Dp) {
         else runCatching { c.artistEssentials(page.id, page.name, topSongs) }.getOrDefault(emptyList())
     }
     val essentialsReady = if (!offline) null else remember(essentials, dls) { essentials.filter { c.availableOffline(it.id) }.map { it.id }.toSet() }
+    // I23 (1.8.8.5): the listener's liked songs by them (Home & Library → Show on artist pages).
+    val likedAll by c.library.likedShown.collectAsState()
+    val likedHere = remember(likedAll, page.id, page.name, behavior.artistLiked) {
+        if (!behavior.artistLiked) emptyList() else com.prism.music.data.ArtistLiked.of(likedAll, page.id, page.name)
+    }
+    val likedReady = if (!offline) null else remember(likedHere, dls) { likedHere.filter { c.availableOffline(it.id) }.map { it.id }.toSet() }
     val bio by produceState<com.prism.music.data.ArtistBio?>(null, page.id, behavior.artistBio, offline) {
         val lang = com.prism.music.data.ArtistBioCheck.wikiLanguage(java.util.Locale.getDefault())
         // YouTube's own description being Wikipedia's text, the page already has it (with its credit), so nothing's asked.
@@ -379,6 +385,10 @@ private fun ArtistContent(opened: ArtistOpened, bottomPadding: Dp) {
                     AppleHeader(tr(R.string.artist_essentials_title), null)
                     TopSongsGrid(essentials, tr(R.string.artist_essentials_title), essentialsReady)
                 }
+                if (likedHere.isNotEmpty()) item("liked") {
+                    AppleHeader(tr(R.string.artist_liked_title), null)
+                    TopSongsGrid(likedHere, tr(R.string.artist_liked_title), likedReady)
+                }
                 if (streams.isNotEmpty()) item("streams") {
                     AppleHeader(tr(R.string.livestreams), null)
                     CardRow(streams, 260.dp, aspect = 16f / 9f, open = open)
@@ -401,7 +411,7 @@ private fun ArtistContent(opened: ArtistOpened, bottomPadding: Dp) {
 
             // Content melts away under the bar into the page's own frost.
             ScrollEdge({ solid }, statusTop + 60.dp + 34.dp, pageHeight) { m -> FrostedBackdrop(frost, palette, heroHeight, heroScroll, m, bleed = true) }
-            TopBar(page, { solid }, hasMix = page.radioPlaylistId != null && !offline, favorite = favorite,
+            ArtistTopBar(page, { solid }, hasMix = page.radioPlaylistId != null && !offline, favorite = favorite,
                 onMix = mix, onShare = { sharing = true }, onSignature = { showSignature = true }, onFavorite = toggleFavorite,
                 onColor = { pageColor = true }, shareable = !uploads)
         }
@@ -536,7 +546,7 @@ private fun PlayCapsule(onClick: () -> Unit) {
 
 /** Slim bar over the page: the back button, then the name once the hero has gone ([solid] goes 0 → 1). */
 @Composable
-private fun TopBar(
+internal fun ArtistTopBar(
     page: ArtistPage, solid: () -> Float,
     hasMix: Boolean, favorite: Boolean, onMix: () -> Unit, onShare: () -> Unit, onSignature: () -> Unit, onFavorite: () -> Unit,
     onColor: () -> Unit,
@@ -550,6 +560,18 @@ private fun TopBar(
     // Shared with the solid pages' asks: Home's solid page closing after this one came in leaves these icons be.
     com.prism.music.ui.theme.StatusBarIcons(lightBar = !lightIcons)
     var menu by remember { mutableStateOf(false) }
+    val c = com.prism.music.ui.theme.LocalContainer.current
+    // A photo of your own for the artist (1.7.6), on their page and in Library. The picker lives here, not in the ⋯
+    // menu: the menu closes as the gallery opens, and a picker inside it was gone when the photo came back (#615).
+    val photoKey = c.covers.artistKey(page.id)
+    val ownPhoto = c.covers.custom(photoKey) != null
+    val photoScope = androidx.compose.runtime.rememberCoroutineScope()
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val picker = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) photoScope.launch {
+            if (!c.covers.usePhoto(photoKey, uri)) android.widget.Toast.makeText(context, tr(R.string.couldn_t_use_that_picture), android.widget.Toast.LENGTH_SHORT).show()
+        }
+    }
     Box(Modifier.fillMaxWidth()) {
         Box(Modifier.fillMaxWidth().statusBarsPadding().height(60.dp)) {
             Text(
@@ -570,17 +592,6 @@ private fun TopBar(
                         DropdownMenuItem({ Text(tr(R.string.signature_style)) }, { menu = false; onSignature() }, leadingIcon = { Icon(PrismIcons.Signature, null) })
                         DropdownMenuItem({ Text(tr(R.string.page_color)) }, { menu = false; onColor() }, leadingIcon = { Icon(PrismIcons.Palette, null) })
                         // Never in radios, autoplay, Smart Shuffle, mixes or Smart Downloads (Settings → Library & Replay → Exclusions).
-                        val c = com.prism.music.ui.theme.LocalContainer.current
-                        // A photo of your own for the artist (1.7.6), on their page and in Library.
-                        val photoKey = c.covers.artistKey(page.id)
-                        val ownPhoto = c.covers.custom(photoKey) != null
-                        val photoScope = androidx.compose.runtime.rememberCoroutineScope()
-                        val context = androidx.compose.ui.platform.LocalContext.current
-                        val picker = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia()) { uri ->
-                            if (uri != null) photoScope.launch {
-                                if (!c.covers.usePhoto(photoKey, uri)) android.widget.Toast.makeText(context, tr(R.string.couldn_t_use_that_picture), android.widget.Toast.LENGTH_SHORT).show()
-                            }
-                        }
                         DropdownMenuItem(
                             { Text(tr(R.string.use_your_own_photo)) },
                             { menu = false; picker.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) },
@@ -686,9 +697,9 @@ private fun TopSongsGrid(songs: List<Song>, title: String, ready: Set<String>? =
                         Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).then(if (out) Modifier.alpha(0.4f) else Modifier)
                             .combinedClickable(
                                 onClick = {
-                                    if (ready == null) c.player.playQueue(songs, index, QueueSource(QueueKind.OTHER, title))
+                                    if (ready == null) c.player.playTapped(songs, index, QueueSource(QueueKind.OTHER, title))
                                     else if (out) android.widget.Toast.makeText(context, tr(R.string.you_re_offline_and_this_song), android.widget.Toast.LENGTH_SHORT).show()
-                                    else songs.filter { it.id in ready }.let { q -> c.player.playQueue(q, q.indexOfFirst { it.id == s.id }.coerceAtLeast(0), QueueSource(QueueKind.OTHER, title)) }
+                                    else songs.filter { it.id in ready }.let { q -> c.player.playTapped(q, q.indexOfFirst { it.id == s.id }.coerceAtLeast(0), QueueSource(QueueKind.OTHER, title)) }
                                 },
                                 // Held, a top song offers the same menu as a song anywhere else.
                                 onLongClick = { menuFor = s },
@@ -788,7 +799,7 @@ private fun ArtistYouPanel(you: com.prism.music.data.ArtistYou) {
                 Modifier.fillMaxWidth().clickable {
                     scope.launch {
                         val song = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { c.db.songs().getAll(listOf(you.topSongId)).firstOrNull()?.toSong() }
-                        if (song != null) c.player.playSingle(song)
+                        if (song != null) c.player.playTappedSingle(song)
                     }
                 },
             )
@@ -953,7 +964,7 @@ fun androidx.compose.foundation.lazy.LazyListScope.shelfItems(shelf: Shelf, whol
         val shown = if (whole) songs else songs.take(6)
         items(shown.size, key = { i -> "s:$place:$i:" + shown[i].id }) { i ->
             val c = LocalContainer.current
-            SongRow(shown[i]) { c.player.playQueue(songs, i, QueueSource(QueueKind.OTHER, shelf.title)) }
+            SongRow(shown[i]) { c.player.playTapped(songs, i, QueueSource(QueueKind.OTHER, shelf.title)) }
         }
     } else {
         item(key = "c:$place:" + shelf.title) {
@@ -984,7 +995,7 @@ fun BrowseScreen(id: String, params: String?, title: String, bottomPadding: Dp) 
             })
         }.filter { it.items.isNotEmpty() }
     }
-    val onSong: (SongItem) -> Unit = { c.player.playSingle(it.song) }
+    val onSong: (SongItem) -> Unit = { c.player.playTappedSingle(it.song) }
     var sort by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(ReleaseSort.NEWEST) }
     com.prism.music.ui.components.SubPage(title.ifBlank { tr(R.string.browse) }, bottomPadding) {
         when (val s = load.state) {

@@ -52,8 +52,9 @@ class JapaneseKanjiTest {
         val req = chain.request()
         val body = Buffer().also { req.body!!.writeTo(it) }.readUtf8().substringAfter("q=")
         val lines = URLDecoder.decode(body, "UTF-8").split("\n")
-        asked += req.url.queryParameter("sl")!! to lines
-        val json = """[[[null,null,null,"${lines.joinToString("\\n") { "roman" }}"]]]"""
+        // A "|" line between Japanese lines (1.8.8.5, #613) comes back as it went.
+        asked += req.url.queryParameter("sl")!! to lines.filter { it != "|" }
+        val json = """[[[null,null,null,"${lines.joinToString("\\n") { if (it == "|") "|" else "roman" }}"]]]"""
         Response.Builder().request(req).protocol(Protocol.HTTP_1_1).code(200).message("OK")
             .body(json.toResponseBody("application/json".toMediaType())).build()
     }).build()
