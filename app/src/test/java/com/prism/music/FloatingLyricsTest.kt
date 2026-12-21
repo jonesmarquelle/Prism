@@ -465,6 +465,25 @@ class FloatingLyricsTest {
         assertFalse("never played", shows(playing = false, pausedSince = 0L))
     }
 
+    @Test fun sizeSettingScalesTheBubblesTextAnd100PercentIsUnchanged() {
+        start()
+        val baseLine = gate!!.bubbleLineTextSizePx!!
+        val baseNext = gate!!.bubbleNextTextSizePx!!
+        val scaledDensity = app.resources.displayMetrics.scaledDensity
+        assertEquals("default 100% keeps 15 sp main line", 15f * scaledDensity, baseLine, 0.01f)
+        assertEquals("default 100% keeps 13 sp next line", 13f * scaledDensity, baseNext, 0.01f)
+
+        settings.value = AppSettings(lyrics = LyricsPrefs(floating = true, floatingSize = 1.4f))
+        idle()
+        assertEquals("140% scales main line", baseLine * 1.4f, gate!!.bubbleLineTextSizePx!!, 0.01f)
+        assertEquals("140% scales next line", baseNext * 1.4f, gate!!.bubbleNextTextSizePx!!, 0.01f)
+
+        settings.value = AppSettings(lyrics = LyricsPrefs(floating = true, floatingSize = 0.8f))
+        idle()
+        assertEquals("80% scales main line", baseLine * 0.8f, gate!!.bubbleLineTextSizePx!!, 0.01f)
+        assertEquals("80% scales next line", baseNext * 0.8f, gate!!.bubbleNextTextSizePx!!, 0.01f)
+    }
+
     private fun closeAction(): Int {
         val info = android.view.accessibility.AccessibilityNodeInfo.obtain()
         bubbles().single().onInitializeAccessibilityNodeInfo(info)

@@ -1,0 +1,474 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Desktop settings words (DesktopWords) -->
+    <string name="d_sidebar_player_bar">Sidofält &amp; spelarfält</string>
+    <string name="d_keys_mouse">Tangenter &amp; mus</string>
+    <string name="d_sidebar">Sidofält</string>
+    <string name="d_player_bar">Spelarfält</string>
+    <string name="d_sidebar_style">Sidofältets stil</string>
+    <string name="d_sidebar_labels">Sidofältets etiketter</string>
+    <string name="d_sidebar_items">Sidofältets objekt</string>
+    <string name="d_sidebar_size">Sidofältets storlek</string>
+    <string name="d_sidebar_fill">Sidofältets fyllning</string>
+    <string name="d_sidebar_tint">Sidofält i accentfärg</string>
+    <string name="d_sidebar_icon_color">Sidofältets ikonfärg</string>
+    <string name="d_sidebar_mark_hidden">Dölj markeringen vid den öppna sidan</string>
+    <string name="d_joined">Sidofält och spelarfält som ett</string>
+    <string name="d_player_bar_style">Spelarfältets stil</string>
+    <string name="d_player_bar_buttons">Spelarfältets knappar</string>
+    <string name="d_player_bar_progress">Förlopp i spelarfältet</string>
+    <string name="d_player_bar_cover">Större omslag i spelarfältet</string>
+    <string name="d_cover_click">Klick på omslaget</string>
+    <string name="d_cover_double_click">Dubbelklick på omslaget</string>
+    <string name="d_cover_right_click">Högerklick på omslaget</string>
+    <string name="d_scroll_on_cover">Skrolla på omslaget</string>
+    <string name="d_side_scroll_left">Skrolla åt vänster på omslaget</string>
+    <string name="d_side_scroll_right">Skrolla åt höger på omslaget</string>
+    <string name="d_bar_scroll_left">Skrolla åt vänster på spelarfältet</string>
+    <string name="d_bar_scroll_right">Skrolla åt höger på spelarfältet</string>
+    <string name="d_bar_scroll_up">Skrolla uppåt på spelarfältet</string>
+    <string name="d_bar_scroll_down">Skrolla nedåt på spelarfältet</string>
+    <string name="d_media_buttons">Knappar i meddelandefältet och minispelaren</string>
+    <string name="d_hover_add">Knappen Lägg till i kön vid hovring</string>
+    <string name="d_whole_player">Omslagets musåtgärder på hela spelaren</string>
+    <string name="d_cover_beside_lyrics">Klicka på det lilla omslaget vid låttexten för att spela eller pausa</string>
+    <string name="d_keep_playing_in_tray">Fortsätt spela i meddelandefältet</string>
+    <string name="d_keep_playing_in_tray_info">På: när du stänger fönstret fortsätter Prism spela i meddelandefältet i stället för att avslutas.</string>
+    <string name="d_pause_on_mute">Pausa när Windows ljud är av</string>
+    <string name="d_windows_notification">Windows-aviseringar om nya släpp</string>
+    <string name="d_full_window_view">Helfönstervy</string>
+    <string name="d_keep_screen_on">Håll skärmen vaken i helfönstervy</string>
+    <string name="d_lyrics_window">Låttext i ett fönster överst</string>
+    <string name="d_copy_look_code">Kopiera Look-koden</string>
+    <string name="d_item_names">Namn i sidofältet</string>
+    <string name="d_player_bar_progress_color">Spelarfältets förloppsfärg</string>
+    <string name="d_every_tab">Alla flikar</string>
+    <string name="d_always_on_top_lyrics_info">Ett litet fönster med raden som sjungs, som ligger över dina andra fönster.</string>
+    <string name="d_hue">Nyans</string>
+    <string name="d_lightness">Ljushet</string>
+
+    <!-- Desktop wording overrides for phone-only strings -->
+    <string name="d_override_big_cover_click">Ett stort omslag; klicka på det för kontrollerna</string>
+    <string name="d_override_bars_come_back">Som nu: de kommer tillbaka när du klickar eller slutar skrolla</string>
+    <string name="d_override_immersive_controls">Låttexten och kön får hela fönstret; klicka för kontrollerna</string>
+    <string name="d_override_lyrics_synced_here">Låttexter du synkat på den här datorn</string>
+    <string name="d_override_system_volume">Windows-volym</string>
+    <string name="d_override_perf_mode_subtitle">För långsammare datorer: lättare, färre effekter</string>
+    <string name="d_override_double_click_seeks">Dubbelklick spolar</string>
+    <string name="d_override_look_keeps">En Look håller ihop färger, typsnitt, ikoner, bakgrunder, spelaren och låttexternas utseende. Välj en så ändras allt på en gång.</string>
+    <string name="d_override_look_step_go_back">%1$s · klicka för att gå tillbaka till innan detta</string>
+    <string name="d_override_look_step_undo">%1$s · klicka för att ångra</string>
+    <string name="d_override_click_still_changes">Ett klick byter fortfarande låt</string>
+    <string name="d_override_cover_click_info">Vad ett enkelt klick på spelarens omslag gör. I layouten Omslag eller över en video i helskärm visar eller döljer ett klick fortfarande kontrollerna.</string>
+    <string name="d_override_mouse_actions_work_info">Var omslagets klick, dubbelklick och högerklick fungerar. Överallt: även i utrymmet runt knappar och fält, och på kontrollerna under den öppna låttexten. Överallt utom på låttexten: runt knappar och fält, men inte när låttexten är öppen. Knappar och fält behåller sina egna klick, och att skrolla låttexten är fortfarande bara det.</string>
+    <string name="d_override_lyrics_cover_plays_info">Med låttexten öppen spelar eller pausar ett klick på det lilla omslaget, och ett högerklick stänger låttexten. Av: ett klick stänger låttexten.</string>
+    <string name="d_override_hover_add_info">Visa en snabbknapp för Lägg till i kön när du håller pekaren över en låtrad.</string>
+    <string name="d_override_mouse_and_scroll">Mus &amp; skrollning</string>
+    <string name="d_override_about_data_info">Din data stannar här: Prism har ingen server. Din historik och dina inställningar finns bara på den här datorn.</string>
+    <string name="d_override_keeps_audio_log">För en logg på den här datorn över vad ljudet gör. Inget skickas någonstans om du inte delar den.</string>
+    <string name="d_override_support_prism_info">Stödet betalar testenheterna och verktygen som Prism görs med. Alla funktioner förblir gratis, oavsett om du stöder det eller inte. Öppnar Ko-fi i webbläsaren.</string>
+    <string name="d_override_lossless_info">Spelar alltid det bästa ljud som finns och behåller hi-res i full upplösning.</string>
+    <string name="d_override_volume_leveling_info">Varje låt mäts på den här datorn och förs till samma nivå: starka sänks, svaga höjs, med en limiter så att inget klipper.</string>
+    <string name="d_override_artist_link_info">Med fler än en artist under titeln kan varje namn öppna sin egen sida med ett klick. Ett klick mellan namnen, eller på ett namn som inte gick att skilja ut, frågar fortfarande vilken artist.</string>
+    <string name="d_override_one_click_asks">Ett klick frågar vilken</string>
+    <string name="d_override_visualizer_info">Den lyssnar på Prisms eget ljud (ingen mikrofon) och körs bara medan spelaren är öppen och spelar. På en äldre dator håller Av spelaren som lättast.</string>
+    <string name="d_override_player_bg_white_info">Det som ligger bakom spelaren. Vit är en vit spelare med mörk text och mörka kontroller, som passar det ljusa temat; med låttexten eller kön öppen övergår den till det mörka suddiga omslaget, som Färgmesh gör.</string>
+    <string name="d_override_right_hand_time_info">Tiden till höger om förloppsfältet. Att klicka på den i spelaren ändrar också detta.</string>
+    <string name="d_override_explicit_songs_info">Låtar som YouTube Music märker som explicita (E). Visa dem: som nu. Hoppa över dem: de finns kvar i listor med sitt E men spelas aldrig: radio, autouppspelning och mixar tar inte med dem, och kön hoppar över dem som kommit in. Dölj dem: de tas också bort från sökningen, Hem och låtlistor. En låt räknas bara när YouTube Music har märkt den; lokalt sparade låtar utan märkningen spelas fortfarande.</string>
+    <string name="d_override_music_videos_info">Videor överallt: en musikvideo spelas som video. Låtar i radio: autouppspelning och radio spelar videons låt i stället. Låtar överallt: varje musikvideo du klickar på spelas som sin låt, och Video-knappen visar fortfarande videon.</string>
+    <string name="d_override_pause_fade_info">Paus tonar ut ljudet på en kvarts sekund, och spela tonar in det på samma sätt. Pauser från systemet (urkopplade hörlurar) stoppar fortfarande direkt.</string>
+    <string name="d_override_keep_shuffle_info">När den senaste kön var blandad spelas låten du klickar på i en lista först och resten av listan blandas. Radio, enstaka låtar och videor lämnas som de är.</string>
+    <string name="d_override_shuffle_button_info">Blanda och Smart blandning: varje klick går från av till Blanda till Smart blandning och tillbaka till av. Bara Blanda: knappen slår bara på och av Blanda.</string>
+    <string name="d_override_played_click_title">Klicka på en spelad låt vid blandning</string>
+    <string name="d_override_queue_click_skips_title">Att klicka längre fram hoppar över låtarna ovanför</string>
+    <string name="d_override_queue_click_skips_info">Vid blandning spelar ett klick på en låt längre ned i ”Nästa från” den låten och fortsätter nedåt i listan därifrån. Låtarna ovanför räknas som överhoppade och går tillbaka till Spelad, i stället för att spelas efteråt.</string>
+    <string name="d_override_click_song_title">Klick på en låt i en lista</string>
+    <string name="d_override_glass_blur_info">Hur långt färgerna bakom glaset sprids. Små saker som text behåller en svag kontur bakom Flytande glas hur högt du än sätter detta; Frostat glas smälter ihop dem också. 100% är Prisms eget värde. Över det blir det tyngre för en långsammare dator.</string>
+    <string name="d_override_glass_kinds_info">Frostat glas: en mjuk oskärpa bakom fälten och reglagen. Flytande glas: de böjer det som finns bakom som riktigt glas. Normal sprider ut färgerna bakom och dämpar dem; Klar låter färgerna vara som de är. Med båda går text bakom ett fält inte att läsa.</string>
+    <string name="d_override_glass_more_detail">Kort, chips och runda knappar</string>
+    <string name="d_override_theme_info">System följer Windows mörka läge. Svart är Mörk på helt svart: vilken bakgrund du än valt stannar dess färger och mönster, dämpade, ovanpå svart. System och Ljus behåller det svarta du valde senast: välj Svart och sedan System för svarta sidor på kvällen.</string>
+    <string name="d_override_hist_info">Det Prism sparar av vad du spelar och söker, på den här datorn, och vad den berättar för din YouTube Music-historik när du är inloggad.</string>
+    <string name="d_override_tune_familiar_new_info">Utgår från din egen historik på den här datorn, så det är exakt: låtar du har spelat mot låtar du inte har spelat. Mot Bekant kommer din egen musik också med i radioflödet.</string>
+    <string name="d_override_tune_radios_info">För alla radioflöden och för autouppspelning. I mitten spelar ett radioflöde som det kommer. Varje reglage utgår bara från vad Prism vet om en låt, och en låt det inte vet något om flyttas inte.</string>
+    <string name="d_override_artist_show_info">Du och den här artisten: din första lyssning, lyssningar, tid och topplåt, räknat på den här datorn. Essentials för dig: artistens topplåtar, anpassade efter vad du lyssnar på. Dina gillade låtar: de av artistens låtar du har gillat, när det finns några. Biografi från Wikipedia: en kort biografi på ditt språk, när Prism är säker på att det är rätt artist.</string>
+    <string name="d_override_drag_section_info">Dra i en sektions grepp för att flytta den; klicka för att visa eller dölja den.</string>
+    <string name="d_override_speed_dial_ytm_info">Kortnummer börjar med YouTube Musics egna rutor och fylls på med det du spelar mest på den här datorn. När det är på håller det sig till YouTube Musics. När YouTube Music inte har några (utloggad eller offline) visas dina ändå.</string>
+    <string name="d_override_speed_dial_plays_first_info">YouTube skickar rutorna från sin webbplats till Prism. De är inte samma som i appen och följer inte alltid det du spelar. När det är på kommer det du har spelat mest på den här datorn de senaste tre månaderna först, och YouTubes rutor fyller på resten.</string>
+    <string name="d_override_pick_plays_similar">Ett klick på ett val spelar det, sedan liknande låtar</string>
+    <string name="d_override_pick_plays_quick_picks">Ett klick på ett val spelar Snabbval i ordning därifrån</string>
+    <string name="d_override_last_album_info">Albumet du senast spelade (eller din Rewind, i december), under Hems hälsning. Klicka för att öppna.</string>
+    <string name="d_override_sidebar_items_info">Bocka för upp till %1$s objekt och dra ett för att flytta det; klicka på ett objekts namn för att byta namn på det. Behåll Hem, Bibliotek eller Inställningar, så att Inställningar alltid går att nå.</string>
+    <string name="d_override_romanize_info">Koreanska, japanska, ryska och grekiska skrivs ut på den här datorn (ord för ord med karaoke); andra skriftsystem av Google Översätt, som bara får låttextens text.</string>
+    <string name="d_override_lyrics_offset_info">Flyttar alla låtars text lite tidigare eller senare, utöver låtens egen synkning. För högtalare eller hörlurar som spelar ljudet sent, så att orden tänds med rösten igen. Ändras direkt, även för låten som spelas.</string>
+    <string name="d_override_lyrics_source_button_info">En knapp som visar var låttexten kommer ifrån; klicka för att välja en annan källa.</string>
+    <string name="d_override_system_language">Windows språk</string>
+    <string name="d_override_text_size_info">Utöver Windows egen textstorlek.</string>
+    <string name="d_override_controls_style_info">Prisms egna, upplysta av ditt ljus, eller Prism 1.6:s: klassiska kontroller i din accentfärg.</string>
+    <string name="d_override_video_crop_info">YouTubes videobilder är breda, med svarta kanter ovanför och nedanför. När det är på beskär Prism kanterna och använder bildens mitt som kvadratiskt omslag: i spelaren och i listor.</string>
+    <string name="d_override_sound_output_not_responding">Dina hörlurar eller din högtalare svarar inte. Försök ansluta dem igen eller välj en annan utenhet</string>
+
+    <!-- Tray, window chrome, theme menu & mini player -->
+    <string name="d_open_prism">Öppna Prism</string>
+    <string name="d_mini_player">Minispelare</string>
+    <string name="d_quit">Avsluta</string>
+    <string name="d_forward">Framåt</string>
+    <string name="d_switch_to_light">Byt till ljust tema</string>
+    <string name="d_switch_to_dark">Byt till mörkt tema</string>
+    <string name="d_minimize">Minimera</string>
+    <string name="d_maximize">Maximera</string>
+    <string name="d_same_as_windows">Samma som Windows</string>
+    <string name="d_reset_look">Återställ utseendet</string>
+    <string name="d_apply">Verkställ</string>
+    <string name="d_theme_and_looks">Tema och Looks</string>
+    <string name="d_album_cover">Albumomslag</string>
+    <string name="d_cover">Omslag</string>
+    <string name="d_pick_a_song_to_play">Välj en låt att spela</string>
+    <string name="d_repeat_state">Upprepa: %1$s</string>
+    <string name="d_prism_mini_player">Prisms minispelare</string>
+    <string name="d_close_mini_player">Stäng minispelaren</string>
+    <string name="d_close_player">Stäng spelaren</string>
+
+    <!-- Update banner (UpdateStrings) -->
+    <string name="d_update_is_out">Prism %1$s är ute</string>
+    <string name="d_update_downloading">Laddar ned Prism %1$s…</string>
+    <string name="d_update_downloading_percent">Laddar ned Prism %1$s… %2$d%%</string>
+    <string name="d_update_installing">Öppnar installationsprogrammet. Prism stängs så att det kan uppdateras.</string>
+
+    <!-- About page (AboutStrings) -->
+    <string name="d_about_prism">Om Prism</string>
+    <string name="d_about_version">Version %1$s</string>
+    <string name="d_about_version_preview">Version %1$s (förhandsversion)</string>
+    <string name="d_about_free_software">Prism är fri programvara under GNU General Public License, version 3 eller senare. Du får använda, studera, dela och ändra den; kopior och ändrade versioner måste ha samma licens, med sin källkod.</string>
+    <string name="d_about_source_code">Källkod</string>
+    <string name="d_about_gpl_3">GNU GPL 3.0</string>
+    <string name="d_about_prisms_license">Prisms licens</string>
+    <string name="d_about_built_with">Byggt med</string>
+    <string name="d_about_click_one">Klicka på en för att läsa dess licens.</string>
+    <string name="d_about_project_page">Projektsida</string>
+
+    <!-- Sign-in & Prism Connect (SignInStrings) -->
+    <string name="d_signin_title">Ta med ditt YouTube Music</string>
+    <string name="d_signin_intro">Dina gillningar, spellistor och din historik. Inloggningen stannar på den här datorn, förseglad för ditt Windows-konto; Prism har ingen server.</string>
+    <string name="d_signin_from_phone">Från telefonen</string>
+    <string name="d_signin_from_phone_how_2">Skanna det här med telefonens kamera och öppna det i Prism. Det parkopplar den här datorn för synk och loggar in den om din telefon är inloggad.</string>
+    <string name="d_signin_or_enter">Kod %1$s</string>
+    <string name="d_signin_link">Eller öppna den här länken på telefonen:</string>
+    <string name="d_signin_phone_version">Telefonen behöver en Prism-version som kan skicka sin inloggning till en dator.</string>
+    <string name="d_signin_no_network">Den här datorn är inte på ett nätverk som telefonen når. Använd en säkerhetskopia i stället.</string>
+    <string name="d_signin_port_busy">Prism kunde inte lyssna efter telefonen här. Använd en säkerhetskopia i stället.</string>
+    <string name="d_signin_waiting">Väntar på din telefon…</string>
+    <string name="d_signin_paired_with">Parkopplad med %1$s. Väntar på inloggningen…</string>
+    <string name="d_signin_paired_sync">Parkopplad med %1$s för synk. Vill du logga in också, skanna QR-koden med en telefon som är inloggad.</string>
+    <string name="d_signin_from_backup">Från en säkerhetskopia</string>
+    <string name="d_signin_from_backup_how">Välj en säkerhetskopia gjord på telefonen (Inställningar › Säkerhetskopia &amp; om, med Konton ikryssat). Bara inloggningen används.</string>
+    <string name="d_signin_choose_file">Välj fil</string>
+    <string name="d_signin_pick_title">Välj en Prism-säkerhetskopia</string>
+    <string name="d_signin_no_sign_in">Den här säkerhetskopian har ingen inloggning</string>
+    <string name="d_signin_not_a_backup">Det där är ingen Prism-säkerhetskopia</string>
+    <string name="d_signin_could_not_save">Prism kunde inte spara inloggningen på den här datorn</string>
+    <string name="d_signin_signed_in">Inloggad</string>
+    <string name="d_signin_signed_in_as">Inloggad som %1$s</string>
+    <string name="d_signin_sign_out_note">När du loggar ut tas inloggningen bort från den här datorn.</string>
+    <string name="d_signin_sign_out_and_forget">Logga ut och glöm telefoner</string>
+    <string name="d_signin_sign_out_failed">Prism kunde inte radera inloggningsfilen, så du är inloggad igen nästa gång. Starta om Prism och logga ut igen.</string>
+    <string name="d_signin_link_stopped">Prism slutade lyssna efter telefonen. Öppna Logga in igen eller använd en säkerhetskopia.</string>
+    <string name="d_signin_paired_phones">Parkopplade telefoner</string>
+    <string name="d_signin_paired_phones_note">De här telefonerna kan skicka sin inloggning hit medan sidan är öppen. Glöm en som du inte längre använder.</string>
+    <string name="d_signin_forget">Glöm</string>
+    <string name="d_signin_switch_title">Byta konto?</string>
+    <string name="d_signin_switch_ask">%1$s vill logga in den här datorn som %2$s i stället för %3$s.</string>
+    <string name="d_signin_switch_no">Behåll nuvarande</string>
+    <string name="d_signin_another_account">ett annat konto</string>
+    <string name="d_signin_phone_too_old">Uppdatera först Prism på telefonen för att logga in den här datorn</string>
+    <string name="d_signin_only_sign_in">Den här datorn tar bara emot en inloggning</string>
+    <string name="d_signin_not_pairing">%1$s parkopplar inte just nu: öppna Logga in på datorn</string>
+    <string name="d_signin_too_many_tries">För många parkopplingsförsök. Vänta en minut</string>
+    <string name="d_signin_code_didnt_match">Koden stämde inte. Försök igen</string>
+    <string name="d_signin_not_paired_any_more">%1$s är inte längre parkopplad med %2$s</string>
+    <string name="d_signin_signed_in_from">Inloggad från %1$s</string>
+    <string name="d_signin_only_phone">Bara en telefon kan logga in den här datorn</string>
+    <string name="d_signin_pairing_busy">En annan telefon parkopplar just nu. Försök igen om en stund</string>
+    <string name="d_signin_switch_declined">Den här datorn behöll kontot den är inloggad på</string>
+
+    <!-- Bring library & startup notices (BringLibraryStrings) -->
+    <string name="d_bring_title">Hämta ditt bibliotek från telefonen</string>
+    <string name="d_bring_how">Dina lyssningar, gillningar och Prisms egna spellistor från en säkerhetskopia av telefonen. På telefonen: Inställningar › Säkerhetskopia &amp; om, med ”Lyssningshistorik &amp; Replay” ikryssat. Ditt YouTube Music-konto ändras inte.</string>
+    <string name="d_bring_choose">Välj en säkerhetskopia</string>
+    <string name="d_bring_working">Hämtar ditt bibliotek…</string>
+    <string name="d_bring_done">Klart: %1$s och %2$s finns nu här.</string>
+    <string name="d_bring_kept">Datorns tidigare bibliotek sparades i %1$s.</string>
+    <string name="d_bring_ask_title">Ersätta den här datorns bibliotek?</string>
+    <string name="d_bring_ask_text">Den här datorn har redan egna lyssningar eller gillningar. Telefonens bibliotek tar deras plats; en kopia av datorns sparas, så inget går förlorat.</string>
+    <string name="d_bring_replace">Ersätt</string>
+    <string name="d_bring_no_library">Den säkerhetskopian har inget bibliotek. Gör den igen med ”Lyssningshistorik &amp; Replay” ikryssat.</string>
+    <string name="d_bring_failed">Det gick inte att hämta biblioteket. Inget har ändrats.</string>
+    <string name="d_bring_no_database">Prism kan inte spara något bibliotek just nu, så det finns ingenstans att hämta det till.</string>
+    <string name="d_bring_too_new">Biblioteket på den här datorn kommer från en nyare Prism. Uppdatera Prism för att öppna det. Tills dess spelar Prism som vanligt men sparar inget nytt; biblioteket lämnas precis som det är.</string>
+    <string name="d_bring_unreadable">Prism kunde inte öppna biblioteket på den här datorn, så det sparar inget nytt tills vidare. Din fil lämnas som den är.</string>
+
+    <!-- Library actions & song/playlist menus -->
+    <string name="d_lib_couldnt_sync_like">Det gick inte att synka gillning: %1$s</string>
+    <plurals name="d_lib_not_on_youtube">
+        <item quantity="one">%1$d gillning finns ännu inte på YouTube Music. Den är fortfarande gillad i Prism.</item>
+        <item quantity="other">%1$d gillningar finns ännu inte på YouTube Music. De är fortfarande gillade i Prism.</item>
+    </plurals>
+    <string name="d_lib_added_to_playlist">Tillagd i spellistan</string>
+    <string name="d_lib_already_in_playlist">Finns redan i spellistan</string>
+    <string name="d_lib_couldnt_add_to_playlist">Det gick inte att lägga till i spellistan</string>
+    <string name="d_lib_enter_playlist_name">Ange ett namn på spellistan</string>
+    <string name="d_lib_playlist_created">Spellistan skapad</string>
+    <string name="d_lib_couldnt_create_playlist">Det gick inte att skapa spellistan</string>
+    <string name="d_lib_removed_from_playlist">Borttagen från spellistan</string>
+    <string name="d_lib_couldnt_remove_from_playlist">Det gick inte att ta bort från spellistan</string>
+    <string name="d_lib_playlist_renamed">Spellistan har bytt namn</string>
+    <string name="d_lib_couldnt_rename_playlist">Det gick inte att byta namn på spellistan</string>
+    <string name="d_lib_playlist_deleted">Spellistan raderad</string>
+    <string name="d_lib_couldnt_delete_playlist">Det gick inte att radera spellistan</string>
+    <string name="d_song_menu_more_options">Fler alternativ för %1$s</string>
+    <string name="d_song_menu_add_to_playlist_ellipsis">Lägg till i spellista…</string>
+    <string name="d_song_menu_sign_in_to_add">Logga in för att lägga till i spellista</string>
+    <string name="d_song_menu_remove_from_playlist">Ta bort från den här spellistan</string>
+    <string name="d_song_menu_sign_in_to_remove">Logga in för att ta bort</string>
+    <string name="d_playlist_no_playlists_yet">Inga spellistor än.</string>
+    <string name="d_playlist_name_label">Spellistans namn</string>
+    <string name="d_playlist_adds_song">Lägger till ”%1$s”</string>
+    <string name="d_playlist_rename_title">Byt namn på spellistan</string>
+    <string name="d_playlist_delete_confirm">Radera ”%1$s” från ditt YouTube Music-bibliotek? Det går inte att ångra.</string>
+    <string name="d_playlist_options">Alternativ för spellistan</string>
+    <string name="d_playlist_sign_in_to_rename">Logga in för att byta namn</string>
+    <string name="d_playlist_sign_in_to_delete">Logga in för att radera</string>
+
+    <!-- Common & desktop screens -->
+    <string name="d_ok">OK</string>
+    <string name="d_retry">Försök igen</string>
+    <string name="d_related">Relaterat</string>
+    <string name="d_loading">Läser in…</string>
+    <string name="d_loading_named">Läser in %1$s…</string>
+    <string name="d_replay_subtitle">Lyssningsstatistik från alla dina enheter</string>
+    <string name="d_home_shortcuts_hint">Blanksteg spela/pausa · Ctrl → nästa · Ctrl L låttext</string>
+    <string name="d_home_loading">Läser in Hem…</string>
+    <string name="d_home_error">Det gick inte att läsa in Hem</string>
+    <string name="d_home_empty_title">Inget på Hem än</string>
+    <string name="d_home_empty_subtitle">Prova Utforska eller Sök för att hitta musik.</string>
+    <string name="d_coming_soon_search">Kommer snart. Använd Sök (Ctrl K) för att hitta och köa låtar redan nu.</string>
+    <string name="d_explore_loading">Läser in Utforska…</string>
+    <string name="d_explore_error">Det gick inte att läsa in Utforska</string>
+    <string name="d_explore_empty_title">Inget att utforska just nu</string>
+    <string name="d_explore_empty_subtitle">Försök igen om en stund.</string>
+    <string name="d_explore_category_error">Det gick inte att läsa in kategorin</string>
+    <string name="d_library_sign_in_title">Logga in för att se ditt bibliotek</string>
+    <string name="d_library_sign_in_subtitle">Dina spellistor, album, artister och gillade låtar visas här när du loggat in.</string>
+    <string name="d_library_loading">Läser in ditt bibliotek…</string>
+    <string name="d_library_error">Det gick inte att läsa in biblioteket</string>
+    <string name="d_library_empty_title">Ditt bibliotek är tomt</string>
+    <string name="d_library_empty_subtitle">Gilla låtar eller spara album och spellistor för att se dem här.</string>
+    <string name="d_library_tab_empty">Inget i %1$s</string>
+    <string name="d_artist_loading">Läser in artisten…</string>
+    <string name="d_artist_error">Det gick inte att läsa in artisten</string>
+    <string name="d_artist_not_found">Artisten hittades inte</string>
+    <string name="d_artist_empty">Inget listat för den här artisten</string>
+    <string name="d_collection_album_error">Det gick inte att läsa in albumet</string>
+    <string name="d_collection_playlist_error">Det gick inte att läsa in spellistan</string>
+    <string name="d_collection_album_not_found">Albumet hittades inte</string>
+    <string name="d_collection_playlist_empty">Spellistan är tom</string>
+    <string name="d_collection_album_no_tracks">Inga spår listade</string>
+    <string name="d_collection_playlist_no_tracks">Inga spår i den här spellistan</string>
+    <string name="d_mix_fallback">mix</string>
+    <string name="d_mix_gone_title">Den här mixen finns inte kvar</string>
+    <string name="d_mix_gone_subtitle">Skapat för dig gör nya mixar varje dag.</string>
+    <string name="d_search_results_for">Resultat för ”%1$s”</string>
+    <string name="d_search_hint">Skriv i sökrutan i sidofältet (Ctrl K) för att söka efter låtar, album, artister och spellistor.</string>
+    <string name="d_search_searching">Söker på YouTube Music…</string>
+    <string name="d_search_failed">Sökningen misslyckades</string>
+    <string name="d_search_no_results">Inga resultat.</string>
+    <string name="d_search_unreachable">Det gick inte att nå YouTube Music</string>
+    <string name="d_player_queue_hint">Köa en låt från Sök</string>
+    <string name="d_player_up_next_count">HÄRNÄST · %1$d</string>
+    <string name="d_player_related_none">Inget relaterat hittades för den här låten</string>
+    <string name="d_player_no_track">Inget spår valt.</string>
+    <string name="d_player_queue_empty">Kön är tom</string>
+    <string name="d_player_drag_reorder">Dra för att ändra ordning</string>
+    <string name="d_player_remove_from_queue">Ta bort från kön</string>
+    <string name="d_lyrics_loading">Läser in låttext...</string>
+    <string name="d_lyrics_none">Ingen låttext för den här låten</string>
+    <string name="d_lyrics_romanize">Romanisera</string>
+    <string name="d_lyrics_word_synced">Ord för ord</string>
+    <string name="d_lyrics_synced">Synkad</string>
+    <string name="d_lyrics_plain">Bara text</string>
+    <string name="d_lyrics_embedded">Inbäddad</string>
+    <string name="d_lyrics_synced_by_you">Synkad av dig</string>
+    <string name="d_eq_correction_info">Varje ljudenhet har sin egen korrigering, som används när Windows spelar Prism genom den. Korrigeringarna kommer från AutoEq-projektet (Jaakko Pasanen, MIT-licens), från mätningar av oratory1990, crinacle och andra. Bara hörlurarnas namn slås upp, på GitHub.</string>
+    <!-- desktop/extras1 -->
+    <string name="d_lastfm">Last.fm</string>
+    <string name="d_lastfm_waiting">Tillåt Prism på Last.fms sida i webbläsaren… Klicka för att sluta vänta.</string>
+    <string name="d_lastfm_failed">Last.fm anslöt inte. Klicka för att försöka igen.</string>
+    <string name="d_discord_no_app">Väntar på Discord-appen</string>
+    <string name="d_discord_info">Din Discord-profil visar låten och hur långt den har kommit, via Discord-appen som är öppen på den här datorn. Det finns ingen Discord-inloggning i Prism. Medan det är på skickas låtnamn och artister till Discord när du lyssnar.</string>
+    <!-- desktop/replay -->
+    <string name="d_rewind_ready_text">Ditt år i musik: dina mest spelade låtar, artister och mer, gjort på den här datorn.</string>
+    <string name="d_share_save">Spara som bild…</string>
+    <string name="d_share_copy">Kopiera bilden</string>
+    <string name="d_share_saved">Sparad: %1$s</string>
+    <string name="d_share_copied">Bilden kopierades</string>
+    <string name="d_share_failed">Det gick inte att skapa bilden</string>
+    <string name="d_story_keys">Klicka eller tryck på → för nästa, ← för att gå tillbaka, mellanslag för att pausa, Esc för att stänga</string>
+    <!-- desktop/backup -->
+    <string name="d_backup_library_detail">Dina taggar, Prisms spellistor, mappar och fästa objekt, artister med stjärna, dina omslag och Blends</string>
+    <string name="d_restore_it_holds">Den innehåller: %1$s. Det ersätts med det från säkerhetskopian på den här datorn, resten förblir som det är. Sedan startar Prism om.</string>
+    <string name="d_restore_open_again">Prism stängs nu. Öppna det igen för att slutföra återställningen.</string>
+    <string name="d_restore_undone">Din säkerhetskopia kunde inte läggas på plats, så ingenting ändrades.</string>
+    <string name="d_imp_subtitle">Från Spotify och YouTube Music, läses på den här datorn</string>
+    <string name="d_imp_row_detail">Från Spotify eller YouTube Music</string>
+    <string name="d_imp_group_info">Hämta dina lyssningar från Spotifys datanedladdning, eller din YouTube Music-historik från Google Takeout. De läses på den här datorn och hålls isär från Prisms egna lyssningar.</string>
+    <string name="d_imp_bring_from_info">Spotify: på spotify.com, Konto → Integritet → Ladda ner din data. Kontodata kommer om några dagar (ett års lyssningar), utökad streaminghistorik kommer inom 30 dagar (varje lyssning sedan du gick med). Välj zip-filen du fick, eller filerna i den.\n\nYouTube Music: på takeout.google.com, välj YouTube och YouTube Music, bara historiken, som JSON. Välj zip-filen eller watch-history.json.\n\nIngenting skickas någonstans. För att hitta varje låt söker Prism efter den, som dess sökning gör.</string>
+    <string name="d_imp_spotify_detail">Dess datanedladdning: dina lyssningar</string>
+    <string name="d_imp_brought">Hämtade %1$s lyssningar av %2$s låtar. Prism matchar dem nu.</string>
+    <string name="d_imp_library_on_phone">Dess gillade låtar, spellistor, album och artister hämtas inte på datorn än. Hämta den här nedladdningen på telefonen för dem.</string>
+    <string name="d_imp_remove_text">Dess lyssningar försvinner från Replay, Rewind och dina mixar.</string>
+    <string name="d_imp_matching_now">Matchar nu: %1$s av %2$s</string>
+    <!-- desktop/lyric-tools -->
+    <!-- Sync these lyrics on a computer (B32): the keys, under the line count. -->
+    <string name="d_sync_keys">Tryck på mellanslag eller Enter när varje rad börjar. ↑ ↓ väljer rad, ← → flyttar den (Shift: längre), Alt + ← → flyttar alla, Backsteg ångrar, P spelar eller pausar, Ctrl + S sparar. Klicka på en rad för att spela därifrån.</string>
+    <!-- When another song is playing than the one being synced. -->
+    <string name="d_sync_play_this_song">Spela den här låten igen för att markera dess rader.</string>
+    <string name="d_lrclib_saved_note">Sparad på den här datorn. Dela den synkade låttexten till LRCLIB så att andra också får den?</string>
+    <string name="d_lrclib_failed_kept">Din synkade låttext finns fortfarande sparad på den här datorn.</string>
+    <!-- Picked lyric lines copied as text (B33). -->
+    <string name="d_lyric_lines_copied">Rader kopierade</string>
+    <!-- desktop/finish-m4 -->
+    <!-- Self-test, diagnostics and crash log (B47). -->
+    <string name="d_override_selftest_info">Några snabba kontroller, en i taget, och vad du kan göra när en misslyckas. De frågar bara YouTube och en texttjänst, precis som när en låt spelas. Resultatet stannar på den här datorn om du inte kopierar det.</string>
+    <string name="d_override_selftest_fix_online">Anslut den här datorn till internet och kontrollera sedan igen.</string>
+    <string name="d_override_selftest_fix_solver">Prism kunde inte köra YouTubes spelarskript på den här datorn. Sök efter en uppdatering av Prism och kontrollera sedan igen.</string>
+    <string name="d_selftest_copy">Kopiera resultatet</string>
+    <!-- The last crash's row: %1$s is its date and time. -->
+    <string name="d_last_crash_copy">%1$s · klicka för att kopiera detaljerna</string>
+    <string name="d_crash_info">Prism stängdes oväntat. Vad som gick fel sparas på den här datorn (bara de senaste krascherna). Att dela det, till exempel via GitHub, hjälper till att rätta det. Inget skickas någonstans om du inte delar det.</string>
+    <string name="d_copy_diagnostics">Kopiera diagnostik</string>
+    <string name="d_copy_diagnostics_info">Loggen, de senaste krascherna och ljudinställningarna, som text. Klistra in dem där du rapporterar ett problem.</string>
+    <string name="d_open_diagnostics_folder">Öppna mappen</string>
+    <string name="d_open_diagnostics_folder_info">Var loggen och krascherna sparas på den här datorn</string>
+    <!-- Customize Home's "Add a section": how to pin an album, playlist or artist on the desktop. -->
+    <string name="d_override_to_pin_section">Så fäster du ett album eller en spellista som sektion: öppna dess sida och klicka på \"Fäst på Hem\".</string>
+    <!-- desktop/spotify-uploads -->
+    <!-- Spotify with your own developer app (B6): the page's words where the phone's say phone or tap. -->
+    <string name="d_spot_about">Spotifys officiella Web API, via en utvecklarapp du gör åt dig själv i Spotifys instrumentpanel. Spotify tillåter en utvecklarapp i Development Mode upp till 5 användare och kräver att ägaren har Spotify Premium; din är bara för dig. Du loggar in på Spotifys egen sida i webbläsaren, så Prism ser aldrig ditt lösenord, och åtkomsten sparas bara på den här datorn, förseglad för ditt Windows-konto, aldrig i säkerhetskopior. Inget skickas någonstans förutom till Spotify och, för att hitta varje låt, till YouTube Musics sökning.</string>
+    <string name="d_spot_step_2">2. Klicka på Create app. Ge den valfritt namn och valfri beskrivning (till exempel \"Min Prism\"). Website kan lämnas tom.</string>
+    <string name="d_spot_step_3">3. Under Redirect URIs, lägg till exakt den här adressen (klicka på Kopiera) och klicka sedan på Add. Om din app redan fungerar med Prism på telefonen finns den redan där: samma app och adress fungerar på båda.</string>
+    <string name="d_spot_step_4">4. Under \"Which API/SDKs are you planning to use?\", kryssa i Web API. Godkänn Spotifys villkor och klicka på Save.</string>
+    <string name="d_spot_step_6">6. Klistra in Client ID här och klicka på Anslut. Spotify ber dig godkänna i webbläsaren; sedan kan du stänga den fliken.</string>
+    <string name="d_spot_browser_done">Spotify har svarat. Du kan stänga den här fliken och gå tillbaka till Prism.</string>
+    <string name="d_spot_no_browser">Prism kunde inte öppna webbläsaren. Försök igen.</string>
+    <string name="d_spot_keep_in_step_sub">Läses igen när de öppnas, och en gång om dagen</string>
+    <string name="d_spot_keep_in_step_info">När du öppnar en av dem frågar Prism Spotify om den har ändrats och läser den igen i så fall. Alla läses igen en gång om dagen medan Prism är öppet oavsett.</string>
+    <!-- Under the switches: what the phone has that this computer doesn't yet. -->
+    <string name="d_spot_later">Gillade låtar åt båda hållen, Senaste spelningar och Topplåtar och toppartister fungerar på telefonen. De kommer till datorn senare.</string>
+    <!-- Uploads (B9): the page's drop line. -->
+    <string name="d_uploads_drop">Eller släpp en musikfil här: MP3, M4A, WMA, FLAC eller OGG</string>
+    <!-- desktop/podcasts-smart -->
+    <string name="d_podcasts_loading">Läser in poddar…</string>
+    <string name="d_podcasts_error">Kunde inte läsa in poddar</string>
+    <string name="d_podcasts_searching">Söker efter poddar…</string>
+    <string name="d_episode_mark_played">Markera som spelad</string>
+    <string name="d_episode_mark_unplayed">Markera som ospelad</string>
+    <string name="d_episode_forget_progress">Återställ förlopp</string>
+    <string name="d_smart_unmeasured_note">%1$d låtar har inte tempo, tonart eller energi sparat ännu (ljudskanning kommer senare).</string>
+    <string name="d_smart_days">Dagar</string>
+    <string name="d_tag_delete_confirm">Ta bort taggen ”%1$s” från alla låtar?</string>
+    <!-- desktop/finish-m9 -->
+    <string name="d_open_files_not_ready">Det går inte att öppna lokala musikfiler ännu.</string>
+    <string name="d_link_opening">Öppnar länken…</string>
+    <string name="d_link_invalid">Det gick inte att öppna länken.</string>
+    <string name="d_blend_subtitle">En spellista av två smaker. Låt en vän skanna din QR-kod på sin telefon, eller klistra in vännens kod här.</string>
+    <string name="d_blend_copy_code">Kopiera min kod</string>
+    <string name="d_blend_paste_hint">Klistra in en PRISMBLEND1:-kod</string>
+    <string name="d_tour_step_search">Sök efter vilken låt som helst, eller tryck på Ctrl+K när som helst.</string>
+    <string name="d_tour_step_player">Klicka på spelarfältet för att öppna hela låttexten och din kö.</string>
+    <string name="d_tour_step_library">Öppna Bibliotek för dina gillade låtar, spellistor, poddar och Blend.</string>
+    <string name="d_tour_step_settings">Öppna Inställningar för att välja en Look, justera ljudet eller läsa Guiden.</string>
+    <string name="d_guide_playing_body">Tryck på mellanslag för att spela eller pausa, Ctrl+vänster/höger för att hoppa mellan låtar, Ctrl+upp/ned för volym och Ctrl+M för minispelaren.</string>
+    <string name="d_guide_lyrics_body">Tryck på Ctrl+L för låttext i helfönster och din kö, eller Ctrl+Shift+A för den lugna vilskärmen (Esc stänger den).</string>
+    <string name="d_guide_library_body">Dina gillade låtar och spellistor hålls synkade med YouTube Music. Använd Blend i Bibliotek för att blanda smaker med en vän via QR-kod eller inklistrad kod.</string>
+    <string name="d_guide_looks_body">Anpassa färger, glas, bakgrunder och typsnitt under Inställningar → Looks, eller klistra in en Look-kod från din telefon.</string>
+    <string name="d_guide_links_title">Länkar och filer</string>
+    <string name="d_guide_links_body">Klistra in eller släpp en YouTube Music-, YouTube- eller prism://-länk på Prism så öppnas den direkt.</string>
+    <string name="d_whats_new_intro">Det här är nytt i Prism Desktop %1$s.</string>
+    <string name="d_whats_new_ambient">Vilskärmen: stort omslag, klocka och live-låttext från spelarmenyn eller med Ctrl+Shift+A.</string>
+    <string name="d_whats_new_links">Öppna YouTube Music- och prism://-länkar genom att klistra in dem i Sök eller släppa dem på fönstret.</string>
+    <string name="d_whats_new_blend">Blend: dela din smak som en QR-kod till en väns telefon, eller klistra in vännens kod under Bibliotek → Blend.</string>
+    <!-- desktop/sing -->
+    <string name="d_mb_download_mb_on_this_computer">%1$s MB nedladdning, %2$s MB på den här datorn</string>
+    <string name="d_sing_separates_each_song_s_voice">Sjung skiljer varje låts röst från musiken på den här datorn, helt utan server. Det kräver en engångsnedladdning: %1$s.</string>
+    <string name="d_sing_quick_slow">Den här datorn är för långsam för full separering, så Sjung använder det snabba sättet: det tar bort det som ligger mitt i mixen, där rösten oftast finns. Det blir inte lika rent, och en monolåt förblir som den är.</string>
+    <string name="d_on_this_computer_click_to_remove">På den här datorn, %1$s · klicka för att ta bort</string>
+    <string name="d_takes_the_singer_s_voice_out">Tar bort sångarens röst ur låtar, på den här datorn, för karaoke. Laddas ned en gång.</string>
+    <string name="d_the_playing_song_and_the_next">Låten som spelas och nästa separeras i bakgrunden, även när Sjung är av. Det belastar processorn mer medan musiken spelas.</string>
+    <string name="d_mic_blocked">Windows håller appar borta från mikrofonen. Slå på ”Låt skrivbordsappar komma åt din mikrofon” i Windows integritetsinställningar och försök igen.</string>
+    <string name="d_mic_busy">En annan app använder mikrofonen. Stäng den och försök igen.</string>
+    <string name="d_mic_silent">Prism hör bara tystnad. Windows kanske håller appar borta från mikrofonen: kontrollera ”Låt skrivbordsappar komma åt din mikrofon” i Windows integritetsinställningar.</string>
+    <string name="d_open_mic_settings">Öppna mikrofoninställningar</string>
+    <string name="d_recognize_kept">Den slås upp nästa gång Prism är online. Du hittar den under Igenkända.</string>
+    <string name="d_recognize_hint">Känn igen en låt som spelas i närheten</string>
+    <!-- desktop/devices -->
+    <string name="d_this_computer">Den här datorn</string>
+    <string name="d_remote_search_no_answer">Sökningen svarade inte. Försök igen.</string>
+    <string name="d_connect_sign_in_there">Om du vill logga in den här datorn öppnar du Logga in på den andra enheten och kopplar därifrån.</string>
+    <string name="d_find_devices">Hitta högtalare, tv-apparater och Prism</string>
+    <string name="d_find_devices_info">Letar på ditt hemnätverk efter högtalare, tv-apparater, Chromecast och andra enheter med Prism. Windows kan fråga en gång om Prism får använda nätverket.</string>
+    <string name="d_move_to">Flytta till %1$s</string>
+    <string name="d_type_the_code_shown">Skriv den sexsiffriga koden som visas.</string>
+    <string name="d_prism_tv">Prism TV</string>
+    <!-- desktop/spotify-web -->
+    <string name="d_spot_signin_no_browser">Inloggningen kräver Microsoft Edge eller Google Chrome på den här datorn.</string>
+    <string name="d_spot_signin_window">Spotifys inloggningssida öppnas i ett litet eget fönster. Det stängs av sig självt när du är inloggad.</string>
+    <string name="d_spot_signin_waiting">Logga in på Spotify i fönstret som öppnades…</string>
+    <string name="d_spot_signin_on_computer">Din inloggning stannar på den här datorn, förseglad för ditt Windows-konto och aldrig i säkerhetskopior.</string>
+    <string name="d_spot_session_about">Du loggade in på Spotifys egen sida. Inloggningen stannar bara på den här datorn, förseglad för ditt Windows-konto och aldrig i säkerhetskopior. Prism läser bara dina gillade låtar och spellistor. Inget ändras någonsin på Spotify.</string>
+    <string name="d_spot_session_playlists_info">Dina Spotify-spellistor visas i Bibliotek märkta Spotify och spelas via sina motsvarigheter på YouTube Music, i Spotifys ordning. Låtar matchas en gång och sparas. Om du stänger av detta försvinner de från Bibliotek.</string>
+    <string name="d_spot_session_likes_info">Dina gillade låtar på Spotify visas i Bibliotek som en spellista märkt Spotify och spelas via sina motsvarigheter på YouTube Music. Inget skrivs till Spotify, och dina gillanden i Prism förblir som de är.</string>
+    <string name="d_spot_session_followed_info">På: spellistorna du följer på Spotify kommer in i Bibliotek av sig själva, de första 50, och hålls uppdaterade. Av: bara dina egna spellistor kommer in.</string>
+    <string name="d_spot_session_later">Senaste uppspelningar och Toppartister och topplåtar kräver din egen utvecklarapp: Spotify ger inte ut dem till den här inloggningen.</string>
+    <string name="d_spot_session_subtitle">Inloggad på Spotifys egen sida · skrivskyddat</string>
+    <string name="d_imp_library_comes">Gillade låtar (%1$s nya) och spellistor (%2$s nya) kommer in i Bibliotek som Spotify-listor och fylls på allteftersom låtarna hittas. Album och artister förs inte över till datorn ännu.</string>
+    <string name="d_spot_download_subtitle">Från din nedladdning av Spotify-data</string>
+    <!-- desktop/offline -->
+    <string name="d_offline_out_of_space">Den här datorn har slut på utrymme</string>
+    <string name="d_offline_was_offline">Den här datorn var offline</string>
+    <string name="d_offline_saved_in">Sparad i %1$s</string>
+    <string name="d_offline_downloads_empty">Låtar du laddar ned spelas här utan internet.</string>
+    <string name="d_offline_pick_folder">Välj en mapp för nedladdningar</string>
+    <string name="d_offline_tile_downloads">Låtar på den här datorn</string>
+    <string name="d_offline_smart_info">Ett gemensamt utrymme för musik på den här datorn: låtar som laddats i förväg stannar, och de låtar du troligast spelar härnäst laddas ned i förväg, lite i taget. När det är fullt får de låtar du minst troligt återvänder till ge plats. Lärt på den här datorn utifrån vad du spelar, lyssnar klart på, hoppar över och gillar.</string>
+    <string name="d_offline_space_info">Plats för ungefär %1$s låtar · %2$s används · %3$s ledigt på den här datorn</string>
+    <string name="d_offline_not_here">Du är offline, och den här finns inte på den här datorn</string>
+    <string name="d_offline_own_files_info">Låtar som du har som MP3-, AAC- (.m4a) eller Ogg/Opus-filer i dina musikmappar (Bibliotek → Lokala filer) spelas från din fil i stället för strömmen. Prism använder bara en fil som den är säker på är samma låt (samma titel, artist och längd), och bara när den inte är sämre än strömmen: under 128 kbit/s (96 för Opus) eller 44,1 kHz spelas strömmen. En förlustfri fil av samma låt går först. Dina filer ändras, flyttas eller raderas aldrig.</string>
+    <string name="d_offline_lossless_files">Spela dina förlustfria filer</string>
+    <string name="d_offline_lossless_files_info">Matchande FLAC-, ALAC- och WAV-filer i dina musikmappar (Bibliotek → Lokala filer) spelas i stället för strömmen, i full upplösning.</string>
+    <string name="d_offline_tile_local">Låtar i dina mappar</string>
+    <string name="d_offline_pick_music_folder">Välj en mapp med din musik</string>
+    <string name="d_offline_add_folder">Lägg till en mapp</string>
+    <string name="d_offline_remove_folder">Ta bort den här mappen (filerna finns kvar)</string>
+    <string name="d_offline_local_empty">Lägg till en mapp med din musik: låtarna visas här och spelas från den här datorn.</string>
+    <string name="d_offline_nothing_to_play">Prism kan inte spela de filerna</string>
+    <string name="d_offline_lyrics_not_saved">Det gick inte att spara låttexten i den här filen. Den kanske spelas eller är öppen i ett annat program.</string>
+    <string name="d_offline_size_gb">%1$s GB</string>
+    <string name="d_offline_size_mb">%1$s MB</string>
+    <!-- /desktop/offline -->
+    <!-- desktop/sound -->
+    <string name="d_sound_seconds">%1$s s</string>
+    <!-- /desktop/sound -->
+    <!-- Phone/desktop sync (plan-sync.md, section Q) -->
+    <string name="d_sync_bringing">Hämtar ditt Prism…</string>
+    <string name="d_sync_here">Telefonens spellistor, Looks och Replay är här</string>
+    <string name="d_sync_failed">Kunde inte hämta ditt Prism: %1$s</string>
+    <string name="d_sync_scan">Skanna den här QR-koden med telefonens kamera</string>
+    <string name="d_sync_typed">Går det inte att skanna? Tryck på %1$s i telefonen och skriv %2$s och %3$s.</string>
+    <string name="d_whats_new_sync_2">Skanna QR-koden här med telefonens kamera: Prism hämtar dina spellistor, Looks och Replay, och på samma wifi håller de sig i synk. Finns under %1$s.</string>
+    <string name="d_sync_too_long">Det tog för lång tid. Kontrollera att telefonen är på samma wifi med Prism öppet.</string>
+    <string name="d_sync_not_pairing">%1$s parkopplar inte för synk just nu. Öppna %2$s där och försök igen.</string>
+    <string name="d_sync_sign_in_first">%1$s är inte inloggad. Skanna dess QR-kod i stället: det loggar in och parkopplar den.</string>
+    <string name="d_sync_scan_signed_out_2">Utloggad här: skanna QR-koden med telefonens kamera. Det parkopplar den här datorn för synk och loggar in den om din telefon är inloggad.</string>
+    <string name="d_sync_waiting">Väntar på telefonen. Om den inte synkar snart, skanna QR-koden igen.</string>
+    <string name="d_sync_mark_failed">Inloggad på %1$s, men synkparkopplingen kunde inte sparas. Skanna dess QR-kod igen.</string>
+    <string name="d_sync_firewall">Windows kan fråga om Prism får använda ditt nätverk. Välj Tillåt. Ditt wifi hemma bör vara inställt på Privat i Windows-inställningarna.</string>
+</resources>

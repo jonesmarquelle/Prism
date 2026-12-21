@@ -5,6 +5,7 @@ import com.prism.music.tr
 import android.net.Uri
 import com.prism.music.AppContainer
 import com.prism.music.data.innertube.InnerTube
+import com.prism.music.data.mirror.MirrorMarker
 import com.prism.music.data.model.AlbumItem
 import com.prism.music.data.model.ArtistItem
 import com.prism.music.data.model.PlaylistItem
@@ -107,8 +108,11 @@ class PrismAccount(private val c: AppContainer) {
     suspend fun bringOver(progress: (String) -> Unit = {}): Brought = withContext(Dispatchers.IO) {
         if (!c.settings.current.isLoggedIn) return@withContext Brought(0, 0, 0, 0)
         runCatching { c.library.sync() }
+        // Prism's own mirrors in the account (B3) are never brought in as new playlists: by this device's links before
+        // any read, by Prism's marker once read.
+        val mirrors = c.playlistMirror.engine.mirrorIds()
         val lists = c.library.playlists.value.filterIsInstance<PlaylistItem>()
-            .filter { !it.isMix && !it.id.startsWith("LM") && !it.id.startsWith("SE") && !PrismLibrary.isPrismList(it.id) }
+            .filter { !it.isMix && !it.id.startsWith("LM") && !it.id.startsWith("SE") && !PrismLibrary.isPrismList(it.id) && !isPrismMirror(it.id, null, mirrors) }
         val brought = (_profile.value?.brought ?: emptyMap()).toMutableMap()
         var copied = 0
         var failed = 0
@@ -116,6 +120,7 @@ class PrismAccount(private val c: AppContainer) {
             progress(tr(R.string.playlists_of, i + 1, lists.size))
             val page = runCatching { c.ytm.playlistAll(p.id) }.getOrNull()
             if (page == null) { failed++; return@forEachIndexed }
+            if (isPrismMirror(p.id, page.description, mirrors)) return@forEachIndexed
             val songs = page.songs.filterNot { it.isLive }
             val existing = brought[p.id]?.let { c.prismLibrary.list(it) }
             if (existing != null) {
@@ -155,6 +160,14 @@ class PrismAccount(private val c: AppContainer) {
     }
 
     companion object {
+        /**
+         * Release check 1.9.0 B3: one of Prism's own YouTube mirrors ("Keep Prism's playlists in your YouTube account"),
+         * known by this device's links ([mirrorIds]) or by Prism's marker in its [description]. Bring over leaves it
+         * alone, so a mirror never comes back in as a new Prism playlist.
+         */
+        fun isPrismMirror(id: String, description: String?, mirrorIds: Set<String>): Boolean =
+            id.removePrefix("VL") in mirrorIds || MirrorMarker.prismIdIn(description) != null
+
         /**
          * #653: Prism playlist ids that are kept copies of playlists currently in the signed-in YouTube Music account.
          * Hidden while the original is present so each playlist shows once; if the listener signs out or the original

@@ -16,6 +16,7 @@ import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
 import com.google.common.util.concurrent.ListenableFuture
 import com.prism.music.AppContainer
+import com.prism.music.data.SongVersions
 import com.prism.music.data.model.Song
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -114,6 +115,9 @@ fun lyricShiftOf(songOffsetMs: Long, settingMs: Int, videoLagMs: Long): Long = s
 private const val FILL_BATCH = 400
 /** With this little of the song left, the song after it stays where it is while a list fills in (#356). */
 private const val SOON_MS = 30_000L
+
+/** I294: how long a tapped clean song waits for the search for its explicit copy before the clean one plays (ms). */
+private const val EXPLICIT_LOOKUP_MS = 1_500L
 
 /** Outputs that take over when they connect (not microphones, call channels or the phone's own parts). */
 private val NEW_OUTPUTS = setOf(
@@ -269,6 +273,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
     fun setLyricOffset(ms: Long) {
         val key = offsetKey() ?: return
         c.lyricOffsets.edit().apply { if (ms == 0L) remove(key) else putLong(key, ms) }.apply()
+        com.prism.music.sync.SyncSignal.changed()
         _lyricOffset.value = ms
         updateShift()
     }
@@ -493,6 +498,45 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         val token = ++playToken
         val first = if (shuffle) songs.indices.random() else startIndex.coerceIn(0, songs.lastIndex)
         val tapped = songs[first]
+        // I294 (#810): a clean song tapped plays as its explicit copy (same recording) when the switch is on and YouTube
+        // has one: one search, kept for the session. A copy found before starts at once; otherwise the lookup gets
+        // EXPLICIT_LOOKUP_MS, and when it's slower the clean copy plays (nothing waits on a slow network).
+        if (SongVersions.looksForExplicit(tapped, c.settings.current.behavior.preferExplicit, mode, c.network.isOnline(), c.availableOffline(tapped.id))) {
+            if (explicitCopies.containsKey(tapped.id)) {
+                startResolved(withCopy(songs, first, explicitCopies[tapped.id]), first, source, shuffle, rest, token)
+                return
+            }
+            scope.launch {
+                val copy = kotlinx.coroutines.withTimeoutOrNull(EXPLICIT_LOOKUP_MS) {
+                    SongVersions.preferringExplicit(tapped, true, mode, true, false) { s -> explicitSearch(s) }
+                }
+                if (token != playToken) return@launch
+                startResolved(withCopy(songs, first, copy?.takeIf { it.id != tapped.id }), first, source, shuffle, rest, token)
+            }
+            return
+        }
+        startResolved(songs, first, source, shuffle, rest, token)
+    }
+
+    private fun withCopy(songs: List<Song>, at: Int, copy: Song?): List<Song> =
+        if (copy == null) songs else songs.toMutableList().also { it[at] = copy }
+
+    /** I294: songs' explicit copies found this session (a song with none is kept as null, so it's asked once). */
+    private val explicitCopies = HashMap<String, Song?>()
+
+    /** One search of YouTube Music for [song]'s other recordings; keeps what it gives. Null when it didn't answer (asked again next time). */
+    private suspend fun explicitSearch(song: Song): List<Song>? {
+        val found = withContext(Dispatchers.IO) {
+            runCatching { c.ytm.search("${song.title} ${song.primaryArtist}".trim(), com.prism.music.data.innertube.SearchFilter.SONGS).items }.getOrNull()
+        }?.filterIsInstance<com.prism.music.data.model.SongItem>()?.map { it.song } ?: return null
+        if (explicitCopies.size > 300) explicitCopies.clear()
+        explicitCopies[song.id] = SongVersions.explicitSibling(song, found)
+        return found
+    }
+
+    /** [startFiltered]'s rest: the song to start on is settled ([first] in [songs], with its token). */
+    private fun startResolved(songs: List<Song>, first: Int, source: QueueSource, shuffle: Boolean, rest: (suspend () -> List<Song>?)?, token: Int) {
+        val tapped = songs[first]
         val everywhere = songsEverywhere()
         // #383: a playlist's videos, as YouTube pairs them with their songs (one request), for when each comes up.
         val pairsFrom = playlistToPair(everywhere, source, c.settings.current.isLoggedIn)
@@ -504,7 +548,9 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         // network, so it still plays in the video's place, as before I238 (1.8.9.5 check: the video came back as itself).
         // With no network only a song that's on the phone itself may take the place of the video that is.
         val known = if (onPhone && tapped.isVideo) c.plays.songFor(tapped)?.takeIf { c.network.isOnline() || c.availableOffline(it.id) } else null
-        if ((shuffle && !everywhere) || !tapped.isVideo || tapped.isLive || tapped.isEpisode || (onPhone && known == null)) {
+        // I296 (#810): with "Open videos as songs" a video tapped (a shuffled start too) plays as its song, without its picture.
+        val asSong = c.settings.current.behavior.videoAsSong
+        if (playsAsItself(tapped, shuffle, everywhere, asSong, onPhone, known != null)) {
             if (pairsFrom != null) scope.launch { pairPlaylist(pairsFrom, tapped.id, source.title) }
             startQueue(songs, first, source, shuffle, null, rest = rest)
             return
@@ -513,7 +559,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         // the video's sound when it has no song, never with its picture (there'd be no switch to turn it off).
         // "Songs, not videos" everywhere (#80) plays it as its song too, and so does a shuffled start.
         // On mobile data with "No videos on mobile data" (#281) too, unless the picture's kept on the phone.
-        val audioOnly = !c.settings.current.showVideoSwitch || everywhere || shuffle || (VideoOnData.off(c) && !c.downloads.videoSaved(tapped.id))
+        val audioOnly = videoAudioOnly(c.settings.current.showVideoSwitch, everywhere, shuffle, asSong, VideoOnData.off(c) && !c.downloads.videoSaved(tapped.id))
         // A music video or live performance opens as the song it's of, already showing the video
         // (the Song button then plays the track itself). With no song to match, the video plays as it is.
         if (!audioOnly) _showPlayer.tryEmit(Unit)
@@ -521,8 +567,14 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
             // The playlist's own pairing first (a playlist from Home: Prism's title search missed half of #383's).
             val started = android.os.SystemClock.elapsedRealtime()
             // With the song already known the playlist's pairing is for later rows only: nothing waits for it (I238).
-            if (pairsFrom != null) { if (known == null) pairPlaylist(pairsFrom, tapped.id, source.title) else scope.launch { pairPlaylist(pairsFrom, tapped.id, source.title) } }
-            val song = songFor(tapped, (4_000 - (android.os.SystemClock.elapsedRealtime() - started)).coerceAtLeast(500))
+            var paired = false
+            if (pairsFrom != null) {
+                if (known == null) paired = pairPlaylist(pairsFrom, tapped.id, source.title)
+                else scope.launch { pairPlaylist(pairsFrom, tapped.id, source.title) }
+            }
+            // I320 (#588): when pairPlaylist already queried YouTube's watch queue for this video and found no pairing,
+            // skip the redundant next() round-trip in songForVideo so the remaining timeout goes straight to search.
+            val song = songFor(tapped, (4_000 - (android.os.SystemClock.elapsedRealtime() - started)).coerceAtLeast(500), usePairing = !paired)
             if (token != playToken) return@launch
             val list = if (song == null) songs else songs.toMutableList().also { it[first] = song }
             startQueue(list, first, source, shuffle, tapped.id.takeUnless { audioOnly }, rest = rest)
@@ -617,15 +669,28 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
      * (signed out YouTube pairs nothing there, and the title search alone missed many: Telugu film songs whose videos
      * are a label's uploads). 1.8.7: YouTube's own pairing stands over a title search's from earlier.
      */
-    private suspend fun pairPlaylist(playlistId: String, startId: String, title: String) {
+    private suspend fun pairPlaylist(playlistId: String, startId: String, title: String): Boolean {
         val pairs = kotlinx.coroutines.withTimeoutOrNull(2_500) {
             runCatching { withContext(Dispatchers.IO) { c.ytm.next(startId, playlistId).videoSongs() } }.getOrNull()
-        } ?: return
+        } ?: return false
         c.plays.learnAll(pairs.toList(), com.prism.music.data.meta.PairSource.PLAYLIST)
         AudioDiagnostics.log("queue", "\"$title\": YouTube pairs ${pairs.size} of its videos with their songs")
+        return true
     }
 
     companion object {
+        /**
+         * I296 (1.8.9.6, #810): a tapped item plays as it is (not swapped for its song) when it isn't a music video, is live
+         * or an episode, is on the phone with no known song, or the start is shuffled (unless Songs everywhere, or "Open
+         * videos as songs" is on).
+         */
+        internal fun playsAsItself(tapped: Song, shuffle: Boolean, everywhere: Boolean, videoAsSong: Boolean, onPhone: Boolean, songKnown: Boolean): Boolean =
+            (shuffle && !everywhere && !videoAsSong) || !tapped.isVideo || tapped.isLive || tapped.isEpisode || (onPhone && !songKnown)
+
+        /** I296: a video swapped for its song plays audio only: Song / Video switch off, Songs everywhere, shuffled, "Open videos as songs", or no videos on mobile data. */
+        internal fun videoAudioOnly(showVideoSwitch: Boolean, everywhere: Boolean, shuffle: Boolean, videoAsSong: Boolean, noVideoOnData: Boolean): Boolean =
+            !showVideoSwitch || everywhere || shuffle || videoAsSong || noVideoOnData
+
         /** The playlist whose pairing is asked for ([pairPlaylist]): Everywhere, signed in, a playlist queue. */
         internal fun playlistToPair(everywhere: Boolean, source: QueueSource, signedIn: Boolean): String? =
             source.originId?.removePrefix("VL")?.takeIf { everywhere && signedIn && source.kind == QueueKind.PLAYLIST && it.isNotBlank() }
@@ -637,10 +702,10 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
      * counterpart (its Video button). Null when the listener picked a version for the video (it plays as itself, with the
      * pick), when there's none, or it took longer than [timeoutMs].
      */
-    suspend fun songFor(video: Song, timeoutMs: Long = 8_000): Song? =
+    suspend fun songFor(video: Song, timeoutMs: Long = 8_000, usePairing: Boolean = true): Song? =
         c.plays.songForVideo(video) {
             kotlinx.coroutines.withTimeoutOrNull(timeoutMs) {
-                runCatching { kotlinx.coroutines.withContext(Dispatchers.IO) { c.ytm.songForVideo(video) } }.getOrNull()
+                runCatching { kotlinx.coroutines.withContext(Dispatchers.IO) { c.ytm.songForVideo(video, usePairing = usePairing) } }.getOrNull()
             }
         }?.also { c.queue.counterparts[it.id] = video.id }
 
@@ -870,12 +935,29 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
             return
         }
         val allowed = playable(listOf(song)) ?: return
-        if (p.currentMediaItem?.mediaId == song.id) {
+        val chosen = allowed.first()
+        // I320 (#588): with "Songs, not videos: Everywhere", swap a known video for its song before jumping to it
+        // (the song goes through the explicit filter too).
+        val mode = c.settings.current.behavior.explicitContent
+        val toPlay = if (songsEverywhere() && com.prism.music.data.meta.PlaysAsRules.canSwap(chosen)) {
+            c.plays.songFor(chosen)
+                ?.takeIf { c.network.isOnline() || c.availableOffline(it.id) }
+                ?.takeIf { com.prism.music.data.ExplicitFilter.plays(mode, it) }
+                ?.also { c.queue.counterparts[it.id] = chosen.id } ?: chosen
+        } else chosen
+        if (p.currentMediaItem?.mediaId.let { it == toPlay.id || it == chosen.id }) {
             if (!p.isPlaying) { if (p.playbackState == Player.STATE_IDLE) p.prepare(); p.play() }
             return
         }
         ++playToken
-        putNext(p, allowed)
+        if (toPlay.id != chosen.id) {
+            // The tapped video is further down the queue: it goes (its song plays now, the rest keeps its order),
+            // or its song would play again later as the video.
+            val order = playOrder(p)
+            order.drop(order.indexOf(p.currentMediaItemIndex) + 1)
+                .filter { p.getMediaItemAt(it).mediaId == chosen.id }.sortedDescending().forEach { removeAt(it) }
+        }
+        putNext(p, listOf(toPlay))
         val next = p.nextMediaItemIndex
         if (next != C.INDEX_UNSET) skipTo(next)
     }
@@ -1164,6 +1246,17 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
             )
             else if (c.settings.current.behavior.playedTap == com.prism.music.data.prefs.PlayedTap.NEW_SHUFFLE) {
                 p.setShuffleOrder(HistoryShuffleOrder.shuffled(p.mediaItemCount, index) { p.currentMediaItemIndex })
+            }
+        }
+        // I313 (1.9.0, #829): unshuffled with "Tapping ahead skips the songs above it" on, the tapped song plays now in
+        // place and every song above it, the listener's queued ones too, counts as skipped (nothing is carried along).
+        // Queued songs passed over leave "Next in queue" (unless another added copy of the song is still to come).
+        else if (c.settings.current.behavior.queueTapSkips) {
+            val now = p.currentMediaItemIndex
+            if (now >= 0 && index in (now + 1) until p.mediaItemCount && c.queue.userQueued.value.isNotEmpty()) {
+                val stillComing = (index + 1 until p.mediaItemCount).mapNotNull { i -> p.getMediaItemAt(i).takeIf { it.queuedMark }?.mediaId }.toHashSet()
+                val drop = (now + 1 until index).map { p.getMediaItemAt(it).mediaId }.filter { it in c.queue.userQueued.value && it !in stillComing }
+                if (drop.isNotEmpty()) c.queue.userQueued.value = c.queue.userQueued.value - drop.toSet()
             }
         }
         // Q1 (1.8.8.5): with "Next, in the order added", the listener's queued songs between the playing song and the one
@@ -1635,7 +1728,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         // A live stream carries its own picture (the same HLS stream), so there's nothing to look up.
         if (song.isLive) { _videoAvailable.value = true; return }
         if (saved == null && song.id in c.queue.noVideo) { _videoAvailable.value = false; return }
-        val known = if (song.isVideo) song.id else saved ?: c.queue.counterparts[song.id]
+        val known = if (song.isVideo || (song.isEpisode && !song.isRss) || c.hasRssVideo(song)) song.id else saved ?: c.queue.counterparts[song.id]
         _videoAvailable.value = known != null
         val s = service ?: return
         if (known != null) { s.prefetchVideo(song, known); return }

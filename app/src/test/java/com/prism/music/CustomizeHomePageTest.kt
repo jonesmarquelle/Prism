@@ -72,7 +72,7 @@ class CustomizeHomePageTest : HomePagesHarness() {
         assertFits("defaults")
         assertEquals(groups, groupTitles())
         // Options: seven, with "Hide from Home" in place of the two "leave off" switches (it was eight).
-        assertEquals(listOf(3, 1, 3, 7), sizes())
+        assertEquals(listOf(3, 2, 3, 7), sizes())
         assertEquals("nothing differs from how Prism comes", 0, changedRows())
         assertEquals(1, compose.onAllNodes(hasTestTag(SettingsTags.JUMP_CHIPS)).fetchSemanticsNodes().size)
         assertEquals(SettingsTags.ROW_PICK, typeOf(style))
@@ -126,6 +126,12 @@ class CustomizeHomePageTest : HomePagesHarness() {
         // greeting_show_name
         tap(showName)
         until("greeting_show_name") { it.greetingShowName != d.greetingShowName }
+        // home_youtube_only (I316): one switch in Sections, off as Prism comes.
+        assertEquals(SettingsTags.ROW_SWITCH, typeOf(t(R.string.youtube_s_home_only)))
+        tap(t(R.string.youtube_s_home_only))
+        until("home_youtube_only") { it.home.youtubeOnly }
+        tap(t(R.string.youtube_s_home_only))
+        until("home_youtube_only off") { !it.home.youtubeOnly }
         // home_header: its four tops in a sheet, each drawn.
         tap(style)
         assertEquals(HomeHeader.entries.size, compose.onAllNodes(hasTestTag(SettingsTags.SHEET_OPTION)).fetchSemanticsNodes().size)
@@ -191,7 +197,7 @@ class CustomizeHomePageTest : HomePagesHarness() {
         until("home_customize_button") { it.home.customizeButton != d.home.customizeButton }
 
         assertFits("everything changed")
-        assertEquals(listOf(5, 1, 3, 6), sizes())
+        assertEquals(listOf(5, 2, 3, 6), sizes())
         // Every row differs but "Speed dial: your plays first" (hidden): 5 + 2 (the tiles' chips and the slider) + 6.
         assertEquals(13, changedRows())
 
@@ -206,7 +212,7 @@ class CustomizeHomePageTest : HomePagesHarness() {
                 it.speedDialYouTubeOnly == d.speedDialYouTubeOnly && it.home.customizeButton == d.home.customizeButton && it.behavior == d.behavior
         }
         assertEquals(0, changedRows())
-        assertEquals(listOf(3, 1, 3, 7), sizes())
+        assertEquals(listOf(3, 2, 3, 7), sizes())
     }
 
     /** 1.8.4 review: on "Hide from Home" a ticked chip means hidden, and TalkBack says so (it said "Shown"). */

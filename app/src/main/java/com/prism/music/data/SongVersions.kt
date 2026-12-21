@@ -53,6 +53,7 @@ class SongVersions(private val prefs: SharedPreferences) {
         ed.apply()
         _picks.value = read(if (pick == null || pick.id == songId) _picks.value - songId else _picks.value + (songId to pick))
         shownPicks.value = _picks.value
+        com.prism.music.sync.SyncSignal.changed()
     }
 
     /**
@@ -148,6 +149,34 @@ class SongVersions(private val prefs: SharedPreferences) {
          */
         fun searched(song: Song, results: List<Song>, max: Int = 20): List<Song> =
             results.asSequence().filter { it.id != song.id && !it.isLive && !it.isEpisode }.distinctBy { it.id }.take(max).toList()
+
+        /**
+         * I294 (1.8.9.6, #810): the explicit copy of the clean [song] among search [results]: marked explicit, a song (not a
+         * video), the same recording ([candidates]' title and artist match, [sameRecording]'s album and length). Null when
+         * [song] is itself explicit, or YouTube has no such sibling.
+         */
+        fun explicitSibling(song: Song, results: List<Song>): Song? {
+            if (song.explicit || song.isVideo || song.isLive || song.isEpisode) return null
+            return candidates(song, results).firstOrNull { it.explicit && sameRecording(song, it) }
+        }
+
+        /**
+         * I294: whether a look for [song]'s explicit copy is made at all: the switch is on, explicit songs may play
+         * ([ExplicitContent.SHOW], so never with Skip or Hide), there's a network, and the clean song isn't already on the
+         * phone (its file plays as it is).
+         */
+        fun looksForExplicit(song: Song, prefer: Boolean, mode: com.prism.music.data.prefs.ExplicitContent, online: Boolean, onPhone: Boolean): Boolean =
+            prefer && mode == com.prism.music.data.prefs.ExplicitContent.SHOW && online && !onPhone &&
+                !song.explicit && !song.isVideo && !song.isLive && !song.isEpisode && !song.isLocal && !song.isUpload && !song.isRss
+
+        /** [song], or its explicit copy when the switch is on and [lookup] (the search for it, null when it failed) finds one. */
+        suspend fun preferringExplicit(
+            song: Song, prefer: Boolean, mode: com.prism.music.data.prefs.ExplicitContent, online: Boolean, onPhone: Boolean,
+            lookup: suspend (Song) -> List<Song>?,
+        ): Song {
+            if (!looksForExplicit(song, prefer, mode, online, onPhone)) return song
+            return lookup(song)?.let { explicitSibling(song, it) } ?: song
+        }
 
         /** [v] is [song]'s own recording put up again (same album and length): "Another upload" in the list. */
         fun sameRecording(song: Song, v: Song): Boolean =

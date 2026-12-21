@@ -141,4 +141,45 @@ class LastFmPeekTest {
         val unexpected = IllegalStateException("bad payload")
         assertEquals(tr(R.string.imp_lastfm_err_unreadable), HistoryImports.lastFmPreviewError(unexpected))
     }
+
+    @Test fun error33ShowsPlainProMessageAndDoesNotRetry() {
+        val proJson = """{"error":33,"message":"Pro Required - The owner of this API key must have an active Pro subscription to call this method"}"""
+        var peekCalls = 0
+        try {
+            runBlocking { LastFmPeek.peek({ _, _ -> peekCalls++; proJson }, null) }
+            fail("expected LastFmError(33)")
+        } catch (e: LastFm.LastFmError) {
+            assertEquals(LastFm.ERROR_PRO_REQUIRED, e.code)
+            assertEquals(1, peekCalls)
+            val shown = HistoryImports.lastFmPreviewError(e)
+            assertEquals(tr(R.string.imp_lastfm_err_pro), shown)
+            assertTrue("mentions Last.fm Pro: $shown", "Last.fm Pro" in shown)
+            assertTrue("suggests another way to import: $shown", "Spotify" in shown || "Takeout" in shown)
+        }
+
+        // readAll stops immediately on HTTP-200 error-33 JSON without retrying 3 times.
+        var readJsonCalls = 0
+        try {
+            runBlocking { com.prism.music.data.imports.LastFmHistory.readAll({ readJsonCalls++; proJson }, {}, pause = 0) }
+            fail("expected LastFmError(33) from readAll on JSON error body")
+        } catch (e: LastFm.LastFmError) {
+            assertEquals(LastFm.ERROR_PRO_REQUIRED, e.code)
+            assertEquals("no retry loop on HTTP 200 error 33", 1, readJsonCalls)
+        }
+
+        // readAll also stops immediately when fetch throws LastFmError(33) (e.g. HTTP 403).
+        var readThrowCalls = 0
+        try {
+            runBlocking {
+                com.prism.music.data.imports.LastFmHistory.readAll({
+                    readThrowCalls++
+                    throw LastFm.LastFmError(LastFm.ERROR_PRO_REQUIRED, "Pro Required")
+                }, {}, pause = 0)
+            }
+            fail("expected LastFmError(33) from readAll on thrown error")
+        } catch (e: LastFm.LastFmError) {
+            assertEquals(LastFm.ERROR_PRO_REQUIRED, e.code)
+            assertEquals("no retry loop on HTTP 403 error 33", 1, readThrowCalls)
+        }
+    }
 }

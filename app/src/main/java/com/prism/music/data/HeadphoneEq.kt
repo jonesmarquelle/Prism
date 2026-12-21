@@ -85,9 +85,13 @@ class HeadphoneEq(
     private fun detect(): Output? {
         val d = runCatching { com.prism.music.ui.player.currentOutput(context, preferred.value) }.getOrNull() ?: return null
         return Output(keyOf(d), nameOf(d), isHeadphones(d)).also { o ->
-            if (o != lastDetected) com.prism.music.playback.AudioDiagnostics.log(
-                "correction", "output is now ${com.prism.music.playback.AudioDiagnostics.describe(d)}; correction ${_bindings.value[o.key]?.profile?.name ?: "none"}",
-            )
+            if (o != lastDetected) {
+                com.prism.music.playback.AudioDiagnostics.log(
+                    "correction", "output is now ${com.prism.music.playback.AudioDiagnostics.describe(d)}; correction ${_bindings.value[o.key]?.profile?.name ?: "none"}",
+                )
+                // I310 (#825): the route and the track's buffer, for a blend's timing on that output.
+                com.prism.music.playback.AudioDiagnostics.outputChanged(d)
+            }
             lastDetected = o
         }
     }

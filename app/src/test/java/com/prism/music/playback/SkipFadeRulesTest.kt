@@ -171,6 +171,120 @@ class SkipFadeRulesTest {
         assertEquals(1f, SkipFadeRules.holdOut(1f), 0f)
     }
 
+    // --- C14 (1.8.9.5 check): Pendulum "Tarantula" skip-blended into another loud master peaked at +2.1 dBFS ---
+
+    /** Runs a whole skip-blend with both songs' peaks known ([mainPeak], [headPeak], before the volumes): (progress, main, head). */
+    private fun fadeWithPeaks(mainPeak: Float, headPeak: Float, curve: CrossfadeCurve = CrossfadeCurve.EQUAL_POWER): List<Triple<Float, Float, Float>> {
+        val sim = Sim()
+        val rules = press(sim, curve = curve)
+        val seen = ArrayList<Triple<Float, Float, Float>>()
+        while (rules.active && sim.now < 16_000) {
+            val s = rules.step(sim.read().copy(mainDb = -8f, headDb = -8f, mainPeak = mainPeak, headPeak = headPeak))
+            sim.apply(s)
+            if (rules.phase == SkipFadeRules.Phase.FADING) seen += Triple(rules.progress, sim.mainVolume, sim.headVolume)
+            sim.advance(s.waitMs.coerceIn(1, 20))
+        }
+        assertNormal(rules, sim)
+        return seen
+    }
+
+    @Test fun twoLoudMastersTogetherStayUnderFullScale() {
+        // Android adds the two players with no limiter: the song left held full while the chosen one comes up summed to 1.65.
+        for (curve in CrossfadeCurve.entries) {
+            val seen = fadeWithPeaks(1f, 1f, curve)
+            for ((p, m, h) in seen) assertTrue("$curve at $p: $m + $h", m + h <= SkipFadeRules.CEILING + 1e-4f)
+            // Still a crossfade: the song left only goes down and the chosen one only up.
+            val ms = seen.map { it.second }; val hs = seen.map { it.third }
+            for (i in 1 until ms.size) {
+                assertTrue("$curve main went up at ${seen[i].first}", ms[i] <= ms[i - 1] + 1e-4f)
+                assertTrue("$curve head went down at ${seen[i].first}", hs[i] >= hs[i - 1] - 1e-4f)
+            }
+        }
+    }
+
+    @Test fun songsWithRoomToSpareKeepTheOwnersCurve() {
+        // Normalized songs (peaks at half scale) never reach full scale together: the song left stays full for its first third.
+        val seen = fadeWithPeaks(0.5f, 0.5f)
+        for ((p, m, _) in seen) if (p <= SkipFadeRules.HOLD_SHARE) assertEquals("at $p", 1f, m, 1e-6f)
+        for ((p, m, h) in seen) {
+            assertEquals("main at $p", CrossfadeCurve.EQUAL_POWER.gains(SkipFadeRules.holdOut(p)).second, m, 1e-4f)
+            assertEquals("head at $p", CrossfadeCurve.EQUAL_POWER.gains(p).first, h, 1e-4f)
+        }
+    }
+
+    @Test fun onlyAsMuchAsThePeaksNeed() {
+        assertEquals(1f, SkipFadeRules.fullScale(1f, 0.5f, 0.6f, 0.6f), 0f)          // 0.9: room enough
+        assertEquals(1f, SkipFadeRules.fullScale(1f, 0f, 1f, 1f), 0f)                // one song alone at its own full scale
+        assertEquals(1f / 1.5f, SkipFadeRules.fullScale(1f, 0.5f, 1f, 1f), 1e-6f)
+        // 1.9.0 check: one peak not known yet (the chosen song's first 0.15 s) counts as full scale, so the other's can't
+        // take the room it may need; neither known (a path the meters don't see), nothing to go by: the curve as it is.
+        assertEquals(1f / 1.9f, SkipFadeRules.fullScale(1f, 0.9f, Float.NaN, 1f), 1e-6f)
+        assertEquals(1f / 1.9f, SkipFadeRules.fullScale(1f, 0.9f, 1f, Float.NaN), 1e-6f)
+        assertEquals(1f, SkipFadeRules.fullScale(1f, 0.3f, 0.6f, Float.NaN), 0f)       // 0.9 even at full scale: room
+        assertEquals(1f, SkipFadeRules.fullScale(1f, 0.9f, Float.NaN, Float.NaN), 0f)
+        // A song over full scale on its own (float output) isn't dropped as the fade starts, and an endless peak changes nothing.
+        assertEquals(1f, SkipFadeRules.fullScale(1f, 0f, 1.3f, 1f), 0f)
+        assertEquals(1.3f / 1.8f, SkipFadeRules.fullScale(1f, 0.5f, 1.3f, 1f), 1e-6f)
+        assertEquals(1f, SkipFadeRules.fullScale(1f, 0.5f, Float.POSITIVE_INFINITY, 1f), 0f)
+    }
+
+    /**
+     * 1.9.0 check, C14 evening (A16, Pendulum "Tarantula" into another loud master): +1.40 and +1.78 dBFS with the guard on.
+     * The meters see the sound as it goes into the audio track, [leadMs] before it's heard, as on the phone. Both songs
+     * peak at full scale every [everyMs] (beats that land together, the worst case) over a body at 0.6; what's heard is
+     * checked every millisecond of the run against the volumes set then.
+     */
+    private fun loudestHeard(leadMs: Int, everyMs: Int = 500): Float {
+        val sim = Sim()
+        val rules = press(sim)
+        val main = LevelMeter.Level(); val head = LevelMeter.Level()
+        fun top(t: Long) = if (t % everyMs == 0L) 1.0 else 0.6
+        var mainFed = 0L; var headFed = -1L
+        var loudest = 0f
+        while (rules.active && sim.now < 16_000) {
+            // Each meter has taken in the sound up to [leadMs] ahead of now, in 10 ms buffers.
+            while (mainFed + 10 <= sim.now + leadMs) { main.add(0.36 * 960, 960, 0.01, (mainFed until mainFed + 10).maxOf(::top)); mainFed += 10 }
+            if (sim.headPlaying()) {
+                if (headFed < 0) headFed = sim.now
+                while (headFed + 10 <= sim.now + leadMs) { head.add(0.36 * 960, 960, 0.01, (headFed until headFed + 10).maxOf(::top)); headFed += 10 }
+            }
+            val s = rules.step(sim.read().copy(mainDb = -8f, headDb = -8f, mainPeak = main.peak, headPeak = head.peak))
+            sim.apply(s)
+            repeat(s.waitMs.coerceIn(1, 20).toInt()) {
+                val heard = sim.mainVolume * top(sim.now).toFloat() + (if (sim.headPlaying()) sim.headVolume * top(sim.now).toFloat() else 0f)
+                loudest = maxOf(loudest, heard)
+                sim.advance(1)
+            }
+        }
+        assertNormal(rules, sim)
+        return loudest
+    }
+
+    @Test fun twoLoudMastersStayUnderFullScaleWhenTheMetersRunAheadOfTheSpeaker() {
+        for (lead in listOf(250, 500, 750)) {
+            val loudest = loudestHeard(lead)
+            assertTrue("$lead ms ahead: $loudest (${20 * kotlin.math.log10(loudest)} dBFS)", loudest <= SkipFadeRules.CEILING + 1e-4f)
+        }
+    }
+
+    @Test fun theHeadIsSilentInTheStepTheRunEnds() {
+        // The hand-over's last step put the main player at full volume and left the head at its last share until it was
+        // let go: the same song twice, in step (the recorder heard 1.4 x on the A16 in its model of that moment).
+        val sim = Sim()
+        val rules = press(sim)
+        val steps = run(rules, sim)
+        assertNormal(rules, sim)
+        assertEquals("in step", sim.lastEnd!!.how)
+        assertEquals(0f, steps.last().headVolume)
+        assertEquals(1f, steps.last().mainVolume)
+        // Every other way a run ends, too: the second skip's cut.
+        val other = Sim()
+        val r2 = press(other)
+        run(r2, other, maxMs = 3_000)
+        assertEquals(SkipFadeRules.Phase.FADING, r2.phase)
+        assertEquals(0f, r2.cut(other.read()).headVolume)
+    }
+
     @Test fun theLevelMatchOnlyTurnsTheChosenSongDownAndNoFurtherThan12Db() {
         assertEquals(1f, SkipFadeRules.matchGain(-20f, -32f), 1e-6f)                // quieter chosen song: as it is
         assertEquals(0.5012f, SkipFadeRules.matchGain(-26f, -20f), 1e-3f)          // 6 dB louder: half

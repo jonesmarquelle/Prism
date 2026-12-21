@@ -14,6 +14,9 @@ import androidx.annotation.StringRes
  * Which table is the listener's is still Android's own choice: each language's resources name theirs (prism_i18n_table).
  */
 object Strings {
+    // :core's words ([com.prism.music.core.CoreStrings]) come through here too, wherever Prism's own text is first read.
+    init { com.prism.music.core.CoreStrings.source = AndroidCoreText }
+
     /** Set first thing in PrismApp.onCreate (the language's resources). */
     @Volatile var resources: Resources? = null
 

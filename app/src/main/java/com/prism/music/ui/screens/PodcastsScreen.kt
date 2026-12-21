@@ -281,7 +281,7 @@ fun PodcastScreen(id: String, bottomPadding: Dp) {
                                     Text(
                                         a.name, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary,
                                         maxLines = 1, overflow = TextOverflow.Ellipsis,
-                                        modifier = Modifier.padding(top = 4.dp).then(if (a.id != null) Modifier.clickable { nav.go(Routes.artist(a.id)) } else Modifier),
+                                        modifier = Modifier.padding(top = 4.dp).then(if (a.id != null) Modifier.clickable { nav.go(Routes.artist(a.id!!)) } else Modifier),
                                     )
                                 }
                                 Text(tr(R.string.podcast), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp))

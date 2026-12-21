@@ -125,6 +125,22 @@ class ThemeColorsPageTest : ThemeLooksPageHarness() {
         assertFalse(drawn.any { it.startsWith("Three parts") })
     }
 
+    /** B2 (1.8.9.6): one ⓘ per group, none on a row; every explanation moved into its group's ⓘ. */
+    @Test fun eachGroupHasOneInfoAndNoRowHasItsOwn() {
+        page()
+        val marks = compose.onAllNodes(androidx.compose.ui.test.hasContentDescription("More about", substring = true), useUnmergedTree = true)
+            .fetchSemanticsNodes().map { it.config[SemanticsProperties.ContentDescription].first() }
+        assertEquals(defaultGroups.map { "More about $it" }, marks)
+    }
+
+    /** B5 (1.8.9.6): the Performance mode text lists Rewind and Replay (their stories hold still), and the words before stay lowercase. */
+    @Test fun thePerformanceTextNamesRewindAndReplay() {
+        val pauses = com.prism.music.ui.screens.PERFORMANCE_PAUSES
+        assertTrue(pauses, "Rewind and Replay stories hold still" in pauses)
+        assertTrue(pauses, pauses.startsWith("blur and frosted glass"))
+        assertTrue(tr(R.string.paused_you_can_still_change_them, pauses).contains("Rewind"))
+    }
+
     @Test fun inDarkItDrawsTheSameRows() {
         prefs.setThemeMode(ThemeMode.DARK)
         await { stored.themeMode == ThemeMode.DARK }

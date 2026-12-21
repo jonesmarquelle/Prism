@@ -123,6 +123,7 @@ fun AccountsSharingPage(bottomPadding: Dp, find: String? = null, showBack: Boole
     val lastFmUser by lastFm.user.collectAsState()
     val lastFmOptions by lastFm.options.collectAsState()
     val lastFmWaiting by lastFm.waiting.collectAsState()
+    val lastFmLoveUnavailable by lastFm.loveUnavailable.collectAsState()
     val lastFmDefault = remember { LastFm.Options() }
     val lastFmOn = lastFm.available && lastFmUser != null
     val scrobbleChanged = lastFmOn && reset.add(tr(R.string.last_fm_scrobbling), lastFmOptions.scrobble, lastFmDefault.scrobble, onOff) {
@@ -143,6 +144,8 @@ fun AccountsSharingPage(bottomPadding: Dp, find: String? = null, showBack: Boole
     val discordUser by c.discord.userName.collectAsState()
     val discordFailure by c.discord.failure.collectAsState()
     val discordChanged = reset.add(tr(R.string.cn_discord_show), s.discordPresence, d.discordPresence, onOff) { c.settings.setDiscordPresence(it) }
+    // Sync 1b: Prism's playlists kept in the YouTube account.
+    val mirrorChanged = reset.add(tr(R.string.mirror_title), s.library.mirror, d.library.mirror, onOff) { c.settings.setPlaylistMirror(it) }
 
     // Sharing
     val linksChanged = reset.add(tr(R.string.links_you_share), s.shareYoutubeLinks, d.shareYoutubeLinks, { sharedLinkLabel(it) }) { c.settings.setShareYoutubeLinks(it) }
@@ -171,6 +174,14 @@ fun AccountsSharingPage(bottomPadding: Dp, find: String? = null, showBack: Boole
                 value = if (s.isLoggedIn) s.accountName.takeIf { it.isNotBlank() }?.let { tr(R.string.cn_signed_in_as, it) } ?: tr(R.string.signed_in_2) else tr(R.string.tv_not_signed_in),
                 info = if (s.isLoggedIn) tr(R.string.cn_youtube_account_info) else tr(R.string.optional_your_library_history_and_recommendation),
             ) { nav.go(if (s.isLoggedIn) Routes.LOGIN_ADD else Routes.LOGIN) }
+            // Sync 1b (1.9.0, plan-sync.md): each Prism playlist kept in step with a private playlist in the account, so
+            // it's on every device signed in to it. Off as Prism comes; also asked once when a computer is paired (D2).
+            SwitchRow(
+                tr(R.string.mirror_title), s.library.mirror,
+                value = if (s.library.mirror && !s.isLoggedIn) tr(R.string.mirror_signed_out) else null,
+                info = tr(R.string.mirror_info), changed = mirrorChanged,
+                modifier = com.prism.music.ui.tour.TourAnchor.PLAYLIST_MIRROR.mark,
+            ) { c.settings.setPlaylistMirror(it) }
             // YouTube Music (live): the switch is in Bring your history, next to Takeout, which brings the past.
             LinkRow(
                 tr(R.string.cn_youtube_history),
@@ -192,6 +203,7 @@ fun AccountsSharingPage(bottomPadding: Dp, find: String? = null, showBack: Boole
                 onOptions = { lastFm.setOptions(it) },
                 onConnect = { runCatching { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(lastFm.authUrl()))) } },
                 onDisconnect = { lastFm.signOut() },
+                loveUnavailable = lastFmLoveUnavailable,
             )
         }
 
@@ -293,6 +305,31 @@ internal fun SpotifyCanvasOfferContent(onAnswer: (turnOn: Boolean) -> Unit) {
     }
 }
 
+/**
+ * Sync 1b (plan-sync.md D2): the one question when a computer is paired, "Keep Prism's playlists in your YouTube
+ * account?", with Yes and Not now; a swipe away counts as Not now. Drawn by the phone's root while
+ * [com.prism.music.data.PrismPlaylistMirror.offer] is up; nothing else opens it.
+ */
+@Composable
+internal fun PlaylistMirrorOfferSheet(onAnswer: (turnOn: Boolean) -> Unit) {
+    RowsSheet(tr(R.string.mirror_offer_title), onDismiss = { onAnswer(false) }) { PlaylistMirrorOfferContent(onAnswer) }
+}
+
+/** What [PlaylistMirrorOfferSheet] holds under its title (apart, so it's tested without a sheet's window). */
+@Composable
+internal fun PlaylistMirrorOfferContent(onAnswer: (turnOn: Boolean) -> Unit) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp).testTag("mirror_offer")) {
+        Text(
+            tr(R.string.mirror_offer_text), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(bottom = 16.dp),
+        )
+        PrismButton(onClick = { onAnswer(true) }, modifier = Modifier.fillMaxWidth().testTag("mirror_offer_yes")) { Text(tr(R.string.mirror_offer_yes)) }
+        PrismTextButton(onClick = { onAnswer(false) }, modifier = Modifier.fillMaxWidth().padding(top = 4.dp).testTag("mirror_offer_not_now")) {
+            Text(tr(R.string.not_now))
+        }
+    }
+}
+
 /** A "Links you share" card: the link as it's sent, over where it opens. */
 @Composable
 private fun SharedLinkExample(youtube: Boolean) {
@@ -329,6 +366,7 @@ internal fun LastFmRows(
     onOptions: (LastFm.Options) -> Unit,
     onConnect: () -> Unit,
     onDisconnect: () -> Unit,
+    loveUnavailable: Boolean = false,
 ) {
     val about = tr(R.string.sends_what_you_listen_to_scrobbles_all)
     when {
@@ -347,6 +385,7 @@ internal fun LastFmRows(
             ) { onOptions(options.copy(firstArtistOnly = it)) }
             SwitchRow(
                 tr(R.string.love_when_i_like_a_song), options.loveOnLike,
+                value = if (loveUnavailable) tr(R.string.lastfm_love_needs_pro) else null,
                 info = tr(R.string.liking_here_loves_it_on_last) + ". " + tr(R.string.lastfm_love_needs_pro), changed = loveChanged,
             ) {
                 onOptions(options.copy(loveOnLike = it))
@@ -644,6 +683,7 @@ val accountsSharingIndex: List<SettingEntry> by lazy {
     listOf(
         SettingEntry(page, accounts, tr(R.string.prism_account), tr(R.string.profile_name_picture_photo_local_on)),
         SettingEntry(page, accounts, tr(R.string.youtube_music_2), tr(R.string.cn_youtube_keywords), shown = tr(R.string.sign_in_to_youtube_music)),
+        SettingEntry(page, accounts, tr(R.string.mirror_title), tr(R.string.mirror_keywords)),
         SettingEntry(page, accounts, tr(R.string.cn_youtube_history), tr(R.string.cn_youtube_history_keywords)),
         SettingEntry(page, accounts, tr(R.string.imp_title), tr(R.string.imp_keywords)),
         // 1.8.7.6: the heading over the three services' cards (it opens the page at Last.fm's, the first).
@@ -678,7 +718,7 @@ val accountsSharingIndex: List<SettingEntry> by lazy {
         SettingEntry(page, spotify, tr(R.string.spot_session_followed_all), spot + " " + session),
         SettingEntry(page, spotify, tr(R.string.spot_session_sign_in_again), spot + " " + session + " " + tr(R.string.spot_session_signed_out)),
         // "About this" (the small risk to the Discord account) is behind the switch's ⓘ now.
-        SettingEntry(page, discord, tr(R.string.cn_discord_show), tr(R.string.discord_rich_presence_status_listening) + " " + tr(R.string.discord_terms_risk)),
+        SettingEntry(page, discord, tr(R.string.cn_discord_show), tr(R.string.discord_rich_presence_status_listening) + " " + tr(R.string.discord_terms_risk) + " " + tr(R.string.show_what_you_re_playing)),
         SettingEntry(page, discord, tr(R.string.sign_out_of_discord)),
         // #597 (1.8.8.5): shown only after Discord gave up; found by its words, it opens Discord's card.
         SettingEntry(page, discord, tr(R.string.try_again), discord + " " + tr(R.string.connecting_to_discord), shown = "$discord: " + tr(R.string.try_again)),

@@ -1,0 +1,8 @@
+build/
+.gradle/
+.kotlin/
+media/
+natives/
+REAL_URLS.txt
+results*/
+results-*.txt

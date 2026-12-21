@@ -62,7 +62,10 @@ object OwnSections {
 
     fun isOwn(key: String) = key.startsWith(HomeSections.PIN_PREFIX) || key.startsWith("rule:")
 
-    fun forget() { cache.value = emptyMap() }
+    fun forget() {
+        cache.value = emptyMap()
+        loadedAt.clear()
+    }
 
     /** A pinned item's section: its key, name and picture. Songs play as a list, so it opens as one. */
     fun pinOf(item: BrowseItem, cover: String? = item.thumbnail): HomeSectionConfig? = when (item) {
@@ -100,9 +103,26 @@ object OwnSections {
         else -> null
     }
 
+    /**
+     * I338 (#625): applies the same disliked filter as the playlist/mix page to a pinned Home section's songs, so
+     * disliking a song removes it from Home's preview and Play/Shuffle right away (even while the section is cached).
+     */
+    fun filterDisliked(key: String, songs: List<Song>, disliked: Set<String>): List<Song> {
+        if (disliked.isEmpty() || !key.startsWith(HomeSections.PIN_PREFIX)) return songs
+        val (kind, id) = key.removePrefix(HomeSections.PIN_PREFIX).split(':', limit = 2).takeIf { it.size == 2 } ?: return songs
+        return when (kind) {
+            "playlist" -> com.prism.music.data.foryou.MadeForYou.filterDisliked(id, songs, disliked)
+            "mix" -> com.prism.music.data.foryou.MadeForYou.filterRadio(songs, disliked, keepFirst = false)
+            HomeSections.HOLIDAY_PIN -> com.prism.music.data.foryou.MadeForYou.filterDisliked(com.prism.music.data.seasonal.HolidayMixes.PREFIX + id, songs, disliked)
+            else -> songs
+        }
+    }
+
     /** [key]'s songs, kept ones if loaded this session (a tile asks only when Play is tapped). */
-    suspend fun songs(c: AppContainer, key: String): List<Song> =
-        cache.value[key] ?: load(c, key).also { if (it.isNotEmpty()) cache.value = cache.value + (key to it) }
+    suspend fun songs(c: AppContainer, key: String): List<Song> {
+        val raw = cache.value[key] ?: load(c, key).also { if (it.isNotEmpty()) cache.value = cache.value + (key to it) }
+        return filterDisliked(key, raw, c.library.dislikedIds.value)
+    }
 
     /** What a rule section says about itself under its name. */
     fun strapline(key: String): String? = when {
@@ -164,13 +184,17 @@ object OwnSections {
     @Composable
     fun rememberSongs(key: String, refreshes: Int): State<List<Song>> {
         val c = LocalContainer.current
-        return produceState(cache.value[key] ?: emptyList(), key, refreshes) {
+        val disliked by c.library.dislikedIds.collectAsState()
+        val raw by produceState(cache.value[key] ?: emptyList(), key, refreshes) {
             if (cache.value[key] != null && loadedAt[key] == refreshes) return@produceState
             val songs = load(c, key)
             cache.value = cache.value + (key to songs)
             loadedAt[key] = refreshes
             value = songs
         }
+        return androidx.compose.runtime.rememberUpdatedState(
+            remember(key, raw, disliked) { filterDisliked(key, raw, disliked) },
+        )
     }
 
     /**

@@ -34,6 +34,7 @@ class BestParts(private val c: AppContainer) {
     /** Sets (or with null, clears) the listener's own best part for [song]; the player picks it up at once. */
     suspend fun setMine(song: Song, ms: Long?) {
         minePrefs.edit().apply { if (ms == null) remove(song.id) else putLong(song.id, ms.coerceAtLeast(0)) }.apply()
+        com.prism.music.sync.SyncSignal.changed()
         val now = _current.value?.takeIf { it.songId == song.id } ?: return
         _current.value = now.copy(startMs = ms ?: startFor(song, now.heat, own = false), mine = ms != null)
     }
@@ -84,6 +85,27 @@ class BestParts(private val c: AppContainer) {
         return startFor(song, heat)
     }
 
+    /**
+     * 1.9.0 swipe feed: where [song]'s card starts ([com.prism.music.data.feed.FeedStart]): the listener's own best part,
+     * else the heat's or the chorus' pick past the song's opening 20 s, else 30% in. With [fetch] the heat curve and the
+     * lyrics may be asked for (each waits a few seconds at most); without it (Data saver on mobile data) only what the
+     * phone has counts.
+     */
+    suspend fun feedStartMs(song: Song, fetch: Boolean): Long {
+        val duration = song.durationSec * 1000L
+        mine(song.id)?.let { own -> return com.prism.music.data.feed.FeedStart.choose(duration, own, null, null).ms }
+        val heat = if (hasHeat(song)) withTimeoutOrNull(FEED_HEAT_WAIT_MS) { heatmap(song.id, fetch) } else null
+        val lines = withTimeoutOrNull(FEED_LYRICS_WAIT_MS) {
+            runCatching { c.lyrics.best(song, fetch)?.takeIf { it.synced }?.lines }.getOrNull()
+        }.orEmpty()
+        val heatMs = heat?.let { BestPart.peakMs(it, duration, BestPart.FEED_SKIP_HEAD_MS) }
+        val chorus = BestPart.chorusMs(lines, duration, BestPart.FEED_SKIP_HEAD_MS)
+        val start = com.prism.music.data.feed.FeedStart.choose(duration, null, heatMs, chorus)
+        if (start.from == com.prism.music.data.feed.FeedStart.From.DEFAULT) return start.ms
+        val snapped = BestPart.snap(start.ms, lines.filter { it.timeMs >= 0 && !it.isGap }.map { it.timeMs }, c.mixTempo.cached(song.id))
+        return com.prism.music.data.feed.FeedStart.keepPastOpening(start.ms, snapped)
+    }
+
     private suspend fun startFor(song: Song, heat: Heatmap?, own: Boolean = true): Long? {
         if (own) mine(song.id)?.let { return it }
         val duration = song.durationSec * 1000L
@@ -128,5 +150,7 @@ class BestParts(private val c: AppContainer) {
     private companion object {
         const val MONTH_MS = 30L * 24 * 3600 * 1000
         const val WEEK_MS = 7L * 24 * 3600 * 1000
+        const val FEED_HEAT_WAIT_MS = 5_000L
+        const val FEED_LYRICS_WAIT_MS = 4_000L
     }
 }

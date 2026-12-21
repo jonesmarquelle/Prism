@@ -141,7 +141,7 @@ private fun CataloguePage(bottomPadding: Dp, find: String?) {
     val layout = settings.home.layout
     // Every section Prism can show (built-in and every shelf YouTube Music has offered) that isn't on Home yet.
     val picks = ytShelves.quickPicks(settings.accountName)
-    val available = (HomeSections.defaults + ytShelves.filterNot { it === picks }.map { HomeSectionConfig(shelfKey(it.title), it.title) })
+    val available = (HomeSections.defaults.map(HomeSections::inYourLanguage) + ytShelves.filterNot { it === picks }.map { HomeSectionConfig(shelfKey(it.title), it.title) })
         .filter { cfg -> layout.none { it.key == cfg.key } }
         .distinctBy { it.key }
     var adding by remember { mutableStateOf(false) }
@@ -177,6 +177,7 @@ private fun CataloguePage(bottomPadding: Dp, find: String?) {
     val picksRadioChanged = reset.add(tr(R.string.quick_picks_start_a_radio), settings.quickPicksRadio, d.quickPicksRadio, onOff) { prefs.setQuickPicksRadio(it) }
     val youTubeOnlyChanged = reset.add(tr(R.string.speed_dial_youtube_music_s_only), settings.speedDialYouTubeOnly, d.speedDialYouTubeOnly, onOff) { prefs.setSpeedDialYouTubeOnly(it) }
     val yoursFirstChanged = reset.add(tr(R.string.speed_dial_your_plays_first), settings.behavior.speedDialYoursFirst, d.behavior.speedDialYoursFirst, onOff) { prefs.setSpeedDialYoursFirst(it) }
+    val youtubeOnlyHomeChanged = reset.add(tr(R.string.youtube_s_home_only), settings.home.youtubeOnly, d.home.youtubeOnly, onOff) { prefs.setHomeYouTubeOnly(it) }
     val buttonChanged = reset.add(tr(R.string.customize_button_on_home), settings.home.customizeButton, d.home.customizeButton, onOff) { prefs.setHomeCustomizeButton(it) }
 
     SettingsPageScaffold(tr(R.string.customize_home), bottomPadding, find = find, reset = reset.pageReset()) {
@@ -201,6 +202,11 @@ private fun CataloguePage(bottomPadding: Dp, find: String?) {
             if (header == HomeHeader.PICTURE) HeaderPictureRow(pictureChanged)
         }
         group(tr(R.string.sections), info = tr(R.string.hold_a_section_or_drag_its)) {
+            // I316 (#826): one switch for what the listener can already do section by section; their own choices stay below.
+            SwitchRow(
+                tr(R.string.youtube_s_home_only), settings.home.youtubeOnly,
+                info = tr(R.string.youtube_s_home_only_info), changed = youtubeOnlyHomeChanged,
+            ) { prefs.setHomeYouTubeOnly(it) }
             SectionsList(layout, sectionsChanged, ::save) { adding = true }
         }
         // Faint (still editable) while the Shortcut tiles section is hidden or removed; the group's ⓘ says why.

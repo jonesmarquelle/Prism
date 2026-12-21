@@ -156,7 +156,7 @@ fun SoundQualityPage(bottomPadding: Dp, find: String? = null, showBack: Boolean 
             // Normalize's switch and its level are one choice: Off, or how loud (#210). Each card has its level as a bar.
             PickCardsRow(
                 tr(R.string.same_loudness_for_every_song), Loudness.options, loudness, { Loudness.label(it) },
-                info = tr(R.string.each_song_is_measured_on_your) + " " + tr(R.string.how_loud_normalize_volume_makes_every),
+                info = tr(R.string.each_song_is_measured_on_your) + " " + tr(R.string.how_loud_normalize_volume_makes_every) + " " + Loudness.levels(),
                 changed = loudnessChanged, exampleScale = 1f,
                 onPick = { picked ->
                     val (on, target) = Loudness.toStored(picked, s.sound.normalizeTarget)
@@ -223,13 +223,19 @@ object Loudness {
     fun label(merged: Int): String =
         if (merged == OFF) tr(R.string.off) else NORMALIZE_TARGETS.firstOrNull { it.first == merged }?.second ?: lufs(merged)
 
-    /** "As each song was mastered", "−14 LUFS, like Spotify and YouTube". */
-    fun detail(merged: Int): String = if (merged == OFF) tr(R.string.as_each_song_was_mastered) else lufs(merged) + when (merged) {
-        -14 -> tr(R.string.like_spotify_and_youtube)
-        -16 -> tr(R.string.like_apple_music)
-        -23 -> tr(R.string.like_tv_and_radio)
+    /** Under a card: plain words only ("As each song was mastered", "Like Spotify and YouTube"); the LUFS figures are in [levels]. */
+    fun detail(merged: Int): String = if (merged == OFF) tr(R.string.as_each_song_was_mastered) else when (merged) {
+        -14 -> plain(tr(R.string.like_spotify_and_youtube))
+        -16 -> plain(tr(R.string.like_apple_music))
+        -23 -> plain(tr(R.string.like_tv_and_radio))
         else -> ""
     }
+
+    /** The "like …" strings begin with the comma that used to follow the figure: drop it, and start with a capital. */
+    private fun plain(s: String) = s.trimStart { !it.isLetterOrDigit() }.replaceFirstChar { it.uppercase() }
+
+    /** "Loud: -8 LUFS, Louder: -11 LUFS, …": the figures behind the names, for the ⓘ. */
+    fun levels(): String = NORMALIZE_TARGETS.joinToString(", ") { "${it.second}: ${lufs(it.first)}" }
 
     private fun lufs(level: Int) = "$level LUFS"
 }
@@ -246,7 +252,8 @@ private fun LoudnessSample(level: Int) {
             if (f > 0f) drawRoundRect(ink, size = size.copy(width = size.width * f), cornerRadius = CornerRadius(size.height / 2))
         }
         Spacer(Modifier.height(6.dp))
-        Text(Loudness.detail(level), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        val detail = Loudness.detail(level)
+        if (detail.isNotEmpty()) Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 

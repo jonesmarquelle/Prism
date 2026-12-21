@@ -26,15 +26,30 @@ class WidgetButtonScaleTest {
     @Test fun scaleStaysOneAtBaseSizeAndGrowsWhenLarger() {
         assertEquals(1f, Widgets.buttonScale(WidgetStyle.PRISM, 0, 0), 0.001f)
         assertEquals(1f, Widgets.buttonScale(WidgetStyle.PRISM, 250, 110), 0.001f)
-        assertTrue(Widgets.buttonScale(WidgetStyle.PRISM, 250, 180) > 1.2f)
+        // #828: Prism's default 4×2 widget never scales past its design size on any cell size.
+        assertEquals(1f, Widgets.buttonScale(WidgetStyle.PRISM, 250, 180), 0.001f)
+        assertEquals(1f, Widgets.buttonScale(WidgetStyle.PRISM, 360, 200), 0.001f)
+        assertEquals(1f, Widgets.buttonScale(WidgetStyle.PRISM, 800, 800), 0.001f)
         assertTrue(Widgets.buttonScale(WidgetStyle.SPOTIFY, 250, 120) > 1.4f)
         assertEquals(1f, Widgets.buttonScale(WidgetStyle.COVER, 110, 110), 0.001f)
         assertTrue(Widgets.buttonScale(WidgetStyle.COVER, 220, 220) > 1.4f)
         assertTrue(Widgets.buttonScale(WidgetStyle.DISC, 220, 220) > 1.4f)
-        assertTrue(Widgets.buttonScale(WidgetStyle.PRISM, 800, 800) <= 1.65f)
+        assertTrue(Widgets.buttonScale(WidgetStyle.SPOTIFY, 800, 800) <= 1.65f)
     }
 
     @Test fun applyButtonScaleGrowsPlayButtonInRemoteViews() {
+        val base = RemoteViews(context.packageName, WidgetStyle.SPOTIFY.layout).apply(context, FrameLayout(context))
+        val basePlay = base.findViewById<ImageView>(R.id.widget_play).layoutParams.width
+
+        val scaledRv = RemoteViews(context.packageName, WidgetStyle.SPOTIFY.layout)
+        Widgets.applyButtonScale(context, scaledRv, WidgetStyle.SPOTIFY, 1.4f)
+        val scaled = scaledRv.apply(context, FrameLayout(context))
+        val scaledPlay = scaled.findViewById<ImageView>(R.id.widget_play).layoutParams.width
+
+        assertTrue("scaled play button ($scaledPlay) should exceed base ($basePlay)", scaledPlay > basePlay)
+    }
+
+    @Test fun prismPlayButtonNeverExceedsDesignSize() {
         val base = RemoteViews(context.packageName, WidgetStyle.PRISM.layout).apply(context, FrameLayout(context))
         val basePlay = base.findViewById<ImageView>(R.id.widget_play).layoutParams.width
 
@@ -43,6 +58,6 @@ class WidgetButtonScaleTest {
         val scaled = scaledRv.apply(context, FrameLayout(context))
         val scaledPlay = scaled.findViewById<ImageView>(R.id.widget_play).layoutParams.width
 
-        assertTrue("scaled play button ($scaledPlay) should exceed base ($basePlay)", scaledPlay > basePlay)
+        assertEquals("Prism play button stays at design size", basePlay, scaledPlay)
     }
 }

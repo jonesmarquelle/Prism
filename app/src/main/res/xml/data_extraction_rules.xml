@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Android 12+: what Android's own backup (to Google, or phone to phone) takes. Everything but the sign-ins kept in
-     files of their own; the YouTube Music sign-in lives with the settings and is signed out on a restored copy
+     files of their own and sync's store (files/sync); the YouTube Music sign-in lives with the settings and is signed out on a restored copy
      (RestoredInstall). Same list as backup_rules.xml. -->
 <data-extraction-rules>
     <cloud-backup>
@@ -12,6 +12,8 @@
         <exclude domain="sharedpref" path="stream_ways.xml" />
         <!-- The sign-in page's cookie jar (Google's session): restored, Sign in would let the old session straight back in. -->
         <exclude domain="root" path="app_webview/" />
+        <!-- Phone/desktop sync's store (its device identity, what it has seen): a restored copy starts afresh. -->
+        <exclude domain="file" path="sync/" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="sharedpref" path="discord.xml" />
@@ -22,5 +24,7 @@
         <exclude domain="sharedpref" path="stream_ways.xml" />
         <!-- The sign-in page's cookie jar (Google's session): restored, Sign in would let the old session straight back in. -->
         <exclude domain="root" path="app_webview/" />
+        <!-- Phone/desktop sync's store (its device identity, what it has seen): a restored copy starts afresh. -->
+        <exclude domain="file" path="sync/" />
     </device-transfer>
 </data-extraction-rules>

@@ -38,14 +38,21 @@ interface TokenBox {
  * AES-GCM under a key that lives in the Android Keystore ([ALIAS]): the key never leaves the phone's secure hardware (or
  * its keystore daemon), so the sealed tokens in shared_prefs are useless anywhere else, a copied file included.
  */
-class KeystoreBox : TokenBox {
-    private fun key(): SecretKey {
+class KeystoreBox(
+    /** The key's name: Spotify's tokens by default; Discord's sign-in has its own ([DISCORD_ALIAS]), so one forgets alone. */
+    private val alias: String = ALIAS,
+) : TokenBox {
+    // One at a time: making a key under a name that exists replaces it, so two first seals at once could leave a token
+    // sealed with a key that's gone (review of I368).
+    private fun key(): SecretKey = synchronized(KEY_LOCK) { keyLocked() }
+
+    private fun keyLocked(): SecretKey {
         val ks = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
-        (ks.getKey(ALIAS, null) as? SecretKey)?.let { return it }
+        (ks.getKey(alias, null) as? SecretKey)?.let { return it }
         val gen = KeyGenerator.getInstance(android.security.keystore.KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
         gen.init(
             android.security.keystore.KeyGenParameterSpec.Builder(
-                ALIAS, android.security.keystore.KeyProperties.PURPOSE_ENCRYPT or android.security.keystore.KeyProperties.PURPOSE_DECRYPT,
+                alias, android.security.keystore.KeyProperties.PURPOSE_ENCRYPT or android.security.keystore.KeyProperties.PURPOSE_DECRYPT,
             ).setBlockModes(android.security.keystore.KeyProperties.BLOCK_MODE_GCM)
                 .setEncryptionPaddings(android.security.keystore.KeyProperties.ENCRYPTION_PADDING_NONE)
                 .setKeySize(256).build(),
@@ -66,10 +73,14 @@ class KeystoreBox : TokenBox {
     }.getOrNull()
 
     /** The key goes with the tokens (Disconnect). */
-    fun forget() = runCatching { KeyStore.getInstance("AndroidKeyStore").apply { load(null) }.deleteEntry(ALIAS) }
+    fun forget() = runCatching { KeyStore.getInstance("AndroidKeyStore").apply { load(null) }.deleteEntry(alias) }
 
     companion object {
         const val ALIAS = "prism_spotify_tokens"
+        private val KEY_LOCK = Any()
+
+        /** 1.9.0 (I368): the Discord sign-in, sealed the same way under a key of its own. */
+        const val DISCORD_ALIAS = "prism_discord_token"
         private const val IV = 12
     }
 }

@@ -69,6 +69,8 @@ private val libraries = listOf(
     Library(tr(R.string.geist_mono_the_mono_font), tr(R.string.the_geist_project_authors), tr(R.string.sil_open_font_license_1_1), "geist_mono", "https://github.com/vercel/geist-font"),
     Library(tr(R.string.atkinson_hyperlegible_next_the_legible_font), tr(R.string.the_atkinson_hyperlegible_next_project_authors), tr(R.string.sil_open_font_license_1_1), "atkinson_hyperlegible_next", "https://github.com/googlefonts/atkinson-hyperlegible-next"),
     Library(tr(R.string.opendyslexic_the_dyslexia_friendly_font), tr(R.string.abbie_gonzalez), tr(R.string.sil_open_font_license_1_1), "opendyslexic", "https://github.com/antijingoist/opendyslexic"),
+    // 1.9.0 (I335): the bundled list of AI artists' YouTube channels behind "Skip AI-made songs" (names are the project's own).
+    Library(tr(R.string.soul_over_ai), "xoundbyte", tr(R.string.cc_by_4_0), "soul_over_ai", "https://github.com/xoundbyte/soul-over-ai"),
 )
 
 /** Settings → About → Open-source licenses: Prism's own license, then everything it ships with. */

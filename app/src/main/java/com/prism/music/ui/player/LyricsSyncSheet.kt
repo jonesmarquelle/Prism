@@ -772,7 +772,7 @@ private fun ReviewStepBody(
                         )
                         if (line.timeMs != null) {
                             IconButton(
-                                onClick = { onPlayLine(line.timeMs) },
+                                onClick = { onPlayLine(line.timeMs!!) },
                                 modifier = Modifier.size(48.dp),
                             ) {
                                 Icon(PrismIcons.Play, tr(R.string.sync_lyrics_play_line), Modifier.size(16.dp), tint = scheme.onSurfaceVariant)

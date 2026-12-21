@@ -5,6 +5,7 @@ import androidx.media3.datasource.DataSpec
 import androidx.media3.datasource.HttpDataSource
 import androidx.media3.datasource.okhttp.OkHttpDataSource
 import com.prism.music.data.stream.ForgetOnForbidden
+import com.prism.music.data.stream.Media3RefusedChunk
 import com.prism.music.data.stream.YouTubeStreamInterceptor
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
@@ -46,7 +47,7 @@ class StreamChunkRefusedTest {
 
     private fun source(): OkHttpDataSource {
         val chunkClient = OkHttpClient.Builder().addInterceptor(googlevideo(refuseFrom = chunk)).build()
-        val http = OkHttpClient.Builder().addInterceptor(YouTubeStreamInterceptor(chunkClient, chunk))
+        val http = OkHttpClient.Builder().addInterceptor(YouTubeStreamInterceptor(chunkClient, chunk, refusedChunk = Media3RefusedChunk))
             .addInterceptor(googlevideo(refuseFrom = chunk)).build()
         return OkHttpDataSource.Factory(http).createDataSource()
     }
@@ -85,7 +86,7 @@ class StreamChunkRefusedTest {
 
     @Test fun aRefusedFirstChunkStillFailsAsAn403FromOpen() {
         val chunkClient = OkHttpClient.Builder().addInterceptor(googlevideo(refuseFrom = 0)).build()
-        val http = OkHttpClient.Builder().addInterceptor(YouTubeStreamInterceptor(chunkClient, chunk))
+        val http = OkHttpClient.Builder().addInterceptor(YouTubeStreamInterceptor(chunkClient, chunk, refusedChunk = Media3RefusedChunk))
             .addInterceptor(googlevideo(refuseFrom = 0)).build()
         val forgotten = mutableListOf<Pair<String, Int>>()
         val s = ForgetOnForbidden(OkHttpDataSource.Factory(http).createDataSource()) { key, code -> forgotten += key to code }

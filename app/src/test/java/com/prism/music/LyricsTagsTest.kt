@@ -147,4 +147,49 @@ class LyricsTagsTest {
         assertTrue(has(b, "Hi there".toByteArray()))
         assertArrayEquals(audio, b.takeLast(audio.size).toByteArray())
     }
+    /**
+     * 1.8.9.6: the audio check after a write passes for files under 1 MB too. It used to compare the last megabyte,
+     * which in a small file took in the old tag, so the new tag never matched and no small file was ever written.
+     */
+    @Test
+    fun smallFilesPassTheAudioCheck() {
+        val flac = flacFile()
+        val flacOut = File.createTempFile("lyro", ".flac")
+        assertTrue(LyricsTags.write(flac, flacOut, LyricsTags.Kind.FLAC, LyricsTags.text(lyrics)))
+        assertTrue("a small FLAC", LyricsTags.audioIntact(flac, flacOut, LyricsTags.Kind.FLAC))
+
+        val frames = frame("TIT2", byteArrayOf(0) + "Song".toByteArray())
+        val tagged = File.createTempFile("lyrt", ".mp3").also {
+            it.writeBytes("ID3".toByteArray() + byteArrayOf(3, 0, 0) + syncsafe(frames.size) + frames + audio)
+        }
+        val taggedOut = File.createTempFile("lyro", ".mp3")
+        assertTrue(LyricsTags.write(tagged, taggedOut, LyricsTags.Kind.MP3, "[00:01.00]Hi"))
+        assertTrue("a small MP3 with a tag", LyricsTags.audioIntact(tagged, taggedOut, LyricsTags.Kind.MP3))
+
+        val bare = File.createTempFile("lyrt", ".mp3").also { it.writeBytes(audio) }
+        val bareOut = File.createTempFile("lyro", ".mp3")
+        assertTrue(LyricsTags.write(bare, bareOut, LyricsTags.Kind.MP3, "Hi there"))
+        assertTrue("a small MP3 with no tag", LyricsTags.audioIntact(bare, bareOut, LyricsTags.Kind.MP3))
+    }
+
+    /** The check still refuses a file whose audio changed or lost bytes, small or big. */
+    @Test
+    fun theAudioCheckRefusesChangedAudio() {
+        val big = ByteArray(1_300_000) { (it * 31 + 5).toByte() }
+        for (body in listOf(audio, big)) {
+            val src = File.createTempFile("lyrt", ".mp3").also { it.writeBytes(body) }
+            val out = File.createTempFile("lyro", ".mp3")
+            assertTrue(LyricsTags.write(src, out, LyricsTags.Kind.MP3, "Hi"))
+            assertTrue("${body.size} bytes, untouched", LyricsTags.audioIntact(src, out, LyricsTags.Kind.MP3))
+            val bytes = out.readBytes()
+            val flipped = File.createTempFile("lyrc", ".mp3").also { f -> f.writeBytes(bytes.copyOf().also { it[it.size - 10] = (it[it.size - 10] + 1).toByte() }) }
+            assertFalse("${body.size} bytes, one changed", LyricsTags.audioIntact(src, flipped, LyricsTags.Kind.MP3))
+            val shorter = File.createTempFile("lyrc", ".mp3").also { f -> f.writeBytes(bytes.copyOfRange(0, bytes.size - 1)) }
+            assertFalse("${body.size} bytes, one lost", LyricsTags.audioIntact(src, shorter, LyricsTags.Kind.MP3))
+            // A byte lost at the start of the audio (the end still matches) is caught by the length.
+            val tagEnd = bytes.size - body.size
+            val cut = File.createTempFile("lyrc", ".mp3").also { f -> f.writeBytes(bytes.copyOfRange(0, tagEnd) + bytes.copyOfRange(tagEnd + 1, bytes.size)) }
+            assertFalse("${body.size} bytes, first audio byte lost", LyricsTags.audioIntact(src, cut, LyricsTags.Kind.MP3))
+        }
+    }
 }

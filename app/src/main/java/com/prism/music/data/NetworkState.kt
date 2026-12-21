@@ -17,6 +17,16 @@ class NetworkState(context: Context) {
     private val _online = MutableStateFlow(read().first)
     /** A network with internet access (see [read]). */
     val online: StateFlow<Boolean> = _online
+    /** When [online] last went false ([android.os.SystemClock.elapsedRealtime]); offline from the start, since then. */
+    @Volatile private var lostAtMs = android.os.SystemClock.elapsedRealtime()
+
+    /**
+     * C27 (1.8.9.6): how long the phone has been without a network as far as the callbacks say, 0 while [online]. A
+     * moment's loss (a handover from Wi-Fi to mobile data, a flap) stays under [OFFLINE_GRACE_MS]; playback acts on
+     * being offline (failing a stream at once, moving on to a song on the phone) only past it.
+     */
+    fun offlineForMs(now: Long = android.os.SystemClock.elapsedRealtime()): Long =
+        if (_online.value) 0L else (now - lostAtMs).coerceAtLeast(0L)
     private val _metered = MutableStateFlow(read().second)
     /** On mobile data (or another network that charges by use). */
     val metered: StateFlow<Boolean> = _metered
@@ -66,6 +76,7 @@ class NetworkState(context: Context) {
     private fun update(state: Pair<Boolean, Boolean>) {
         val (online, metered) = state
         val back = online && !_online.value
+        if (!online && _online.value) lostAtMs = android.os.SystemClock.elapsedRealtime()
         _online.value = online
         _metered.value = metered
         if (back) listeners.forEach { runCatching { it() } }
@@ -73,6 +84,11 @@ class NetworkState(context: Context) {
 
     /** True when it's worth trying the network (a fresh check, as the callback can lag a moment behind). */
     fun isOnline(): Boolean = read().first
+
+    companion object {
+        /** C27: a network gone for less than this may be a handover or a flap; playback rides it out first. */
+        const val OFFLINE_GRACE_MS = 5_000L
+    }
 }
 
 /**

@@ -127,6 +127,7 @@ val lyricsSingIndex: List<SettingEntry> by lazy {
             SettingEntry(page, g.style, tr(R.string.instrumental_breaks), tr(R.string.instrumental_gap_dots_music_note_break)),
             // L2 (1.8.9.5): in the "Where lyrics show" sheet with L1's switch (FloatingLyricsRow.kt), in its group.
             floatingLyricsEntry(g.sources),
+            SettingEntry(page, g.sources, tr(R.string.floating_lyrics_size), tr(R.string.floating_lyrics) + " " + tr(R.string.floating_lyrics_keywords) + " " + tr(R.string.text_size)),
             // Text
             SettingEntry(page, g.text, tr(R.string.lyrics_font), tr(R.string.font_typeface_size)),
             SettingEntry(page, g.text, tr(R.string.lyrics_size), tr(R.string.lyrics_font_size) + " " + tr(R.string.text_size)),
@@ -166,11 +167,14 @@ val lyricsSingIndex: List<SettingEntry> by lazy {
             SettingEntry(page, g.sources, tr(R.string.read_lyrics_from_your_music_files), tr(R.string.flac_mp3_tags_embed)),
             SettingEntry(page, g.sources, tr(R.string.lyrics_source_button), tr(R.string.change_lyrics_source)),
             SettingEntry(page, g.sources, tr(R.string.ls_offset), tr(R.string.ls_offset_keywords)),
+            // B3 (1.8.9.6): the by-hand tools live in the player's ⋯ menu; this row says so and opens the player.
+            SettingEntry(page, g.sources, tr(R.string.ls_tools), tr(R.string.ls_tools_keywords)),
             SettingEntry(page, g.sources, tr(R.string.ls_where_lyrics_show), tr(R.string.look_lyrics_on_videos) + " " + tr(R.string.ls_where_lyrics_show_keywords)),
             // Sing and music files
             SettingEntry(page, g.sing, tr(R.string.ls_sing_button), tr(R.string.ls_sing_button_keywords)),
             SettingEntry(page, g.sing, tr(R.string.sing_s_voice_separation), tr(R.string.karaoke_vocals_remove_instrumental_download_mode)),
             SettingEntry(page, g.sing, tr(R.string.get_songs_ready_while_sing_is), tr(R.string.karaoke_prepare_ahead_background_preload_vocals)),
+            SettingEntry(page, g.sing, tr(R.string.sing_score), tr(R.string.sing_score_keywords)),
             SettingEntry(page, g.sing, tr(R.string.room_for_sung_songs), tr(R.string.karaoke_storage_space)),
             SettingEntry(page, g.sing, tr(R.string.clear_sung_songs), tr(R.string.karaoke_storage_delete)),
             SettingEntry(page, g.sing, tr(R.string.save_lyrics_into_your_music_files), tr(R.string.flac_mp3_tags_embed)),
@@ -367,9 +371,11 @@ internal fun lyricsSingChanges(s: AppSettings, d: AppSettings): List<String> = b
     line(R.string.lyrics_source_button, lsOnOff(s.lyrics.sourceButton), lsOnOff(d.lyrics.sourceButton))
     line(R.string.ls_offset, lyricsOffsetText(s.behavior.lyricsOffsetMs), lyricsOffsetText(d.behavior.lyricsOffsetMs))
     line(R.string.ls_where_lyrics_show, lsWhereValue(s), lsWhereValue(d))
+    line(R.string.floating_lyrics_size, lsPercent(s.lyrics.floatingSize), lsPercent(d.lyrics.floatingSize))
     // Sing and music files
     line(R.string.ls_sing_button, lsOnOff(s.lyrics.singButton), lsOnOff(d.lyrics.singButton))
     line(R.string.get_songs_ready_while_sing_is, lsOnOff(s.singAlwaysReady), lsOnOff(d.singAlwaysReady))
+    line(R.string.sing_score, lsOnOff(s.lyrics.singScore), lsOnOff(d.lyrics.singScore))
     line(R.string.room_for_sung_songs, lsSingRoomText(s.singCacheMb.toFloat().coerceAtMost(LS_SING_ROOM_TOP)), lsSingRoomText(d.singCacheMb.toFloat().coerceAtMost(LS_SING_ROOM_TOP)))
     line(R.string.ls_when_saving, saved(s), saved(d))
 }
@@ -394,8 +400,10 @@ internal fun resetLyricsSing(prefs: SettingsRepository, d: AppSettings) {
     prefs.setLyricsSourceButton(d.lyrics.sourceButton)
     prefs.setLyricsOffsetMs(d.behavior.lyricsOffsetMs)
     prefs.setFloatingLyrics(d.lyrics.floating)
+    prefs.setFloatingLyricsSize(d.lyrics.floatingSize)
     prefs.setLyricsSingButton(d.lyrics.singButton)
     prefs.setSingAlwaysReady(d.singAlwaysReady)
+    prefs.setLyricsSingScore(d.lyrics.singScore)
     prefs.setSingCacheMb(d.singCacheMb)
     prefs.setLyricsFileWords(d.lyrics.fileWords)
     prefs.setLyricsFileTranslation(d.lyrics.fileTranslation)

@@ -83,6 +83,8 @@ class MixBlendTest {
         var speed = 1f
             set(v) { hold(); field = v }
         var volume = 1f
+        /** How often the engine asked where it is: a paused song should hardly be looked at (I384). */
+        var looks = 0
         var released = false
         /** What the service does as the player is let go (its analytics' onPlayerReleased). */
         var onRelease: () -> Unit = {}
@@ -91,6 +93,8 @@ class MixBlendTest {
         var stalledPosition: Long? = null
         /** Every volume set: when, and to what. */
         val volumes = ArrayList<Pair<Long, Float>>()
+        /** Runs inside each seek, as a real player's listeners do. */
+        var onSeek: () -> Unit = {}
         /** Every seek: from where (index, ms) to where. */
         val seeks = ArrayList<Seek>()
 
@@ -123,6 +127,7 @@ class MixBlendTest {
         fun moveTo(i: Int, ms: Long) {
             seeks += Seek(index, position(), i, ms, now())
             index = i; base = ms; since = now()
+            onSeek()
         }
         val mediaId: String? get() = items.getOrNull(index)?.mediaId
 
@@ -139,7 +144,7 @@ class MixBlendTest {
                 "getCurrentMediaItemIndex" -> index
                 "getMediaItemCount" -> items.size
                 "getDuration" -> duration()
-                "getCurrentPosition" -> position()
+                "getCurrentPosition" -> { looks++; position() }
                 // As ExoPlayer's: repeat one doesn't change what's next (BasePlayer navigates as if it were off).
                 "getNextMediaItemIndex" -> if (index + 1 < items.size) index + 1 else C.INDEX_UNSET
                 "getMediaItemAt" -> items[args!![0] as Int]
@@ -313,6 +318,18 @@ class MixBlendTest {
         assertEquals("next", main.mediaId)
         assertAllBack()
         assertEquals(1, settled)
+    }
+
+    /** 1.9.0 check P1: only the engine's own move to the next song says it's a hand-over; a listener's skip doesn't. */
+    @Test
+    fun onlyTheHandOversOwnSeekSaysSo() {
+        val said = ArrayList<Pair<String?, Boolean>>()
+        main.onSeek = { said += main.mediaId to engine.handingOver }
+        runUntil("the blend is done", maxMs = 40_000) { handOver != null && tails.all { it.released } && !engine.blending }
+        assertEquals(listOf<Pair<String?, Boolean>>("next" to true), said.toList())
+        assertFalse(engine.handingOver)
+        main.player.seekTo(2, 0L)
+        assertEquals("third" to false, said.last())
     }
 
     /**
@@ -509,6 +526,30 @@ class MixBlendTest {
     }
 
     /** Fails on the old code: the reading from before the pause put the song seconds on, and the hand-over came early. */
+    @Test
+    fun pausedWhileTheBlendIsGotReadyTheSongIsHardlyLookedAt() = pausedItRests("PREPARED", atMs = 183_000)
+
+    @Test
+    fun pausedWhileTheTwoAreLinedUpTheSongIsHardlyLookedAt() = pausedItRests("SYNCING", atMs = 190_900)
+
+    /** I384: ten looks a second for as long as the pause lasted; Android closed Prism for it in the background. */
+    private fun pausedItRests(step: String, atMs: Long) {
+        runUntil("the ending song at $atMs ms") { main.position() >= atMs }
+        assertEquals(step, phase())
+        main.playWhenReady = false
+        run(5_000)
+        main.looks = 0
+        run(60_000)
+        assertTrue("${main.looks} looks in a minute of pause", main.looks in 1..250)
+        assertNull(handOver)
+        main.playWhenReady = true
+        engine.wake()
+        runUntil("the hand-over") { handOver != null }
+        assertTrue("handed over at ${handOver!!.fromMs} ms, the blend is at 194 000", handOver!!.fromMs in 193_800L..194_400L)
+        runUntil("the blend is done") { tails.single().released && !engine.blending }
+        assertAllBack()
+    }
+
     @Test
     fun pausedWhileTheTwoAreLinedUpTheHandOverStillComesAtTheBlend() {
         // A window of readings has been taken by now (the second player started at 189 s).

@@ -796,8 +796,9 @@ fun SongActionsSheet(song: Song, extra: List<SheetItem> = emptyList(), onNotForM
         slot(MenuAction.DOWNLOAD, if (local || rss) null else ActionItem(
             if (downloaded) PrismIcons.DownloadDone else PrismIcons.Download, if (downloaded) tr(R.string.remove_download) else tr(R.string.download),
             value = if (!downloaded && dl != null) "${dl.percent.toInt().coerceAtLeast(0)}%" else null,
-            active = downloaded, keepOpen = true,
-        ) { if (dl != null) c.downloads.remove(song.id) else c.downloads.download(song) }),
+            // Closes with the tap when the "Waiting for Wi-Fi" bar is about to show: the sheet is a window over it (I296).
+            active = downloaded, keepOpen = dl != null || !c.downloads.wouldHint(song),
+        ) { if (dl != null) c.downloads.remove(song.id) else c.downloads.downloadFromTap(song) }),
     )
     val go = listOfNotNull(
         // Straight to its most replayed stretch (or its chorus).
@@ -958,7 +959,7 @@ fun PlaylistPicker(songs: List<Song>, what: String, onDismiss: () -> Unit) {
             SheetAction(PrismIcons.Add, tr(R.string.new_playlist)) { creating = true }
             if (mine.size > 8) SearchField(query, tr(R.string.find_a_playlist), { query = it }, Modifier.padding(horizontal = 20.dp, vertical = 6.dp))
             if (mine.isEmpty()) Text(
-                if (signedIn) tr(R.string.your_playlists_show_up_here_once) else tr(R.string.make_your_first_playlist_it_s), style = MaterialTheme.typography.bodyMedium,
+                if (signedIn) tr(R.string.your_playlists_show_up_here_once) else firstPlaylistNote(syncPaired()), style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(20.dp),
             )
             // #401: a fast fling's leftover at the list's end stays with the list (it pushed the sheet past its top).
@@ -1198,6 +1199,21 @@ internal fun addedMessage(result: com.prism.music.data.innertube.YouTubeMusic.Pl
     else -> tr(R.string.added_to, title)
 }
 
+/** Whether this phone has a computer paired for home sync (its Prism playlists go there too). */
+@Composable
+internal fun syncPaired(): Boolean {
+    val peers by LocalContainer.current.handoff.syncPairings.peers.collectAsState()
+    return peers.isNotEmpty()
+}
+
+/** Where a new Prism playlist is kept, said truly: with a sync pairing, on the devices this phone syncs with too. */
+internal fun keptWhereNote(synced: Boolean): String =
+    tr(if (synced) R.string.kept_on_this_phone_and_synced else R.string.kept_on_this_phone_and_in)
+
+/** The empty playlist list's line when signed out, said as truly as [keptWhereNote]. */
+internal fun firstPlaylistNote(synced: Boolean): String =
+    tr(if (synced) R.string.make_your_first_playlist_synced else R.string.make_your_first_playlist_it_s)
+
 /** Name a new playlist: a YouTube Music one (and who can open it), or with [local] a Prism one kept on this phone. */
 @Composable
 fun NewPlaylistDialog(onDismiss: () -> Unit, local: Boolean = false, onCreate: (name: String, privacy: String) -> Unit) {
@@ -1212,7 +1228,7 @@ fun NewPlaylistDialog(onDismiss: () -> Unit, local: Boolean = false, onCreate: (
                 com.prism.music.ui.components.PrismTextField(name, { name = it.take(150) }, label = { Text(tr(R.string.name)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
                 if (local) {
                     Text(
-                        tr(R.string.kept_on_this_phone_and_in),
+                        keptWhereNote(syncPaired()),
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     return@Column

@@ -1,0 +1,11 @@
+Soul Over AI: list of AI artists' YouTube channels
+https://souloverai.com
+https://github.com/xoundbyte/soul-over-ai
+
+Prism bundles the YouTube channel ids from Soul Over AI's public list of AI-generated and AI-assisted music artists (dist/artists.json), as it stood on 14 December 2026 (1,277 channels). It is used only for "Skip AI-made songs" in Settings, which is off unless you turn it on. Prism reads the list on the phone; it never sends it anywhere. No changes were made to the data other than keeping each artist's channel id.
+
+The list is crowd-sourced: an artist on it may have stopped using AI, or may be listed in error. "Allow this artist" in an artist's menu puts one back.
+
+This data is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0). You are free to share and adapt it for any purpose, even commercially, if you give appropriate credit, link to the license and say if changes were made. Credit does not suggest that Soul Over AI endorses Prism.
+
+Full license: https://creativecommons.org/licenses/by/4.0/legalcode

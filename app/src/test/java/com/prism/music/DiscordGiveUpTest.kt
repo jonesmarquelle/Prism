@@ -33,7 +33,8 @@ class DiscordGiveUpTest {
 
     @After fun end() = scope.cancel()
 
-    private fun presence(url: String) = DiscordPresence(context, OkHttpClient(), scope, gatewayUrl = url, backoffMs = { 10L }).apply {
+    private fun presence(url: String, apiBase: String = "https://discord.com/api/v9") =
+        DiscordPresence(context, OkHttpClient(), scope, gatewayUrl = url, backoffMs = { 10L }, apiBase = apiBase, box = DiscordTokenSealTest.PlainBox).apply {
         signIn("test-token")
         setEnabled(true)
     }
@@ -116,6 +117,50 @@ class DiscordGiveUpTest {
         } finally {
             com.prism.music.playback.AudioDiagnostics.setEnabled(false) { "" }
         }
+    }
+
+    /** One server run for [answer]: it answers every request with that HTTP reply (or, null, hangs up). */
+    private fun coverLog(answer: String?): List<String> {
+        val log = java.io.File(context.filesDir, "diagnostics/audio.log")
+        log.delete()
+        com.prism.music.playback.AudioDiagnostics.init(context)
+        com.prism.music.playback.AudioDiagnostics.setEnabled(true) { "test" }
+        val server = ServerSocket(0)
+        thread(isDaemon = true) {
+            runCatching {
+                while (true) server.accept().use { s ->
+                    s.getInputStream().read(ByteArray(4096))
+                    if (answer != null) { s.getOutputStream().write(answer.toByteArray()); s.getOutputStream().flush() }
+                }
+            }
+        }
+        try {
+            val p = presence("ws://127.0.0.1:${deadPort()}/", "http://127.0.0.1:${server.localPort}")
+            p.show(com.prism.music.data.model.Song(id = "s1", title = "Song", thumbnail = "https://example.com/cover.jpg?secret=abc"), true, 0, 200_000)
+            val until = System.currentTimeMillis() + 5_000
+            fun covers() = log.takeIf { it.exists() }?.readText().orEmpty().lines().filter { "[discord]" in it && "cover" in it }
+            while (covers().isEmpty() && System.currentTimeMillis() < until) Thread.sleep(20)
+            Thread.sleep(400)
+            return covers()
+        } finally {
+            server.close()
+            com.prism.music.playback.AudioDiagnostics.setEnabled(false) { "" }
+        }
+    }
+
+    /** I286 (1.8.9.6): a cover Discord refuses used to leave no trace; now one line with the code, and nothing secret. */
+    @Test fun aCoverRefusedWithHttp400IsOneLineInTheLog() {
+        val lines = coverLog("HTTP/1.1 400 Bad Request\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")
+        assertEquals(lines.joinToString("\n"), 1, lines.size)
+        assertTrue(lines[0], "HTTP 400" in lines[0])
+        assertTrue(lines[0], "test-token" !in lines[0] && "example.com" !in lines[0] && "secret" !in lines[0])
+    }
+
+    @Test fun aCoverRequestThatThrowsIsOneLineWithTheClassOnly() {
+        val lines = coverLog(null)
+        assertEquals(lines.joinToString("\n"), 1, lines.size)
+        assertTrue(lines[0], "Exception" in lines[0])
+        assertTrue(lines[0], "test-token" !in lines[0] && "example.com" !in lines[0] && "127.0.0.1" !in lines[0])
     }
 
     @Test fun theFailedLinesSayTheirReason() {

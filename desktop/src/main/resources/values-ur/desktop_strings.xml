@@ -1,0 +1,474 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Desktop settings words (DesktopWords) -->
+    <string name="d_sidebar_player_bar">سائیڈ بار اور پلیئر بار</string>
+    <string name="d_keys_mouse">کیز اور ماؤس</string>
+    <string name="d_sidebar">سائیڈ بار</string>
+    <string name="d_player_bar">پلیئر بار</string>
+    <string name="d_sidebar_style">سائیڈ بار کا انداز</string>
+    <string name="d_sidebar_labels">سائیڈ بار کے لیبلز</string>
+    <string name="d_sidebar_items">سائیڈ بار کے آئٹمز</string>
+    <string name="d_sidebar_size">سائیڈ بار کا سائز</string>
+    <string name="d_sidebar_fill">سائیڈ بار کی بھرائی</string>
+    <string name="d_sidebar_tint">سائیڈ بار ایکسنٹ رنگ میں</string>
+    <string name="d_sidebar_icon_color">سائیڈ بار آئیکنز کا رنگ</string>
+    <string name="d_sidebar_mark_hidden">کھلے صفحے کے ساتھ والا نشان چھپائیں</string>
+    <string name="d_joined">سائیڈ بار اور پلیئر بار ایک ساتھ</string>
+    <string name="d_player_bar_style">پلیئر بار کا انداز</string>
+    <string name="d_player_bar_buttons">پلیئر بار کے بٹن</string>
+    <string name="d_player_bar_progress">پلیئر بار کی پیش رفت</string>
+    <string name="d_player_bar_cover">پلیئر بار میں بڑا کور</string>
+    <string name="d_cover_click">کور پر کلک</string>
+    <string name="d_cover_double_click">کور پر ڈبل کلک</string>
+    <string name="d_cover_right_click">کور پر رائٹ کلک</string>
+    <string name="d_scroll_on_cover">کور پر اسکرول</string>
+    <string name="d_side_scroll_left">کور پر بائیں اسکرول</string>
+    <string name="d_side_scroll_right">کور پر دائیں اسکرول</string>
+    <string name="d_bar_scroll_left">پلیئر بار پر بائیں اسکرول</string>
+    <string name="d_bar_scroll_right">پلیئر بار پر دائیں اسکرول</string>
+    <string name="d_bar_scroll_up">پلیئر بار پر اوپر اسکرول</string>
+    <string name="d_bar_scroll_down">پلیئر بار پر نیچے اسکرول</string>
+    <string name="d_media_buttons">ٹرے اور منی پلیئر کے بٹن</string>
+    <string name="d_hover_add">ماؤس لانے پر قطار میں شامل کرنے کا بٹن</string>
+    <string name="d_whole_player">پورے پلیئر پر کور والے ماؤس ایکشنز</string>
+    <string name="d_cover_beside_lyrics">چلانے یا روکنے کے لیے بولوں کے ساتھ والے چھوٹے کور پر کلک کریں</string>
+    <string name="d_keep_playing_in_tray">ٹرے میں چلاتے رہیں</string>
+    <string name="d_keep_playing_in_tray_info">آن: ونڈو بند کرنے پر Prism بند ہونے کے بجائے ٹرے میں چلتا رہتا ہے۔</string>
+    <string name="d_pause_on_mute">Windows میوٹ ہونے پر روکیں</string>
+    <string name="d_windows_notification">نئی ریلیز کے لیے Windows اطلاعات</string>
+    <string name="d_full_window_view">پوری ونڈو کا منظر</string>
+    <string name="d_keep_screen_on">پوری ونڈو میں اسکرین جاگتی رکھیں</string>
+    <string name="d_lyrics_window">بول سب سے اوپر والی ونڈو میں</string>
+    <string name="d_copy_look_code">لُک کوڈ کاپی کریں</string>
+    <string name="d_item_names">سائیڈ بار میں نام</string>
+    <string name="d_player_bar_progress_color">پلیئر بار کی پیش رفت کا رنگ</string>
+    <string name="d_every_tab">ہر ٹیب</string>
+    <string name="d_always_on_top_lyrics_info">ایک چھوٹی ونڈو جس میں گائی جا رہی سطر ہوتی ہے اور جو دوسری ونڈوز کے اوپر رہتی ہے۔</string>
+    <string name="d_hue">رنگت</string>
+    <string name="d_lightness">ہلکا پن</string>
+
+    <!-- Desktop wording overrides for phone-only strings -->
+    <string name="d_override_big_cover_click">بڑا کور؛ کنٹرولز کے لیے اس پر کلک کریں</string>
+    <string name="d_override_bars_come_back">جیسا ابھی ہے: کلک کرنے یا اسکرول رکنے پر واپس آتے ہیں</string>
+    <string name="d_override_immersive_controls">بول اور قطار پوری ونڈو لیتے ہیں؛ کنٹرولز کے لیے کلک کریں</string>
+    <string name="d_override_lyrics_synced_here">بول جو آپ نے اس کمپیوٹر پر ہم وقت کیے</string>
+    <string name="d_override_system_volume">Windows والیوم</string>
+    <string name="d_override_perf_mode_subtitle">سست کمپیوٹرز کے لیے: ہلکا، کم ایفیکٹس</string>
+    <string name="d_override_double_click_seeks">ڈبل کلک سے آگے پیچھے</string>
+    <string name="d_override_look_keeps">ایک لُک رنگ، فونٹ، آئیکنز، پس منظر، پلیئر اور بولوں کی شکل کو ایک ساتھ رکھتا ہے۔ ایک چنیں اور سب کچھ ایک ساتھ بدل جائے گا۔</string>
+    <string name="d_override_look_step_go_back">%1$s · اس سے پہلے والی حالت پر واپس جانے کے لیے کلک کریں</string>
+    <string name="d_override_look_step_undo">%1$s · کالعدم کرنے کے لیے کلک کریں</string>
+    <string name="d_override_click_still_changes">کلک سے اب بھی گانے بدلتے ہیں</string>
+    <string name="d_override_cover_click_info">پلیئر کے کور پر ایک کلک کیا کرتا ہے۔ کور لے آؤٹ میں یا فل اسکرین ویڈیو پر، کلک کرنے سے اب بھی کنٹرولز دکھتے یا چھپتے ہیں۔</string>
+    <string name="d_override_mouse_actions_work_info">کور کے کلک، ڈبل کلک اور رائٹ کلک کہاں کام کرتے ہیں۔ کہیں بھی: بٹنوں اور بارز کے آس پاس کی جگہ میں بھی، اور کھلے بولوں کے نیچے والے کنٹرولز پر بھی۔ بولوں کے سوا کہیں بھی: بٹنوں اور بارز کے آس پاس، مگر بول کھلے ہوں تو نہیں۔ بٹن اور بارز اپنے کلک خود سنبھالتے ہیں، اور بول اسکرول کرنا بس اسکرول ہی رہتا ہے۔</string>
+    <string name="d_override_lyrics_cover_plays_info">بول کھلے ہوں تو چھوٹے کور پر کلک کرنے سے گانا چلتا یا رکتا ہے اور رائٹ کلک سے بول بند ہو جاتے ہیں۔ بند ہونے پر: کلک کرنے سے بول بند ہو جاتے ہیں۔</string>
+    <string name="d_override_hover_add_info">گانے کی قطار پر ماؤس لانے پر \"قطار میں شامل کریں\" کا فوری بٹن دکھائیں۔</string>
+    <string name="d_override_mouse_and_scroll">ماؤس اور اسکرول</string>
+    <string name="d_override_about_data_info">آپ کا ڈیٹا یہیں رہتا ہے: Prism کا کوئی سرور نہیں۔ آپ کی ہسٹری اور ترتیبات صرف اسی کمپیوٹر پر رہتی ہیں۔</string>
+    <string name="d_override_keeps_audio_log">آڈیو کیا کر رہا ہے اس کا لاگ اس کمپیوٹر پر رکھتا ہے۔ جب تک آپ خود شیئر نہ کریں، کچھ کہیں نہیں بھیجا جاتا۔</string>
+    <string name="d_override_support_prism_info">آپ کی مدد ان ٹیسٹ ڈیوائسز اور ٹولز کا خرچ اٹھاتی ہے جن سے Prism بنایا جاتا ہے۔ آپ مدد کریں یا نہ کریں، ہر فیچر مفت رہتا ہے۔ Ko-fi آپ کے براؤزر میں کھلتا ہے۔</string>
+    <string name="d_override_lossless_info">ہمیشہ دستیاب بہترین آڈیو چلاتا ہے اور hi-res کو پوری ریزولوشن میں رکھتا ہے۔</string>
+    <string name="d_override_volume_leveling_info">ہر گانا اسی کمپیوٹر پر ناپا جاتا ہے اور ایک ہی سطح پر لایا جاتا ہے: اونچے والے نیچے، دھیمے والے اوپر، ایک لِمٹر کے ساتھ تاکہ کچھ نہ پھٹے۔</string>
+    <string name="d_override_artist_link_info">عنوان کے نیچے ایک سے زیادہ فنکار ہوں تو ہر نام کلک کرنے پر اپنا صفحہ کھول سکتا ہے۔ ناموں کے درمیان کلک کرنے پر، یا کسی ایسے نام پر جسے الگ پہچانا نہ جا سکا، اب بھی پوچھا جاتا ہے کہ کون سا فنکار۔</string>
+    <string name="d_override_one_click_asks">ایک کلک پوچھتا ہے کون سا</string>
+    <string name="d_override_visualizer_info">یہ Prism کی اپنی آواز سنتا ہے (مائیکروفون نہیں) اور صرف تب چلتا ہے جب پلیئر کھلا ہو اور چل رہا ہو۔ پرانے کمپیوٹر پر، آف رکھنے سے پلیئر سب سے ہلکا رہتا ہے۔</string>
+    <string name="d_override_player_bg_white_info">پلیئر کے پیچھے کیا ہے۔ سفید ایک سفید پلیئر ہے جس میں گہرا متن اور کنٹرولز ہیں، ہلکی تھیم کے ساتھ جچنے کے لیے؛ بول یا قطار کھلی ہو تو یہ گہرے دھندلے کور میں بدل جاتا ہے، جیسے رنگین میش کرتا ہے۔</string>
+    <string name="d_override_right_hand_time_info">پروگریس بار کے دائیں طرف کا وقت۔ پلیئر پر اسے کلک کرنے سے بھی یہ بدل جاتا ہے۔</string>
+    <string name="d_override_explicit_songs_info">وہ گانے جنہیں YouTube Music نازیبا (E) کے طور پر نشان زد کرتا ہے۔ دکھائیں: جیسے ابھی۔ چھوڑیں: یہ اپنے E کے ساتھ فہرستوں میں رہتے ہیں مگر کبھی نہیں چلتے: ریڈیو، آٹو پلے اور مکسز انہیں شامل نہیں کرتے، اور قطار میں آ جانے والے بھی چھوڑ دیے جاتے ہیں۔ چھپائیں: یہ سرچ، ہوم اور گانوں کی فہرستوں سے بھی نکال دیے جاتے ہیں۔ کوئی گانا تبھی شمار ہوتا ہے جب YouTube Music نے اسے نشان زد کیا ہو؛ مقامی طور پر رکھے گئے بغیر نشان والے گانے پھر بھی چلتے ہیں۔</string>
+    <string name="d_override_music_videos_info">ہر جگہ ویڈیوز: میوزک ویڈیو بطور ویڈیو چلتی ہے۔ ریڈیو میں گانے: آٹو پلے اور ریڈیو اس کی جگہ ویڈیو کا گانا چلاتے ہیں۔ ہر جگہ گانے: آپ جس میوزک ویڈیو پر بھی کلک کریں وہ اپنے گانے کے طور پر چلتی ہے، اور ویڈیو بٹن پھر بھی ویڈیو دکھاتا ہے۔</string>
+    <string name="d_override_pause_fade_info">روکنے پر آواز چوتھائی سیکنڈ میں مدھم ہوتی ہے، اور چلانے پر اسی طرح ابھرتی ہے۔ سسٹم کی طرف سے روکنا (ہیڈ فون نکالنا) اب بھی ایک دم رکتا ہے۔</string>
+    <string name="d_override_keep_shuffle_info">جب پچھلی قطار شفل تھی، تو فہرست میں جس گانے پر آپ کلک کریں وہ پہلے چلتا ہے اور باقی فہرست شفل ہو جاتی ہے۔ ریڈیوز، اکیلے گانے اور ویڈیوز ویسے ہی رہتے ہیں۔</string>
+    <string name="d_override_shuffle_button_info">شفل اور سمارٹ شفل: ہر کلک بند سے شفل، پھر سمارٹ شفل اور واپس بند پر جاتا ہے۔ صرف شفل: بٹن بس شفل آن اور آف کرتا ہے۔</string>
+    <string name="d_override_played_click_title">شفل کے دوران چل چکے گانے پر کلک کرنا</string>
+    <string name="d_override_queue_click_skips_title">آگے کلک کرنے سے اوپر والے گانے چھوٹ جاتے ہیں</string>
+    <string name="d_override_queue_click_skips_info">شفل کے دوران، \"اگلا یہاں سے\" میں نیچے کسی گانے پر کلک کرنے سے وہ چلتا ہے اور فہرست وہیں سے آگے چلتی ہے۔ اس سے اوپر والے گانے چھوڑے ہوئے شمار ہو کر \"چلایا گیا\" میں واپس چلے جاتے ہیں، بجائے اس کے کہ بعد میں چلیں۔</string>
+    <string name="d_override_click_song_title">فہرست میں گانے پر کلک کرنا</string>
+    <string name="d_override_glass_blur_info">شیشے کے پیچھے کے رنگ کتنے پھیلتے ہیں۔ متن جیسی چھوٹی چیزیں مائع شیشے کے پیچھے ہلکا سا کنارہ برقرار رکھتی ہیں چاہے یہ کتنا بھی بڑھا دیں؛ دھندلا شیشہ انہیں بھی گھلا دیتا ہے۔ 100% Prism کی اپنی قدر ہے۔ اس سے اوپر سست کمپیوٹر کے لیے زیادہ محنت ہے۔</string>
+    <string name="d_override_glass_kinds_info">دھندلا شیشہ: بارز اور کنٹرولز کے پیچھے نرم دھندلاہٹ۔ مائع شیشہ: یہ اپنے پیچھے کی چیزوں کو اصلی شیشے کی طرح موڑتے ہیں۔ عام اپنے پیچھے کے رنگوں کو پھیلاتا اور مدھم کرتا ہے؛ شفاف رنگوں کو جیسا ہے ویسا رہنے دیتا ہے۔ دونوں میں سے کسی کے ساتھ بھی بار کے پیچھے کا متن پڑھا نہیں جا سکتا۔</string>
+    <string name="d_override_glass_more_detail">کارڈز، چپس اور گول بٹن</string>
+    <string name="d_override_theme_info">سسٹم Windows کے ڈارک موڈ کی پیروی کرتا ہے۔ سیاہ، خالص سیاہ پر گہرا ہے: آپ نے جو بھی پس منظر چنا ہو، اس کے رنگ اور پیٹرن مدھم ہو کر سیاہ پر رہتے ہیں۔ سسٹم اور ہلکا آپ کا آخری چنا ہوا سیاہ رکھتے ہیں: رات کو سیاہ صفحات کے لیے پہلے سیاہ، پھر سسٹم چنیں۔</string>
+    <string name="d_override_hist_info">آپ جو چلاتے اور تلاش کرتے ہیں اس میں سے Prism اس کمپیوٹر پر کیا رکھتا ہے، اور سائن ان ہونے پر آپ کی YouTube Music ہسٹری کو کیا بتاتا ہے۔</string>
+    <string name="d_override_tune_familiar_new_info">اس کمپیوٹر پر آپ کی اپنی ہسٹری کے مطابق چلتا ہے، اس لیے درست ہے: جو گانے آپ چلا چکے ہیں بمقابلہ جو نہیں چلائے۔ \"جانا پہچانا\" کی طرف، آپ کا اپنا میوزک بھی ریڈیو میں شامل ہو جاتا ہے۔</string>
+    <string name="d_override_tune_radios_info">ہر ریڈیو اور آٹو پلے کے لیے۔ بیچ میں، ریڈیو جیسا آتا ہے ویسا چلتا ہے۔ ہر سلائیڈر صرف اسی کے مطابق چلتا ہے جو Prism کسی گانے کے بارے میں جانتا ہے، اور جس گانے کے بارے میں وہ کچھ نہیں جانتا اسے نہیں ہلاتا۔</string>
+    <string name="d_override_artist_show_info">آپ اور یہ فنکار: آپ کا پہلا پلے، پلیز، وقت اور ٹاپ گانا، اسی کمپیوٹر پر گنے گئے۔ آپ کے لیے لازمی گانے: ان کے ٹاپ گانے، آپ کی سنی ہوئی موسیقی کے مطابق ترتیب دیے گئے۔ آپ کے پسندیدہ گانے: ان کے وہ گانے جو آپ نے پسند کیے، جب کوئی ہوں۔ وکیپیڈیا سے تعارف: آپ کی زبان میں مختصر تعارف، جب Prism کو یقین ہو کہ یہ وہی ہیں۔</string>
+    <string name="d_override_drag_section_info">سیکشن کو ہلانے کے لیے اس کا ہینڈل کھینچیں؛ دکھانے یا چھپانے کے لیے اس پر کلک کریں۔</string>
+    <string name="d_override_speed_dial_ytm_info">اسپیڈ ڈائل YouTube Music کی اپنی ٹائلز سے شروع ہوتا ہے اور اس کمپیوٹر پر آپ کے سب سے زیادہ چلائے گئے گانوں سے بھرتا ہے۔ آن ہونے پر یہ صرف YouTube Music والی رکھتا ہے۔ جب YouTube Music کے پاس کوئی نہ ہو (سائن آؤٹ یا آف لائن)، تو آپ کی پھر بھی دکھائی دیتی ہیں۔</string>
+    <string name="d_override_speed_dial_plays_first_info">YouTube، Prism کو اپنی ویب سائٹ کی ٹائلیں بھیجتا ہے، جو اس کی ایپ والی نہیں ہوتیں اور ہمیشہ آپ کے چلائے ہوئے گانوں کے مطابق نہیں ہوتیں۔ آن ہونے پر، پچھلے تین مہینوں میں اس کمپیوٹر پر آپ نے جو سب سے زیادہ چلایا وہ پہلے آتا ہے، اور باقی جگہ YouTube کی ٹائلیں بھرتی ہیں۔</string>
+    <string name="d_override_pick_plays_similar">انتخاب پر کلک کرنے سے وہ چلتا ہے، پھر اس جیسے گانے</string>
+    <string name="d_override_pick_plays_quick_picks">انتخاب پر کلک کرنے سے وہاں سے فوری انتخاب ترتیب سے چلتے ہیں</string>
+    <string name="d_override_last_album_info">وہ البم جو آپ آخری بار چلا رہے تھے (یا دسمبر میں آپ کا Rewind)، ہوم کے سلام کے نیچے۔ کھولنے کے لیے کلک کریں۔</string>
+    <string name="d_override_sidebar_items_info">زیادہ سے زیادہ %1$s آئٹمز پر نشان لگائیں اور منتقل کرنے کے لیے کسی کو کھینچیں؛ نام بدلنے کے لیے آئٹم کے نام پر کلک کریں۔ ہوم، لائبریری یا ترتیبات رکھیں، تاکہ ترتیبات تک ہمیشہ پہنچا جا سکے۔</string>
+    <string name="d_override_romanize_info">کوریائی، جاپانی، روسی اور یونانی اسی کمپیوٹر پر لاطینی حروف میں لکھے جاتے ہیں (کراؤکی کے ساتھ لفظ بہ لفظ)؛ دوسرے رسم الخط Google Translate سے، جسے صرف بولوں کا متن بھیجا جاتا ہے۔</string>
+    <string name="d_override_lyrics_offset_info">ہر گانے کے بول تھوڑا پہلے یا بعد میں کر دیتا ہے، گانے کی اپنی ٹائمنگ کے علاوہ۔ ان اسپیکرز یا ہیڈ فونز کے لیے جو آواز دیر سے چلاتے ہیں، تاکہ الفاظ پھر سے آواز کے ساتھ روشن ہوں۔ فوراً بدلتا ہے، چلتے گانے کے لیے بھی۔</string>
+    <string name="d_override_lyrics_source_button_info">ایک بٹن جو دکھاتا ہے کہ بول کہاں سے آئے ہیں؛ دوسرا ماخذ چننے کے لیے اس پر کلک کریں۔</string>
+    <string name="d_override_system_language">Windows کی زبان</string>
+    <string name="d_override_text_size_info">Windows کے اپنے متن کے سائز کے علاوہ۔</string>
+    <string name="d_override_controls_style_info">Prism کے اپنے، آپ کی روشنی سے روشن، یا Prism 1.6 والے: آپ کے ایکسنٹ میں کلاسک کنٹرولز۔</string>
+    <string name="d_override_video_crop_info">YouTube کی ویڈیو تصاویر چوڑی ہوتی ہیں، اوپر اور نیچے سیاہ پٹیوں کے ساتھ۔ آن ہونے پر Prism پٹیاں کاٹ کر تصویر کا درمیانی حصہ مربع کور کے طور پر استعمال کرتا ہے: پلیئر پر اور فہرستوں میں۔</string>
+    <string name="d_override_sound_output_not_responding">آپ کے ہیڈ فون یا اسپیکر جواب نہیں دے رہے۔ انہیں دوبارہ جوڑ کر دیکھیں یا کوئی اور آؤٹ پٹ ڈیوائس چنیں</string>
+
+    <!-- Tray, window chrome, theme menu & mini player -->
+    <string name="d_open_prism">Prism کھولیں</string>
+    <string name="d_mini_player">منی پلیئر</string>
+    <string name="d_quit">بند کریں</string>
+    <string name="d_forward">آگے</string>
+    <string name="d_switch_to_light">ہلکی تھیم پر جائیں</string>
+    <string name="d_switch_to_dark">گہری تھیم پر جائیں</string>
+    <string name="d_minimize">چھوٹا کریں</string>
+    <string name="d_maximize">بڑا کریں</string>
+    <string name="d_same_as_windows">Windows جیسا</string>
+    <string name="d_reset_look">لُک ری سیٹ کریں</string>
+    <string name="d_apply">لاگو کریں</string>
+    <string name="d_theme_and_looks">تھیم اور لُکس</string>
+    <string name="d_album_cover">البم کور</string>
+    <string name="d_cover">کور</string>
+    <string name="d_pick_a_song_to_play">چلانے کے لیے کوئی گانا چنیں</string>
+    <string name="d_repeat_state">دہرائیں: %1$s</string>
+    <string name="d_prism_mini_player">Prism منی پلیئر</string>
+    <string name="d_close_mini_player">منی پلیئر بند کریں</string>
+    <string name="d_close_player">پلیئر بند کریں</string>
+
+    <!-- Update banner (UpdateStrings) -->
+    <string name="d_update_is_out">Prism %1$s آ گیا ہے</string>
+    <string name="d_update_downloading">Prism %1$s ڈاؤن لوڈ ہو رہا ہے…</string>
+    <string name="d_update_downloading_percent">Prism %1$s ڈاؤن لوڈ ہو رہا ہے… %2$d%%</string>
+    <string name="d_update_installing">انسٹالر کھل رہا ہے۔ اپ ڈیٹ کے لیے Prism بند ہو رہا ہے۔</string>
+
+    <!-- About page (AboutStrings) -->
+    <string name="d_about_prism">Prism کے بارے میں</string>
+    <string name="d_about_version">ورژن %1$s</string>
+    <string name="d_about_version_preview">ورژن %1$s (پیش نظارہ)</string>
+    <string name="d_about_free_software">Prism ایک آزاد سافٹ ویئر ہے جو GNU General Public License، ورژن 3 یا بعد کے تحت ہے۔ آپ اسے استعمال کر سکتے ہیں، سمجھ سکتے ہیں، شیئر کر سکتے ہیں اور بدل سکتے ہیں؛ کاپیاں اور بدلے ہوئے ورژنز اسی لائسنس کے تحت، اپنے سورس کوڈ کے ساتھ رہنے چاہئیں۔</string>
+    <string name="d_about_source_code">سورس کوڈ</string>
+    <string name="d_about_gpl_3">GNU GPL 3.0</string>
+    <string name="d_about_prisms_license">Prism کا لائسنس</string>
+    <string name="d_about_built_with">ان سے بنایا گیا</string>
+    <string name="d_about_click_one">لائسنس پڑھنے کے لیے کسی پر کلک کریں۔</string>
+    <string name="d_about_project_page">پروجیکٹ کا صفحہ</string>
+
+    <!-- Sign-in & Prism Connect (SignInStrings) -->
+    <string name="d_signin_title">اپنا YouTube Music لے آئیں</string>
+    <string name="d_signin_intro">آپ کی پسند، پلے لسٹس اور ہسٹری۔ سائن ان اسی کمپیوٹر پر رہتا ہے، آپ کے Windows اکاؤنٹ کے لیے مہربند؛ Prism کا کوئی سرور نہیں۔</string>
+    <string name="d_signin_from_phone">اپنے فون سے</string>
+    <string name="d_signin_from_phone_how_2">اسے فون کے کیمرے سے اسکین کر کے Prism میں کھولیں۔ یہ اس کمپیوٹر کو سنک کے لیے جوڑتا ہے، اور اگر آپ کا فون سائن ان ہو تو اسے بھی سائن ان کر دیتا ہے۔</string>
+    <string name="d_signin_or_enter">کوڈ %1$s</string>
+    <string name="d_signin_link">یا یہ لنک فون پر کھولیں:</string>
+    <string name="d_signin_phone_version">آپ کے فون پر Prism کا ایسا ورژن چاہیے جو اپنا سائن ان کمپیوٹر کو بھیج سکے۔</string>
+    <string name="d_signin_no_network">یہ کمپیوٹر ایسے نیٹ ورک پر نہیں جہاں تک فون پہنچ سکے۔ اس کے بجائے بیک اپ فائل استعمال کریں۔</string>
+    <string name="d_signin_port_busy">Prism یہاں فون کا انتظار نہیں کر سکا۔ اس کے بجائے بیک اپ فائل استعمال کریں۔</string>
+    <string name="d_signin_waiting">آپ کے فون کا انتظار…</string>
+    <string name="d_signin_paired_with">‏%1$s کے ساتھ جڑ گیا۔ سائن ان کا انتظار…</string>
+    <string name="d_signin_paired_sync">سنک کے لیے %1$s کے ساتھ جڑ گیا۔ سائن ان بھی کرنا ہو تو سائن ان والے فون سے QR کوڈ اسکین کریں۔</string>
+    <string name="d_signin_from_backup">بیک اپ فائل سے</string>
+    <string name="d_signin_from_backup_how">فون پر بنایا گیا بیک اپ چنیں (ترتیبات › بیک اپ اور بارے میں، \"اکاؤنٹس\" پر نشان کے ساتھ)۔ اس میں سے صرف سائن ان استعمال ہوتا ہے۔</string>
+    <string name="d_signin_choose_file">فائل چنیں</string>
+    <string name="d_signin_pick_title">Prism بیک اپ چنیں</string>
+    <string name="d_signin_no_sign_in">اس بیک اپ میں کوئی سائن ان نہیں</string>
+    <string name="d_signin_not_a_backup">یہ Prism بیک اپ نہیں ہے</string>
+    <string name="d_signin_could_not_save">Prism اس کمپیوٹر پر سائن ان محفوظ نہیں رکھ سکا</string>
+    <string name="d_signin_signed_in">سائن ان</string>
+    <string name="d_signin_signed_in_as">‏%1$s کے طور پر سائن ان</string>
+    <string name="d_signin_sign_out_note">سائن آؤٹ کرنے سے سائن ان اس کمپیوٹر سے ہٹ جاتا ہے۔</string>
+    <string name="d_signin_sign_out_and_forget">سائن آؤٹ کریں اور فون بھول جائیں</string>
+    <string name="d_signin_sign_out_failed">Prism سائن ان فائل حذف نہیں کر سکا، اس لیے اگلی بار یہ دوبارہ سائن ان ہوگا۔ Prism دوبارہ چلائیں اور پھر سائن آؤٹ کریں۔</string>
+    <string name="d_signin_link_stopped">Prism نے فون کا انتظار بند کر دیا۔ \"سائن ان\" دوبارہ کھولیں یا بیک اپ فائل استعمال کریں۔</string>
+    <string name="d_signin_paired_phones">جڑے ہوئے فون</string>
+    <string name="d_signin_paired_phones_note">یہ صفحہ کھلا ہونے پر یہ فون اپنا سائن ان یہاں بھیج سکتے ہیں۔ جو استعمال نہ ہو اسے بھول جائیں۔</string>
+    <string name="d_signin_forget">بھول جائیں</string>
+    <string name="d_signin_switch_title">اکاؤنٹ بدلیں؟</string>
+    <string name="d_signin_switch_ask">%1$s اس کمپیوٹر کو %3$s کے بجائے %2$s کے طور پر سائن ان کرنا چاہتا ہے۔</string>
+    <string name="d_signin_switch_no">موجودہ رکھیں</string>
+    <string name="d_signin_another_account">کوئی اور اکاؤنٹ</string>
+    <string name="d_signin_phone_too_old">اس کمپیوٹر کو سائن ان کرنے کے لیے پہلے فون پر Prism اپ ڈیٹ کریں</string>
+    <string name="d_signin_only_sign_in">یہ کمپیوٹر صرف سائن ان قبول کرتا ہے</string>
+    <string name="d_signin_not_pairing">%1$s ابھی جوڑ نہیں رہا: کمپیوٹر پر \"سائن ان\" کھولیں</string>
+    <string name="d_signin_too_many_tries">جوڑنے کی بہت زیادہ کوششیں۔ ایک منٹ انتظار کریں</string>
+    <string name="d_signin_code_didnt_match">یہ کوڈ میل نہیں کھایا۔ دوبارہ کوشش کریں</string>
+    <string name="d_signin_not_paired_any_more">%1$s اب %2$s کے ساتھ جڑا ہوا نہیں</string>
+    <string name="d_signin_signed_in_from">‏%1$s سے سائن ان ہو گیا</string>
+    <string name="d_signin_only_phone">صرف فون ہی اس کمپیوٹر کو سائن ان کر سکتا ہے</string>
+    <string name="d_signin_pairing_busy">ابھی کوئی اور فون جڑ رہا ہے۔ تھوڑی دیر بعد کوشش کریں</string>
+    <string name="d_signin_switch_declined">اس کمپیوٹر نے وہی اکاؤنٹ رکھا جس میں سائن ان ہے</string>
+
+    <!-- Bring library & startup notices (BringLibraryStrings) -->
+    <string name="d_bring_title">اپنی لائبریری فون سے لے آئیں</string>
+    <string name="d_bring_how">فون کے بیک اپ سے آپ کے پلیز، پسند اور Prism کی اپنی پلے لسٹس۔ فون پر: ترتیبات › بیک اپ اور بارے میں، \"سماعت کی ہسٹری اور Replay\" پر نشان کے ساتھ۔ آپ کا YouTube Music اکاؤنٹ نہیں بدلتا۔</string>
+    <string name="d_bring_choose">بیک اپ فائل چنیں</string>
+    <string name="d_bring_working">آپ کی لائبریری لائی جا رہی ہے…</string>
+    <string name="d_bring_done">ہو گیا: %1$s اور %2$s اب یہاں ہیں۔</string>
+    <string name="d_bring_kept">اس کمپیوٹر کی پچھلی لائبریری %1$s میں رکھی گئی ہے۔</string>
+    <string name="d_bring_ask_title">اس کمپیوٹر کی لائبریری بدلیں؟</string>
+    <string name="d_bring_ask_text">اس کمپیوٹر پر پہلے سے اپنے پلیز یا پسند موجود ہیں۔ فون کی لائبریری ان کی جگہ لے لے گی؛ اس کمپیوٹر کی لائبریری کی ایک کاپی رکھی جاتی ہے، اس لیے کچھ ضائع نہیں ہوتا۔</string>
+    <string name="d_bring_replace">بدلیں</string>
+    <string name="d_bring_no_library">اس بیک اپ میں کوئی لائبریری نہیں۔ \"سماعت کی ہسٹری اور Replay\" پر نشان لگا کر دوبارہ بنائیں۔</string>
+    <string name="d_bring_failed">لائبریری نہیں لائی جا سکی۔ کچھ نہیں بدلا۔</string>
+    <string name="d_bring_no_database">Prism ابھی لائبریری نہیں رکھ سکتا، اس لیے اسے لانے کی کوئی جگہ نہیں۔</string>
+    <string name="d_bring_too_new">اس کمپیوٹر پر آپ کی لائبریری Prism کے نئے ورژن کی ہے۔ اسے کھولنے کے لیے Prism اپ ڈیٹ کریں۔ تب تک Prism معمول کے مطابق چلاتا ہے مگر کچھ نیا نہیں رکھتا؛ آپ کی لائبریری جوں کی توں رہتی ہے۔</string>
+    <string name="d_bring_unreadable">Prism اس کمپیوٹر پر آپ کی لائبریری نہیں کھول سکا، اس لیے فی الحال کچھ نیا نہیں رکھتا۔ آپ کی فائل ویسی ہی ہے۔</string>
+
+    <!-- Library actions & song/playlist menus -->
+    <string name="d_lib_couldnt_sync_like">پسند سنک نہیں ہو سکی: %1$s</string>
+    <plurals name="d_lib_not_on_youtube">
+        <item quantity="one">%1$d پسند ابھی YouTube Music پر نہیں ہے۔ Prism میں وہ پسندیدہ رہے گی۔</item>
+        <item quantity="other">%1$d پسند ابھی YouTube Music پر نہیں ہیں۔ Prism میں وہ پسندیدہ رہیں گی۔</item>
+    </plurals>
+    <string name="d_lib_added_to_playlist">پلے لسٹ میں شامل ہو گیا</string>
+    <string name="d_lib_already_in_playlist">پہلے سے پلے لسٹ میں ہے</string>
+    <string name="d_lib_couldnt_add_to_playlist">پلے لسٹ میں شامل نہیں ہو سکا</string>
+    <string name="d_lib_enter_playlist_name">پلے لسٹ کا نام لکھیں</string>
+    <string name="d_lib_playlist_created">پلے لسٹ بن گئی</string>
+    <string name="d_lib_couldnt_create_playlist">پلے لسٹ نہیں بن سکی</string>
+    <string name="d_lib_removed_from_playlist">پلے لسٹ سے ہٹا دیا گیا</string>
+    <string name="d_lib_couldnt_remove_from_playlist">پلے لسٹ سے نہیں ہٹایا جا سکا</string>
+    <string name="d_lib_playlist_renamed">پلے لسٹ کا نام بدل گیا</string>
+    <string name="d_lib_couldnt_rename_playlist">پلے لسٹ کا نام نہیں بدلا جا سکا</string>
+    <string name="d_lib_playlist_deleted">پلے لسٹ حذف ہو گئی</string>
+    <string name="d_lib_couldnt_delete_playlist">پلے لسٹ حذف نہیں ہو سکی</string>
+    <string name="d_song_menu_more_options">%1$s کے مزید اختیارات</string>
+    <string name="d_song_menu_add_to_playlist_ellipsis">پلے لسٹ میں شامل کریں…</string>
+    <string name="d_song_menu_sign_in_to_add">پلے لسٹ میں شامل کرنے کے لیے سائن ان کریں</string>
+    <string name="d_song_menu_remove_from_playlist">اس پلے لسٹ سے ہٹائیں</string>
+    <string name="d_song_menu_sign_in_to_remove">ہٹانے کے لیے سائن ان کریں</string>
+    <string name="d_playlist_no_playlists_yet">ابھی کوئی پلے لسٹ نہیں۔</string>
+    <string name="d_playlist_name_label">پلے لسٹ کا نام</string>
+    <string name="d_playlist_adds_song">\"%1$s\" شامل کرتا ہے</string>
+    <string name="d_playlist_rename_title">پلے لسٹ کا نام بدلیں</string>
+    <string name="d_playlist_delete_confirm">\"%1$s\" کو اپنی YouTube Music لائبریری سے حذف کریں؟ یہ واپس نہیں ہو سکتا۔</string>
+    <string name="d_playlist_options">پلے لسٹ کے اختیارات</string>
+    <string name="d_playlist_sign_in_to_rename">نام بدلنے کے لیے سائن ان کریں</string>
+    <string name="d_playlist_sign_in_to_delete">حذف کرنے کے لیے سائن ان کریں</string>
+
+    <!-- Common & desktop screens -->
+    <string name="d_ok">ٹھیک ہے</string>
+    <string name="d_retry">دوبارہ کوشش کریں</string>
+    <string name="d_related">متعلقہ</string>
+    <string name="d_loading">لوڈ ہو رہا ہے…</string>
+    <string name="d_loading_named">%1$s لوڈ ہو رہا ہے…</string>
+    <string name="d_replay_subtitle">آپ کے تمام آلات پر سننے کے اعداد و شمار</string>
+    <string name="d_home_shortcuts_hint">Space چلائیں/روکیں · Ctrl → اگلا · Ctrl L بول</string>
+    <string name="d_home_loading">ہوم لوڈ ہو رہا ہے…</string>
+    <string name="d_home_error">ہوم لوڈ نہیں ہو سکا</string>
+    <string name="d_home_empty_title">ہوم پر ابھی کچھ نہیں</string>
+    <string name="d_home_empty_subtitle">موسیقی ڈھونڈنے کے لیے \"دریافت\" یا \"تلاش\" آزمائیں۔</string>
+    <string name="d_coming_soon_search">جلد آ رہا ہے۔ ابھی گانے ڈھونڈنے اور قطار میں لگانے کے لیے تلاش (Ctrl K) استعمال کریں۔</string>
+    <string name="d_explore_loading">دریافت لوڈ ہو رہا ہے…</string>
+    <string name="d_explore_error">دریافت لوڈ نہیں ہو سکا</string>
+    <string name="d_explore_empty_title">ابھی دریافت کرنے کو کچھ نہیں</string>
+    <string name="d_explore_empty_subtitle">تھوڑی دیر بعد دوبارہ کوشش کریں۔</string>
+    <string name="d_explore_category_error">زمرہ لوڈ نہیں ہو سکا</string>
+    <string name="d_library_sign_in_title">اپنی لائبریری دیکھنے کے لیے سائن ان کریں</string>
+    <string name="d_library_sign_in_subtitle">سائن ان کرنے کے بعد آپ کی پلے لسٹس، البمز، فنکار اور پسندیدہ گانے یہاں دکھیں گے۔</string>
+    <string name="d_library_loading">آپ کی لائبریری لوڈ ہو رہی ہے…</string>
+    <string name="d_library_error">لائبریری لوڈ نہیں ہو سکی</string>
+    <string name="d_library_empty_title">آپ کی لائبریری خالی ہے</string>
+    <string name="d_library_empty_subtitle">گانے پسند کریں یا البمز اور پلے لسٹس محفوظ کریں تاکہ وہ یہاں دکھیں۔</string>
+    <string name="d_library_tab_empty">%1$s میں کچھ نہیں</string>
+    <string name="d_artist_loading">فنکار لوڈ ہو رہا ہے…</string>
+    <string name="d_artist_error">فنکار لوڈ نہیں ہو سکا</string>
+    <string name="d_artist_not_found">فنکار نہیں ملا</string>
+    <string name="d_artist_empty">اس فنکار کے لیے کچھ درج نہیں</string>
+    <string name="d_collection_album_error">البم لوڈ نہیں ہو سکا</string>
+    <string name="d_collection_playlist_error">پلے لسٹ لوڈ نہیں ہو سکی</string>
+    <string name="d_collection_album_not_found">البم نہیں ملا</string>
+    <string name="d_collection_playlist_empty">پلے لسٹ خالی ہے</string>
+    <string name="d_collection_album_no_tracks">کوئی ٹریک درج نہیں</string>
+    <string name="d_collection_playlist_no_tracks">اس پلے لسٹ میں کوئی ٹریک نہیں</string>
+    <string name="d_mix_fallback">مکس</string>
+    <string name="d_mix_gone_title">یہ مکس اب یہاں نہیں ہے</string>
+    <string name="d_mix_gone_subtitle">\"آپ کے لیے تیار کردہ\" ہر روز نئے مکس بناتا ہے۔</string>
+    <string name="d_search_results_for">\"%1$s\" کے نتائج</string>
+    <string name="d_search_hint">گانے، البمز، فنکار اور پلے لسٹس تلاش کرنے کے لیے سائیڈ بار کے سرچ باکس (Ctrl K) میں لکھیں۔</string>
+    <string name="d_search_searching">YouTube Music میں تلاش جاری ہے…</string>
+    <string name="d_search_failed">تلاش ناکام</string>
+    <string name="d_search_no_results">کوئی نتیجہ نہیں ملا۔</string>
+    <string name="d_search_unreachable">YouTube Music تک رسائی نہیں ہو سکی</string>
+    <string name="d_player_queue_hint">تلاش سے کوئی گانا قطار میں لگائیں</string>
+    <string name="d_player_up_next_count">اگلا · %1$d</string>
+    <string name="d_player_related_none">اس گانے سے متعلق کچھ نہیں ملا</string>
+    <string name="d_player_no_track">کوئی ٹریک منتخب نہیں۔</string>
+    <string name="d_player_queue_empty">قطار خالی ہے</string>
+    <string name="d_player_drag_reorder">ترتیب بدلنے کے لیے کھینچیں</string>
+    <string name="d_player_remove_from_queue">قطار سے ہٹائیں</string>
+    <string name="d_lyrics_loading">بول لوڈ ہو رہے ہیں...</string>
+    <string name="d_lyrics_none">اس گانے کے بول نہیں ہیں</string>
+    <string name="d_lyrics_romanize">لاطینی حروف میں</string>
+    <string name="d_lyrics_word_synced">لفظ بہ لفظ ہم وقت</string>
+    <string name="d_lyrics_synced">ہم وقت</string>
+    <string name="d_lyrics_plain">سادہ</string>
+    <string name="d_lyrics_embedded">فائل میں شامل</string>
+    <string name="d_lyrics_synced_by_you">آپ کے ہم وقت کیے ہوئے</string>
+    <string name="d_eq_correction_info">ہر ساؤنڈ ڈیوائس اپنی الگ درستگی رکھتی ہے، جو تب استعمال ہوتی ہے جب بھی Windows اس کے ذریعے Prism چلاتا ہے۔ درستگیاں AutoEq پروجیکٹ (Jaakko Pasanen، MIT لائسنس) سے آتی ہیں، oratory1990، crinacle اور دیگر کی پیمائشوں سے۔ صرف ہیڈ فون کا نام GitHub پر دیکھا جاتا ہے۔</string>
+    <!-- desktop/extras1 -->
+    <string name="d_lastfm">Last.fm</string>
+    <string name="d_lastfm_waiting">اپنے براؤزر میں Last.fm کے صفحے پر Prism کو اجازت دیں… انتظار روکنے کے لیے کلک کریں۔</string>
+    <string name="d_lastfm_failed">Last.fm جڑ نہیں سکا۔ دوبارہ کوشش کے لیے کلک کریں۔</string>
+    <string name="d_discord_no_app">Discord ایپ کا انتظار</string>
+    <string name="d_discord_info">آپ کی Discord پروفائل گانا اور اس کی پیش رفت دکھاتی ہے، اس کمپیوٹر پر کھلی Discord ایپ کے ذریعے۔ Prism میں Discord سائن اِن نہیں ہے۔ آن ہونے پر، آپ کے سنتے وقت گانوں اور فنکاروں کے نام Discord کو جاتے ہیں۔</string>
+    <!-- desktop/replay -->
+    <string name="d_rewind_ready_text">موسیقی میں آپ کا سال: آپ کے ٹاپ گانے، فنکار اور بہت کچھ، اسی کمپیوٹر پر بنا۔</string>
+    <string name="d_share_save">تصویر کے طور پر محفوظ کریں…</string>
+    <string name="d_share_copy">تصویر کاپی کریں</string>
+    <string name="d_share_saved">محفوظ ہو گیا: %1$s</string>
+    <string name="d_share_copied">تصویر کاپی ہو گئی</string>
+    <string name="d_share_failed">تصویر نہیں بن سکی</string>
+    <string name="d_story_keys">اگلے کے لیے کلک کریں یا → دبائیں، پیچھے جانے کے لیے ←، روکنے کے لیے Space، بند کرنے کے لیے Esc</string>
+    <!-- desktop/backup -->
+    <string name="d_backup_library_detail">آپ کے ٹیگز، Prism کی پلے لسٹس، فولڈرز اور پنز، ستارہ لگے فنکار، آپ کے کور اور Blends</string>
+    <string name="d_restore_it_holds">اس میں ہے: %1$s۔ اس کمپیوٹر پر یہ بیک اپ والے سے بدل جائیں گے؛ باقی جیسا ہے ویسا رہے گا۔ پھر Prism دوبارہ شروع ہوگا۔</string>
+    <string name="d_restore_open_again">Prism ابھی بند ہو رہا ہے۔ ریسٹور مکمل کرنے کے لیے اسے دوبارہ کھولیں۔</string>
+    <string name="d_restore_undone">آپ کا بیک اپ لگایا نہیں جا سکا، اس لیے کچھ نہیں بدلا۔</string>
+    <string name="d_imp_subtitle">Spotify اور YouTube Music سے، اسی کمپیوٹر پر پڑھا جاتا ہے</string>
+    <string name="d_imp_row_detail">Spotify یا YouTube Music سے</string>
+    <string name="d_imp_group_info">Spotify کے ڈیٹا ڈاؤن لوڈ سے اپنے پلیز لائیں، یا Google Takeout سے اپنی YouTube Music ہسٹری۔ یہ اسی کمپیوٹر پر پڑھے جاتے ہیں اور Prism کے اپنے پلیز سے الگ رکھے جاتے ہیں۔</string>
+    <string name="d_imp_bring_from_info">Spotify: spotify.com پر Account → Privacy → اپنا ڈیٹا ڈاؤن لوڈ کریں۔ اکاؤنٹ ڈیٹا چند دن میں آتا ہے (ایک سال کے پلیز)؛ Extended streaming history زیادہ سے زیادہ 30 دن میں آتی ہے (شامل ہونے کے بعد سے ہر پلے)۔ آئی ہوئی zip یا اس کے اندر کی فائلیں چنیں۔\n\nYouTube Music: takeout.google.com پر YouTube اور YouTube Music چنیں، صرف ہسٹری، JSON میں۔ zip یا watch-history.json چنیں۔\n\nکچھ بھی کہیں نہیں بھیجا جاتا۔ ہر گانا ڈھونڈنے کے لیے Prism اسے ویسے ہی تلاش کرتا ہے جیسے اس کی تلاش کرتی ہے۔</string>
+    <string name="d_imp_spotify_detail">اس کا ڈیٹا ڈاؤن لوڈ: آپ کے پلیز</string>
+    <string name="d_imp_brought">%2$s گانوں کے %1$s پلیز لائے گئے۔ Prism اب انہیں ملا رہا ہے۔</string>
+    <string name="d_imp_library_on_phone">اس کے پسندیدہ گانے، پلے لسٹس، البمز اور فنکار ابھی کمپیوٹر پر نہیں لائے جاتے۔ ان کے لیے یہ ڈاؤن لوڈ اپنے فون پر لائیں۔</string>
+    <string name="d_imp_remove_text">اس کے پلیز Replay، Rewind اور آپ کے مکسز سے ہٹ جاتے ہیں۔</string>
+    <string name="d_imp_matching_now">ابھی ملایا جا رہا ہے: %2$s میں سے %1$s</string>
+    <!-- desktop/lyric-tools -->
+    <!-- Sync these lyrics on a computer (B32): the keys, under the line count. -->
+    <string name="d_sync_keys">ہر سطر شروع ہونے پر Space یا Enter دبائیں۔ ↑ ↓ سے سطر چنیں، ← → سے اسے آگے پیچھے کریں (Shift: زیادہ)، Alt + ← → سے سب کو ہلائیں، Backspace سے واپس کریں، P سے چلائیں یا روکیں، Ctrl + S سے محفوظ کریں۔ کسی سطر سے چلانے کے لیے اس پر کلک کریں۔</string>
+    <!-- When another song is playing than the one being synced. -->
+    <string name="d_sync_play_this_song">اس کی سطریں نشان زد کرنے کے لیے یہ گانا دوبارہ چلائیں۔</string>
+    <string name="d_lrclib_saved_note">اس کمپیوٹر پر محفوظ ہو گئے۔ یہ ہم وقت بول LRCLIB پر شیئر کریں تاکہ دوسروں کو بھی ملیں؟</string>
+    <string name="d_lrclib_failed_kept">آپ کے ہم وقت بول اب بھی اس کمپیوٹر پر محفوظ ہیں۔</string>
+    <!-- Picked lyric lines copied as text (B33). -->
+    <string name="d_lyric_lines_copied">سطریں کاپی ہو گئیں</string>
+    <!-- desktop/finish-m4 -->
+    <!-- Self-test, diagnostics and crash log (B47). -->
+    <string name="d_override_selftest_info">چند تیز جانچیں، ایک کے بعد ایک، اور کسی کے ناکام ہونے پر کیا کرنا ہے۔ یہ صرف YouTube اور بول کی ایک سروس سے پوچھتی ہیں، جیسا گانا چلانے میں ہوتا ہے۔ نتیجہ اسی کمپیوٹر پر رہتا ہے جب تک آپ اسے کاپی نہ کریں۔</string>
+    <string name="d_override_selftest_fix_online">اس کمپیوٹر کو انٹرنیٹ سے جوڑیں، پھر دوبارہ جانچیں۔</string>
+    <string name="d_override_selftest_fix_solver">Prism اس کمپیوٹر پر YouTube کا پلیئر اسکرپٹ نہیں چلا سکا۔ Prism کی اپ ڈیٹ چیک کریں، پھر دوبارہ جانچیں۔</string>
+    <string name="d_selftest_copy">نتیجہ کاپی کریں</string>
+    <!-- The last crash's row: %1$s is its date and time. -->
+    <string name="d_last_crash_copy">%1$s · تفصیلات کاپی کرنے کے لیے کلک کریں</string>
+    <string name="d_crash_info">Prism اچانک بند ہو گیا۔ کیا غلط ہوا یہ اسی کمپیوٹر پر محفوظ ہے (صرف آخری چند کریشز)۔ اسے شیئر کرنا، مثلاً GitHub کے ذریعے، اسے ٹھیک کرنے میں مدد دیتا ہے۔ جب تک آپ شیئر نہ کریں کچھ بھی کہیں نہیں بھیجا جاتا۔</string>
+    <string name="d_copy_diagnostics">تشخیص کاپی کریں</string>
+    <string name="d_copy_diagnostics_info">لاگ، آخری کریشز اور آڈیو سیٹنگز، بطور متن۔ جہاں آپ مسئلہ رپورٹ کریں وہاں پیسٹ کریں۔</string>
+    <string name="d_open_diagnostics_folder">فولڈر کھولیں</string>
+    <string name="d_open_diagnostics_folder_info">جہاں اس کمپیوٹر پر لاگ اور کریشز محفوظ ہیں</string>
+    <!-- Customize Home's "Add a section": how to pin an album, playlist or artist on the desktop. -->
+    <string name="d_override_to_pin_section">کسی البم یا پلے لسٹ کو سیکشن کے طور پر پِن کرنے کے لیے: اس کا صفحہ کھولیں اور \"ہوم پر پِن کریں\" پر کلک کریں۔</string>
+    <!-- desktop/spotify-uploads -->
+    <!-- Spotify with your own developer app (B6): the page's words where the phone's say phone or tap. -->
+    <string name="d_spot_about">Spotify کا آفیشل Web API، ایک ڈیولپر ایپ کے ذریعے جو آپ Spotify کے ڈیش بورڈ میں اپنے لیے بناتے ہیں۔ Spotify، Development Mode میں ڈیولپر ایپ کو زیادہ سے زیادہ 5 صارفین کی اجازت دیتا ہے اور اس کے مالک کے پاس Spotify Premium ہونا ضروری ہے؛ آپ کی ایپ صرف آپ کے لیے ہے۔ آپ اپنے براؤزر میں Spotify کے اپنے صفحے پر سائن ان کرتے ہیں، اس لیے Prism کبھی آپ کا پاس ورڈ نہیں دیکھتا، اور یہ رسائی صرف اسی کمپیوٹر پر، آپ کے Windows اکاؤنٹ کے لیے محفوظ کر کے رکھتا ہے، کبھی بیک اپس میں نہیں۔ کچھ بھی Spotify کے سوا کہیں نہیں جاتا، اور ہر گانا ڈھونڈنے کے لیے YouTube Music کی سرچ تک۔</string>
+    <string name="d_spot_step_2">2۔ Create app پر کلک کریں۔ اسے کوئی بھی نام اور تفصیل دیں (مثلاً \"My Prism\")۔ ویب سائٹ خالی رہ سکتی ہے۔</string>
+    <string name="d_spot_step_3">3۔ Redirect URIs کے نیچے بالکل یہی پتہ شامل کریں (کاپی کریں پر کلک کریں)، پھر Add پر کلک کریں۔ اگر آپ کی ایپ پہلے سے فون پر Prism کے ساتھ کام کرتی ہے تو یہ پتہ پہلے سے وہاں موجود ہے: ایک ہی ایپ اور پتہ دونوں پر کام کرتے ہیں۔</string>
+    <string name="d_spot_step_4">4۔ \"Which API/SDKs are you planning to use?\" کے نیچے Web API پر نشان لگائیں۔ Spotify کی شرائط سے اتفاق کریں اور Save پر کلک کریں۔</string>
+    <string name="d_spot_step_6">6۔ Client ID یہاں پیسٹ کریں اور جوڑیں پر کلک کریں۔ Spotify آپ کے براؤزر میں اتفاق مانگتا ہے؛ اس کے بعد آپ وہ ٹیب بند کر سکتے ہیں۔</string>
+    <string name="d_spot_browser_done">Spotify نے جواب دے دیا۔ آپ یہ ٹیب بند کر کے Prism میں واپس جا سکتے ہیں۔</string>
+    <string name="d_spot_no_browser">Prism آپ کا براؤزر نہیں کھول سکا۔ دوبارہ کوشش کریں۔</string>
+    <string name="d_spot_keep_in_step_sub">کھولنے پر، اور دن میں ایک بار دوبارہ پڑھی جاتی ہیں</string>
+    <string name="d_spot_keep_in_step_info">جب آپ ان میں سے کوئی کھولتے ہیں، Prism، Spotify سے پوچھتا ہے کہ کیا وہ بدلی ہے اور اگر بدلی ہو تو اسے دوبارہ پڑھتا ہے۔ ویسے بھی Prism کھلا رہنے کے دوران سب دن میں ایک بار دوبارہ پڑھی جاتی ہیں۔</string>
+    <!-- Under the switches: what the phone has that this computer doesn't yet. -->
+    <string name="d_spot_later">پسندیدہ گانے دونوں طرف، حالیہ پلے اور ٹاپ گانے اور فنکار آپ کے فون پر کام کرتے ہیں۔ یہ کمپیوٹر پر بعد میں آئیں گے۔</string>
+    <!-- Uploads (B9): the page's drop line. -->
+    <string name="d_uploads_drop">یا یہاں میوزک فائل ڈراپ کریں: MP3، M4A، WMA، FLAC یا OGG</string>
+    <!-- desktop/podcasts-smart -->
+    <string name="d_podcasts_loading">پوڈکاسٹس لوڈ ہو رہے ہیں…</string>
+    <string name="d_podcasts_error">پوڈکاسٹس لوڈ نہیں ہو سکے</string>
+    <string name="d_podcasts_searching">پوڈکاسٹس تلاش کیے جا رہے ہیں…</string>
+    <string name="d_episode_mark_played">چلایا گیا نشان زد کریں</string>
+    <string name="d_episode_mark_unplayed">نہ چلایا گیا نشان زد کریں</string>
+    <string name="d_episode_forget_progress">پیش رفت ری سیٹ کریں</string>
+    <string name="d_smart_unmeasured_note">%1$d گانوں میں ابھی رفتار، کی یا جوش محفوظ نہیں (آڈیو اسکیننگ بعد میں آئے گی)۔</string>
+    <string name="d_smart_days">دن</string>
+    <string name="d_tag_delete_confirm">ہر گانے سے \"%1$s\" ٹیگ ہٹائیں؟</string>
+    <!-- desktop/finish-m9 -->
+    <string name="d_open_files_not_ready">مقامی موسیقی کی فائلیں ابھی نہیں کھل سکتیں۔</string>
+    <string name="d_link_opening">لنک کھل رہا ہے…</string>
+    <string name="d_link_invalid">وہ لنک نہیں کھل سکا۔</string>
+    <string name="d_blend_subtitle">دو پسندوں کی ایک پلے لسٹ۔ کسی دوست سے اپنے فون پر آپ کا QR کوڈ اسکین کروائیں، یا ان کا کوڈ یہاں پیسٹ کریں۔</string>
+    <string name="d_blend_copy_code">میرا کوڈ کاپی کریں</string>
+    <string name="d_blend_paste_hint">PRISMBLEND1: کوڈ پیسٹ کریں</string>
+    <string name="d_tour_step_search">کوئی بھی گانا تلاش کریں، یا کسی بھی وقت Ctrl+K دبائیں۔</string>
+    <string name="d_tour_step_player">مکمل بول اور اپنی قطار کھولنے کے لیے پلیئر بار پر کلک کریں۔</string>
+    <string name="d_tour_step_library">پسندیدہ گانوں، پلے لسٹس، پوڈکاسٹس اور Blend کے لیے لائبریری کھولیں۔</string>
+    <string name="d_tour_step_settings">لُک چننے، آواز ٹھیک کرنے یا گائیڈ پڑھنے کے لیے ترتیبات کھولیں۔</string>
+    <string name="d_guide_playing_body">چلانے یا روکنے کے لیے Space، گانا چھوڑنے کے لیے Ctrl+بائیں/دائیں، آواز کے لیے Ctrl+اوپر/نیچے، اور منی پلیئر کے لیے Ctrl+M دبائیں۔</string>
+    <string name="d_guide_lyrics_body">پوری ونڈو میں بول اور قطار کے لیے Ctrl+L دبائیں، یا پرسکون اسکرین کے لیے Ctrl+Shift+A دبائیں (Esc اسے بند کرتا ہے)۔</string>
+    <string name="d_guide_library_body">آپ کے پسندیدہ گانے اور پلے لسٹس YouTube Music کے ساتھ ہم آہنگ رہتے ہیں۔ QR کوڈ یا پیسٹ کیے گئے کوڈ سے دوست کے ساتھ پسندیں ملانے کے لیے لائبریری میں Blend استعمال کریں۔</string>
+    <string name="d_guide_looks_body">ترتیبات ← لُکس میں رنگ، شیشہ، پس منظر اور فونٹس اپنی مرضی کے مطابق بنائیں، یا اپنے فون سے لُک کوڈ پیسٹ کریں۔</string>
+    <string name="d_guide_links_title">لنکس اور فائلیں</string>
+    <string name="d_guide_links_body">کوئی بھی YouTube Music، YouTube یا prism:// لنک Prism پر پیسٹ کریں یا ڈراپ کریں، وہ فوراً کھل جائے گا۔</string>
+    <string name="d_whats_new_intro">Prism Desktop %1$s. میں نیا کیا ہے۔</string>
+    <string name="d_whats_new_ambient">پرسکون اسکرین: بڑا کور، گھڑی اور لائیو بول، پلیئر مینو سے یا Ctrl+Shift+A سے۔</string>
+    <string name="d_whats_new_links">YouTube Music اور prism:// لنکس تلاش میں پیسٹ کر کے یا ونڈو پر ڈراپ کر کے کھولیں۔</string>
+    <string name="d_whats_new_blend">Blend: اپنی پسند دوست کے فون کے لیے QR کوڈ کے طور پر شیئر کریں، یا ان کا کوڈ لائبریری ← Blend میں پیسٹ کریں۔</string>
+    <!-- desktop/sing -->
+    <string name="d_mb_download_mb_on_this_computer">%1$s MB ڈاؤن لوڈ، اس کمپیوٹر پر %2$s MB</string>
+    <string name="d_sing_separates_each_song_s_voice">گائیں ہر گانے کی آواز کو موسیقی سے اسی کمپیوٹر پر الگ کرتا ہے، بغیر سرور کے۔ اسے ایک بار ڈاؤن لوڈ کی ضرورت ہے: %1$s۔</string>
+    <string name="d_sing_quick_slow">یہ کمپیوٹر مکمل علیحدگی کے لیے بہت سست ہے، اس لیے گائیں تیز طریقہ استعمال کرتا ہے: یہ مکس کے بیچ کا حصہ ہٹاتا ہے، جہاں عموماً آواز ہوتی ہے۔ یہ کم صاف ہوتا ہے، اور مونو گانا جیسا ہے ویسا رہتا ہے۔</string>
+    <string name="d_on_this_computer_click_to_remove">اس کمپیوٹر پر، %1$s · ہٹانے کے لیے کلک کریں</string>
+    <string name="d_takes_the_singer_s_voice_out">کراؤکی کے لیے گانوں سے گلوکار کی آواز اسی کمپیوٹر پر ہٹاتا ہے۔ ایک بار ڈاؤن لوڈ ہوتا ہے۔</string>
+    <string name="d_the_playing_song_and_the_next">چلتا ہوا گانا اور اگلا گانا پس منظر میں الگ کیے جاتے ہیں، چاہے گائیں بند ہو۔ موسیقی چلنے کے دوران یہ پروسیسر زیادہ استعمال کرتا ہے۔</string>
+    <string name="d_mic_blocked">Windows ایپس کو مائیکروفون سے دور رکھتا ہے۔ Windows کی پرائیویسی ترتیبات میں \"ڈیسک ٹاپ ایپس کو اپنے مائیکروفون تک رسائی دیں\" آن کریں، پھر دوبارہ کوشش کریں۔</string>
+    <string name="d_mic_busy">کوئی اور ایپ مائیکروفون استعمال کر رہی ہے۔ اسے بند کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="d_mic_silent">Prism کو صرف خاموشی سنائی دے رہی ہے۔ ہو سکتا ہے Windows ایپس کو مائیکروفون سے دور رکھ رہا ہو: Windows کی پرائیویسی ترتیبات میں \"ڈیسک ٹاپ ایپس کو اپنے مائیکروفون تک رسائی دیں\" دیکھیں۔</string>
+    <string name="d_open_mic_settings">مائیکروفون کی ترتیبات کھولیں</string>
+    <string name="d_recognize_kept">Prism کے اگلی بار آن لائن ہونے پر اسے تلاش کیا جائے گا۔ یہ آپ کو پہچانے گئے میں ملے گا۔</string>
+    <string name="d_recognize_hint">آس پاس چلتے گانے کو پہچانیں</string>
+    <!-- desktop/devices -->
+    <string name="d_this_computer">یہ کمپیوٹر</string>
+    <string name="d_remote_search_no_answer">تلاش نے جواب نہیں دیا۔ دوبارہ کوشش کریں۔</string>
+    <string name="d_connect_sign_in_there">اس کمپیوٹر کو سائن ان کرنے کے لیے، دوسرے آلے پر سائن ان کھولیں اور وہیں سے جوڑیں۔</string>
+    <string name="d_find_devices">اسپیکرز، ٹی وی اور Prism تلاش کریں</string>
+    <string name="d_find_devices_info">آپ کے گھر کے نیٹ ورک پر اسپیکرز، ٹی وی، Chromecast اور Prism والے دوسرے آلات تلاش کرتا ہے۔ Windows ایک بار پوچھ سکتا ہے کہ کیا Prism آپ کا نیٹ ورک استعمال کر سکتا ہے۔</string>
+    <string name="d_move_to">%1$s پر منتقل کریں</string>
+    <string name="d_type_the_code_shown">وہاں دکھایا گیا چھ ہندسوں کا کوڈ لکھیں۔</string>
+    <string name="d_prism_tv">Prism TV</string>
+    <!-- desktop/spotify-web -->
+    <string name="d_spot_signin_no_browser">سائن ان کے لیے اس کمپیوٹر پر Microsoft Edge یا Google Chrome چاہیے۔</string>
+    <string name="d_spot_signin_window">Spotify کا سائن ان صفحہ اپنی ایک چھوٹی ونڈو میں کھلتا ہے۔ سائن ان ہوتے ہی یہ خود بند ہو جاتی ہے۔</string>
+    <string name="d_spot_signin_waiting">کھلنے والی ونڈو میں Spotify پر سائن ان کریں…</string>
+    <string name="d_spot_signin_on_computer">آپ کا سائن ان صرف اس کمپیوٹر پر رہتا ہے، آپ کے Windows اکاؤنٹ کے لیے سیل بند، اور بیک اپ میں کبھی نہیں جاتا۔</string>
+    <string name="d_spot_session_about">آپ نے Spotify کے اپنے صفحے پر سائن ان کیا۔ یہ سائن ان صرف اس کمپیوٹر پر رہتا ہے، آپ کے Windows اکاؤنٹ کے لیے سیل بند، اور بیک اپ میں کبھی نہیں جاتا۔ Prism صرف آپ کے پسندیدہ گانے اور پلے لسٹس پڑھتا ہے۔ Spotify پر کچھ بھی تبدیل نہیں ہوتا۔</string>
+    <string name="d_spot_session_playlists_info">آپ کی Spotify پلے لسٹس لائبریری میں Spotify کے نشان کے ساتھ نظر آتی ہیں اور YouTube Music پر ملتے جلتے گانوں سے، Spotify کی ترتیب میں چلتی ہیں۔ گانے ایک بار ملائے جاتے ہیں اور یاد رکھے جاتے ہیں۔ اسے بند کرنے سے وہ لائبریری سے ہٹ جاتی ہیں۔</string>
+    <string name="d_spot_session_likes_info">آپ کے Spotify کے پسندیدہ گانے لائبریری میں Spotify کے نشان والی پلے لسٹ کے طور پر نظر آتے ہیں، اور YouTube Music پر ملتے جلتے گانوں سے چلتے ہیں۔ Spotify میں کچھ نہیں لکھا جاتا، اور Prism میں آپ کی پسندیں جوں کی توں رہتی ہیں۔</string>
+    <string name="d_spot_session_followed_info">آن: جن پلے لسٹس کو آپ Spotify پر فالو کرتے ہیں وہ خود لائبریری میں آ جاتی ہیں، پہلی 50، اور تازہ رہتی ہیں۔ آف: صرف آپ کی اپنی پلے لسٹس آتی ہیں۔</string>
+    <string name="d_spot_session_later">حالیہ پلے اور ٹاپ گانوں اور فنکاروں کے لیے آپ کی اپنی ڈیولپر ایپ درکار ہے: Spotify یہ اس سائن ان کو نہیں دیتا۔</string>
+    <string name="d_spot_session_subtitle">Spotify کے اپنے صفحے پر سائن ان · صرف پڑھنے کے لیے</string>
+    <string name="d_imp_library_comes">اس کے پسندیدہ گانے (%1$s نئے) اور پلے لسٹس (%2$s نئی) لائبریری میں Spotify فہرستوں کے طور پر آتی ہیں، اور گانے ملنے کے ساتھ بھری جاتی ہیں۔ البمز اور فنکار ابھی کمپیوٹر پر نہیں لائے جاتے۔</string>
+    <string name="d_spot_download_subtitle">آپ کے Spotify ڈیٹا ڈاؤن لوڈ سے</string>
+    <!-- desktop/offline -->
+    <string name="d_offline_out_of_space">اس کمپیوٹر کی جگہ ختم ہو گئی</string>
+    <string name="d_offline_was_offline">یہ کمپیوٹر آف لائن تھا</string>
+    <string name="d_offline_saved_in">%1$s میں محفوظ</string>
+    <string name="d_offline_downloads_empty">آپ کے ڈاؤن لوڈ کیے ہوئے گانے یہاں بغیر انٹرنیٹ کے چلتے ہیں۔</string>
+    <string name="d_offline_pick_folder">ڈاؤن لوڈز کے لیے فولڈر چنیں</string>
+    <string name="d_offline_tile_downloads">اس کمپیوٹر پر گانے</string>
+    <string name="d_offline_smart_info">اس کمپیوٹر پر موسیقی کے لیے ایک ہی جگہ: پہلے سے لوڈ شدہ گانے رہتے ہیں، اور جو گانے آپ سب سے زیادہ ممکنہ طور پر اگلے چلائیں گے وہ تھوڑا تھوڑا کر کے پہلے سے ڈاؤن لوڈ ہوتے ہیں۔ بھر جانے پر وہ گانے جگہ خالی کرتے ہیں جن پر آپ کے لوٹنے کا امکان سب سے کم ہو۔ یہ سب اس کمپیوٹر پر اس سے سیکھا جاتا ہے کہ آپ کیا چلاتے، پورا سنتے، چھوڑتے اور پسند کرتے ہیں۔</string>
+    <string name="d_offline_space_info">تقریباً %1$s گانوں کی جگہ · %2$s استعمال شدہ · اس کمپیوٹر پر %3$s خالی</string>
+    <string name="d_offline_not_here">آپ آف لائن ہیں، اور یہ اس کمپیوٹر پر نہیں ہے</string>
+    <string name="d_offline_own_files_info">جو گانے آپ کے پاس اپنے موسیقی کے فولڈرز (لائبریری ← مقامی فائلیں) میں MP3، AAC (.m4a) یا Ogg/Opus فائلوں کی شکل میں ہیں، وہ اسٹریم کی بجائے آپ کی فائل سے چلتے ہیں۔ Prism فائل صرف تب استعمال کرتا ہے جب اسے یقین ہو کہ یہ وہی گانا ہے (وہی عنوان، فنکار اور دورانیہ)، اور صرف تب جب وہ اسٹریم سے کمتر نہ ہو: 128 kbps سے کم (Opus کے لیے 96) یا 44.1 kHz سے کم ہو تو اسٹریم چلتا ہے۔ اسی گانے کی لاس لیس فائل کو پہلے رکھا جاتا ہے۔ آپ کی فائلیں کبھی تبدیل، منتقل یا حذف نہیں کی جاتیں۔</string>
+    <string name="d_offline_lossless_files">اپنی لاس لیس فائلیں چلائیں</string>
+    <string name="d_offline_lossless_files_info">آپ کے موسیقی کے فولڈرز (لائبریری ← مقامی فائلیں) میں ملتی جلتی FLAC، ALAC اور WAV فائلیں اسٹریم کی جگہ اپنی مکمل ریزولیوشن پر چلتی ہیں۔</string>
+    <string name="d_offline_tile_local">آپ کے فولڈرز میں گانے</string>
+    <string name="d_offline_pick_music_folder">اپنی موسیقی والا فولڈر چنیں</string>
+    <string name="d_offline_add_folder">فولڈر شامل کریں</string>
+    <string name="d_offline_remove_folder">اس فولڈر کو ہٹائیں (فائلیں رہتی ہیں)</string>
+    <string name="d_offline_local_empty">اپنی موسیقی والا فولڈر شامل کریں: اس کے گانے یہاں نظر آئیں گے اور اس کمپیوٹر سے چلیں گے۔</string>
+    <string name="d_offline_nothing_to_play">Prism وہ فائلیں نہیں چلا سکتا</string>
+    <string name="d_offline_lyrics_not_saved">بول اس فائل میں محفوظ نہیں ہو سکے۔ ہو سکتا ہے یہ چل رہی ہو یا کسی اور پروگرام میں کھلی ہو۔</string>
+    <string name="d_offline_size_gb">%1$s GB</string>
+    <string name="d_offline_size_mb">%1$s MB</string>
+    <!-- /desktop/offline -->
+    <!-- desktop/sound -->
+    <string name="d_sound_seconds">%1$s s</string>
+    <!-- /desktop/sound -->
+    <!-- Phone/desktop sync (plan-sync.md, section Q) -->
+    <string name="d_sync_bringing">آپ کا Prism لا رہے ہیں…</string>
+    <string name="d_sync_here">آپ کے فون کی پلے لسٹس، Looks اور Replay یہاں ہیں</string>
+    <string name="d_sync_failed">آپ کا Prism نہیں لایا جا سکا: %1$s</string>
+    <string name="d_sync_scan">یہ QR کوڈ فون کے کیمرے سے اسکین کریں</string>
+    <string name="d_sync_typed">اسکین نہیں ہو رہا؟ فون پر «%1$s» پر ٹیپ کریں اور %2$s اور %3$s درج کریں۔</string>
+    <string name="d_whats_new_sync_2">یہاں QR کوڈ فون کے کیمرے سے اسکین کریں: Prism آپ کی پلے لسٹس، Looks اور Replay لے آتا ہے، اور ایک ہی وائی فائی پر وہ سنک رہتے ہیں۔ یہ %1$s میں ہے۔</string>
+    <string name="d_sync_too_long">بہت دیر لگ گئی۔ دیکھیں کہ فون اسی وائی فائی پر ہو اور Prism کھلا ہو۔</string>
+    <string name="d_sync_not_pairing">%1$s ابھی سنک کے لیے نہیں جوڑ رہا۔ اس پر %2$s کھولیں، پھر دوبارہ کوشش کریں۔</string>
+    <string name="d_sync_sign_in_first">%1$s سائن ان نہیں ہے۔ اس کے بجائے اس کا QR کوڈ اسکین کریں: اس سے یہ سائن ان ہو کر جڑ جاتا ہے۔</string>
+    <string name="d_sync_scan_signed_out_2">یہاں سائن آؤٹ ہے: فون کے کیمرے سے QR کوڈ اسکین کریں۔ اس سے یہ کمپیوٹر سنک کے لیے جڑ جاتا ہے، اور اگر آپ کا فون سائن ان ہو تو یہ بھی سائن ان ہو جاتا ہے۔</string>
+    <string name="d_sync_waiting">فون کا انتظار ہے۔ اگر جلد سنک نہ ہو تو QR کوڈ دوبارہ اسکین کریں۔</string>
+    <string name="d_sync_mark_failed">%1$s پر سائن ان ہو گیا، لیکن سنک کا جوڑ محفوظ نہیں ہو سکا۔ اس کا QR کوڈ دوبارہ اسکین کریں۔</string>
+    <string name="d_sync_firewall">Windows پوچھ سکتا ہے کہ کیا Prism آپ کا نیٹ ورک استعمال کر سکتا ہے۔ «اجازت دیں» منتخب کریں۔ آپ کا گھر کا Wi-Fi Windows کی ترتیبات میں «نجی» پر سیٹ ہونا چاہیے۔</string>
+</resources>

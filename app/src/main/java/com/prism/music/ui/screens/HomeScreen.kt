@@ -241,7 +241,8 @@ internal fun shelfKind(shelf: Shelf): String? {
 fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
     val c = LocalContainer.current
     val nav = LocalNavigator.current
-    val settings = LocalAppSettings.current
+    // I316 (#826): "YouTube's Home only" reads Home through its own switches; the stored ones stay as they are.
+    val settings = LocalAppSettings.current.homeAsShown()
     // Signed out, signed in or switched while Home was kept: another account's lists don't stay on show.
     val signIn = "${settings.cookie.hashCode()}/${settings.authUser}"
     val signInChanged = remember(signIn) {
@@ -301,6 +302,7 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
     LaunchedEffect(signIn) { if (signInChanged) home.reload(false) }
     val recent by c.library.recent.collectAsState()
     val liked by c.library.likedShown.collectAsState()
+    val disliked by c.library.dislikedIds.collectAsState()
 
     val shelves = (home.state as? Load.Ok)?.value ?: lastHome ?: emptyList()
     // A reload whose feed has no Quick picks keeps the last ones, rather than the section vanishing or swapping.
@@ -504,15 +506,25 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
                             } else recent.filter(offline).take(20).let { if (it.isNotEmpty()) SongSection(cfg, cfg.titled(), null, it) }
                         }
                         HomeSections.LIKED -> liked.filter(offline).take(20).let { if (it.isNotEmpty()) SongSection(cfg, cfg.titled(tr(R.string.liked_songs)), null, it) { nav.go(Routes.liked()) } }
-                        HomeSections.ON_REPEAT -> yours?.onRepeat?.takeIf { it.isNotEmpty() }?.let { SongSection(cfg, cfg.titled(), tr(R.string.your_most_played_this_month), it) }
-                        HomeSections.REPEAT_REWIND -> yours?.repeatRewind?.takeIf { it.isNotEmpty() }?.let { SongSection(cfg, cfg.titled(), tr(R.string.what_you_used_to_play_on), it) }
-                        HomeSections.FORGOTTEN -> yours?.forgotten?.takeIf { it.isNotEmpty() }?.let { SongSection(cfg, cfg.titled(), tr(R.string.favorites_you_haven_t_played_in), it) }
+                        HomeSections.ON_REPEAT -> yours?.onRepeat?.filterNot { it.id in disliked }?.takeIf { it.isNotEmpty() }?.let { SongSection(cfg, cfg.titled(), tr(R.string.your_most_played_this_month), it) }
+                        HomeSections.REPEAT_REWIND -> yours?.repeatRewind?.filterNot { it.id in disliked }?.takeIf { it.isNotEmpty() }?.let { SongSection(cfg, cfg.titled(), tr(R.string.what_you_used_to_play_on), it) }
+                        HomeSections.FORGOTTEN -> yours?.forgotten?.filterNot { it.id in disliked }?.takeIf { it.isNotEmpty() }?.let { SongSection(cfg, cfg.titled(), tr(R.string.favorites_you_haven_t_played_in), it) }
                         HomeSections.DOWNLOADS -> {
                             val dls by c.downloadState.collectAsState()
                             // Nothing until the downloads have started (then they're up already, so this doesn't hold up the first frame).
                             val songs = remember(dls) { if (dls.isEmpty()) emptyList() else c.downloads.completedSongs() }
                             if (songs.isNotEmpty()) SongSection(cfg, cfg.titled(tr(R.string.downloads)), null, songs.take(20)) { nav.go(Routes.DOWNLOADS) }
                         }
+                        HomeSections.LOCAL_FILES -> {
+                            val tracks by c.localMusic.tracks.collectAsState()
+                            val songs = remember(tracks) { tracks.take(20).map { it.song } }
+                            if (songs.isNotEmpty()) SongSection(cfg, cfg.titled(tr(R.string.local_files)), null, songs) { nav.go(Routes.LOCAL) }
+                        }
+                        HomeSections.SEARCH -> HomeSearchSection(
+                            placeholder = cfg.name ?: tr(R.string.songs_albums_artists_lyrics),
+                            onSearch = { nav.go(Routes.SEARCH) },
+                            onRecognize = { nav.go(Routes.RECOGNIZE) },
+                        )
                         HomeSections.SPEED_DIAL -> SpeedDialSection(cfg, if (online) dialItems else dialItems.filter { it is SongItem && c.availableOffline(it.id) }, youtubeDialOnly, settings.home.speedDialRows, openItem)
                         HomeSections.MADE_FOR_YOU -> MadeForYouSection(cfg, offline = !online, yours = yours?.mixes.orEmpty())
                         HomeSections.NEW_RELEASES -> if (online) NewReleasesSection(cfg)
@@ -595,6 +607,40 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
         }
     }
     TopScrollEdge({ edge })
+    }
+}
+
+/**
+ * Search as a Home section (1.8.9.6, #791): the same glass pill Search uses, opening Search on tap (which honors
+ * Settings → Home & Library → Search → "Open the keyboard") and song recognition on the trailing button.
+ */
+@Composable
+internal fun HomeSearchSection(
+    placeholder: String,
+    onSearch: () -> Unit,
+    onRecognize: () -> Unit,
+) {
+    val ui = com.prism.music.ui.theme.LocalUi.current
+    com.prism.music.ui.theme.GlassSurface(
+        Modifier.padding(horizontal = 16.dp, vertical = ui.gap(10.dp)).fillMaxWidth().height(54.dp).testTag("homeSearchBar"),
+        shape = ui.shape(27.dp), elevation = 6.dp, inPage = true,
+    ) {
+        Row(
+            Modifier.fillMaxSize().clickable(onClickLabel = tr(R.string.search), onClick = onSearch).padding(start = 16.dp, end = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(PrismIcons.Search, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Spacer(Modifier.width(12.dp))
+            Text(
+                placeholder, Modifier.weight(1f),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1, overflow = TextOverflow.Ellipsis,
+            )
+            IconButton(onClick = onRecognize, modifier = Modifier.testTag("homeSearchRecognize")) {
+                Icon(PrismIcons.Recognize, tr(R.string.widget_recognize_empty), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
     }
 }
 
@@ -941,14 +987,14 @@ private fun GreetingSection(cfg: HomeSectionConfig, recent: List<Song>) {
         // One tile per album: by its id, or (music files on the phone have no album id) by its title and artist.
         recent.distinctBy { s -> s.album?.id ?: s.album?.title?.takeIf { it.isNotBlank() }?.let { "t:${it.lowercase()}|${s.primaryArtist.lowercase()}" } ?: s.id }
             .take(settings.home.recentTiles).forEach { s ->
-                val album = s.album?.id?.let { AlbumItem(it, s.album.title, s.primaryArtist, s.thumbnail) }
+                val album = s.album?.id?.let { AlbumItem(it, s.album!!.title, s.primaryArtist, s.thumbnail) }
                 add(Tile(s.album?.title ?: s.title, null, s.thumbnail, Playable.Of(album ?: SongItem(s))) {
                     when {
                         album != null -> nav.go(Routes.album(album.id))
                         // A file's album: its songs on the phone, in order.
                         s.isLocal && s.album?.title != null -> {
-                            val songs = c.localMusic.tracks.value.map { it.song }.filter { it.album?.title == s.album.title && it.primaryArtist == s.primaryArtist }
-                            if (songs.size > 1) c.player.playQueue(songs, songs.indexOfFirst { it.id == s.id }.coerceAtLeast(0), com.prism.music.playback.QueueSource(com.prism.music.playback.QueueKind.ALBUM, s.album.title))
+                            val songs = c.localMusic.tracks.value.map { it.song }.filter { it.album?.title == s.album!!.title && it.primaryArtist == s.primaryArtist }
+                            if (songs.size > 1) c.player.playQueue(songs, songs.indexOfFirst { it.id == s.id }.coerceAtLeast(0), com.prism.music.playback.QueueSource(com.prism.music.playback.QueueKind.ALBUM, s.album!!.title))
                             else c.player.playTappedSingle(s)
                         }
                         else -> c.player.playTappedSingle(s)
@@ -1151,7 +1197,7 @@ internal suspend fun speedDialFromHistory(c: com.prism.music.AppContainer): List
     val perAlbum = songs.filter { it.album?.id != null }.groupingBy { it.album!!.id!! }.eachCount()
     return songs.map { s ->
         val album = s.album?.id?.takeIf { (perAlbum[it] ?: 0) >= 2 }
-        if (album != null) AlbumItem(album, s.album.title, s.primaryArtist, s.thumbnail) else SongItem(s)
+        if (album != null) AlbumItem(album, s.album!!.title, s.primaryArtist, s.thumbnail) else SongItem(s)
     }.distinctBy { it.id }
 }
 

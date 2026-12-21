@@ -92,4 +92,19 @@ class LinkReachTest {
         // Nothing to try at all.
         assertEquals(tr(R.string.couldn_t_reach_is_prism_open, tv), LinkReach.why(tv, emptyList()))
     }
+
+    /** 16 Dec, a computer just paired from its QR code: the sign-in's one try was lost on a poor Wi-Fi and nothing came after it. */
+    @Test fun aDeviceJustSeenIsTriedAgainWhenATryIsLost() {
+        var tries = 0
+        assertEquals("there", LinkReach.open { if (++tries < 3) throw java.net.SocketTimeoutException("failed to connect") else "there" })
+        assertEquals(3, tries)
+        // Not for ever.
+        tries = 0
+        assertTrue(runCatching { LinkReach.open { tries++; throw java.net.SocketTimeoutException() } }.exceptionOrNull() is java.net.SocketTimeoutException)
+        assertEquals(LinkReach.JUST_SEEN_TRIES, tries)
+        // Prism isn't listening there: said at once.
+        tries = 0
+        assertTrue(runCatching { LinkReach.open { tries++; throw java.net.ConnectException("ECONNREFUSED (Connection refused)") } }.isFailure)
+        assertEquals(1, tries)
+    }
 }

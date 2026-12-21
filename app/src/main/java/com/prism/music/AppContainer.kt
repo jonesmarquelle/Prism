@@ -55,6 +55,8 @@ import java.util.concurrent.TimeUnit
 /** About 10 seconds of a song's stream (Opus ~160 kbps, AAC up to 256 kbps), saved ahead by [AppContainer.warmUp]. */
 private const val PREBUFFER_BYTES = 320L * 1024
 private const val YIELD_MS = 8_000L
+/** C23: cap Coil's in-memory cover cache at 12% of the app's memory class (Coil's default is 20%, ~51 MB on a 256 MB phone). */
+internal const val IMAGE_MEMORY_CACHE_PERCENT = 0.12
 
 class PrismApp : Application(), coil3.SingletonImageLoader.Factory {
     lateinit var container: AppContainer
@@ -62,7 +64,8 @@ class PrismApp : Application(), coil3.SingletonImageLoader.Factory {
 
     /**
      * Every image in Prism goes through here: covers saved on the phone are shown from their files (offline too, #54),
-     * and data saver asks for smaller pictures on mobile data (#40). The rest is Coil's usual memory and disk caching.
+     * and data saver asks for smaller pictures on mobile data (#40). Memory cache is capped at [IMAGE_MEMORY_CACHE_PERCENT]
+     * of the memory class (C23) so cover-heavy album browsing stays bounded; the rest is Coil's usual disk caching.
      */
     override fun newImageLoader(context: coil3.PlatformContext): coil3.ImageLoader =
         coil3.ImageLoader.Builder(context)
@@ -73,6 +76,11 @@ class PrismApp : Application(), coil3.SingletonImageLoader.Factory {
                 // #520: local albums' covers sharp on the player and album page (lists keep the small one).
                 add(com.prism.music.data.local.LocalFullArtInterceptor { if (::container.isInitialized) container.localMusic else null })
                 add(com.prism.music.data.DataSaverInterceptor { ::container.isInitialized && container.dataSaving() })
+            }
+            .memoryCache {
+                coil3.memory.MemoryCache.Builder()
+                    .maxSizePercent(context, IMAGE_MEMORY_CACHE_PERCENT)
+                    .build()
             }
             .diskCache {
                 coil3.disk.DiskCache.Builder()
@@ -122,6 +130,8 @@ class PrismApp : Application(), coil3.SingletonImageLoader.Factory {
         super.onCreate()
         // Before anything shows a word: Prism's text in the listener's language (Strings.kt).
         Strings.resources = resources
+        // :core's text, logs and diagnostics through the phone's own (CoreWiring.kt).
+        CoreWiring.install()
         language = AppLanguage.shown(this)
         // A crash's details kept on the phone (Settings → About → Diagnostics), from the very start.
         CrashLog.install(this)
@@ -194,6 +204,20 @@ class PrismApp : Application(), coil3.SingletonImageLoader.Factory {
                     )
                 }
                 was = signedIn
+            }
+        }
+        // plan-sync 1a: the account's likes and playlists read again when Prism comes back to the front (at most every five
+        // minutes), and every hour in the background while signed in (not on a TV); signing out stops the job.
+        container.scope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            container.prismOpened.collect { runCatching { container.library.pullOnReturn() } }
+        }
+        container.scope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            container.settings.flow.map { it.isLoggedIn }.distinctUntilChanged().collect { signedIn ->
+                runCatching {
+                    com.prism.music.data.AccountPullWorker.keepScheduled(
+                        signedIn, container.isTv, com.prism.music.data.AccountPullWorker.AppJobs(this@PrismApp),
+                    )
+                }
             }
         }
         container.scope.launch(kotlinx.coroutines.Dispatchers.IO) {
@@ -351,7 +375,7 @@ class AppContainer(val app: Application) {
         val ipv4 = chunks.newBuilder().dns(com.prism.music.data.stream.Ipv4OnlyDns()).build()
         val watch = com.prism.music.data.stream.StreamWatch { url, code, family -> resolverMade?.fetched(url, code, family) }
         http.newBuilder()
-            .addInterceptor(YouTubeStreamInterceptor(chunks, ipv4Client = ipv4, watch = watch))
+            .addInterceptor(YouTubeStreamInterceptor(chunks, ipv4Client = ipv4, watch = watch, refusedChunk = com.prism.music.data.stream.Media3RefusedChunk))
             .addNetworkInterceptor(com.prism.music.data.stream.NetFamily.Tag)
             .build()
     }
@@ -396,12 +420,12 @@ class AppContainer(val app: Application) {
     /** Per-song lyrics synced by the listener on this phone (1.8.9, S1). */
     val userLyrics = com.prism.music.data.lyrics.UserLyricsStore(File(app.filesDir, com.prism.music.data.lyrics.UserLyricsStore.DIR))
     val lyrics = LyricsRepository(http, db.lyrics(), ytm) { settings.current }.apply {
-        choices = app.getSharedPreferences("lyrics_choice", android.content.Context.MODE_PRIVATE)
-        searchNames = app.getSharedPreferences("lyrics_search_as", android.content.Context.MODE_PRIVATE)
-        wordShifts = app.getSharedPreferences("lyrics_word_shift", android.content.Context.MODE_PRIVATE)
+        choices = app.getSharedPreferences("lyrics_choice", android.content.Context.MODE_PRIVATE).asStore()
+        searchNames = app.getSharedPreferences("lyrics_search_as", android.content.Context.MODE_PRIVATE).asStore()
+        wordShifts = app.getSharedPreferences("lyrics_word_shift", android.content.Context.MODE_PRIVATE).asStore()
         userLyrics = this@AppContainer.userLyrics
         // I122: Downloads' lyric counts, worked out once per song and kept.
-        levelCache = app.getSharedPreferences("lyrics_level", android.content.Context.MODE_PRIVATE)
+        levelCache = app.getSharedPreferences("lyrics_level", android.content.Context.MODE_PRIVATE).asStore()
         rowStamps = { db.lyricsStamps().all() }
         online = { network.isOnline() }
         // #344: the same files "Save lyrics into your music files" writes to, read only once they're switched on.
@@ -567,6 +591,21 @@ class AppContainer(val app: Application) {
     val prismLibrary = com.prism.music.data.PrismLibrary(java.io.File(app.filesDir, "library")).also { lib ->
         lib.onDeleted = { id -> scope.launch(kotlinx.coroutines.Dispatchers.IO) { runCatching { transitions.forgetPlaylist(id) } } }
     }
+    /**
+     * Sync 1b: Prism's playlists kept in the YouTube account (off as Prism comes). Follows Prism's playlists and the
+     * switch from the start; [com.prism.music.data.PrismPlaylistMirror.ask] is the pairing flow's one question.
+     */
+    val playlistMirror = com.prism.music.data.PrismPlaylistMirror(
+        java.io.File(app.filesDir, "library"), prismLibrary, com.prism.music.data.mirror.YouTubeMirrorAccount(ytm), settings, scope,
+        leaveOut = ::mirrorLeavesOut,
+    )
+
+    /**
+     * Release check 1.9.0 B3: the Prism playlists the YouTube mirror leaves out, as copies another source keeps in step:
+     * Bring over's copies of the account's own playlists ([com.prism.music.data.PrismAccount.Profile.brought]) and
+     * Spotify's playlists kept in Prism.
+     */
+    fun mirrorLeavesOut(id: String): Boolean = id in account.profile.value?.brought?.values.orEmpty() || spotify.isSpotifyPlaylist(id)
     /**
      * The listener's own transitions between two songs of a playlist (1.8.8, Mix it yourself): read when the queue's
      * playlist is asked about, never at start. Made once, it clears out rows unused for a year.
@@ -737,8 +776,25 @@ class AppContainer(val app: Application) {
 
     /** Sing: karaoke with the song's own backing (vocals separated on the phone). */
     val sing by lazy { com.prism.music.playback.sing.Sing(this) }
+    /** 1.9.0 Karaoke (preview): Sing's score of the singer's pitch; idle until its score is on screen. */
+    val karaoke by lazy { com.prism.music.playback.karaoke.Karaoke(this) }
     val dj = com.prism.music.playback.DjMode()
-    val exclusions by lazy { com.prism.music.data.foryou.Exclusions(app) }
+    val exclusions by lazy {
+        com.prism.music.data.foryou.Exclusions(app).also { ex ->
+            // I335 (1.9.0): "Skip AI-made songs": the bundled list of AI artists' channels, YouTube's own label as a backstop.
+            ex.aiSongs = com.prism.music.data.foryou.AiSongs(
+                enabled = { settings.current.behavior.skipAiSongs },
+                list = { aiArtists },
+                allowed = { ex.aiAllowed.value },
+                ask = { id -> com.prism.music.data.innertube.AiLabel.check(innerTube, id) },
+            )
+        }
+    }
+    /** I335: read from assets/ai_artists.txt the first time the switch needs it (about 30 KB). */
+    private val aiArtists by lazy {
+        runCatching { app.assets.open("ai_artists.txt").use { com.prism.music.data.innertube.AiArtistList.parse(it.readBytes().decodeToString()) } }
+            .getOrDefault(com.prism.music.data.innertube.AiArtistList.EMPTY)
+    }
     val forYou by lazy { com.prism.music.data.foryou.ForYou(this) }
     /** What the listener made of Prism's recommendations: served, skipped, heard through (1.7.9). */
     val recFeedback by lazy { com.prism.music.data.foryou.RecFeedback(app) }
@@ -817,6 +873,78 @@ class AppContainer(val app: Application) {
 
     /** Prism Connect: playback moving between Prism devices on the same Wi-Fi. */
     val handoff by lazy { com.prism.music.connect.Handoff(app, this) }
+
+    /**
+     * Phone/desktop sync on this phone (plan-sync.md Part 2): the adapters' runner on the phone's stores, its requests
+     * over [syncLink] (each session's account check first, then data), other devices' requests answered by it, and the
+     * engine forgetting a pairing as it goes. Never on a TV (its link never starts). Made off the main thread by [sync]'s
+     * controls once a computer is paired (at start too: see the container's last `init`), or by the hourly worker.
+     */
+    val phoneSync: com.prism.music.sync.PhoneSync get() = phoneSyncLazy.value
+    private val phoneSyncLazy = lazy {
+        com.prism.music.sync.PhoneSync.of(this, handoff.syncPairings).also { s ->
+            s.start(app)
+            if (!handoff.isTv) {
+                val gate = com.prism.music.sync.link.SyncAccountGate({ handoff.ensureSyncAccount() }, handoff.syncPairings)
+                com.prism.music.sync.link.SyncLinkTransport.plug(s.runner, syncLink, gate, handoff.syncPairings, scope) { android.util.Log.w("PrismSync", it) }
+            }
+        }
+    }
+    /**
+     * Phone/desktop sync's controls: Settings → Sync and the setup after a computer pairs read it. Cheap on the main
+     * thread: [phoneSync]'s runner is made off it, once a computer is paired or a sync is asked for.
+     */
+    @get:Synchronized @set:Synchronized
+    var sync: com.prism.music.sync.control.SyncControl
+        get() = syncSet ?: com.prism.music.sync.control.DeferredSyncControl(
+            handoff.syncPairings, scope,
+            failedWords = { app.getString(com.prism.music.sync.SyncWords.reasonId(com.prism.music.sync.SyncFailure.DATA)) },
+            log = { android.util.Log.w("PrismSync", it) },
+        ) { phoneSync.control }.also { syncSet = it }
+        set(v) { syncSet = v }
+
+    /** Whether [phoneSync] has been made (tests). */
+    val phoneSyncMade: Boolean get() = phoneSyncLazy.isInitialized()
+    private var syncSet: com.prism.music.sync.control.SyncControl? = null
+
+    /**
+     * The once-only "Keep Prism's playlists in your YouTube account?" sheet (D2) at a sync pairing: the playlist mirror's
+     * own ([com.prism.music.data.PrismPlaylistMirror.ask]: once ever, `playlist_mirror_offered`; off until Yes).
+     */
+    @Volatile var mirrorOffer: com.prism.music.sync.control.MirrorOffer = com.prism.music.sync.control.MirrorOffer { playlistMirror.ask() }
+
+    /** The phone's home network for sync: Wi-Fi or Ethernet, never mobile data or a VPN. */
+    private val syncHome by lazy { com.prism.music.sync.link.AndroidSyncHome(app) }
+
+    /**
+     * Home-network sync's transport (plan-sync.md Part 2): only for the computers the setup marked for sync
+     * ([com.prism.music.connect.Handoff.syncPairings]), only on the home network (bound to its address, answering its
+     * subnet only, started again when it changes), never on a TV. The sync engine answers through its handler.
+     */
+    val syncLink: com.prism.music.sync.link.SyncNode by lazy {
+        com.prism.music.sync.link.SyncNode(
+            me = { handoff.device },
+            kind = com.prism.music.sync.link.SyncIds.KIND_PHONE,
+            pairings = handoff.syncPairings,
+            home = syncHome.home,
+            discovery = {
+                com.prism.music.sync.link.AndroidSyncDiscovery(app.getSystemService(android.net.nsd.NsdManager::class.java), scope, syncHome.network) {
+                    if (syncLink.patient) com.prism.music.sync.link.AndroidSyncDiscovery.PATIENT_RESOLVE_MS else com.prism.music.sync.link.AndroidSyncDiscovery.RESOLVE_MS
+                }
+            },
+            scope = scope,
+            kindOf = handoff::kindOf,
+            // Calls go out on the home Wi-Fi or Ethernet itself, never through a VPN or mobile data.
+            bind = { s -> (syncHome.network ?: throw java.io.IOException("no home network")).bindSocket(s) },
+            // Each computer's last address that worked: called directly when mDNS doesn't find it.
+            addresses = app.getSharedPreferences(SYNC_ADDRESSES, 0).let { p ->
+                com.prism.music.sync.link.SyncAddressBook.Saved({ p.getString("a", null) }, { p.edit().putString("a", it).apply() })
+            },
+        )
+    }
+    init {
+        scope.launch(kotlinx.coroutines.Dispatchers.IO) { if (!handoff.isTv) syncLink.start() }
+    }
     init {
         scope.launch {
             settings.flow.map { it.webRemote }.distinctUntilChanged().collect { on ->
@@ -827,6 +955,19 @@ class AppContainer(val app: Application) {
             // A TV is always reachable for the phones paired with it (1.8.0: the phone as its remote); it takes new
             // pairings only while its pairing screen is open.
             settings.flow.map { it.handoffAvailable }.distinctUntilChanged().collect { on -> handoff.setAvailable(on || handoff.isTv) }
+        }
+        scope.launch {
+            // Phone/desktop sync: a sign-in to another YouTube account drops this phone's sync marks, even while its data
+            // sync id isn't known yet (a switch seen from the session itself); marks made meanwhile take the id once it
+            // arrives. Signing out keeps them.
+            var before: com.prism.music.sync.control.SyncSession? = null
+            settings.flow.map { com.prism.music.sync.control.SyncSession.of(it.isLoggedIn, it.cookie, it.authUser, it.dataSyncId, it.accountEmail) }
+                .distinctUntilChanged()
+                .collect { now ->
+                    if (com.prism.music.sync.control.SyncSession.switched(before, now)) handoff.syncPairings.accountSwitched()
+                    handoff.syncPairings.accountChanged(now?.let { com.prism.music.sync.control.SyncAccount.key(it.dataSyncId) })
+                    before = now
+                }
         }
         // White light / Spectrum: the home-screen widgets are drawn again to match.
         scope.launch {
@@ -1037,6 +1178,14 @@ class AppContainer(val app: Application) {
         cacheFormats.edit().remove(key).apply()
     }
 
+    /**
+     * A feed episode's cached spans go (I299, #817): the host sent another file than the one cached. Its only key is the
+     * episode's id ([rssDataSourceFactory]). Blocking (the cache's own lock), so off the main thread.
+     */
+    fun forgetRssAudio(id: String) {
+        runCatching { playerCache.removeResource(id) }
+    }
+
     /** A download was removed (or is being fetched again): its format no longer binds the next one. */
     fun forgetDownloadFormat(id: String) = downloadFormats.edit().remove(id).apply()
 
@@ -1046,9 +1195,14 @@ class AppContainer(val app: Application) {
     companion object {
         /** The mark on a streamed song's key: Downloads holds no such key ([playbackDataSourceFactory]). */
         private const val STREAMED = "streamed:"
+        /** The swipe feed's googlevideo chunk ([feedHttp]). */
+        private const val FEED_CHUNK_BYTES = 256L * 1024
 
         /** The saved preferences [downloadSoundOf] reads (with the downloads in a backup). */
         const val DOWNLOAD_SOUNDS = "download_sound_from"
+
+        /** Sync's computers' last addresses that worked ([syncLink]): this phone's network, never in a backup. */
+        const val SYNC_ADDRESSES = "sync_link_addresses"
 
         /**
          * Records [id]'s full length in [cache] once all of it is saved there. The cache only learns a length from a
@@ -1173,6 +1327,41 @@ class AppContainer(val app: Application) {
     }
 
     /**
+     * 1.9.0 swipe feed: googlevideo read in 256 KB chunks, not the player's 1 MB ones (each with the next fetched ahead).
+     * A card reads a few KB of the file's header and ~0.3 MB of its clip; with 1 MB chunks a 20 s snippet cost ~2.8 MB on
+     * the wire in the trial, with these and a clip ~1.35 MB (`.claude/trials-1.9.0/feed.md`).
+     */
+    private val feedHttp: OkHttpClient by lazy {
+        val chunks = http.newBuilder().addNetworkInterceptor(com.prism.music.data.stream.NetFamily.Tag).build()
+        val ipv4 = chunks.newBuilder().dns(com.prism.music.data.stream.Ipv4OnlyDns()).build()
+        val watch = com.prism.music.data.stream.StreamWatch { url, code, family -> resolverMade?.fetched(url, code, family) }
+        http.newBuilder()
+            .addInterceptor(YouTubeStreamInterceptor(chunks, chunkSize = FEED_CHUNK_BYTES, ipv4Client = ipv4, watch = watch, refusedChunk = com.prism.music.data.stream.Media3RefusedChunk))
+            .addNetworkInterceptor(com.prism.music.data.stream.NetFamily.Tag)
+            .build()
+    }
+
+    /**
+     * The swipe feed's songs (prism://audio/<id>): the same lookup, Downloads and song cache as the player's
+     * ([playbackDataSourceFactory]), so "Play the whole song" starts on the bytes a card already has, but fetched in
+     * [feedHttp]'s small chunks. A link YouTube turns away is forgotten, so the card's one retry gets a fresh one.
+     */
+    fun feedDataSourceFactory(): DataSource.Factory {
+        val upstream = DataSource.Factory { forgetsRefused(OkHttpDataSource.Factory(feedHttp).createDataSource()) { song, refused -> streams.invalidate(song, refused) } }
+        val songCache = CacheDataSource.Factory()
+            .setCache(playerCache)
+            .setCacheKeyFactory { it.key?.removePrefix(STREAMED) ?: it.uri.toString() }
+            .setUpstreamDataSourceFactory(upstream)
+            .setFlags(CacheDataSource.FLAG_IGNORE_CACHE_ON_ERROR)
+        val downloadsFirst = CacheDataSource.Factory()
+            .setCache(downloadCache)
+            .setUpstreamDataSourceFactory(songCache)
+            .setCacheWriteDataSinkFactory(null)
+            .setFlags(CacheDataSource.FLAG_IGNORE_CACHE_ON_ERROR)
+        return ResolvingDataSource.Factory(downloadsFirst) { spec -> resolveAudio(spec, true) }
+    }
+
+    /**
      * An episode from a feed: the song cache (it's seeked around in, as any episode is), then its own audio link through
      * [com.prism.music.data.podcast.RssGuard]'s client, which holds nothing of YouTube's.
      */
@@ -1201,13 +1390,28 @@ class AppContainer(val app: Application) {
             .setUpstreamDataSourceFactory { ForgetOnForbidden(http.createDataSource()) { key, code -> streams.invalidate(key.removePrefix(STREAMED).removePrefix("video:"), refused = code == 403) } }
             .setCacheWriteDataSinkFactory(null)
             .setFlags(CacheDataSource.FLAG_IGNORE_CACHE_ON_ERROR)
-        return ResolvingDataSource.Factory(downloadsFirst) { spec ->
+        val songs = ResolvingDataSource.Factory(downloadsFirst) { spec ->
             val id = spec.uri.lastPathSegment
             if (spec.uri.scheme != "prism" || id == null) spec
             else if (downloadCache.fullyCached("video:$id", spec.position, spec.length)) spec.buildUpon().setKey(pictureKey(id, whole = true)).build()
             else spec.buildUpon().setUri(resolveVideoUrl(id)).setKey(pictureKey(id, whole = false)).build()
         }
+        val rss = rssVideoDataSourceFactory()
+        return DataSource.Factory { com.prism.music.data.podcast.RssOrSongSource(rss.createDataSource(), songs.createDataSource()) }
     }
+
+    /**
+     * I307b: an episode from a feed that publishes a video file, in video mode: that file, read through the feed
+     * client ([com.prism.music.data.podcast.RssGuard]'s, which holds nothing of YouTube's), never kept in a cache (a
+     * video is big, and Downloads don't take feed episodes).
+     */
+    private fun rssVideoDataSourceFactory(): DataSource.Factory = com.prism.music.data.podcast.rssVideoDataSourceFactory(
+        { id -> rssPodcasts.videoUrl(id) },
+        OkHttpDataSource.Factory(com.prism.music.data.podcast.RssGuard.audioClient(TestHooks.network)).setUserAgent(com.prism.music.data.podcast.RssGuard.userAgent),
+    )
+
+    /** I307b: [song] is an episode from a feed, and the feed publishes a video file for it. */
+    fun hasRssVideo(song: com.prism.music.data.model.Song): Boolean = com.prism.music.data.podcast.rssHasVideo(song) { rssPodcasts.videoUrl(it) }
 
     private fun resolveVideoUrl(id: String): android.net.Uri {
         val s = try { streams.resolve(id, withVideo = true) } catch (e: Exception) { throw com.prism.music.data.stream.SongStreamException(id, e.message ?: tr(R.string.couldn_t_resolve_stream), e) }
@@ -1327,5 +1531,14 @@ class AppContainer(val app: Application) {
                 com.prism.music.data.AppCaches.Part("shared pictures", { com.prism.music.data.AppCaches.dirBytes(share) }, { com.prism.music.data.AppCaches.emptyDir(share) }),
             ),
         )
+    }
+
+    // Last, once every part phone sync reads is made: sync's controls are taken off the main thread, never on a TV; with
+    // a computer paired (now or later) they build the phone's sync ([phoneSync]), which answers the computer from then on.
+    init {
+        scope.launch(kotlinx.coroutines.Dispatchers.IO) { if (!handoff.isTv) runCatching { sync } }
+        // The playlist mirror starts last too: its first sync asks [mirrorLeavesOut], which reads the Prism Account and
+        // Spotify, made (lazily) from parts declared after it.
+        playlistMirror.start()
     }
 }

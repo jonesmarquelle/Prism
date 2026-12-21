@@ -1,0 +1,875 @@
+package com.prism.music.data.db
+
+import androidx.room.ColumnInfo
+import androidx.room.Dao
+import androidx.room.Database
+import androidx.room.Entity
+import androidx.room.Index
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.PrimaryKey
+import androidx.room.Query
+import androidx.room.RoomDatabase
+import androidx.room.Update
+import androidx.room.Upsert
+import androidx.room.migration.Migration
+import androidx.sqlite.SQLiteConnection
+import androidx.sqlite.execSQL
+import com.prism.music.data.model.AlbumRef
+import com.prism.music.data.model.ArtistRef
+import com.prism.music.data.model.Song
+import com.prism.music.data.model.UNKNOWN_ARTIST
+import kotlinx.coroutines.flow.Flow
+
+/*
+ * The desktop's copy of the phone's database (app/src/main/java/com/prism/music/data/db/Database.kt, version 13), so a
+ * phone backup's prism.db opens here as it is. The entities, their order and the migrations' SQL are the phone's, word
+ * for word; DesktopDatabaseSchemaTest fails on any difference from app/schemas/.../13.json. The DAOs carry only what
+ * the desktop uses so far, as the same names. Two things differ, because Room on the JVM has no Android SQLite:
+ * migrations run on an SQLiteConnection, and the listening clock's @RawQuery takes Room's RoomRawQuery (clockHoursRaw...).
+ * After the :core move (planned Sun 13 Dec) the two files become one.
+ */
+
+@Entity(tableName = "songs")
+data class SongEntity(
+    @PrimaryKey val id: String,
+    val title: String,
+    val artistName: String,
+    val artistId: String?,
+    val albumTitle: String?,
+    val albumId: String?,
+    val durationSec: Int,
+    val thumbnail: String?,
+    val isVideo: Boolean = false,
+    val liked: Boolean = false,
+    val likedAt: Long = 0,
+    val lastPlayed: Long = 0,
+    val smartDownload: Boolean = false,
+    /**
+     * The song's main artist, which Replay, Rewind, Blend and the mixes count it under ("The Kid LAROI" for "The Kid
+     * LAROI, Justin Bieber"). "" when it has none (a file without an artist tag): never counted as an artist.
+     */
+    @ColumnInfo(defaultValue = "") val primaryArtist: String = "",
+    /** Every credited artist as JSON, so a name with a comma in it ("Tyler, The Creator") stays whole. Null on rows from before v8. */
+    val artistsJson: String? = null,
+) {
+    fun toSong() = Song(
+        id = id,
+        title = title,
+        artists = storedArtists(artistsJson) ?: legacyArtists(),
+        album = albumTitle?.let { AlbumRef(it, albumId) },
+        durationSec = durationSec,
+        thumbnail = thumbnail,
+        isVideo = isVideo,
+    )
+
+    /** A row from before v8: the display text split up again ("Unknown artist" on its own is no artist). */
+    private fun legacyArtists(): List<ArtistRef> =
+        if (artistName == UNKNOWN_ARTIST && (artistId == null || id.startsWith(Song.LOCAL_PREFIX))) emptyList()
+        else artistName.split(", ").filter { it.isNotBlank() }.mapIndexed { i, n -> ArtistRef(n, if (i == 0) artistId else null) }
+}
+
+private val artistsJsonFormat = kotlinx.serialization.json.Json { ignoreUnknownKeys = true }
+private val artistListSerializer = kotlinx.serialization.builtins.ListSerializer(ArtistRef.serializer())
+
+private fun storedArtists(json: String?): List<ArtistRef>? =
+    json?.let { runCatching { artistsJsonFormat.decodeFromString(artistListSerializer, it) }.getOrNull() }
+
+fun Song.toEntity(base: SongEntity? = null) = SongEntity(
+    id = id,
+    title = title,
+    artistName = artistText,
+    primaryArtist = primaryArtist,
+    artistsJson = artistsJsonFormat.encodeToString(artistListSerializer, artists),
+    artistId = artists.firstOrNull()?.id,
+    albumTitle = album?.title,
+    albumId = album?.id,
+    durationSec = durationSec.takeIf { it > 0 } ?: (base?.durationSec ?: 0),
+    thumbnail = thumbnail ?: base?.thumbnail,
+    isVideo = isVideo,
+    liked = base?.liked ?: false,
+    likedAt = base?.likedAt ?: 0,
+    lastPlayed = base?.lastPlayed ?: 0,
+    smartDownload = base?.smartDownload ?: false,
+)
+
+@Entity(tableName = "play_events", indices = [Index("songId"), Index("timestamp")])
+data class PlayEventEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val songId: String,
+    val timestamp: Long,
+    val playedMs: Long,
+    /** What the song was playing as part of: a queue kind's name, or a feature ("smart", "dj", "sing", "blend", "mix:<id>"). */
+    val source: String? = null,
+    /** From something the listener excluded from their taste profile: Replay counts it, recommendations don't. */
+    @ColumnInfo(defaultValue = "0") val excluded: Boolean = false,
+)
+
+@Entity(tableName = "lyrics", primaryKeys = ["songId", "source"])
+data class LyricsEntity(
+    val songId: String,
+    val source: String,
+    val synced: Boolean,
+    val content: String,
+    val fetchedAt: Long,
+)
+
+@Entity(tableName = "genres")
+data class GenreEntity(
+    @PrimaryKey val key: String, // "song:<id>", "album:<title|artist>", "artist:<name>"
+    val genre: String?,
+    val fetchedAt: Long,
+)
+
+@Entity(tableName = "motion_art")
+data class MotionArtEntity(
+    @PrimaryKey val key: String,
+    val tallUrl: String?,
+    val squareUrl: String?,
+    val fetchedAt: Long,
+)
+
+/** YouTube's "Most replayed" curve for a video; empty [intensity] = it has none. */
+@Entity(tableName = "heatmaps")
+data class HeatmapEntity(
+    @PrimaryKey val videoId: String,
+    val segmentMs: Long,
+    val intensity: String,
+    val fetchedAt: Long,
+)
+
+/**
+ * A song's Canvas loop cut from its music video (1.8.6), and the listener's own choices for the song. One row a song
+ * that was looked at: [videoId] null means no loop, [why] says which rule said so; a row is asked again once it is old
+ * ([checkedAt]) unless the listener chose something.
+ */
+@Entity(tableName = "canvas_clips")
+data class CanvasClipEntity(
+    @PrimaryKey val songId: String,
+    val videoId: String?,
+    /** "" when there is a loop, else the reason there is none. */
+    val why: String,
+    /** YouTube Music's own word for the video ("OMV"…), kept for diagnostics. */
+    val videoType: String?,
+    /** The stream the loop is cut from: its height in pixels and its itag (0 until fetched). */
+    val height: Int,
+    val itag: Int,
+    /** The loop, in the video's time. [startMs] is on a key frame once [refined]. */
+    val startMs: Long,
+    val endMs: Long,
+    /** Where the upright crop sits across the picture inside the bars: 0 = left edge, 0.5 = center, 1 = right edge. */
+    val cropX: Float,
+    /** Black bars baked into the video, as shares of its width and height. */
+    val barLeft: Float,
+    val barTop: Float,
+    val barRight: Float,
+    val barBottom: Float,
+    /** The other good parts' starts (ms, comma-separated), best first: "Pick another part". */
+    val windows: String,
+    /** False while the loop is the storyboard's guess; true once its cuts and crop were set on the real frames. */
+    val refined: Boolean,
+    /** The listener picked this part: never replaced by a new guess. */
+    val picked: Boolean,
+    /** Videos the listener said "Not this video" to (ids, comma-separated): never offered for this song again. */
+    val rejectedVideos: String,
+    /** The listener's "Use:" for this song: "cover", "video", or null for the setting's order. */
+    val prefer: String?,
+    val checkedAt: Long,
+    /** Where the crop sits scene by scene ("ms:x,ms:x", the video's time); empty: [cropX] throughout. */
+    val crops: String = "",
+)
+
+/** A song's lyrics in Latin letters, keyed by song, lyrics and engine. */
+@Entity(tableName = "romanized")
+data class RomanizedEntity(
+    @PrimaryKey val key: String,
+    val content: String,
+    val fetchedAt: Long,
+)
+
+/**
+ * A release on one of the listener's artists' pages (Release Radar): albums, singles and EPs, as first seen there.
+ * [baseline]: there when the artist was first looked at (their back catalog, never announced as new).
+ */
+@Entity(tableName = "releases", indices = [Index("artistId")])
+data class ReleaseEntity(
+    /** YouTube's browse id for it (MPREb_…). */
+    @PrimaryKey val id: String,
+    val artistId: String,
+    val artistName: String,
+    val title: String,
+    /** "Album", "Single" or "EP". */
+    val kind: String,
+    val year: Int,
+    /** "2026-10-16" when Deezer knows it; null until then (or when it doesn't). */
+    val releaseDate: String?,
+    val thumbnail: String?,
+    val playlistId: String?,
+    val firstSeenAt: Long,
+    val baseline: Boolean,
+    @ColumnInfo(defaultValue = "0") val notifiedAt: Long = 0,
+)
+
+/** A mix Prism made for the listener (Daily Mix, the time-of-day mix, Release Radar): kept so it's the same all day, offline too. */
+@Entity(tableName = "mixes")
+data class MixEntity(
+    /** "daily:1"…"daily:6", "time", "radar". */
+    @PrimaryKey val id: String,
+    val title: String,
+    val subtitle: String,
+    /** The artists it's built around (for its cover and the subtitle), "|"-separated. */
+    val seedArtists: String,
+    /** Accent color for its cover (ARGB). */
+    val color: Int,
+    val createdAt: Long,
+    /** The songs, as JSON. */
+    val songsJson: String,
+)
+
+/**
+ * A Blend with a friend: their taste code as they sent it, and ours as it was then (what "Send yours back" sends, so
+ * both phones work the Blend out from the same two codes). Keyed by the friend's random Blend id.
+ */
+@Entity(tableName = "blends")
+data class BlendEntity(
+    @PrimaryKey val friendWho: String,
+    val friendName: String,
+    val friendCode: String,
+    val myCode: String,
+    val createdAt: Long,
+    val updatedAt: Long,
+)
+
+/**
+ * A song recognized by listening (or waiting to be: [status] "pending" keeps its [signature] to send once online).
+ * Only the fingerprint is ever kept or sent, never the sound.
+ */
+@Entity(tableName = "recognitions")
+data class RecognitionEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val at: Long,
+    /** "found", "pending" (offline: asked again when there's a network) or "none" (no match). */
+    val status: String,
+    val title: String? = null,
+    val artist: String? = null,
+    val album: String? = null,
+    val cover: String? = null,
+    val shazamKey: String? = null,
+    /** The song on YouTube Music it was matched to (null when none was found). */
+    val videoId: String? = null,
+    /** The fingerprint (Base64), while pending. */
+    val signature: String? = null,
+)
+
+@Dao
+interface SongDao {
+    @Query("SELECT * FROM songs WHERE id = :id")
+    suspend fun get(id: String): SongEntity?
+
+    @Query("SELECT * FROM songs WHERE id IN (:ids)")
+    suspend fun getAll(ids: List<String>): List<SongEntity>
+
+    @Upsert
+    suspend fun upsert(song: SongEntity)
+
+    @Upsert
+    suspend fun upsertAll(songs: List<SongEntity>)
+
+    @Query("SELECT * FROM songs WHERE liked = 1 ORDER BY likedAt DESC")
+    fun likedFlow(): Flow<List<SongEntity>>
+
+    @Query("SELECT * FROM songs WHERE liked = 1 ORDER BY likedAt DESC")
+    suspend fun liked(): List<SongEntity>
+
+    @Query("SELECT id FROM songs WHERE liked = 1")
+    fun likedIdsFlow(): Flow<List<String>>
+
+    @Query("UPDATE songs SET liked = :liked, likedAt = :at WHERE id = :id")
+    suspend fun setLiked(id: String, liked: Boolean, at: Long)
+
+    @Query("UPDATE songs SET lastPlayed = :at WHERE id = :id")
+    suspend fun touch(id: String, at: Long)
+
+    @Query("SELECT * FROM songs WHERE lastPlayed > 0 ORDER BY lastPlayed DESC LIMIT :limit")
+    fun recentFlow(limit: Int = 30): Flow<List<SongEntity>>
+
+    // Smart Downloads' picks (desktop/offline, B23): the phone's two queries, word for word.
+    @Query("UPDATE songs SET smartDownload = :v WHERE id = :id")
+    suspend fun setSmart(id: String, v: Boolean)
+
+    @Query("SELECT * FROM songs WHERE smartDownload = 1")
+    suspend fun smartDownloads(): List<SongEntity>
+}
+
+// Replay's and Rewind's answers (milestone 4, B1-B3), the phone's word for word.
+@kotlinx.serialization.Serializable
+data class SongPlays(
+    val songId: String,
+    val plays: Int,
+    val ms: Long,
+    val title: String,
+    val artistName: String,
+    val thumbnail: String?,
+    val albumTitle: String?,
+    val durationSec: Int,
+    val artistId: String?,
+    /** The song's main artist ("" for none); empty in Rewind snapshots saved before v8, so read [mainArtist]. */
+    val primaryArtist: String = "",
+)
+
+/** The artist a played song counts under: its main artist (older snapshots: the first name of its credit). */
+val SongPlays.mainArtist: String
+    get() = primaryArtist.ifBlank { if (artistName == UNKNOWN_ARTIST) "" else artistName.substringBefore(", ") }
+
+/**
+ * One entry per song however many uploads of it were played (YouTube often has two "Beat It"s: the album's and a
+ * single's): same title without its brackets, same main artist. The most played upload stands for the song, with the
+ * plays and time of all of them; most listened first, as the query orders them.
+ */
+fun List<SongPlays>.mergeUploads(): List<SongPlays> {
+    fun key(s: SongPlays) = s.title.lowercase().replace(Regex("\\s*[(\\[][^)\\]]*[)\\]]"), "").replace(Regex("\\s+"), " ").trim() +
+        "|" + s.mainArtist.lowercase()
+    return groupBy { if (it.mainArtist.isBlank()) it.songId else key(it) }.values
+        .map { same -> same.maxBy { it.ms }.copy(plays = same.sumOf { it.plays }, ms = same.sumOf { it.ms }) }
+        .sortedWith(compareByDescending<SongPlays> { it.ms }.thenByDescending { it.plays })
+}
+
+@kotlinx.serialization.Serializable
+data class ArtistPlays(val artistName: String, val plays: Int, val ms: Long, val thumbnail: String?, val artistId: String?)
+
+/**
+ * An artist's id in the "top artists" queries, over rows already counted per (name, id): the id the most of the
+ * artist's songs link to, then the most plays, then the id itself, so the same plays always give the same id. YouTube
+ * sometimes links a credit to someone else (Reddit, 2026-11: "Mehrama" credits "Pritam" with Darshan Raval's page), and
+ * the highest id of the lot, what was taken before, then put Darshan Raval's photo on Pritam (Darshan's id sorts
+ * higher). The count is zero-padded in front of the id, so the highest string is the most linked, and cut off again.
+ */
+internal const val ARTIST_ID_VOTE = "substr(MAX(CASE WHEN id IS NOT NULL THEN printf('%06d%010d', k, n) || id END), 17)"
+@kotlinx.serialization.Serializable
+data class MonthTotal(val month: String, val ms: Long)
+/** Listening in one hour of one weekday (the listening clock, 1.8.5): [weekday] 0 = Monday … 6 = Sunday, [hour] 0..23, local. */
+data class HourTotal(val weekday: Int, val hour: Int, val ms: Long, val plays: Int)
+/** Listening on one day (the listening calendar, 1.8.5): [day] is the local date, "yyyy-MM-dd". */
+data class DayTotal(val day: String, val ms: Long, val plays: Int)
+/** An album's listening (by its title and the songs' main artist); [songs] is how many of its songs were played. */
+@kotlinx.serialization.Serializable
+data class AlbumPlays(val albumTitle: String, val artistName: String, val plays: Int, val ms: Long, val songs: Int, val thumbnail: String?)
+/** The first song played in a stretch of time, and when. */
+@kotlinx.serialization.Serializable
+data class FirstPlay(val songId: String, val title: String, val artistName: String, val thumbnail: String?, val timestamp: Long)
+/** Plays by what they played as part of ([PlayEventEntity.source]). */
+data class SourcePlays(val source: String?, val plays: Int, val ms: Long)
+
+/** Every song played once, by its names (History's search, #469). */
+data class PlayedSongNames(val id: String, val title: String, val artistName: String, val albumTitle: String?)
+
+/** One play in Library → History (#118): when, for how long, and the song; [eventId] is the play's own row (#469: removing it). */
+data class HistoryRow(
+    val playedAt: Long,
+    val playedFor: Long,
+    @androidx.room.Embedded val song: SongEntity,
+    val eventId: Long,
+)
+
+@Dao
+interface PlayEventDao {
+    @Insert
+    suspend fun insert(e: PlayEventEntity)
+
+    /** The latest [limit] plays of at least [minMs], newest first, each with its song (Library → History, #118). */
+    @Query(
+        """SELECT e.id AS eventId, e.timestamp AS playedAt, e.playedMs AS playedFor, s.* FROM play_events e JOIN songs s ON s.id = e.songId
+           WHERE e.playedMs >= :minMs ORDER BY e.timestamp DESC LIMIT :limit"""
+    )
+    fun historyFlow(limit: Int, minMs: Long): Flow<List<HistoryRow>>
+
+    /** The song's latest play left, if any. */
+    /** Phone/desktop sync: the plays of these songs (to tell a play already here from a new one). */
+    @Query("SELECT * FROM play_events WHERE songId IN (:songIds)")
+    suspend fun eventsOf(songIds: List<String>): List<PlayEventEntity>
+
+    @Query("SELECT MAX(timestamp) FROM play_events WHERE songId = :songId")
+    suspend fun lastPlayOf(songId: String): Long?
+
+    @Query("SELECT * FROM play_events WHERE timestamp > :since")
+    suspend fun eventsSince(since: Long): List<PlayEventEntity>
+
+    @Query("SELECT COUNT(*) FROM play_events WHERE timestamp BETWEEN :from AND :to")
+    suspend fun count(from: Long, to: Long): Int
+
+    /** How many times [songId] was played up to [to]. */
+    @Query("SELECT COUNT(*) FROM play_events WHERE songId = :songId AND timestamp <= :to")
+    suspend fun playsOf(songId: String, to: Long): Int
+
+    /** Plays that count towards the listener's taste (not from anything they excluded from it), oldest first. */
+    @Query("SELECT * FROM play_events WHERE timestamp > :since AND excluded = 0 ORDER BY timestamp")
+    suspend fun tasteEventsSince(since: Long): List<PlayEventEntity>
+
+    /** Every song played on this phone once, by its names (History's search, #469): matched in Kotlin, without accents. */
+    @Query("SELECT id, title, artistName, albumTitle FROM songs WHERE id IN (SELECT DISTINCT songId FROM play_events WHERE playedMs >= :minMs)")
+    suspend fun playedSongNames(minMs: Long): List<PlayedSongNames>
+
+    /** The latest [limit] plays of [songIds], newest first (History's search, #469; at most 500 ids a call). */
+    @Query(
+        """SELECT e.id AS eventId, e.timestamp AS playedAt, e.playedMs AS playedFor, s.* FROM play_events e JOIN songs s ON s.id = e.songId
+           WHERE e.playedMs >= :minMs AND e.songId IN (:songIds) ORDER BY e.timestamp DESC LIMIT :limit"""
+    )
+    suspend fun historyOf(songIds: List<String>, limit: Int, minMs: Long): List<HistoryRow>
+
+    /** Live version of [historyOf] so removals and Undo while searching History update immediately (I161). */
+    @Query(
+        """SELECT e.id AS eventId, e.timestamp AS playedAt, e.playedMs AS playedFor, s.* FROM play_events e JOIN songs s ON s.id = e.songId
+           WHERE e.playedMs >= :minMs AND e.songId IN (:songIds) ORDER BY e.timestamp DESC LIMIT :limit"""
+    )
+    fun historyOfFlow(songIds: List<String>, limit: Int, minMs: Long): Flow<List<HistoryRow>>
+
+    /** Plays by their own ids, as stored (History's "Remove from history" keeps them for Undo, #469). */
+    @Query("SELECT * FROM play_events WHERE id IN (:ids)")
+    suspend fun byIds(ids: List<Long>): List<PlayEventEntity>
+
+    /** Takes one play out of the history (not the song's other plays). */
+    @Query("DELETE FROM play_events WHERE id = :id")
+    suspend fun deleteById(id: Long): Int
+
+    @Query("DELETE FROM play_events WHERE id IN (:ids)")
+    suspend fun deleteByIds(ids: List<Long>): Int
+
+    /** Puts removed plays back exactly as they were (same id, time, length, source, excluded): History's Undo. */
+    @Insert(onConflict = androidx.room.OnConflictStrategy.IGNORE)
+    suspend fun reinsert(events: List<PlayEventEntity>)
+
+    @Query("SELECT COALESCE(SUM(playedMs),0) FROM play_events WHERE timestamp BETWEEN :from AND :to")
+    suspend fun totalMs(from: Long, to: Long): Long
+
+    @Query(
+        """SELECT e.songId AS songId, COUNT(*) AS plays, SUM(e.playedMs) AS ms, s.title AS title,
+           s.artistName AS artistName, s.thumbnail AS thumbnail, s.albumTitle AS albumTitle,
+           s.durationSec AS durationSec, s.artistId AS artistId, s.primaryArtist AS primaryArtist
+           FROM play_events e JOIN songs s ON s.id = e.songId
+           WHERE e.timestamp BETWEEN :from AND :to
+           GROUP BY e.songId ORDER BY ms DESC, plays DESC LIMIT :limit"""
+    )
+    suspend fun topSongs(from: Long, to: Long, limit: Int): List<SongPlays>
+
+    /**
+     * Artists by listening, each counted under a song's main artist (a joint credit isn't an artist of its own), and
+     * songs without an artist (untagged files) left out. The artist's id is the one most of their songs link to
+     * ([ARTIST_ID_VOTE]), not the highest of them.
+     */
+    @Query(
+        """SELECT name AS artistName, SUM(n) AS plays, SUM(ms) AS ms, MAX(thumb) AS thumbnail, $ARTIST_ID_VOTE AS artistId
+           FROM (SELECT s.primaryArtist AS name, s.artistId AS id, COUNT(*) AS n, COUNT(DISTINCT e.songId) AS k,
+                 SUM(e.playedMs) AS ms, MAX(s.thumbnail) AS thumb
+                 FROM play_events e JOIN songs s ON s.id = e.songId
+                 WHERE e.timestamp BETWEEN :from AND :to AND s.primaryArtist != ''
+                 GROUP BY s.primaryArtist, s.artistId)
+           GROUP BY name ORDER BY ms DESC LIMIT :limit"""
+    )
+    suspend fun topArtists(from: Long, to: Long, limit: Int): List<ArtistPlays>
+
+    @Query(
+        """SELECT strftime('%Y-%m', timestamp / 1000, 'unixepoch', 'localtime') AS month, SUM(playedMs) AS ms
+           FROM play_events WHERE timestamp BETWEEN :from AND :to GROUP BY month ORDER BY month"""
+    )
+    suspend fun monthly(from: Long, to: Long): List<MonthTotal>
+
+    @Query("SELECT COUNT(DISTINCT strftime('%Y-%m-%d', timestamp / 1000, 'unixepoch', 'localtime')) FROM play_events WHERE timestamp BETWEEN :from AND :to")
+    suspend fun activeDays(from: Long, to: Long): Int
+
+    @Query("SELECT MIN(timestamp) FROM play_events")
+    suspend fun firstEvent(): Long?
+
+    @Query("SELECT * FROM play_events WHERE timestamp BETWEEN :from AND :to ORDER BY timestamp")
+    suspend fun events(from: Long, to: Long): List<PlayEventEntity>
+
+    @Query("SELECT COUNT(DISTINCT songId) FROM play_events WHERE timestamp BETWEEN :from AND :to")
+    suspend fun songCount(from: Long, to: Long): Int
+
+    @Query("SELECT COUNT(DISTINCT s.primaryArtist) FROM play_events e JOIN songs s ON s.id = e.songId WHERE e.timestamp BETWEEN :from AND :to AND s.primaryArtist != ''")
+    suspend fun artistCount(from: Long, to: Long): Int
+
+    /** Artists first heard between [from] and [to], with their listening in that time, most listened first. */
+    @Query(
+        """SELECT name AS artistName, SUM(n) AS plays, SUM(ms) AS ms, MAX(thumb) AS thumbnail, $ARTIST_ID_VOTE AS artistId
+           FROM (SELECT s.primaryArtist AS name, s.artistId AS id, COUNT(*) AS n, COUNT(DISTINCT e.songId) AS k,
+                 SUM(e.playedMs) AS ms, MAX(s.thumbnail) AS thumb
+                 FROM play_events e JOIN songs s ON s.id = e.songId
+                 WHERE e.timestamp BETWEEN :from AND :to AND s.primaryArtist != '' AND s.primaryArtist IN (
+                     SELECT s2.primaryArtist FROM play_events e2 JOIN songs s2 ON s2.id = e2.songId
+                     GROUP BY s2.primaryArtist HAVING MIN(e2.timestamp) BETWEEN :from AND :to)
+                 GROUP BY s.primaryArtist, s.artistId)
+           GROUP BY name ORDER BY ms DESC"""
+    )
+    suspend fun newArtists(from: Long, to: Long): List<ArtistPlays>
+
+    @Query("SELECT songId FROM play_events WHERE timestamp > :since GROUP BY songId ORDER BY COUNT(*) DESC LIMIT :limit")
+    suspend fun mostPlayedIds(since: Long, limit: Int): List<String>
+
+    /** Home's "Most played in <year>" (1.7.6): the most played songs between two times. */
+    @Query("SELECT songId FROM play_events WHERE timestamp BETWEEN :from AND :to GROUP BY songId ORDER BY COUNT(*) DESC LIMIT :limit")
+    suspend fun mostPlayedIdsBetween(from: Long, to: Long, limit: Int): List<String>
+
+    /** Of [ids], the ones ever played (Home's "Downloads you haven't played", 1.7.6). */
+    @Query("SELECT DISTINCT songId FROM play_events WHERE songId IN (:ids)")
+    suspend fun playedOf(ids: List<String>): List<String>
+
+    /** The years with plays in them, newest first. */
+    @Query("SELECT DISTINCT CAST(strftime('%Y', timestamp / 1000, 'unixepoch', 'localtime') AS INTEGER) FROM play_events ORDER BY 1 DESC")
+    suspend fun yearsPlayed(): List<Int>
+
+    /** Rewind: most-listened albums (songs with an album only). */
+    @Query(
+        """SELECT s.albumTitle AS albumTitle, COALESCE(NULLIF(MAX(s.primaryArtist), ''), MAX(s.artistName)) AS artistName,
+           COUNT(*) AS plays, SUM(e.playedMs) AS ms, COUNT(DISTINCT e.songId) AS songs, MAX(s.thumbnail) AS thumbnail
+           FROM play_events e JOIN songs s ON s.id = e.songId
+           WHERE e.timestamp BETWEEN :from AND :to AND s.albumTitle IS NOT NULL AND s.albumTitle != ''
+           GROUP BY s.albumTitle, s.primaryArtist ORDER BY ms DESC LIMIT :limit"""
+    )
+    suspend fun topAlbums(from: Long, to: Long, limit: Int): List<AlbumPlays>
+
+    /** Rewind: the first song played in the stretch. */
+    @Query(
+        """SELECT e.songId AS songId, s.title AS title, s.artistName AS artistName, s.thumbnail AS thumbnail, e.timestamp AS timestamp
+           FROM play_events e JOIN songs s ON s.id = e.songId
+           WHERE e.timestamp BETWEEN :from AND :to ORDER BY e.timestamp LIMIT 1"""
+    )
+    suspend fun firstPlay(from: Long, to: Long): FirstPlay?
+
+    /** Rewind: plays by what they were part of (Sing, DJ mode, Smart Shuffle…). */
+    @Query("SELECT source AS source, COUNT(*) AS plays, SUM(playedMs) AS ms FROM play_events WHERE timestamp BETWEEN :from AND :to GROUP BY source")
+    suspend fun bySource(from: Long, to: Long): List<SourcePlays>
+
+    @Query("SELECT COUNT(*) FROM recognitions WHERE status = 'found' AND at BETWEEN :from AND :to")
+    suspend fun recognizedIn(from: Long, to: Long): Int
+
+    @Query("SELECT COUNT(*) FROM blends WHERE createdAt BETWEEN :from AND :to")
+    suspend fun blendsIn(from: Long, to: Long): Int
+
+    @Query("SELECT COUNT(*) FROM releases WHERE baseline = 0 AND firstSeenAt BETWEEN :from AND :to")
+    suspend fun releasesFoundIn(from: Long, to: Long): Int
+
+    /** [topSongs] for taste: plays the listener left out of it don't count. */
+    @Query(
+        """SELECT e.songId AS songId, COUNT(*) AS plays, SUM(e.playedMs) AS ms, s.title AS title,
+           s.artistName AS artistName, s.thumbnail AS thumbnail, s.albumTitle AS albumTitle,
+           s.durationSec AS durationSec, s.artistId AS artistId, s.primaryArtist AS primaryArtist
+           FROM play_events e JOIN songs s ON s.id = e.songId
+           WHERE e.timestamp BETWEEN :from AND :to AND e.excluded = 0
+           GROUP BY e.songId ORDER BY ms DESC, plays DESC LIMIT :limit"""
+    )
+    suspend fun tasteTopSongs(from: Long, to: Long, limit: Int): List<SongPlays>
+
+    /** [topArtists] for taste: plays the listener left out of it don't count. */
+    @Query(
+        """SELECT name AS artistName, SUM(n) AS plays, SUM(ms) AS ms, MAX(thumb) AS thumbnail, $ARTIST_ID_VOTE AS artistId
+           FROM (SELECT s.primaryArtist AS name, s.artistId AS id, COUNT(*) AS n, COUNT(DISTINCT e.songId) AS k,
+                 SUM(e.playedMs) AS ms, MAX(s.thumbnail) AS thumb
+                 FROM play_events e JOIN songs s ON s.id = e.songId
+                 WHERE e.timestamp BETWEEN :from AND :to AND e.excluded = 0 AND s.primaryArtist != ''
+                 GROUP BY s.primaryArtist, s.artistId)
+           GROUP BY name ORDER BY ms DESC LIMIT :limit"""
+    )
+    suspend fun tasteTopArtists(from: Long, to: Long, limit: Int): List<ArtistPlays>
+
+    // The listening clock and calendar (1.8.5). The phone's are @RawQuery on SupportSQLiteQuery; Room on the JVM takes a
+    // RoomRawQuery, so the shared PlayStats reaches these through desktop stand-ins (data/imports/DesktopClock.kt).
+    @androidx.room.RawQuery(observedEntities = [PlayEventEntity::class])
+    suspend fun clockHoursRaw(q: androidx.room.RoomRawQuery): List<HourTotal>
+
+    @androidx.room.RawQuery(observedEntities = [PlayEventEntity::class])
+    suspend fun clockDaysRaw(q: androidx.room.RoomRawQuery): List<DayTotal>
+
+    @androidx.room.RawQuery(observedEntities = [PlayEventEntity::class, SongEntity::class])
+    suspend fun clockSongsRaw(q: androidx.room.RoomRawQuery): List<SongPlays>
+}
+
+/** Romanized lyric lines, kept (the shared LibrarySearch names the type; the desktop romanizes with its own dictionary). */
+@Dao
+interface RomanizedDao {
+    @Query("SELECT * FROM romanized WHERE `key` = :key")
+    suspend fun get(key: String): RomanizedEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun put(e: RomanizedEntity)
+}
+
+/** Prism's mixes (Daily Mixes, the time-of-day mix, New to you, Deep cuts), as the phone keeps them. */
+@Dao
+interface MixDao {
+    @Query("SELECT * FROM mixes ORDER BY id")
+    fun allFlow(): Flow<List<MixEntity>>
+
+    @Query("SELECT * FROM mixes ORDER BY id")
+    suspend fun all(): List<MixEntity>
+
+    @Query("SELECT * FROM mixes WHERE id = :id")
+    suspend fun get(id: String): MixEntity?
+
+    @Upsert
+    suspend fun put(m: MixEntity)
+
+    @Query("DELETE FROM mixes WHERE id LIKE :pattern AND id NOT IN (:keep)")
+    suspend fun deleteOthers(pattern: String, keep: List<String>)
+}
+
+/** A song's id and name, to tell what the listener has heard (1.8.2). */
+data class HeardSong(val id: String, val title: String, val primaryArtist: String, val artistName: String)
+
+/** An imported play's song by its name, and what it was matched to. */
+data class ImportedSong(val title: String, val artist: String, val matchedId: String?)
+
+/** Everything ever heard, for New to you and Deep cuts (the phone's DiscoverDao). */
+@Dao
+interface DiscoverDao {
+    @Query("SELECT DISTINCT songId FROM play_events")
+    suspend fun playedIds(): List<String>
+
+    /** Songs played, started (a song skipped at once never reaches [PlayEventEntity]) or liked. */
+    @Query("SELECT id, title, primaryArtist, artistName FROM songs WHERE lastPlayed > 0 OR liked = 1 OR id IN (SELECT songId FROM play_events)")
+    suspend fun heardSongs(): List<HeardSong>
+
+    @Query("SELECT DISTINCT title, artist, matchedId FROM imported_plays")
+    suspend fun importedSongs(): List<ImportedSong>
+}
+
+/** Genre lookups kept for good (the phone's MetaDao), for the time-of-day mix's name and the Daily Mixes' groups. */
+@Dao
+interface MetaDao {
+    @Query("SELECT * FROM genres WHERE `key` = :key")
+    suspend fun genre(key: String): GenreEntity?
+
+    @Query("SELECT * FROM genres WHERE `key` IN (:keys)")
+    suspend fun genres(keys: List<String>): List<GenreEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun putGenre(e: GenreEntity)
+
+    /** Forgets genre results saved before [before]; Deezer's per-album genres and iTunes' answers are facts and stay. */
+    @Query("DELETE FROM genres WHERE fetchedAt < :before AND `key` NOT LIKE 'dzalbum:%' AND `key` NOT LIKE 'it1:%' AND `key` NOT LIKE 'artist3:%' AND `key` NOT LIKE 'song3:%'")
+    suspend fun clearGenresBefore(before: Long)
+
+    @Query("SELECT * FROM motion_art WHERE `key` = :key")
+    suspend fun motion(key: String): MotionArtEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun putMotion(e: MotionArtEntity)
+}
+
+/**
+ * The lyric cache, as the phone's (one row per song and source; "" content is a cached "not found"). The desktop keeps
+ * the interface it had (get, allFor, put) so the lyrics view built against it is unchanged; the phone's clearMisses
+ * comes with the :core move.
+ */
+@Dao
+interface LyricsDao {
+    @Query("SELECT * FROM lyrics WHERE songId = :songId AND source = :source")
+    suspend fun get(songId: String, source: String): LyricsEntity?
+
+    @Query("SELECT * FROM lyrics WHERE songId = :songId AND content != ''")
+    suspend fun allFor(songId: String): List<LyricsEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun put(e: LyricsEntity)
+}
+
+/** What each song's saved lyrics are at, without reading them (I122): how many rows, and the newest one's time. */
+@Dao
+interface LyricsStampDao {
+    @Query("SELECT songId, COUNT(*) AS rowCount, MAX(fetchedAt) AS latest FROM lyrics WHERE content != '' GROUP BY songId")
+    suspend fun all(): List<LyricsStamp>
+}
+
+// LyricsStamp (its rows) is :core's, com.prism.music.data.db.LyricsStamp.
+
+/** How much of a library the database holds (the desktop's own question: may a phone's library replace it?). */
+@Dao
+interface DesktopLibraryDao {
+    @Query(
+        """SELECT (SELECT COUNT(*) FROM songs) + (SELECT COUNT(*) FROM play_events) + (SELECT COUNT(*) FROM imported_plays)
+           + (SELECT COUNT(*) FROM song_tags) + (SELECT COUNT(*) FROM transitions) + (SELECT COUNT(*) FROM blends)
+           + (SELECT COUNT(*) FROM recognitions)"""
+    )
+    suspend fun libraryRows(): Long
+
+    @Query("SELECT COUNT(*) FROM songs")
+    suspend fun songCount(): Int
+
+    @Query("SELECT COUNT(*) FROM play_events")
+    suspend fun playCount(): Int
+}
+
+/** Saved Blends (B42): same table and queries as the phone's BlendDao. */
+@Dao
+interface BlendDao {
+    @Query("SELECT * FROM blends ORDER BY updatedAt DESC")
+    fun allFlow(): Flow<List<BlendEntity>>
+
+    @Query("SELECT * FROM blends WHERE friendWho = :who")
+    suspend fun get(who: String): BlendEntity?
+
+    @Upsert
+    suspend fun put(b: BlendEntity)
+
+    @Query("DELETE FROM blends WHERE friendWho = :who")
+    suspend fun delete(who: String)
+}
+
+/** Songs found by listening, and fingerprints kept to look up once online (the phone's RecognitionDao). */
+@Dao
+interface RecognitionDao {
+    @Query("SELECT * FROM recognitions WHERE status != 'none' ORDER BY at DESC")
+    fun historyFlow(): kotlinx.coroutines.flow.Flow<List<RecognitionEntity>>
+
+    @Query("SELECT * FROM recognitions WHERE status = 'pending' ORDER BY at")
+    suspend fun pending(): List<RecognitionEntity>
+
+    @Insert
+    suspend fun insert(r: RecognitionEntity): Long
+
+    @Update
+    suspend fun put(r: RecognitionEntity)
+
+    @Query("DELETE FROM recognitions WHERE id = :id")
+    suspend fun delete(id: Long)
+}
+
+// desktop/picture (B30): the phone's CanvasClipDao, word for word, for Canvas loops cut from music videos.
+@Dao
+interface CanvasClipDao {
+    @Query("SELECT * FROM canvas_clips WHERE songId = :songId")
+    suspend fun get(songId: String): CanvasClipEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun put(e: CanvasClipEntity)
+
+    @Query("DELETE FROM canvas_clips WHERE songId = :songId")
+    suspend fun delete(songId: String)
+
+    /** Guesses only: what the listener chose (a part, a source, a rejected video) stays. */
+    @Query("DELETE FROM canvas_clips WHERE picked = 0 AND prefer IS NULL AND rejectedVideos = ''")
+    suspend fun clearGuesses()
+
+    @Query("SELECT COUNT(*) FROM canvas_clips WHERE videoId IS NOT NULL")
+    suspend fun count(): Int
+}
+
+@Database(
+    entities = [SongEntity::class, PlayEventEntity::class, LyricsEntity::class, GenreEntity::class, MotionArtEntity::class, HeatmapEntity::class,
+        RomanizedEntity::class, ReleaseEntity::class, MixEntity::class, BlendEntity::class, RecognitionEntity::class,
+        ImportedPlayEntity::class, ImportMatchEntity::class, SongTraitsEntity::class, SongTagEntity::class, CanvasClipEntity::class,
+        TransitionEntity::class],
+    views = [CountedPlay::class],
+    version = 13,
+    exportSchema = true,
+)
+abstract class PrismDatabase : RoomDatabase() {
+    abstract fun songs(): SongDao
+    abstract fun plays(): PlayEventDao
+    abstract fun romanized(): RomanizedDao
+    abstract fun lyrics(): LyricsDao
+    abstract fun lyricsStamps(): LyricsStampDao
+    abstract fun desktopLibrary(): DesktopLibraryDao
+    abstract fun mixes(): MixDao
+    abstract fun discover(): DiscoverDao
+    abstract fun meta(): MetaDao
+    /** Tags and transitions for a backup's Library (desktop.data.backup). */
+    abstract fun backup(): BackupDao
+    abstract fun imports(): ImportDao
+    /** Replay over Prism's plays and the imported histories counted ("Count history from"; desktop.replay). */
+    abstract fun counted(): CountedPlayDao
+    /** The listener's tags (the phone's TagDao; desktop.library.DesktopTags). */
+    abstract fun tags(): TagDao
+    /** Songs' measured tempo, key and energy (the phone's TraitsDao; filled by the scan, milestone 5). */
+    abstract fun traits(): TraitsDao
+    /** The listener's own transitions between a playlist's songs (the phone's TransitionDao; Mix it yourself, desktop/sound). */
+    abstract fun transitions(): TransitionDao
+    /** Saved Blends (B42, desktop/finish-m9). */
+    abstract fun blends(): BlendDao
+    /** Songs found by listening (the phone's RecognitionDao; desktop.recognize). */
+    abstract fun recognitions(): RecognitionDao
+    /** desktop/picture (B30): Canvas loops cut from music videos, and the listener's choices for them (the phone's). */
+    abstract fun canvasClips(): CanvasClipDao
+
+    companion object {
+        /** The schema version this build reads and writes (the phone's newest exported schema). */
+        const val VERSION = 13
+
+        /**
+         * The phone's migrations with the same SQL, on Room's JVM connection: the database holds the listener's whole
+         * play history, so an upgrade must never fall back to wiping it. DesktopMigrationTest checks each one.
+         */
+        val MIGRATIONS: Array<Migration> = arrayOf(
+            sql(1, 2,
+                "ALTER TABLE play_events ADD COLUMN source TEXT",
+                "ALTER TABLE play_events ADD COLUMN excluded INTEGER NOT NULL DEFAULT 0",
+            ),
+            sql(2, 3,
+                "CREATE TABLE IF NOT EXISTS `heatmaps` (`videoId` TEXT NOT NULL, `segmentMs` INTEGER NOT NULL, `intensity` TEXT NOT NULL, `fetchedAt` INTEGER NOT NULL, PRIMARY KEY(`videoId`))",
+            ),
+            sql(3, 4,
+                "CREATE TABLE IF NOT EXISTS `romanized` (`key` TEXT NOT NULL, `content` TEXT NOT NULL, `fetchedAt` INTEGER NOT NULL, PRIMARY KEY(`key`))",
+            ),
+            sql(4, 5,
+                "CREATE TABLE IF NOT EXISTS `releases` (`id` TEXT NOT NULL, `artistId` TEXT NOT NULL, `artistName` TEXT NOT NULL, `title` TEXT NOT NULL, `kind` TEXT NOT NULL, `year` INTEGER NOT NULL, `releaseDate` TEXT, `thumbnail` TEXT, `playlistId` TEXT, `firstSeenAt` INTEGER NOT NULL, `baseline` INTEGER NOT NULL, `notifiedAt` INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(`id`))",
+                "CREATE INDEX IF NOT EXISTS `index_releases_artistId` ON `releases` (`artistId`)",
+                "CREATE TABLE IF NOT EXISTS `mixes` (`id` TEXT NOT NULL, `title` TEXT NOT NULL, `subtitle` TEXT NOT NULL, `seedArtists` TEXT NOT NULL, `color` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL, `songsJson` TEXT NOT NULL, PRIMARY KEY(`id`))",
+            ),
+            sql(5, 6,
+                "CREATE TABLE IF NOT EXISTS `blends` (`friendWho` TEXT NOT NULL, `friendName` TEXT NOT NULL, `friendCode` TEXT NOT NULL, `myCode` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, PRIMARY KEY(`friendWho`))",
+            ),
+            sql(6, 7,
+                "CREATE TABLE IF NOT EXISTS `recognitions` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `at` INTEGER NOT NULL, `status` TEXT NOT NULL, `title` TEXT, `artist` TEXT, `album` TEXT, `cover` TEXT, `shazamKey` TEXT, `videoId` TEXT, `signature` TEXT)",
+            ),
+            sql(7, 8,
+                "ALTER TABLE songs ADD COLUMN primaryArtist TEXT NOT NULL DEFAULT ''",
+                "ALTER TABLE songs ADD COLUMN artistsJson TEXT",
+                // The main artist from what's there: the first name of the credit. A song without an artist was
+                // stored as "Unknown artist" (what it shows) and counted as one: it gets none. Each song is stored
+                // again with its exact artists the next time Prism saves it.
+                """UPDATE songs SET primaryArtist = CASE
+                   WHEN artistName = '$UNKNOWN_ARTIST' AND (artistId IS NULL OR id LIKE '${Song.LOCAL_PREFIX}%') THEN ''
+                   WHEN instr(artistName, ', ') > 0 THEN substr(artistName, 1, instr(artistName, ', ') - 1)
+                   ELSE artistName END""",
+                // Genres guessed for files without an artist (from a track search on their title alone), and the
+                // genre of a catalogued artist really called "Unknown artist", go: they'd be asked again properly.
+                "DELETE FROM genres WHERE key LIKE 'song2:${Song.LOCAL_PREFIX}%' OR key = 'artist2:unknownartist' OR key = 'artist2:unknown artist'",
+            ),
+            // 1.8.1: histories brought in from Spotify, Google Takeout and Last.fm, kept apart from Prism's own plays.
+            sql(8, 9,
+                "CREATE TABLE IF NOT EXISTS `imported_plays` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `origin` TEXT NOT NULL, `timestamp` INTEGER NOT NULL, `playedMs` INTEGER NOT NULL, `skipped` INTEGER NOT NULL, `estimated` INTEGER NOT NULL, `title` TEXT NOT NULL, `artist` TEXT NOT NULL, `album` TEXT, `sourceId` TEXT, `songKey` TEXT NOT NULL, `matchedId` TEXT)",
+                "CREATE INDEX IF NOT EXISTS `index_imported_plays_songKey` ON `imported_plays` (`songKey`)",
+                "CREATE INDEX IF NOT EXISTS `index_imported_plays_timestamp` ON `imported_plays` (`timestamp`)",
+                "CREATE UNIQUE INDEX IF NOT EXISTS `index_imported_plays_origin_timestamp_songKey` ON `imported_plays` (`origin`, `timestamp`, `songKey`)",
+                "CREATE TABLE IF NOT EXISTS `import_matches` (`songKey` TEXT NOT NULL, `title` TEXT NOT NULL, `artist` TEXT NOT NULL, `album` TEXT, `durationMs` INTEGER NOT NULL, `atLeastMs` INTEGER NOT NULL, `sourceId` TEXT, `isrc` TEXT, `youtubeId` TEXT, `status` TEXT NOT NULL, `matchedId` TEXT, `candidates` TEXT, `checkedAt` INTEGER NOT NULL, `tries` INTEGER NOT NULL, PRIMARY KEY(`songKey`))",
+                "CREATE INDEX IF NOT EXISTS `index_import_matches_status` ON `import_matches` (`status`)",
+                "CREATE VIEW `counted_plays` AS $COUNTED_PLAYS_SQL",
+            ),
+            // 1.8.3: what's measured of songs, in one table (smart playlists filter on it).
+            sql(9, 10,
+                "CREATE TABLE IF NOT EXISTS `song_traits` (`songId` TEXT NOT NULL, `bpm` REAL, `bpmSure` INTEGER NOT NULL, `key` TEXT, `camelot` TEXT, `lufs` REAL, `energy` REAL, `whole` INTEGER NOT NULL, `measuredAt` INTEGER NOT NULL, PRIMARY KEY(`songId`))",
+                "CREATE INDEX IF NOT EXISTS `index_song_traits_bpm` ON `song_traits` (`bpm`)",
+                "CREATE INDEX IF NOT EXISTS `index_song_traits_energy` ON `song_traits` (`energy`)",
+            ),
+            // 1.8.3: the listener's own tags on songs.
+            sql(10, 11,
+                "CREATE TABLE IF NOT EXISTS `song_tags` (`tag` TEXT NOT NULL, `songId` TEXT NOT NULL, `addedAt` INTEGER NOT NULL, PRIMARY KEY(`tag`, `songId`))",
+                "CREATE INDEX IF NOT EXISTS `index_song_tags_songId` ON `song_tags` (`songId`)",
+            ),
+            // 1.8.6: Canvas loops from music videos, a row a song.
+            sql(11, 12,
+                "CREATE TABLE IF NOT EXISTS `canvas_clips` (`songId` TEXT NOT NULL, `videoId` TEXT, `why` TEXT NOT NULL, `videoType` TEXT, `height` INTEGER NOT NULL, `itag` INTEGER NOT NULL, `startMs` INTEGER NOT NULL, `endMs` INTEGER NOT NULL, `cropX` REAL NOT NULL, `barLeft` REAL NOT NULL, `barTop` REAL NOT NULL, `barRight` REAL NOT NULL, `barBottom` REAL NOT NULL, `windows` TEXT NOT NULL, `refined` INTEGER NOT NULL, `picked` INTEGER NOT NULL, `rejectedVideos` TEXT NOT NULL, `prefer` TEXT, `checkedAt` INTEGER NOT NULL, `crops` TEXT NOT NULL, PRIMARY KEY(`songId`))",
+            ),
+            // 1.8.8: the listener's own transitions between two songs of a playlist (Mix it yourself).
+            sql(12, 13,
+                "CREATE TABLE IF NOT EXISTS `transitions` (`playlistId` TEXT NOT NULL, `fromId` TEXT NOT NULL, `toId` TEXT NOT NULL, `outMs` INTEGER NOT NULL, `inMs` INTEGER NOT NULL, `lengthMs` INTEGER NOT NULL, `style` TEXT NOT NULL, `snap` INTEGER NOT NULL, `changedAt` INTEGER NOT NULL, `usedAt` INTEGER NOT NULL, PRIMARY KEY(`playlistId`, `fromId`, `toId`))",
+            ),
+        )
+
+        /** A migration that runs [statements] in order (the phone's migrate bodies are only execSQL calls). */
+        private fun sql(from: Int, to: Int, vararg statements: String): Migration = object : Migration(from, to) {
+            override fun migrate(connection: SQLiteConnection) {
+                statements.forEach { connection.execSQL(it) }
+            }
+        }
+    }
+}

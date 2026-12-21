@@ -9,4 +9,6 @@
     <exclude domain="sharedpref" path="stream_ways.xml" />
     <!-- The sign-in page's cookie jar (Google's session): restored, Sign in would let the old session straight back in. -->
     <exclude domain="root" path="app_webview/" />
+    <!-- Phone/desktop sync's store (its device identity, what it has seen): a restored copy starts afresh. -->
+    <exclude domain="file" path="sync/" />
 </full-backup-content>

@@ -25,6 +25,8 @@ import com.prism.music.ui.components.LocalFrosted
 import com.prism.music.ui.screens.AccountCard
 import com.prism.music.ui.screens.settings.SettingsCardGlass
 import com.prism.music.ui.screens.settings.SettingsPageId
+import com.prism.music.ui.screens.settings.SettingsRootGroup
+import com.prism.music.ui.screens.settings.GUIDE_ROOT_ENTRY
 import com.prism.music.ui.screens.settings.SettingsRootContent
 import com.prism.music.ui.screens.settings.SettingsRootEntry
 import com.prism.music.ui.screens.settings.SettingsRootTags
@@ -51,7 +53,7 @@ import java.io.File
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], application = android.app.Application::class, qualifiers = "w360dp-h1800dp-xxhdpi")
+@Config(sdk = [34], application = android.app.Application::class, qualifiers = "w360dp-h2000dp-xxhdpi")
 class SettingsRootRenderTest {
     @get:Rule val compose = createComposeRule()
 
@@ -94,9 +96,12 @@ class SettingsRootRenderTest {
         show(settings, glass)
         val shot = save(name)
         assertEquals("360 dp wide at xxhdpi", 1080, shot.width)
-        // The whole root is in the picture: all 17 entries, none below the fold.
+        // The whole root is in the picture: all 17 entries and the Guide's row (1.8.9.6 S6: first in the App group), none
+        // below the fold.
         val rows = rows()
-        assertEquals(SettingsPageId.entries.map { it.key }, rows.map { it.config[SettingsRootEntry] })
+        val pages = SettingsPageId.entries.map { it.key }
+        val firstApp = SettingsPageId.entries.indexOfFirst { it.group == SettingsRootGroup.APP }
+        assertEquals(pages.take(firstApp) + GUIDE_ROOT_ENTRY + pages.drop(firstApp), rows.map { it.config[SettingsRootEntry] })
         val bottom = shot.height
         assertTrue("an entry is cut off at the foot of the picture", rows.all { it.boundsInRoot.bottom <= bottom })
         // No two entries overlap, and each is at least a finger tall.

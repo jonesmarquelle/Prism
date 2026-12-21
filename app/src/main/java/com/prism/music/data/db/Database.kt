@@ -429,6 +429,10 @@ interface PlayEventDao {
     suspend fun reinsert(events: List<PlayEventEntity>)
 
     /** The song's latest play left, if any. */
+    /** Phone/desktop sync: the plays of these songs (to tell a play already here from a new one). */
+    @Query("SELECT * FROM play_events WHERE songId IN (:songIds)")
+    suspend fun eventsOf(songIds: List<String>): List<PlayEventEntity>
+
     @Query("SELECT MAX(timestamp) FROM play_events WHERE songId = :songId")
     suspend fun lastPlayOf(songId: String): Long?
 
@@ -731,7 +735,7 @@ interface LyricsStampDao {
     suspend fun all(): List<LyricsStamp>
 }
 
-data class LyricsStamp(val songId: String, val rowCount: Int, val latest: Long)
+// LyricsStamp (this query's rows) is in :core (core/.../data/db/LyricsStamp.kt), in this package: the lyric code there reads it.
 
 @Dao
 interface MetaDao {

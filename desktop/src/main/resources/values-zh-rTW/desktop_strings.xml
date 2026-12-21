@@ -1,0 +1,473 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Desktop settings words (DesktopWords) -->
+    <string name="d_sidebar_player_bar">側邊欄和播放列</string>
+    <string name="d_keys_mouse">按鍵和滑鼠</string>
+    <string name="d_sidebar">側邊欄</string>
+    <string name="d_player_bar">播放列</string>
+    <string name="d_sidebar_style">側邊欄樣式</string>
+    <string name="d_sidebar_labels">側邊欄標籤</string>
+    <string name="d_sidebar_items">側邊欄項目</string>
+    <string name="d_sidebar_size">側邊欄大小</string>
+    <string name="d_sidebar_fill">側邊欄填色</string>
+    <string name="d_sidebar_tint">側邊欄使用強調色</string>
+    <string name="d_sidebar_icon_color">側邊欄圖示顏色</string>
+    <string name="d_sidebar_mark_hidden">隱藏目前頁面旁的標記</string>
+    <string name="d_joined">側邊欄和播放列合而為一</string>
+    <string name="d_player_bar_style">播放列樣式</string>
+    <string name="d_player_bar_buttons">播放列按鈕</string>
+    <string name="d_player_bar_progress">播放列進度條</string>
+    <string name="d_player_bar_cover">播放列使用大封面</string>
+    <string name="d_cover_click">按一下封面</string>
+    <string name="d_cover_double_click">按兩下封面</string>
+    <string name="d_cover_right_click">在封面上按右鍵</string>
+    <string name="d_scroll_on_cover">在封面上捲動</string>
+    <string name="d_side_scroll_left">在封面上向左捲動</string>
+    <string name="d_side_scroll_right">在封面上向右捲動</string>
+    <string name="d_bar_scroll_left">在播放列上向左捲動</string>
+    <string name="d_bar_scroll_right">在播放列上向右捲動</string>
+    <string name="d_bar_scroll_up">在播放列上向上捲動</string>
+    <string name="d_bar_scroll_down">在播放列上向下捲動</string>
+    <string name="d_media_buttons">系統匣和迷你播放器按鈕</string>
+    <string name="d_hover_add">游標停留時顯示「加入待播清單」按鈕</string>
+    <string name="d_whole_player">在整個播放器上使用封面的滑鼠操作</string>
+    <string name="d_cover_beside_lyrics">按一下歌詞旁的小封面即可播放或暫停</string>
+    <string name="d_keep_playing_in_tray">在系統匣中繼續播放</string>
+    <string name="d_keep_playing_in_tray_info">開啟：關閉視窗後，Prism 會在系統匣中繼續播放，而不是結束。</string>
+    <string name="d_pause_on_mute">Windows 靜音時暫停</string>
+    <string name="d_windows_notification">新發行內容的 Windows 通知</string>
+    <string name="d_full_window_view">全視窗檢視</string>
+    <string name="d_keep_screen_on">全視窗時保持螢幕開啟</string>
+    <string name="d_lyrics_window">在置頂視窗中顯示歌詞</string>
+    <string name="d_copy_look_code">複製風格代碼</string>
+    <string name="d_item_names">側邊欄中的名稱</string>
+    <string name="d_player_bar_progress_color">播放列進度條顏色</string>
+    <string name="d_every_tab">每個分頁</string>
+    <string name="d_always_on_top_lyrics_info">顯示正在唱的那一行的小視窗，會保持在其他視窗上方。</string>
+    <string name="d_hue">色相</string>
+    <string name="d_lightness">亮度</string>
+
+    <!-- Desktop wording overrides for phone-only strings -->
+    <string name="d_override_big_cover_click">大封面；按一下即可顯示控制項</string>
+    <string name="d_override_bars_come_back">維持現狀：按一下或停止捲動時會再次顯示</string>
+    <string name="d_override_immersive_controls">歌詞和待播清單占滿整個視窗；按一下即可顯示控制項</string>
+    <string name="d_override_lyrics_synced_here">你在這台電腦上同步的歌詞</string>
+    <string name="d_override_system_volume">Windows 音量</string>
+    <string name="d_override_perf_mode_subtitle">適合較慢的電腦：更輕快、效果更少</string>
+    <string name="d_override_double_click_seeks">按兩下快轉倒轉</string>
+    <string name="d_override_look_keeps">風格會把色彩、文字、圖示、背景、播放器和歌詞的外觀整合在一起。選一個，所有設定就會一次改變。</string>
+    <string name="d_override_look_step_go_back">%1$s · 按一下回到這一步之前</string>
+    <string name="d_override_look_step_undo">%1$s · 按一下復原</string>
+    <string name="d_override_click_still_changes">按一下仍會切換歌曲</string>
+    <string name="d_override_cover_click_info">按一下播放器封面時執行的動作。在「封面」版面或全螢幕影片上，按一下仍會顯示或隱藏控制項。</string>
+    <string name="d_override_mouse_actions_work_info">封面的按一下、按兩下和右鍵在哪裡有作用。任何位置：也包括按鈕和進度列周圍的空白處，以及開啟的歌詞下方的控制項。歌詞以外的任何位置：按鈕和進度列周圍，但歌詞開啟時不作用。按鈕和進度列保留各自的點按，捲動歌詞也仍然只是捲動。</string>
+    <string name="d_override_lyrics_cover_plays_info">開啟歌詞時，按一下小封面可播放或暫停，按右鍵則關閉歌詞。關閉此項：按一下會關閉歌詞。</string>
+    <string name="d_override_hover_add_info">游標停留在歌曲列上時，顯示快速「加入待播清單」按鈕。</string>
+    <string name="d_override_mouse_and_scroll">滑鼠和捲動</string>
+    <string name="d_override_about_data_info">你的資料留在這裡：Prism 沒有伺服器。你的記錄和設定只存在這台電腦上。</string>
+    <string name="d_override_keeps_audio_log">在這台電腦上保存一份音訊運作記錄。除非你分享，否則不會傳送到任何地方。</string>
+    <string name="d_override_support_prism_info">支持的款項用於購買製作 Prism 所用的測試裝置和工具。無論你是否支持，所有功能都維持免費。會在瀏覽器中開啟 Ko-fi。</string>
+    <string name="d_override_lossless_info">一律播放現有的最佳音質，並讓高解析度音訊保持完整解析度。</string>
+    <string name="d_override_volume_leveling_info">每首歌都會在這台電腦上測量，並調整到相同的音量水準：大聲的調低，小聲的調高，並搭配限幅器避免破音。</string>
+    <string name="d_override_artist_link_info">標題下方有多位藝人時，按一下每個名稱即可開啟各自的頁面。按名稱之間的位置，或無法區分的名稱，仍會詢問是哪位藝人。</string>
+    <string name="d_override_one_click_asks">按一下詢問是哪位</string>
+    <string name="d_override_visualizer_info">它只會聆聽 Prism 本身的聲音（不使用麥克風），而且只在播放器開啟並播放時運作。在較舊的電腦上，關閉可讓播放器最輕快。</string>
+    <string name="d_override_player_bg_white_info">播放器背後的內容。白色是帶深色文字和控制項的白色播放器，與淺色主題相配；開啟歌詞或待播清單時，它會變成深色模糊封面，就像色彩網格那樣。</string>
+    <string name="d_override_right_hand_time_info">進度列右側的時間。在播放器上按它也會變更此項。</string>
+    <string name="d_override_explicit_songs_info">YouTube Music 標示為不雅內容（E）的歌曲。顯示：維持現狀。略過：它們仍帶著 E 留在清單中，但永遠不會播放：電台、自動播放和合輯會將其排除，已進入待播清單的也會被略過。隱藏：同時從搜尋、首頁和歌曲清單中移除。只有 YouTube Music 已標示的歌曲才算；本機保存但沒有標示的歌曲仍會播放。</string>
+    <string name="d_override_music_videos_info">影片隨處播放：音樂影片以影片形式播放。電台中播放歌曲：自動播放和電台改為播放影片對應的歌曲。所有地方都播放歌曲：你按的任何音樂影片都會以歌曲形式播放，「影片」按鈕仍可顯示影片。</string>
+    <string name="d_override_pause_fade_info">暫停時聲音會在四分之一秒內淡出，播放時也會以同樣方式淡入。系統造成的暫停（拔除耳機）仍會立即停止。</string>
+    <string name="d_override_keep_shuffle_info">如果上一個待播清單是隨機播放的，你在清單中按的歌曲會先播放，清單其餘部分則隨機排列。電台、單曲和影片維持不變。</string>
+    <string name="d_override_shuffle_button_info">隨機播放和智慧隨機播放：每按一次會從關閉切換到隨機播放、智慧隨機播放，再回到關閉。僅隨機播放：按鈕只會開啟和關閉隨機播放。</string>
+    <string name="d_override_played_click_title">隨機播放時按播放過的歌曲</string>
+    <string name="d_override_queue_click_skips_title">按後面的歌曲時略過它上方的歌</string>
+    <string name="d_override_queue_click_skips_info">隨機播放時，按「接下來播放」下方較後面的歌曲會播放它，並從那裡繼續往下播。它上方的歌曲視為已略過並回到「已播放」，而不會在它之後播放。</string>
+    <string name="d_override_click_song_title">按清單中的歌曲時</string>
+    <string name="d_override_glass_blur_info">玻璃後面的顏色擴散的範圍。無論調到多大，文字等細小的內容在液態玻璃後面仍會保留淡淡的輪廓；毛玻璃則會把它們也融掉。100% 為 Prism 預設值。超過此值，較慢的電腦會更吃力。</string>
+    <string name="d_override_glass_kinds_info">毛玻璃：在列和控制項後面做柔和的模糊。液態玻璃：像真正的玻璃一樣折射它們後面的內容。一般會把後面的顏色擴散開並調暗；透明保持顏色不變。無論哪種，列後面的文字都無法看清。</string>
+    <string name="d_override_glass_more_detail">卡片、方塊標籤和圓形按鈕</string>
+    <string name="d_override_theme_info">「系統」會跟隨 Windows 的深色模式。「黑色」是純黑上的深色：無論你選了哪個背景，它的色彩和圖案都會保留，並以較柔和的方式顯示在黑色之上。「系統」和「淺色」會保留你上次選擇的黑色：先選「黑色」，再選「系統」，夜間頁面就會是黑色的。</string>
+    <string name="d_override_hist_info">Prism 在這台電腦上保留你播放和搜尋的哪些內容，以及登入後它會向你的 YouTube Music 記錄告知什麼。</string>
+    <string name="d_override_tune_familiar_new_info">依據你在這台電腦上的紀錄，所以很準確：你播放過的歌和沒播放過的歌。偏向「熟悉」時，你自己的音樂也會加入電台。</string>
+    <string name="d_override_tune_radios_info">適用於每個電台和自動播放。滑桿在中間時，電台照原樣播放。每個滑桿只根據 Prism 對歌曲的了解來調整，對完全不了解的歌曲則不做調整。</string>
+    <string name="d_override_artist_show_info">你與這位藝人：你的首次播放、播放次數、時間和最常聽的歌曲，在這台電腦上計算。為你精選：他們的熱門歌曲，依你的收聽內容調整。你喜歡的歌曲：他們的歌曲中你喜歡過的，有的話才顯示。來自維基百科的簡介：當 Prism 確定是這位藝人時，以你的語言顯示的簡短簡介。</string>
+    <string name="d_override_drag_section_info">拖曳區塊的握把即可移動；按一下即可顯示或隱藏。</string>
+    <string name="d_override_speed_dial_ytm_info">快速撥號會先顯示 YouTube Music 自己的方塊，再加入你在這台電腦上最常播放的內容。開啟後，只會顯示 YouTube Music 的內容。YouTube Music 沒有內容時（未登入或離線），仍會顯示你的內容。</string>
+    <string name="d_override_speed_dial_plays_first_info">YouTube 傳給 Prism 的是其網站上的方塊，與其應用程式中的不同，也不一定會跟著你的聆聽內容。開啟後，最近三個月你在這台電腦上聽得最多的內容會排在前面，其餘由 YouTube 的方塊補上。</string>
+    <string name="d_override_pick_plays_similar">按一首歌會播放它，接著播放類似的歌曲</string>
+    <string name="d_override_pick_plays_quick_picks">按一首歌會從那首開始依序播放快速選播</string>
+    <string name="d_override_last_album_info">在首頁問候語下方顯示你上次播放的專輯（12 月時則是你的 Rewind）。按一下即可開啟。</string>
+    <string name="d_override_sidebar_items_info">最多勾選 %1$s 個項目，拖曳即可移動；按一下項目名稱即可重新命名。請保留首頁、音樂庫或設定其中之一，確保隨時都能進入設定。</string>
+    <string name="d_override_romanize_info">韓文、日文、俄文和希臘文會在這台電腦上轉換拼寫（搭配卡拉 OK 時逐字轉換）；其他文字則由 Google 翻譯處理，只會傳送歌詞文字。</string>
+    <string name="d_override_lyrics_offset_info">將所有歌曲的歌詞稍微提早或延後，疊加在每首歌本身的時間軸之上。適用於聲音播放有延遲的喇叭或耳機，讓歌詞再次與人聲同步亮起。立即生效，正在播放的歌曲也一樣。</string>
+    <string name="d_override_lyrics_source_button_info">顯示歌詞來源的按鈕；按一下即可選擇其他來源。</string>
+    <string name="d_override_system_language">Windows 語言</string>
+    <string name="d_override_text_size_info">在 Windows 本身的文字大小之上再調整。</string>
+    <string name="d_override_controls_style_info">Prism 專屬的樣式，以你的光線點亮；或 Prism 1.6 的樣式：以你的強調色呈現經典控制項。</string>
+    <string name="d_override_video_crop_info">YouTube 的影片圖片是寬幅的，上下有黑邊。開啟後，Prism 會裁掉黑邊，以圖片中間部分作為方形封面：用於播放器和清單。</string>
+    <string name="d_override_sound_output_not_responding">你的耳機或喇叭沒有回應。請試著重新連線，或選擇其他輸出裝置</string>
+
+    <!-- Tray, window chrome, theme menu & mini player -->
+    <string name="d_open_prism">開啟 Prism</string>
+    <string name="d_mini_player">迷你播放器</string>
+    <string name="d_quit">結束</string>
+    <string name="d_forward">下一頁</string>
+    <string name="d_switch_to_light">切換至淺色主題</string>
+    <string name="d_switch_to_dark">切換至深色主題</string>
+    <string name="d_minimize">最小化</string>
+    <string name="d_maximize">最大化</string>
+    <string name="d_same_as_windows">與 Windows 相同</string>
+    <string name="d_reset_look">重設風格</string>
+    <string name="d_apply">套用</string>
+    <string name="d_theme_and_looks">主題和風格</string>
+    <string name="d_album_cover">專輯封面</string>
+    <string name="d_cover">封面</string>
+    <string name="d_pick_a_song_to_play">選一首歌播放</string>
+    <string name="d_repeat_state">重複播放：%1$s</string>
+    <string name="d_prism_mini_player">Prism 迷你播放器</string>
+    <string name="d_close_mini_player">關閉迷你播放器</string>
+    <string name="d_close_player">關閉播放器</string>
+
+    <!-- Update banner (UpdateStrings) -->
+    <string name="d_update_is_out">Prism %1$s 已推出</string>
+    <string name="d_update_downloading">正在下載 Prism %1$s…</string>
+    <string name="d_update_downloading_percent">正在下載 Prism %1$s… %2$d%%</string>
+    <string name="d_update_installing">正在開啟安裝程式。Prism 會關閉以便更新。</string>
+
+    <!-- About page (AboutStrings) -->
+    <string name="d_about_prism">關於 Prism</string>
+    <string name="d_about_version">版本 %1$s</string>
+    <string name="d_about_version_preview">版本 %1$s（預覽版）</string>
+    <string name="d_about_free_software">Prism 是依據 GNU 通用公共授權條款第 3 版或更新版本發布的自由軟體。你可以使用、研究、分享和修改它；複本和修改後的版本必須沿用相同授權，並附上原始碼。</string>
+    <string name="d_about_source_code">原始碼</string>
+    <string name="d_about_gpl_3">GNU GPL 3.0</string>
+    <string name="d_about_prisms_license">Prism 的授權</string>
+    <string name="d_about_built_with">使用的元件</string>
+    <string name="d_about_click_one">按任一項目即可閱讀其授權。</string>
+    <string name="d_about_project_page">專案頁面</string>
+
+    <!-- Sign-in & Prism Connect (SignInStrings) -->
+    <string name="d_signin_title">帶上你的 YouTube Music</string>
+    <string name="d_signin_intro">你喜歡的歌曲、播放清單和記錄。登入資訊留在這台電腦上，並為你的 Windows 帳戶加密保存；Prism 沒有伺服器。</string>
+    <string name="d_signin_from_phone">從手機</string>
+    <string name="d_signin_from_phone_how_2">用手機相機掃描並在 Prism 中開啟。這會將這台電腦配對用於同步，如果你的手機已登入，也會讓這台電腦登入。</string>
+    <string name="d_signin_or_enter">代碼 %1$s</string>
+    <string name="d_signin_link">或在手機上開啟此連結：</string>
+    <string name="d_signin_phone_version">你的手機需要可將登入資訊傳到電腦的 Prism 版本。</string>
+    <string name="d_signin_no_network">這台電腦不在手機可連到的網路上。請改用備份檔案。</string>
+    <string name="d_signin_port_busy">Prism 無法在此等待手機連線。請改用備份檔案。</string>
+    <string name="d_signin_waiting">正在等待你的手機…</string>
+    <string name="d_signin_paired_with">已與 %1$s 配對。正在等待登入資訊…</string>
+    <string name="d_signin_paired_sync">已與 %1$s 配對用於同步。要同時登入，請用已登入的手機掃描 QR 圖碼。</string>
+    <string name="d_signin_from_backup">從備份檔案</string>
+    <string name="d_signin_from_backup_how">選擇在手機上建立的備份（設定 › 備份和關於，並勾選「帳戶」）。只會使用其中的登入資訊。</string>
+    <string name="d_signin_choose_file">選擇檔案</string>
+    <string name="d_signin_pick_title">選擇 Prism 備份</string>
+    <string name="d_signin_no_sign_in">此備份中沒有登入資訊</string>
+    <string name="d_signin_not_a_backup">這不是 Prism 備份</string>
+    <string name="d_signin_could_not_save">Prism 無法在這台電腦上保存登入資訊</string>
+    <string name="d_signin_signed_in">已登入</string>
+    <string name="d_signin_signed_in_as">已登入為 %1$s</string>
+    <string name="d_signin_sign_out_note">登出後會從這台電腦移除登入資訊。</string>
+    <string name="d_signin_sign_out_and_forget">登出並移除手機</string>
+    <string name="d_signin_sign_out_failed">Prism 無法刪除登入檔案，因此下次會再次登入。請重新啟動 Prism 後再登出一次。</string>
+    <string name="d_signin_link_stopped">Prism 已停止等待手機連線。請重新開啟「登入」，或使用備份檔案。</string>
+    <string name="d_signin_paired_phones">已配對的手機</string>
+    <string name="d_signin_paired_phones_note">此頁面開啟時，這些手機可以將登入資訊傳到這裡。不再使用的手機請移除。</string>
+    <string name="d_signin_forget">移除</string>
+    <string name="d_signin_switch_title">切換帳戶？</string>
+    <string name="d_signin_switch_ask">%1$s 想讓這台電腦改為登入 %2$s，而不是 %3$s。</string>
+    <string name="d_signin_switch_no">保留目前帳戶</string>
+    <string name="d_signin_another_account">其他帳戶</string>
+    <string name="d_signin_phone_too_old">要在這台電腦登入，請先更新手機上的 Prism</string>
+    <string name="d_signin_only_sign_in">這台電腦只接收登入資訊</string>
+    <string name="d_signin_not_pairing">%1$s 目前沒有在配對：請在電腦上開啟「登入」</string>
+    <string name="d_signin_too_many_tries">配對嘗試次數過多。請稍候一分鐘</string>
+    <string name="d_signin_code_didnt_match">代碼不相符。請再試一次</string>
+    <string name="d_signin_not_paired_any_more">%1$s 已不再與 %2$s 配對</string>
+    <string name="d_signin_signed_in_from">已透過 %1$s 登入</string>
+    <string name="d_signin_only_phone">只有手機可以讓這台電腦登入</string>
+    <string name="d_signin_pairing_busy">另一支手機正在配對。請稍後再試</string>
+    <string name="d_signin_switch_declined">這台電腦保留了已登入的帳戶</string>
+
+    <!-- Bring library & startup notices (BringLibraryStrings) -->
+    <string name="d_bring_title">從手機帶來你的音樂庫</string>
+    <string name="d_bring_how">從手機備份帶來你的播放記錄、喜歡和 Prism 自己的播放清單。在手機上：設定 › 備份和關於，並勾選「聆聽記錄和 Replay」。你的 YouTube Music 帳戶不會變更。</string>
+    <string name="d_bring_choose">選擇備份檔案</string>
+    <string name="d_bring_working">正在帶來你的音樂庫…</string>
+    <string name="d_bring_done">完成：%1$s和%2$s現在都在這裡了。</string>
+    <string name="d_bring_kept">這台電腦先前的音樂庫已保存在 %1$s。</string>
+    <string name="d_bring_ask_title">要取代這台電腦的音樂庫嗎？</string>
+    <string name="d_bring_ask_text">這台電腦已有自己的播放記錄或喜歡。手機的音樂庫會取代它們；這台電腦的內容會保留一份複本，不會遺失任何東西。</string>
+    <string name="d_bring_replace">取代</string>
+    <string name="d_bring_no_library">該備份中沒有音樂庫。請勾選「聆聽記錄和 Replay」後重新備份。</string>
+    <string name="d_bring_failed">無法帶來音樂庫。沒有任何變更。</string>
+    <string name="d_bring_no_database">Prism 目前無法保存音樂庫，所以沒有地方可放。</string>
+    <string name="d_bring_too_new">這台電腦上的音樂庫來自較新版本的 Prism。請更新 Prism 才能開啟。在此之前，Prism 照常播放，但不會保存任何新內容；你的音樂庫維持原狀。</string>
+    <string name="d_bring_unreadable">Prism 無法開啟這台電腦上的音樂庫，因此暫時不會保存新內容。你的檔案維持原狀。</string>
+
+    <!-- Library actions & song/playlist menus -->
+    <string name="d_lib_couldnt_sync_like">無法同步喜歡：%1$s</string>
+    <plurals name="d_lib_not_on_youtube">
+        <item quantity="other">還有 %1$d 個喜歡未同步到 YouTube Music。它們在 Prism 中仍保持喜歡。</item>
+    </plurals>
+    <string name="d_lib_added_to_playlist">已加入播放清單</string>
+    <string name="d_lib_already_in_playlist">播放清單中已有這首歌</string>
+    <string name="d_lib_couldnt_add_to_playlist">無法加入播放清單</string>
+    <string name="d_lib_enter_playlist_name">請輸入播放清單名稱</string>
+    <string name="d_lib_playlist_created">已建立播放清單</string>
+    <string name="d_lib_couldnt_create_playlist">無法建立播放清單</string>
+    <string name="d_lib_removed_from_playlist">已從播放清單移除</string>
+    <string name="d_lib_couldnt_remove_from_playlist">無法從播放清單移除</string>
+    <string name="d_lib_playlist_renamed">已重新命名播放清單</string>
+    <string name="d_lib_couldnt_rename_playlist">無法重新命名播放清單</string>
+    <string name="d_lib_playlist_deleted">已刪除播放清單</string>
+    <string name="d_lib_couldnt_delete_playlist">無法刪除播放清單</string>
+    <string name="d_song_menu_more_options">「%1$s」的更多選項</string>
+    <string name="d_song_menu_add_to_playlist_ellipsis">加入播放清單…</string>
+    <string name="d_song_menu_sign_in_to_add">登入後即可加入播放清單</string>
+    <string name="d_song_menu_remove_from_playlist">從這個播放清單移除</string>
+    <string name="d_song_menu_sign_in_to_remove">登入後即可移除</string>
+    <string name="d_playlist_no_playlists_yet">還沒有播放清單。</string>
+    <string name="d_playlist_name_label">播放清單名稱</string>
+    <string name="d_playlist_adds_song">加入「%1$s」</string>
+    <string name="d_playlist_rename_title">重新命名播放清單</string>
+    <string name="d_playlist_delete_confirm">要從你的 YouTube Music 音樂庫刪除「%1$s」嗎？此動作無法復原。</string>
+    <string name="d_playlist_options">播放清單選項</string>
+    <string name="d_playlist_sign_in_to_rename">登入後即可重新命名</string>
+    <string name="d_playlist_sign_in_to_delete">登入後即可刪除</string>
+
+    <!-- Common & desktop screens -->
+    <string name="d_ok">確定</string>
+    <string name="d_retry">重試</string>
+    <string name="d_related">相關內容</string>
+    <string name="d_loading">載入中…</string>
+    <string name="d_loading_named">正在載入 %1$s…</string>
+    <string name="d_replay_subtitle">所有裝置的聆聽統計</string>
+    <string name="d_home_shortcuts_hint">空格 播放/暫停 · Ctrl → 下一首 · Ctrl L 歌詞</string>
+    <string name="d_home_loading">正在載入首頁…</string>
+    <string name="d_home_error">無法載入首頁</string>
+    <string name="d_home_empty_title">首頁還沒有內容</string>
+    <string name="d_home_empty_subtitle">試試在「探索」或「搜尋」中找音樂。</string>
+    <string name="d_coming_soon_search">即將推出。現在可以用「搜尋」（Ctrl K）找歌曲並加入待播清單。</string>
+    <string name="d_explore_loading">正在載入探索…</string>
+    <string name="d_explore_error">無法載入探索</string>
+    <string name="d_explore_empty_title">目前沒有可探索的內容</string>
+    <string name="d_explore_empty_subtitle">請稍後再試。</string>
+    <string name="d_explore_category_error">無法載入類別</string>
+    <string name="d_library_sign_in_title">登入以查看你的音樂庫</string>
+    <string name="d_library_sign_in_subtitle">登入後，你的播放清單、專輯、藝人和喜歡的歌曲會顯示在這裡。</string>
+    <string name="d_library_loading">正在載入你的音樂庫…</string>
+    <string name="d_library_error">無法載入音樂庫</string>
+    <string name="d_library_empty_title">你的音樂庫是空的</string>
+    <string name="d_library_empty_subtitle">喜歡歌曲或儲存專輯和播放清單後，就會顯示在這裡。</string>
+    <string name="d_library_tab_empty">「%1$s」中沒有內容</string>
+    <string name="d_artist_loading">正在載入藝人…</string>
+    <string name="d_artist_error">無法載入藝人</string>
+    <string name="d_artist_not_found">找不到藝人</string>
+    <string name="d_artist_empty">這位藝人沒有任何內容</string>
+    <string name="d_collection_album_error">無法載入專輯</string>
+    <string name="d_collection_playlist_error">無法載入播放清單</string>
+    <string name="d_collection_album_not_found">找不到專輯</string>
+    <string name="d_collection_playlist_empty">播放清單是空的</string>
+    <string name="d_collection_album_no_tracks">未列出曲目</string>
+    <string name="d_collection_playlist_no_tracks">此播放清單中沒有曲目</string>
+    <string name="d_mix_fallback">合輯</string>
+    <string name="d_mix_gone_title">這個合輯已經不在了</string>
+    <string name="d_mix_gone_subtitle">「為你打造」每天都會產生新合輯。</string>
+    <string name="d_search_results_for">「%1$s」的搜尋結果</string>
+    <string name="d_search_hint">在側邊欄搜尋框（Ctrl K）中輸入，搜尋歌曲、專輯、藝人和播放清單。</string>
+    <string name="d_search_searching">正在搜尋 YouTube Music…</string>
+    <string name="d_search_failed">搜尋失敗</string>
+    <string name="d_search_no_results">找不到結果。</string>
+    <string name="d_search_unreachable">無法連線到 YouTube Music</string>
+    <string name="d_player_queue_hint">從「搜尋」將歌曲加入待播清單</string>
+    <string name="d_player_up_next_count">接下來播放 · %1$d</string>
+    <string name="d_player_related_none">找不到與這首歌相關的內容</string>
+    <string name="d_player_no_track">未選取曲目。</string>
+    <string name="d_player_queue_empty">待播清單是空的</string>
+    <string name="d_player_drag_reorder">拖曳即可重新排序</string>
+    <string name="d_player_remove_from_queue">從待播清單移除</string>
+    <string name="d_lyrics_loading">正在載入歌詞...</string>
+    <string name="d_lyrics_none">這首歌沒有歌詞</string>
+    <string name="d_lyrics_romanize">羅馬拼音</string>
+    <string name="d_lyrics_word_synced">逐字同步</string>
+    <string name="d_lyrics_synced">已同步</string>
+    <string name="d_lyrics_plain">純文字</string>
+    <string name="d_lyrics_embedded">內嵌</string>
+    <string name="d_lyrics_synced_by_you">由你同步</string>
+    <string name="d_eq_correction_info">每個音訊裝置都會保留各自的校正，每當 Windows 透過它播放 Prism 時就會套用。校正資料來自 AutoEq 專案（Jaakko Pasanen，MIT 授權），以 oratory1990、crinacle 等人的量測為基礎。只會在 GitHub 上查詢耳機名稱。</string>
+    <!-- desktop/extras1 -->
+    <string name="d_lastfm">Last.fm</string>
+    <string name="d_lastfm_waiting">請在瀏覽器的 Last.fm 頁面上允許 Prism… 點擊即可停止等待。</string>
+    <string name="d_lastfm_failed">Last.fm 沒有連線成功。點擊重試。</string>
+    <string name="d_discord_no_app">正在等待 Discord 應用程式</string>
+    <string name="d_discord_info">你的 Discord 個人檔案會顯示歌曲和播放進度，透過這台電腦上開啟的 Discord 應用程式。Prism 裡沒有 Discord 登入。開啟時，你聽歌時的歌曲名稱和歌手會傳送到 Discord。</string>
+    <!-- desktop/replay -->
+    <string name="d_rewind_ready_text">你的音樂年度：你的熱門歌曲、演出者等，在這台電腦上製作。</string>
+    <string name="d_share_save">儲存為圖片…</string>
+    <string name="d_share_copy">複製圖片</string>
+    <string name="d_share_saved">已儲存：%1$s</string>
+    <string name="d_share_copied">圖片已複製</string>
+    <string name="d_share_failed">無法產生圖片</string>
+    <string name="d_story_keys">按一下或按 → 看下一張，按 ← 返回，按空白鍵暫停，按 Esc 關閉</string>
+    <!-- desktop/backup -->
+    <string name="d_backup_library_detail">你的標籤、Prism 播放清單、資料夾和釘選、加星號的演出者、你的封面和 Blend</string>
+    <string name="d_restore_it_holds">包含：%1$s。在這台電腦上，這些會被備份中的內容取代，其餘保持不變。然後 Prism 會重新啟動。</string>
+    <string name="d_restore_open_again">Prism 現在關閉。請再次開啟它以完成還原。</string>
+    <string name="d_restore_undone">你的備份沒能放到位，所以什麼都沒有變更。</string>
+    <string name="d_imp_subtitle">來自 Spotify 和 YouTube Music，在這台電腦上讀取</string>
+    <string name="d_imp_row_detail">來自 Spotify 或 YouTube Music</string>
+    <string name="d_imp_group_info">從 Spotify 的資料下載帶來你的播放記錄，或從 Google Takeout 帶來你的 YouTube Music 記錄。它們在這台電腦上讀取，並與 Prism 自己的播放記錄分開保存。</string>
+    <string name="d_imp_bring_from_info">Spotify：在 spotify.com 上，帳戶 → 隱私 → 下載你的資料。帳戶資料幾天內送達（一年的播放記錄）；擴充串流記錄最多 30 天送達（加入以來的每次播放）。選擇收到的 zip，或其中的檔案。\n\nYouTube Music：在 takeout.google.com 上，選擇 YouTube 和 YouTube Music，只選記錄，格式為 JSON。選擇 zip 或 watch-history.json。\n\n不會向任何地方傳送任何內容。為了找到每首歌，Prism 會像它的搜尋一樣去搜尋。</string>
+    <string name="d_imp_spotify_detail">它的資料下載：你的播放記錄</string>
+    <string name="d_imp_brought">已帶來 %2$s 首歌的 %1$s 次播放。Prism 正在比對它們。</string>
+    <string name="d_imp_library_on_phone">它的喜歡的歌曲、播放清單、專輯和演出者暫時還不能在電腦上帶來。請在手機上帶來這個下載來取得它們。</string>
+    <string name="d_imp_remove_text">它的播放記錄會從 Replay、Rewind 和你的混音中移除。</string>
+    <string name="d_imp_matching_now">正在比對：%1$s / %2$s</string>
+    <!-- desktop/lyric-tools -->
+    <!-- Sync these lyrics on a computer (B32): the keys, under the line count. -->
+    <string name="d_sync_keys">每行開始時按空白鍵或 Enter。↑ ↓ 選擇行，← → 移動時間（按住 Shift 移動更多），Alt + ← → 移動全部，Backspace 復原，P 播放或暫停，Ctrl + S 儲存。按一下某一行即可從該行開始播放。</string>
+    <!-- When another song is playing than the one being synced. -->
+    <string name="d_sync_play_this_song">重新播放這首歌以標記歌詞行。</string>
+    <string name="d_lrclib_saved_note">已儲存在這台電腦上。要把這份同步歌詞分享到 LRCLIB，讓其他人也能用到嗎？</string>
+    <string name="d_lrclib_failed_kept">你的同步歌詞仍儲存在這台電腦上。</string>
+    <!-- Picked lyric lines copied as text (B33). -->
+    <string name="d_lyric_lines_copied">已複製歌詞行</string>
+    <!-- desktop/finish-m4 -->
+    <!-- Self-test, diagnostics and crash log (B47). -->
+    <string name="d_override_selftest_info">依序進行幾項快速檢查，並在某項失敗時告訴你該怎麼做。檢查只會聯絡 YouTube 和一個歌詞服務，與播放歌曲時一樣。除非你複製，結果只會留存在這台電腦上。</string>
+    <string name="d_override_selftest_fix_online">請將這台電腦連上網際網路，然後重新檢查。</string>
+    <string name="d_override_selftest_fix_solver">Prism 無法在這台電腦上執行 YouTube 的播放器指令碼。請檢查 Prism 是否有更新，然後重新檢查。</string>
+    <string name="d_selftest_copy">複製結果</string>
+    <!-- The last crash's row: %1$s is its date and time. -->
+    <string name="d_last_crash_copy">%1$s · 按一下複製詳細資料</string>
+    <string name="d_crash_info">Prism 意外關閉。錯誤資訊會保存在這台電腦上（只保留最近幾次當機）。分享這些資訊（例如透過 GitHub）有助於修正問題。除非你分享，否則不會傳送到任何地方。</string>
+    <string name="d_copy_diagnostics">複製診斷資料</string>
+    <string name="d_copy_diagnostics_info">記錄檔、最近幾次當機記錄和音訊設定（純文字）。貼到你回報問題的地方即可。</string>
+    <string name="d_open_diagnostics_folder">開啟資料夾</string>
+    <string name="d_open_diagnostics_folder_info">記錄檔和當機記錄在這台電腦上的保存位置</string>
+    <!-- Customize Home's "Add a section": how to pin an album, playlist or artist on the desktop. -->
+    <string name="d_override_to_pin_section">如要將專輯或播放清單釘選為區塊：開啟它的頁面，然後按一下「釘選到首頁」。</string>
+    <!-- desktop/spotify-uploads -->
+    <!-- Spotify with your own developer app (B6): the page's words where the phone's say phone or tap. -->
+    <string name="d_spot_about">Spotify 官方 Web API，透過你在 Spotify 資訊主頁中為自己建立的開發人員應用程式。Spotify 允許處於 Development Mode 的開發人員應用程式最多有 5 位使用者，並要求其擁有者具備 Spotify Premium；你的應用程式只供你自己使用。你在瀏覽器中的 Spotify 自己的頁面上登入，所以 Prism 永遠看不到你的密碼，它只把存取權加密保存在這台電腦上，僅限你的 Windows 帳戶存取，從不放進備份。除了 Spotify，以及為找到每首歌而使用的 YouTube Music 搜尋，任何內容都不會傳到別處。</string>
+    <string name="d_spot_step_2">2. 按一下 Create app。隨意填寫名稱和說明（例如「My Prism」）。網站可以留空。</string>
+    <string name="d_spot_step_3">3. 在 Redirect URIs 下準確加入這個網址（按一下「複製」），然後按一下 Add。如果你的應用程式已經在手機上搭配 Prism 使用，這個網址就已經在那裡了：同一個應用程式和網址在兩端通用。</string>
+    <string name="d_spot_step_4">4. 在「Which API/SDKs are you planning to use?」下勾選 Web API。同意 Spotify 的條款並按一下 Save。</string>
+    <string name="d_spot_step_6">6. 將 Client ID 貼到這裡並按一下「連結」。Spotify 會在瀏覽器中請你同意；完成後即可關閉該分頁。</string>
+    <string name="d_spot_browser_done">Spotify 已回應。你可以關閉此分頁並返回 Prism。</string>
+    <string name="d_spot_no_browser">Prism 無法開啟你的瀏覽器。請再試一次。</string>
+    <string name="d_spot_keep_in_step_sub">開啟時重新讀取，每天也會讀取一次</string>
+    <string name="d_spot_keep_in_step_info">當你開啟其中一個時，Prism 會詢問 Spotify 它是否有變動，如有變動就重新讀取。無論如何，只要 Prism 開著，所有播放清單每天都會重新讀取一次。</string>
+    <!-- Under the switches: what the phone has that this computer doesn't yet. -->
+    <string name="d_spot_later">雙向同步已按讚的歌曲、最近播放以及熱門歌曲和藝人目前在手機上可用，稍後會支援電腦版。</string>
+    <!-- Uploads (B9): the page's drop line. -->
+    <string name="d_uploads_drop">或將音樂檔案拖放到這裡：MP3、M4A、WMA、FLAC 或 OGG</string>
+    <!-- desktop/podcasts-smart -->
+    <string name="d_podcasts_loading">正在載入 Podcast…</string>
+    <string name="d_podcasts_error">無法載入 Podcast</string>
+    <string name="d_podcasts_searching">正在搜尋 Podcast…</string>
+    <string name="d_episode_mark_played">標記為已播放</string>
+    <string name="d_episode_mark_unplayed">標記為未播放</string>
+    <string name="d_episode_forget_progress">重設進度</string>
+    <string name="d_smart_unmeasured_note">有 %1$d 首歌曲尚未儲存節奏、調或活躍度（音訊掃描功能稍後推出）。</string>
+    <string name="d_smart_days">天</string>
+    <string name="d_tag_delete_confirm">要從所有歌曲移除標籤「%1$s」嗎？</string>
+    <!-- desktop/finish-m9 -->
+    <string name="d_open_files_not_ready">暫時還不能開啟本機音樂檔案。</string>
+    <string name="d_link_opening">正在開啟連結…</string>
+    <string name="d_link_invalid">無法開啟該連結。</string>
+    <string name="d_blend_subtitle">由兩個人的口味合成的播放清單。讓朋友在手機上掃描你的 QR 碼，或在這裡貼上對方的代碼。</string>
+    <string name="d_blend_copy_code">複製我的代碼</string>
+    <string name="d_blend_paste_hint">貼上 PRISMBLEND1: 代碼</string>
+    <string name="d_tour_step_search">搜尋任何歌曲，或隨時按 Ctrl+K。</string>
+    <string name="d_tour_step_player">點一下播放列，開啟完整歌詞和你的待播清單。</string>
+    <string name="d_tour_step_library">開啟音樂庫，查看喜歡的歌曲、播放清單、Podcast 和 Blend。</string>
+    <string name="d_tour_step_settings">開啟設定，選擇風格、調整音效或閱讀指南。</string>
+    <string name="d_guide_playing_body">按空白鍵播放或暫停，Ctrl+左/右鍵切歌，Ctrl+上/下鍵調整音量，Ctrl+M 開啟迷你播放器。</string>
+    <string name="d_guide_lyrics_body">按 Ctrl+L 查看全視窗歌詞和待播清單，按 Ctrl+Shift+A 開啟安靜的氛圍螢幕（按 Esc 關閉）。</string>
+    <string name="d_guide_library_body">你喜歡的歌曲和播放清單會與 YouTube Music 保持同步。在音樂庫裡使用 Blend，透過 QR 碼或貼上的代碼與朋友混合口味。</string>
+    <string name="d_guide_looks_body">在設定 → 風格中自訂顏色、玻璃效果、背景和字型，或貼上手機上的風格代碼。</string>
+    <string name="d_guide_links_title">連結和檔案</string>
+    <string name="d_guide_links_body">把任何 YouTube Music、YouTube 或 prism:// 連結貼上或拖曳到 Prism，立即開啟。</string>
+    <string name="d_whats_new_intro">Prism Desktop %1$s. 的新功能。</string>
+    <string name="d_whats_new_ambient">氛圍螢幕：大封面、時鐘和即時歌詞，可從播放器選單或按 Ctrl+Shift+A 開啟。</string>
+    <string name="d_whats_new_links">把 YouTube Music 和 prism:// 連結貼到搜尋欄，或拖曳到視窗上即可開啟。</string>
+    <string name="d_whats_new_blend">Blend：把你的口味做成 QR 碼分享到朋友的手機，或在音樂庫 → Blend 中貼上對方的代碼。</string>
+    <!-- desktop/sing -->
+    <string name="d_mb_download_mb_on_this_computer">下載 %1$s MB，佔用這台電腦 %2$s MB</string>
+    <string name="d_sing_separates_each_song_s_voice">歡唱會在這台電腦上把每首歌的人聲和伴奏分開，不需要伺服器。需要一次性下載：%1$s。</string>
+    <string name="d_sing_quick_slow">這台電腦太慢，無法完整分離，所以歡唱使用快速方式：去掉混音中間的部分，人聲通常就在那裡。效果沒那麼乾淨，單聲道歌曲維持原樣。</string>
+    <string name="d_on_this_computer_click_to_remove">在這台電腦上，%1$s · 點一下即可移除</string>
+    <string name="d_takes_the_singer_s_voice_out">在這台電腦上去除歌曲中的歌手人聲，用於卡拉 OK。只需下載一次。</string>
+    <string name="d_the_playing_song_and_the_next">即使關閉歡唱，正在播放的歌曲和下一首也會在背景分離。播放音樂時會佔用更多處理器。</string>
+    <string name="d_mic_blocked">Windows 不允許應用程式使用麥克風。請在 Windows 隱私權設定中開啟「允許傳統型應用程式存取你的麥克風」，然後再試一次。</string>
+    <string name="d_mic_busy">另一個應用程式正在使用麥克風。請關閉它，然後再試一次。</string>
+    <string name="d_mic_silent">Prism 只聽到靜音。可能是 Windows 不允許應用程式使用麥克風：請在 Windows 隱私權設定中檢查「允許傳統型應用程式存取你的麥克風」。</string>
+    <string name="d_open_mic_settings">開啟麥克風設定</string>
+    <string name="d_recognize_kept">下次 Prism 連上網路時會查詢它。你可以在已辨識中找到。</string>
+    <string name="d_recognize_hint">辨識身邊正在播放的歌曲</string>
+    <!-- desktop/devices -->
+    <string name="d_this_computer">這台電腦</string>
+    <string name="d_remote_search_no_answer">搜尋沒有回應。請再試一次。</string>
+    <string name="d_connect_sign_in_there">要在這台電腦上登入，請在另一台裝置上開啟登入，並從那裡配對。</string>
+    <string name="d_find_devices">尋找喇叭、電視和 Prism</string>
+    <string name="d_find_devices_info">在你的家用網路中尋找喇叭、電視、Chromecast 和其他裝有 Prism 的裝置。Windows 可能會詢問一次是否允許 Prism 使用網路。</string>
+    <string name="d_move_to">移到 %1$s</string>
+    <string name="d_type_the_code_shown">輸入它顯示的六位數代碼。</string>
+    <string name="d_prism_tv">Prism TV</string>
+    <!-- desktop/spotify-web -->
+    <string name="d_spot_signin_no_browser">登入需要這台電腦上有 Microsoft Edge 或 Google Chrome。</string>
+    <string name="d_spot_signin_window">Spotify 的登入頁面會在一個獨立的小視窗中開啟。登入後它會自動關閉。</string>
+    <string name="d_spot_signin_waiting">請在開啟的視窗中登入 Spotify…</string>
+    <string name="d_spot_signin_on_computer">你的登入資訊只保存在這台電腦上，為你的 Windows 帳戶加密封存，絕不會進入備份。</string>
+    <string name="d_spot_session_about">你已在 Spotify 自己的頁面上登入。登入資訊只保存在這台電腦上，為你的 Windows 帳戶加密封存，絕不會進入備份。Prism 只讀取你喜歡的歌曲和播放清單。不會對 Spotify 做任何變更。</string>
+    <string name="d_spot_session_playlists_info">你的 Spotify 播放清單會以 Spotify 標記顯示在音樂庫中，並透過它們在 YouTube Music 上的配對歌曲、依 Spotify 的順序播放。歌曲只配對一次並會被記住。關閉後，它們會從音樂庫中移除。</string>
+    <string name="d_spot_session_likes_info">你在 Spotify 上喜歡的歌曲會以帶 Spotify 標記的播放清單顯示在音樂庫中，並透過它們在 YouTube Music 上的配對歌曲播放。不會向 Spotify 寫入任何內容，你在 Prism 中的喜歡也維持不變。</string>
+    <string name="d_spot_session_followed_info">開：你在 Spotify 上追蹤的播放清單會自動進入音樂庫（前 50 個），並保持同步。關：只匯入你自己的播放清單。</string>
+    <string name="d_spot_session_later">最近播放以及熱門歌曲和藝人需要你自己的開發者應用程式：Spotify 不會向這種登入提供它們。</string>
+    <string name="d_spot_session_subtitle">已在 Spotify 自己的頁面登入 · 唯讀</string>
+    <string name="d_imp_library_comes">喜歡的歌曲（新增 %1$s 首）和播放清單（新增 %2$s 個）會作為 Spotify 清單進入音樂庫，並隨著找到歌曲逐步補全。專輯和藝人暫不匯入這台電腦。</string>
+    <string name="d_spot_download_subtitle">來自你下載的 Spotify 資料</string>
+    <!-- desktop/offline -->
+    <string name="d_offline_out_of_space">這台電腦的空間用完了</string>
+    <string name="d_offline_was_offline">這台電腦當時處於離線狀態</string>
+    <string name="d_offline_saved_in">已儲存在 %1$s</string>
+    <string name="d_offline_downloads_empty">你下載的歌曲不需要網路就能在這裡播放。</string>
+    <string name="d_offline_pick_folder">選擇下載資料夾</string>
+    <string name="d_offline_tile_downloads">這台電腦上的歌曲</string>
+    <string name="d_offline_smart_info">這台電腦上的音樂共用一個空間：提前載入的歌曲會保留，你接下來最可能播放的歌曲會一點一點提前下載。空間滿了，你最不可能再聽的歌曲會讓出位置。這些是在這台電腦上根據你播放、聽完、略過和喜歡的歌曲學來的。</string>
+    <string name="d_offline_space_info">大約可容納 %1$s 首歌 · 已用 %2$s · 這台電腦上還剩 %3$s</string>
+    <string name="d_offline_not_here">你處於離線狀態，而這首歌不在這台電腦上</string>
+    <string name="d_offline_own_files_info">你音樂資料夾（音樂庫 → 本機檔案）中以 MP3、AAC (.m4a) 或 Ogg/Opus 檔案形式存在的歌曲，會從你的檔案播放，而不是串流。只有確定是同一首歌（標題、藝人和長度相同），並且檔案不比串流差時，Prism 才會使用它：低於 128 kbps（Opus 為 96）或 44.1 kHz 時，播放串流。同一首歌的無損檔案優先。你的檔案絕不會被修改、移動或刪除。</string>
+    <string name="d_offline_lossless_files">播放你的無損檔案</string>
+    <string name="d_offline_lossless_files_info">你音樂資料夾（音樂庫 → 本機檔案）中相符的 FLAC、ALAC 和 WAV 檔案會以完整解析度取代串流播放。</string>
+    <string name="d_offline_tile_local">你資料夾中的歌曲</string>
+    <string name="d_offline_pick_music_folder">選擇存放你音樂的資料夾</string>
+    <string name="d_offline_add_folder">新增資料夾</string>
+    <string name="d_offline_remove_folder">移除此資料夾（檔案會保留）</string>
+    <string name="d_offline_local_empty">新增存放你音樂的資料夾：其中的歌曲會顯示在這裡，並從這台電腦播放。</string>
+    <string name="d_offline_nothing_to_play">Prism 無法播放這些檔案</string>
+    <string name="d_offline_lyrics_not_saved">無法將歌詞儲存到這個檔案。它可能正在播放，或在其他程式中開啟。</string>
+    <string name="d_offline_size_gb">%1$s GB</string>
+    <string name="d_offline_size_mb">%1$s MB</string>
+    <!-- /desktop/offline -->
+    <!-- desktop/sound -->
+    <string name="d_sound_seconds">%1$s s</string>
+    <!-- /desktop/sound -->
+    <!-- Phone/desktop sync (plan-sync.md, section Q) -->
+    <string name="d_sync_bringing">正在帶來你的 Prism…</string>
+    <string name="d_sync_here">手機上的播放清單、Look 和 Replay 已經到了</string>
+    <string name="d_sync_failed">無法帶來你的 Prism：%1$s</string>
+    <string name="d_sync_scan">用手機相機掃描這個 QR 圖碼</string>
+    <string name="d_sync_typed">掃不了？在手機上輕觸「%1$s」，然後輸入 %2$s 和 %3$s。</string>
+    <string name="d_whats_new_sync_2">用手機相機掃描這裡的 QR 圖碼：Prism 會帶來你的播放清單、Look 和 Replay，在同一個 Wi-Fi 上它們會保持同步。位置：%1$s。</string>
+    <string name="d_sync_too_long">時間太久了。請確認手機連在同一個 Wi-Fi 上，而且 Prism 已開啟。</string>
+    <string name="d_sync_not_pairing">%1$s 目前沒有在進行同步配對。請在它上面開啟「%2$s」，然後再試一次。</string>
+    <string name="d_sync_sign_in_first">%1$s 尚未登入。請改為掃描它的 QR 圖碼：這樣會登入並配對。</string>
+    <string name="d_sync_scan_signed_out_2">這裡已登出：用手機相機掃描 QR 圖碼。這會將這台電腦配對用於同步，如果你的手機已登入，也會讓這台電腦登入。</string>
+    <string name="d_sync_waiting">正在等待手機。如果沒有很快同步，請再次掃描 QR 圖碼。</string>
+    <string name="d_sync_mark_failed">已在 %1$s 上登入，但無法儲存同步配對。請再次掃描它的 QR 圖碼。</string>
+    <string name="d_sync_firewall">Windows 可能會詢問 Prism 能否使用你的網路。請選擇「允許」。你家裡的 Wi-Fi 應在 Windows 設定中設為「私人網路」。</string>
+</resources>

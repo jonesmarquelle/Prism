@@ -54,6 +54,8 @@ class SpeakersTvsBrowserPageTest : ListeningPageHarness(SettingsPageId.SPEAKERS_
     private val tvGroup = t(R.string.prism_on_a_tv)
     private val browserGroup = t(R.string.cn_browser_remote)
     private val handoffGroup = t(R.string.handoff)
+    /** Phone/desktop sync's group (plan-sync.md): Pair a device and "Keep look and settings the same" on a fresh install. */
+    private val syncGroup = t(R.string.device_sync)
     private val share = t(R.string.share_prism_with_a_tv)
     private val downloader = t(R.string.downloader_code)
     private val remote = t(R.string.control_from_a_browser)
@@ -83,12 +85,13 @@ class SpeakersTvsBrowserPageTest : ListeningPageHarness(SettingsPageId.SPEAKERS_
         runCatching { compose.waitUntil(5_000) { !container.webRemote.running.value } }
     }
 
-    @Test fun threeGroupsWithinTheBudgets() {
+    @Test fun fourGroupsWithinTheBudgets() {
         show()
         assertBudgets("defaults")
-        assertEquals(listOf(tvGroup, browserGroup, handoffGroup), groupTitles())
-        // Share Prism with a TV and the Downloader code; the remote's switch; handoff's switch.
-        assertEquals(listOf(if (TvInstall.DOWNLOADER_CODE.isBlank()) 1 else 2, 1, 1), groupSizes())
+        assertEquals(listOf(tvGroup, browserGroup, handoffGroup, syncGroup), groupTitles())
+        // Share Prism with a TV and the Downloader code; the remote's switch; handoff's switch; sync's Pair a device and
+        // its switch (the devices and Sync now come with a paired computer).
+        assertEquals(listOf(if (TvInstall.DOWNLOADER_CODE.isBlank()) 1 else 2, 1, 1, 2), groupSizes())
         assertEquals(0, changedRows())
         assertTrue("no group repeats the page's name", groupTitles().none { it == me.title })
         assertEquals(SettingsTags.ROW_SWITCH, typeOf(share))
@@ -257,7 +260,7 @@ class SpeakersTvsBrowserPageTest : ListeningPageHarness(SettingsPageId.SPEAKERS_
 
         show()
         val mine = SettingsIndex.entries.filter { it.page == me && !it.isPage }
-        assertEquals(mine.joinToString { it.group }, setOf(tvGroup, browserGroup, handoffGroup), mine.map { it.group }.toSet())
+        assertEquals(mine.joinToString { it.group }, setOf(tvGroup, browserGroup, handoffGroup, syncGroup), mine.map { it.group }.toSet())
         assertTrue(mine.map { it.group }.toSet() == groupTitles().toSet())
         // What only shows with the remote on says so.
         val off = AppSettings(webRemote = false)

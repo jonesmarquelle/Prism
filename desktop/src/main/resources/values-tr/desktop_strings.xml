@@ -1,0 +1,474 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Desktop settings words (DesktopWords) -->
+    <string name="d_sidebar_player_bar">Kenar çubuğu ve oynatıcı çubuğu</string>
+    <string name="d_keys_mouse">Tuşlar ve fare</string>
+    <string name="d_sidebar">Kenar çubuğu</string>
+    <string name="d_player_bar">Oynatıcı çubuğu</string>
+    <string name="d_sidebar_style">Kenar çubuğu stili</string>
+    <string name="d_sidebar_labels">Kenar çubuğu etiketleri</string>
+    <string name="d_sidebar_items">Kenar çubuğu öğeleri</string>
+    <string name="d_sidebar_size">Kenar çubuğu boyutu</string>
+    <string name="d_sidebar_fill">Kenar çubuğu dolgusu</string>
+    <string name="d_sidebar_tint">Kenar çubuğu vurgu renginde</string>
+    <string name="d_sidebar_icon_color">Kenar çubuğu simge rengi</string>
+    <string name="d_sidebar_mark_hidden">Açık sayfanın yanındaki işareti gizle</string>
+    <string name="d_joined">Kenar çubuğu ve oynatıcı çubuğu tek parça</string>
+    <string name="d_player_bar_style">Oynatıcı çubuğu stili</string>
+    <string name="d_player_bar_buttons">Oynatıcı çubuğu düğmeleri</string>
+    <string name="d_player_bar_progress">Oynatıcı çubuğu ilerlemesi</string>
+    <string name="d_player_bar_cover">Oynatıcı çubuğunda daha büyük kapak</string>
+    <string name="d_cover_click">Kapağa tıklama</string>
+    <string name="d_cover_double_click">Kapağa çift tıklama</string>
+    <string name="d_cover_right_click">Kapağa sağ tıklama</string>
+    <string name="d_scroll_on_cover">Kapakta kaydırma</string>
+    <string name="d_side_scroll_left">Kapakta sola kaydırma</string>
+    <string name="d_side_scroll_right">Kapakta sağa kaydırma</string>
+    <string name="d_bar_scroll_left">Oynatıcı çubuğunda sola kaydırma</string>
+    <string name="d_bar_scroll_right">Oynatıcı çubuğunda sağa kaydırma</string>
+    <string name="d_bar_scroll_up">Oynatıcı çubuğunda yukarı kaydırma</string>
+    <string name="d_bar_scroll_down">Oynatıcı çubuğunda aşağı kaydırma</string>
+    <string name="d_media_buttons">Sistem tepsisi ve mini oynatıcı düğmeleri</string>
+    <string name="d_hover_add">Üzerine gelince “Sıraya ekle” düğmesi</string>
+    <string name="d_whole_player">Kapağın fare eylemleri tüm oynatıcıda</string>
+    <string name="d_cover_beside_lyrics">Sözlerin yanındaki küçük kapağa tıklayınca oynat ya da duraklat</string>
+    <string name="d_keep_playing_in_tray">Sistem tepsisinde çalmaya devam et</string>
+    <string name="d_keep_playing_in_tray_info">Açık: pencereyi kapatınca Prism çıkmak yerine sistem tepsisinde çalmaya devam eder.</string>
+    <string name="d_pause_on_mute">Windows sessize alınınca duraklat</string>
+    <string name="d_windows_notification">Yeni çıkanlar için Windows bildirimleri</string>
+    <string name="d_full_window_view">Tam pencere görünümü</string>
+    <string name="d_keep_screen_on">Tam pencerede ekranı açık tut</string>
+    <string name="d_lyrics_window">Sözler en üstte duran pencerede</string>
+    <string name="d_copy_look_code">Görünüm kodunu kopyala</string>
+    <string name="d_item_names">Kenar çubuğundaki adlar</string>
+    <string name="d_player_bar_progress_color">Oynatıcı çubuğu ilerleme rengi</string>
+    <string name="d_every_tab">Her sekme</string>
+    <string name="d_always_on_top_lyrics_info">Söylenen satırı gösteren, diğer pencerelerinin üstünde duran küçük bir pencere.</string>
+    <string name="d_hue">Ton</string>
+    <string name="d_lightness">Açıklık</string>
+
+    <!-- Desktop wording overrides for phone-only strings -->
+    <string name="d_override_big_cover_click">Büyük bir kapak; kontroller için tıkla</string>
+    <string name="d_override_bars_come_back">Şimdiki gibi: tıkladığında ya da kaydırmayı bıraktığında geri gelirler</string>
+    <string name="d_override_immersive_controls">Sözler ve sıra tüm pencereyi kaplar; kontroller için tıkla</string>
+    <string name="d_override_lyrics_synced_here">Bu bilgisayarda senkronladığın sözler</string>
+    <string name="d_override_system_volume">Windows ses düzeyi</string>
+    <string name="d_override_perf_mode_subtitle">Yavaş bilgisayarlar için: daha hafif, daha az efekt</string>
+    <string name="d_override_double_click_seeks">Çift tıklama sarar</string>
+    <string name="d_override_look_keeps">Bir Görünüm renkleri, yazı tipini, simgeleri, arka planları, oynatıcının ve şarkı sözlerinin görünümünü bir arada tutar. Birini seç, her şey bir anda değişsin.</string>
+    <string name="d_override_look_step_go_back">%1$s · bundan öncesine dönmek için tıkla</string>
+    <string name="d_override_look_step_undo">%1$s · geri almak için tıkla</string>
+    <string name="d_override_click_still_changes">Tıklamak yine şarkıyı değiştirir</string>
+    <string name="d_override_cover_click_info">Oynatıcıdaki kapağa tek tıklamanın ne yaptığı. Kapak düzeninde ya da tam ekran video üzerinde tıklamak yine kontrolleri gösterir veya gizler.</string>
+    <string name="d_override_mouse_actions_work_info">Kapağın tıklama, çift tıklama ve sağ tıklamalarının çalıştığı yer. Her yerde: düğmelerin ve çubukların çevresindeki boşlukta ve açık sözlerin altındaki kontrollerde de. Sözler hariç her yerde: düğmelerin ve çubukların çevresinde, ama sözler açıkken değil. Düğmeler ve çubuklar kendi tıklamalarını korur, sözleri kaydırmak da yalnızca kaydırma olarak kalır.</string>
+    <string name="d_override_lyrics_cover_plays_info">Sözler açıkken küçük kapağa tıklamak oynatır veya duraklatır, sağ tıklamak ise sözleri kapatır. Kapalıyken: tıklamak sözleri kapatır.</string>
+    <string name="d_override_hover_add_info">Bir şarkı satırının üzerine gelince hızlı bir “Sıraya ekle” düğmesi gösterir.</string>
+    <string name="d_override_mouse_and_scroll">Fare ve kaydırma</string>
+    <string name="d_override_about_data_info">Verilerin burada kalır: Prism\'in sunucusu yok. Geçmişin ve ayarların yalnızca bu bilgisayarda durur.</string>
+    <string name="d_override_keeps_audio_log">Sesin ne yaptığına dair bir kaydı bu bilgisayarda tutar. Sen paylaşmadıkça hiçbir yere bir şey gönderilmez.</string>
+    <string name="d_override_support_prism_info">Destek, Prism\'in yapıldığı test cihazlarının ve araçların masrafını karşılar. Desteklesen de desteklemesen de her özellik ücretsiz kalır. Ko-fi\'yi tarayıcında açar.</string>
+    <string name="d_override_lossless_info">Her zaman mevcut en iyi sesi çalar ve hi-res sesi tam çözünürlükte tutar.</string>
+    <string name="d_override_volume_leveling_info">Her şarkı bu bilgisayarda ölçülür ve aynı düzeye getirilir: yüksek olanlar kısılır, sessiz olanlar açılır; hiçbir şey patlamasın diye bir sınırlayıcı kullanılır.</string>
+    <string name="d_override_artist_link_info">Başlığın altında birden fazla sanatçı varsa, her ada tıklamak kendi sayfasını açabilir. Adların arasına ya da ayırt edilemeyen bir ada tıklamak yine hangi sanatçı olduğunu sorar.</string>
+    <string name="d_override_one_click_asks">Tek tıklama hangisi olduğunu sorar</string>
+    <string name="d_override_visualizer_info">Prism\'in kendi sesini dinler (mikrofon yok) ve yalnızca oynatıcı açıkken ve çalarken çalışır. Eski bir bilgisayarda Kapalı, oynatıcıyı en hafif hâlde tutar.</string>
+    <string name="d_override_player_bg_white_info">Oynatıcının arkasında ne olduğu. Beyaz, açık temayla uyumlu, koyu yazılı ve koyu kontrollü beyaz bir oynatıcıdır; şarkı sözleri ya da sıra açıkken, Renk ağı gibi koyu bulanık kapağa döner.</string>
+    <string name="d_override_right_hand_time_info">İlerleme çubuğunun sağındaki süre. Oynatıcıda ona tıklamak da bunu değiştirir.</string>
+    <string name="d_override_explicit_songs_info">YouTube Music\'in müstehcen (E) olarak işaretlediği şarkılar. Göster: şimdiki gibi. Atla: listelerde E işaretleriyle kalırlar ama hiç çalmazlar; radyolar, otomatik oynatma ve mix\'ler onları dışarıda bırakır, sıraya girenler de atlanır. Gizle: aramadan, Ana sayfa\'dan ve şarkı listelerinden de çıkarılırlar. Bir şarkı ancak YouTube Music onu işaretlediğinde sayılır; yerelde işaretsiz tutulan şarkılar yine çalar.</string>
+    <string name="d_override_music_videos_info">Her yerde videolar: müzik videosu video olarak oynar. Radyolarda şarkılar: otomatik oynatma ve radyolar videonun yerine onun şarkısını çalar. Her yerde şarkılar: tıkladığın her müzik videosu şarkısı olarak çalar, Video düğmesi ise videoyu yine gösterir.</string>
+    <string name="d_override_pause_fade_info">Duraklatmak sesi saniyenin dörtte birinde kısar, oynatmak da aynı şekilde açar. Sistem duraklatmaları (çıkarılan kulaklık) yine hemen durur.</string>
+    <string name="d_override_keep_shuffle_info">Son sıra karıştırılmışsa, bir listede tıkladığın şarkı önce çalar ve listenin geri kalanı karıştırılır. Radyolar, tekli şarkılar ve videolar olduğu gibi kalır.</string>
+    <string name="d_override_shuffle_button_info">Karıştır ve Akıllı Karıştırma: her tıklama kapalıdan Karıştır\'a, oradan Akıllı Karıştırma\'ya ve tekrar kapalıya geçer. Yalnızca Karıştır: düğme yalnızca Karıştır\'ı açıp kapatır.</string>
+    <string name="d_override_played_click_title">Karışık çalarken çalınmış bir şarkıya tıklamak</string>
+    <string name="d_override_queue_click_skips_title">İleriye tıklamak üstteki şarkıları atlar</string>
+    <string name="d_override_queue_click_skips_info">Karışık çalarken “Sıradaki kaynak” listesinde daha aşağıdaki bir şarkıya tıklamak onu çalar ve listede oradan aşağı devam eder. Üstündeki şarkılar atlanmış sayılır ve ondan sonra çalmak yerine “Çalındı” bölümüne döner.</string>
+    <string name="d_override_click_song_title">Listedeki bir şarkıya tıklama</string>
+    <string name="d_override_glass_blur_info">Camın arkasındaki renklerin ne kadar yayılacağı. Metin gibi küçük şeyler, bu değer ne olursa olsun Sıvı cam arkasında soluk bir çerçeve korur; Buzlu cam onları da eritir. %100 Prism\'in kendi değeridir. Bunun üstünde yavaş bir bilgisayar için iş daha zordur.</string>
+    <string name="d_override_glass_kinds_info">Buzlu cam: çubukların ve kontrollerin arkasında yumuşak bir bulanıklık. Sıvı cam: arkalarındakini gerçek cam gibi bükerler. Normal, arkasındaki renkleri yayar ve karartır; Şeffaf renkleri olduğu gibi bırakır. İkisinde de bir çubuğun arkasındaki metin okunamaz.</string>
+    <string name="d_override_glass_more_detail">Kartlar, çipler ve yuvarlak düğmeler</string>
+    <string name="d_override_theme_info">Sistem, Windows\'un koyu modunu izler. Siyah, saf siyah üzerinde Koyu\'dur: hangi arka planı seçtiysen renkleri ve desenleri siyahın üstünde, daha sakin biçimde kalır. Sistem ve Açık, en son seçtiğin siyahı korur: geceleri siyah sayfalar için önce Siyah\'ı, sonra Sistem\'i seç.</string>
+    <string name="d_override_hist_info">Prism\'in, çaldıklarından ve aradıklarından bu bilgisayarda neleri tuttuğu ve oturum açtığında YouTube Music geçmişine neler bildirdiği.</string>
+    <string name="d_override_tune_familiar_new_info">Bu bilgisayardaki kendi geçmişine göre çalışır, bu yüzden kesindir: çaldığın şarkılara karşı çalmadıkların. Tanıdık\'a doğru kendi müziğin de radyoya katılır.</string>
+    <string name="d_override_tune_radios_info">Her radyo ve otomatik oynatma için. Ortadayken radyo geldiği gibi çalar. Her kaydırıcı yalnızca Prism\'in bir şarkı hakkında bildiğine göre çalışır; hakkında hiçbir şey bilmediği şarkı yerinden oynatılmaz.</string>
+    <string name="d_override_artist_show_info">Sen ve bu sanatçı: ilk dinlemen, dinlemeler, süre ve en çok dinlediğin şarkı; bu bilgisayarda sayılır. Senin için temel şarkılar: en popüler şarkıları, dinlediklerine göre ayarlanmış. Beğendiğin şarkılar: onun şarkılarından beğendiklerin, varsa. Vikipedi\'den biyografi: Prism doğru sanatçı olduğundan eminse, senin dilinde kısa bir biyografi.</string>
+    <string name="d_override_drag_section_info">Taşımak için bir bölümü tutamacından sürükle; göstermek ya da gizlemek için tıkla.</string>
+    <string name="d_override_speed_dial_ytm_info">Hızlı erişim, YouTube Music\'in kendi kutucuklarıyla başlar ve bu bilgisayarda en çok dinlediklerinle dolar. Açıkken yalnızca YouTube Music\'inkileri gösterir. YouTube Music\'te hiç yoksa (oturum kapalı ya da çevrimdışı), seninkiler yine görünür.</string>
+    <string name="d_override_speed_dial_plays_first_info">YouTube, Prism\'e web sitesinin kutucuklarını gönderir; bunlar uygulamasındakiler değildir ve her zaman çaldıklarını takip etmez. Açıkken, son üç ayda bu bilgisayarda en çok çaldıkların önce gelir, kalanını YouTube\'unkiler doldurur.</string>
+    <string name="d_override_pick_plays_similar">Bir seçime tıklayınca onu, ardından benzer şarkıları çalar</string>
+    <string name="d_override_pick_plays_quick_picks">Bir seçime tıklayınca Hızlı seçimler oradan itibaren sırayla çalar</string>
+    <string name="d_override_last_album_info">Ana sayfadaki selamlamanın altında en son çaldığın albüm (ya da Aralık\'ta Rewind\'ın). Açmak için tıkla.</string>
+    <string name="d_override_sidebar_items_info">En fazla %1$s öğe işaretle, taşımak için birini sürükle; yeniden adlandırmak için bir öğenin adına tıkla. Ayarlar\'a her zaman ulaşılabilsin diye Ana sayfa, Kitaplık ya da Ayarlar\'ı tut.</string>
+    <string name="d_override_romanize_info">Korece, Japonca, Rusça ve Yunanca bu bilgisayarda Latin harflerine çevrilir (karaokede kelime kelime); diğer alfabeleri, yalnızca sözlerin metninin gönderildiği Google Translate çevirir.</string>
+    <string name="d_override_lyrics_offset_info">Tüm şarkıların sözlerini, şarkının kendi zamanlamasının üstüne biraz daha erkene ya da geçe kaydırır. Sesi geç çalan hoparlör veya kulaklıklar için; böylece kelimeler yeniden sesle birlikte yanar. Hemen değişir, çalan şarkı için de.</string>
+    <string name="d_override_lyrics_source_button_info">Sözlerin nereden geldiğini gösteren bir düğme; başka bir kaynak seçmek için tıkla.</string>
+    <string name="d_override_system_language">Windows dili</string>
+    <string name="d_override_text_size_info">Windows\'un kendi metin boyutunun üstüne.</string>
+    <string name="d_override_controls_style_info">Prism\'in kendi kontrolleri, senin ışığınla aydınlatılmış ya da Prism 1.6\'nınkiler: vurgu renginde klasik kontroller.</string>
+    <string name="d_override_video_crop_info">YouTube\'un video resimleri geniştir, üstte ve altta siyah bantlar vardır. Açıkken Prism bantları kırpar ve resmin ortasını kare kapak olarak kullanır: oynatıcıda ve listelerde.</string>
+    <string name="d_override_sound_output_not_responding">Kulaklığın veya hoparlörün yanıt vermiyor. Yeniden bağlamayı ya da başka bir çıkış aygıtı seçmeyi dene</string>
+
+    <!-- Tray, window chrome, theme menu & mini player -->
+    <string name="d_open_prism">Prism\'i aç</string>
+    <string name="d_mini_player">Mini oynatıcı</string>
+    <string name="d_quit">Çıkış</string>
+    <string name="d_forward">İleri</string>
+    <string name="d_switch_to_light">Açık temaya geç</string>
+    <string name="d_switch_to_dark">Koyu temaya geç</string>
+    <string name="d_minimize">Simge durumuna küçült</string>
+    <string name="d_maximize">Ekranı kapla</string>
+    <string name="d_same_as_windows">Windows ile aynı</string>
+    <string name="d_reset_look">Görünümü sıfırla</string>
+    <string name="d_apply">Uygula</string>
+    <string name="d_theme_and_looks">Tema ve Görünümler</string>
+    <string name="d_album_cover">Albüm kapağı</string>
+    <string name="d_cover">Kapak</string>
+    <string name="d_pick_a_song_to_play">Çalmak için bir şarkı seç</string>
+    <string name="d_repeat_state">Tekrar: %1$s</string>
+    <string name="d_prism_mini_player">Prism Mini Oynatıcı</string>
+    <string name="d_close_mini_player">Mini oynatıcıyı kapat</string>
+    <string name="d_close_player">Oynatıcıyı kapat</string>
+
+    <!-- Update banner (UpdateStrings) -->
+    <string name="d_update_is_out">Prism %1$s çıktı</string>
+    <string name="d_update_downloading">Prism %1$s indiriliyor…</string>
+    <string name="d_update_downloading_percent">Prism %1$s indiriliyor… %%%2$d</string>
+    <string name="d_update_installing">Yükleyici açılıyor. Güncellenebilmesi için Prism kapanıyor.</string>
+
+    <!-- About page (AboutStrings) -->
+    <string name="d_about_prism">Prism hakkında</string>
+    <string name="d_about_version">Sürüm %1$s</string>
+    <string name="d_about_version_preview">Sürüm %1$s (önizleme)</string>
+    <string name="d_about_free_software">Prism, GNU Genel Kamu Lisansı sürüm 3 ya da sonrası altında özgür bir yazılımdır. Onu kullanabilir, inceleyebilir, paylaşabilir ve değiştirebilirsin; kopyalar ve değiştirilmiş sürümler kaynak kodlarıyla birlikte aynı lisans altında kalmalıdır.</string>
+    <string name="d_about_source_code">Kaynak kodu</string>
+    <string name="d_about_gpl_3">GNU GPL 3.0</string>
+    <string name="d_about_prisms_license">Prism\'in lisansı</string>
+    <string name="d_about_built_with">Kullanılanlar</string>
+    <string name="d_about_click_one">Lisansını okumak için birine tıkla.</string>
+    <string name="d_about_project_page">Proje sayfası</string>
+
+    <!-- Sign-in & Prism Connect (SignInStrings) -->
+    <string name="d_signin_title">YouTube Music\'ini getir</string>
+    <string name="d_signin_intro">Beğenilerin, çalma listelerin ve geçmişin. Oturum bu bilgisayarda kalır, Windows hesabına özel olarak mühürlenir; Prism\'in sunucusu yok.</string>
+    <string name="d_signin_from_phone">Telefonundan</string>
+    <string name="d_signin_from_phone_how_2">Bunu telefonunun kamerasıyla tara ve Prism\'de aç. Bu bilgisayarı eşitleme için eşler, telefonunda oturum açıksa bilgisayarda da oturum açar.</string>
+    <string name="d_signin_or_enter">Kod %1$s</string>
+    <string name="d_signin_link">Ya da bu bağlantıyı telefonda aç:</string>
+    <string name="d_signin_phone_version">Telefonunda, oturumunu bilgisayara gönderebilen bir Prism sürümü gerekiyor.</string>
+    <string name="d_signin_no_network">Bu bilgisayar telefonun ulaşabileceği bir ağda değil. Bunun yerine bir yedek dosyası kullan.</string>
+    <string name="d_signin_port_busy">Prism burada telefonu dinleyemedi. Bunun yerine bir yedek dosyası kullan.</string>
+    <string name="d_signin_waiting">Telefonun bekleniyor…</string>
+    <string name="d_signin_paired_with">%1$s ile eşleşti. Oturum bekleniyor…</string>
+    <string name="d_signin_paired_sync">%1$s ile eşitleme için eşleşti. Oturum da açmak için QR kodunu oturumu açık bir telefonla tara.</string>
+    <string name="d_signin_from_backup">Yedek dosyasından</string>
+    <string name="d_signin_from_backup_how">Telefonunda alınmış bir yedek seç (Ayarlar › Yedek ve hakkında, Hesaplar işaretli). Yalnızca içindeki oturum kullanılır.</string>
+    <string name="d_signin_choose_file">Dosya seç</string>
+    <string name="d_signin_pick_title">Bir Prism yedeği seç</string>
+    <string name="d_signin_no_sign_in">Bu yedekte oturum yok</string>
+    <string name="d_signin_not_a_backup">Bu bir Prism yedeği değil</string>
+    <string name="d_signin_could_not_save">Prism oturumu bu bilgisayarda saklayamadı</string>
+    <string name="d_signin_signed_in">Oturum açıldı</string>
+    <string name="d_signin_signed_in_as">%1$s olarak oturum açıldı</string>
+    <string name="d_signin_sign_out_note">Çıkış yapmak oturumu bu bilgisayardan kaldırır.</string>
+    <string name="d_signin_sign_out_and_forget">Çıkış yap ve telefonları unut</string>
+    <string name="d_signin_sign_out_failed">Prism oturum dosyasını silemedi, bu yüzden bir dahaki sefere yine oturum açık olacak. Prism\'i yeniden başlatıp tekrar çıkış yap.</string>
+    <string name="d_signin_link_stopped">Prism telefonu dinlemeyi bıraktı. Oturum aç\'ı yeniden aç ya da bir yedek dosyası kullan.</string>
+    <string name="d_signin_paired_phones">Eşleşmiş telefonlar</string>
+    <string name="d_signin_paired_phones_note">Bu telefonlar, bu sayfa açıkken oturumlarını buraya gönderebilir. Artık kullanmadığını unut.</string>
+    <string name="d_signin_forget">Unut</string>
+    <string name="d_signin_switch_title">Hesap değiştirilsin mi?</string>
+    <string name="d_signin_switch_ask">%1$s bu bilgisayarda %3$s yerine %2$s ile oturum açmak istiyor.</string>
+    <string name="d_signin_switch_no">Mevcut kalsın</string>
+    <string name="d_signin_another_account">başka bir hesap</string>
+    <string name="d_signin_phone_too_old">Bu bilgisayarda oturum açmak için önce telefonundaki Prism\'i güncelle</string>
+    <string name="d_signin_only_sign_in">Bu bilgisayar yalnızca oturum kabul eder</string>
+    <string name="d_signin_not_pairing">%1$s şu anda eşleştirmiyor: bilgisayarda Oturum aç\'ı aç</string>
+    <string name="d_signin_too_many_tries">Çok fazla eşleme denemesi. Bir dakika bekle</string>
+    <string name="d_signin_code_didnt_match">Bu kod eşleşmedi. Tekrar dene</string>
+    <string name="d_signin_not_paired_any_more">%1$s artık %2$s ile eşli değil</string>
+    <string name="d_signin_signed_in_from">%1$s üzerinden oturum açıldı</string>
+    <string name="d_signin_only_phone">Bu bilgisayarda yalnızca bir telefon oturum açtırabilir</string>
+    <string name="d_signin_pairing_busy">Şu anda başka bir telefon eşleşiyor. Birazdan tekrar dene</string>
+    <string name="d_signin_switch_declined">Bu bilgisayar oturum açtığı hesapta kaldı</string>
+
+    <!-- Bring library & startup notices (BringLibraryStrings) -->
+    <string name="d_bring_title">Kitaplığını telefonundan getir</string>
+    <string name="d_bring_how">Telefon yedeğindeki dinlemelerin, beğenilerin ve Prism\'in kendi çalma listeleri. Telefonunda: Ayarlar › Yedek ve hakkında, “Dinleme geçmişi ve Replay” işaretli. YouTube Music hesabın değişmez.</string>
+    <string name="d_bring_choose">Bir yedek dosyası seç</string>
+    <string name="d_bring_working">Kitaplığın aktarılıyor…</string>
+    <string name="d_bring_done">Tamam: %1$s ve %2$s artık burada.</string>
+    <string name="d_bring_kept">Bu bilgisayarın önceki kitaplığı %1$s konumunda saklandı.</string>
+    <string name="d_bring_ask_title">Bu bilgisayarın kitaplığı değiştirilsin mi?</string>
+    <string name="d_bring_ask_text">Bu bilgisayarda zaten kendine ait dinlemeler ya da beğeniler var. Onların yerini telefonun kitaplığı alır; bilgisayardakinin bir kopyası saklanır, yani hiçbir şey kaybolmaz.</string>
+    <string name="d_bring_replace">Değiştir</string>
+    <string name="d_bring_no_library">Bu yedekte kitaplık yok. “Dinleme geçmişi ve Replay” işaretliyken yeniden al.</string>
+    <string name="d_bring_failed">Kitaplık aktarılamadı. Hiçbir şey değişmedi.</string>
+    <string name="d_bring_no_database">Prism şu anda kitaplık tutamıyor, bu yüzden aktarılacak bir yer yok.</string>
+    <string name="d_bring_too_new">Bu bilgisayardaki kitaplığın daha yeni bir Prism\'den. Açmak için Prism\'i güncelle. O zamana kadar Prism her zamanki gibi çalar ama yeni hiçbir şey saklamaz; kitaplığın olduğu gibi kalır.</string>
+    <string name="d_bring_unreadable">Prism bu bilgisayardaki kitaplığını açamadı, bu yüzden şimdilik yeni bir şey saklamıyor. Dosyan olduğu gibi kalır.</string>
+
+    <!-- Library actions & song/playlist menus -->
+    <string name="d_lib_couldnt_sync_like">Beğeni eşitlenemedi: %1$s</string>
+    <plurals name="d_lib_not_on_youtube">
+        <item quantity="one">%1$d beğeni hâlâ YouTube Music\'te değil. Prism\'de beğenilmiş olarak kalır.</item>
+        <item quantity="other">%1$d beğeni hâlâ YouTube Music\'te değil. Prism\'de beğenilmiş olarak kalırlar.</item>
+    </plurals>
+    <string name="d_lib_added_to_playlist">Çalma listesine eklendi</string>
+    <string name="d_lib_already_in_playlist">Zaten çalma listesinde</string>
+    <string name="d_lib_couldnt_add_to_playlist">Çalma listesine eklenemedi</string>
+    <string name="d_lib_enter_playlist_name">Bir çalma listesi adı gir</string>
+    <string name="d_lib_playlist_created">Çalma listesi oluşturuldu</string>
+    <string name="d_lib_couldnt_create_playlist">Çalma listesi oluşturulamadı</string>
+    <string name="d_lib_removed_from_playlist">Çalma listesinden kaldırıldı</string>
+    <string name="d_lib_couldnt_remove_from_playlist">Çalma listesinden kaldırılamadı</string>
+    <string name="d_lib_playlist_renamed">Çalma listesi yeniden adlandırıldı</string>
+    <string name="d_lib_couldnt_rename_playlist">Çalma listesi yeniden adlandırılamadı</string>
+    <string name="d_lib_playlist_deleted">Çalma listesi silindi</string>
+    <string name="d_lib_couldnt_delete_playlist">Çalma listesi silinemedi</string>
+    <string name="d_song_menu_more_options">Diğer seçenekler: %1$s</string>
+    <string name="d_song_menu_add_to_playlist_ellipsis">Çalma listesine ekle…</string>
+    <string name="d_song_menu_sign_in_to_add">Çalma listesine eklemek için oturum aç</string>
+    <string name="d_song_menu_remove_from_playlist">Bu çalma listesinden kaldır</string>
+    <string name="d_song_menu_sign_in_to_remove">Kaldırmak için oturum aç</string>
+    <string name="d_playlist_no_playlists_yet">Henüz çalma listesi yok.</string>
+    <string name="d_playlist_name_label">Çalma listesi adı</string>
+    <string name="d_playlist_adds_song">“%1$s” eklenir</string>
+    <string name="d_playlist_rename_title">Çalma listesini yeniden adlandır</string>
+    <string name="d_playlist_delete_confirm">“%1$s” YouTube Music kitaplığından silinsin mi? Bu geri alınamaz.</string>
+    <string name="d_playlist_options">Çalma listesi seçenekleri</string>
+    <string name="d_playlist_sign_in_to_rename">Yeniden adlandırmak için oturum aç</string>
+    <string name="d_playlist_sign_in_to_delete">Silmek için oturum aç</string>
+
+    <!-- Common & desktop screens -->
+    <string name="d_ok">Tamam</string>
+    <string name="d_retry">Tekrar dene</string>
+    <string name="d_related">Benzerler</string>
+    <string name="d_loading">Yükleniyor…</string>
+    <string name="d_loading_named">%1$s yükleniyor…</string>
+    <string name="d_replay_subtitle">Tüm cihazlarındaki dinleme istatistikleri</string>
+    <string name="d_home_shortcuts_hint">Boşluk oynat/duraklat · Ctrl → sonraki · Ctrl L sözler</string>
+    <string name="d_home_loading">Ana sayfa yükleniyor…</string>
+    <string name="d_home_error">Ana sayfa yüklenemedi</string>
+    <string name="d_home_empty_title">Ana sayfada henüz bir şey yok</string>
+    <string name="d_home_empty_subtitle">Müzik bulmak için Keşfet ya da Ara\'yı dene.</string>
+    <string name="d_coming_soon_search">Yakında. Şimdilik şarkı bulup sıraya eklemek için Ara\'yı (Ctrl K) kullan.</string>
+    <string name="d_explore_loading">Keşfet yükleniyor…</string>
+    <string name="d_explore_error">Keşfet yüklenemedi</string>
+    <string name="d_explore_empty_title">Şu anda keşfedilecek bir şey yok</string>
+    <string name="d_explore_empty_subtitle">Birazdan tekrar dene.</string>
+    <string name="d_explore_category_error">Kategori yüklenemedi</string>
+    <string name="d_library_sign_in_title">Kitaplığını görmek için oturum aç</string>
+    <string name="d_library_sign_in_subtitle">Oturum açınca çalma listelerin, albümlerin, sanatçıların ve beğendiğin şarkılar burada görünür.</string>
+    <string name="d_library_loading">Kitaplığın yükleniyor…</string>
+    <string name="d_library_error">Kitaplık yüklenemedi</string>
+    <string name="d_library_empty_title">Kitaplığın boş</string>
+    <string name="d_library_empty_subtitle">Burada görmek için şarkıları beğen ya da albüm ve çalma listesi kaydet.</string>
+    <string name="d_library_tab_empty">%1$s bölümünde bir şey yok</string>
+    <string name="d_artist_loading">Sanatçı yükleniyor…</string>
+    <string name="d_artist_error">Sanatçı yüklenemedi</string>
+    <string name="d_artist_not_found">Sanatçı bulunamadı</string>
+    <string name="d_artist_empty">Bu sanatçı için bir şey listelenmemiş</string>
+    <string name="d_collection_album_error">Albüm yüklenemedi</string>
+    <string name="d_collection_playlist_error">Çalma listesi yüklenemedi</string>
+    <string name="d_collection_album_not_found">Albüm bulunamadı</string>
+    <string name="d_collection_playlist_empty">Çalma listesi boş</string>
+    <string name="d_collection_album_no_tracks">Listelenen parça yok</string>
+    <string name="d_collection_playlist_no_tracks">Bu çalma listesinde parça yok</string>
+    <string name="d_mix_fallback">mix</string>
+    <string name="d_mix_gone_title">Bu mix artık burada değil</string>
+    <string name="d_mix_gone_subtitle">Senin için hazırlandı her gün yeni mix\'ler yapar.</string>
+    <string name="d_search_results_for">“%1$s” için sonuçlar</string>
+    <string name="d_search_hint">Şarkı, albüm, sanatçı ve çalma listesi aramak için kenar çubuğundaki arama kutusuna (Ctrl K) yaz.</string>
+    <string name="d_search_searching">YouTube Music\'te aranıyor…</string>
+    <string name="d_search_failed">Arama başarısız</string>
+    <string name="d_search_no_results">Sonuç bulunamadı.</string>
+    <string name="d_search_unreachable">YouTube Music\'e ulaşılamadı</string>
+    <string name="d_player_queue_hint">Ara\'dan sıraya bir şarkı ekle</string>
+    <string name="d_player_up_next_count">SIRADAKİLER · %1$d</string>
+    <string name="d_player_related_none">Bu şarkıyla ilgili bir şey bulunamadı</string>
+    <string name="d_player_no_track">Parça seçilmedi.</string>
+    <string name="d_player_queue_empty">Sıra boş</string>
+    <string name="d_player_drag_reorder">Sıralamak için sürükle</string>
+    <string name="d_player_remove_from_queue">Sıradan kaldır</string>
+    <string name="d_lyrics_loading">Sözler yükleniyor...</string>
+    <string name="d_lyrics_none">Bu şarkının sözü yok</string>
+    <string name="d_lyrics_romanize">Latin harfleriyle</string>
+    <string name="d_lyrics_word_synced">Kelime kelime</string>
+    <string name="d_lyrics_synced">Senkronlu</string>
+    <string name="d_lyrics_plain">Düz</string>
+    <string name="d_lyrics_embedded">Gömülü</string>
+    <string name="d_lyrics_synced_by_you">Sen senkronladın</string>
+    <string name="d_eq_correction_info">Her ses aygıtı kendi düzeltmesini korur; Windows Prism\'i o aygıttan çaldığında kullanılır. Düzeltmeler AutoEq projesinden (Jaakko Pasanen, MIT lisansı), oratory1990, crinacle ve diğerlerinin ölçümlerinden gelir. GitHub\'da yalnızca kulaklığın adı aranır.</string>
+    <!-- desktop/extras1 -->
+    <string name="d_lastfm">Last.fm</string>
+    <string name="d_lastfm_waiting">Tarayıcında Last.fm sayfasında Prism\'e izin ver… Beklemeyi bırakmak için tıkla.</string>
+    <string name="d_lastfm_failed">Last.fm bağlanmadı. Tekrar denemek için tıkla.</string>
+    <string name="d_discord_no_app">Discord uygulaması bekleniyor</string>
+    <string name="d_discord_info">Discord profilin, bu bilgisayarda açık olan Discord uygulaması üzerinden şarkıyı ve ne kadar ilerlediğini gösterir. Prism\'de Discord girişi yok. Açıkken, dinlerken şarkı adları ve sanatçılar Discord\'a gider.</string>
+    <!-- desktop/replay -->
+    <string name="d_rewind_ready_text">Müzikte yılın: en çok dinlediğin şarkılar, sanatçılar ve daha fazlası, bu bilgisayarda hazırlandı.</string>
+    <string name="d_share_save">Resim olarak kaydet…</string>
+    <string name="d_share_copy">Resmi kopyala</string>
+    <string name="d_share_saved">Kaydedildi: %1$s</string>
+    <string name="d_share_copied">Resim kopyalandı</string>
+    <string name="d_share_failed">Resim oluşturulamadı</string>
+    <string name="d_story_keys">Sonraki için tıkla veya → tuşuna bas, geri için ←, duraklatmak için Boşluk, kapatmak için Esc</string>
+    <!-- desktop/backup -->
+    <string name="d_backup_library_detail">Etiketlerin, Prism çalma listeleri, klasörler ve sabitlenenler, yıldızlı sanatçılar, kapakların ve Blend\'ler</string>
+    <string name="d_restore_it_holds">İçindekiler: %1$s. Bunlar bu bilgisayarda yedektekilerle değiştirilir; geri kalanı olduğu gibi kalır. Sonra Prism yeniden başlar.</string>
+    <string name="d_restore_open_again">Prism şimdi kapanıyor. Geri yüklemeyi bitirmek için tekrar aç.</string>
+    <string name="d_restore_undone">Yedeğin yerine konamadı, bu yüzden hiçbir şey değişmedi.</string>
+    <string name="d_imp_subtitle">Spotify ve YouTube Music\'ten, bu bilgisayarda okunur</string>
+    <string name="d_imp_row_detail">Spotify veya YouTube Music\'ten</string>
+    <string name="d_imp_group_info">Dinlemelerini Spotify\'ın veri indirmesinden, YouTube Music geçmişini de Google Takeout\'tan getir. Bu bilgisayarda okunur ve Prism\'in kendi dinlemelerinden ayrı tutulur.</string>
+    <string name="d_imp_bring_from_info">Spotify: spotify.com\'da Hesap → Gizlilik → Verilerini indir. Hesap verileri birkaç günde gelir (bir yıllık dinleme); genişletilmiş yayın geçmişi en fazla 30 günde gelir (katıldığından beri her dinleme). Gelen zip\'i ya da içindeki dosyaları seç.\n\nYouTube Music: takeout.google.com\'da YouTube ve YouTube Music\'i seç, yalnızca geçmişi, JSON olarak. Zip\'i ya da watch-history.json\'u seç.\n\nHiçbir şey hiçbir yere gönderilmez. Her şarkıyı bulmak için Prism onu, kendi aramasının yaptığı gibi arar.</string>
+    <string name="d_imp_spotify_detail">Veri indirmesi: dinlemelerin</string>
+    <string name="d_imp_brought">%2$s şarkıdan %1$s dinleme getirildi. Prism şimdi bunları eşleştiriyor.</string>
+    <string name="d_imp_library_on_phone">Beğenilen şarkıları, çalma listeleri, albümleri ve sanatçıları bilgisayara henüz getirilmiyor. Bunlar için bu indirmeyi telefonunda getir.</string>
+    <string name="d_imp_remove_text">Dinlemeleri Replay\'den, Rewind\'dan ve mikslerinden çıkar.</string>
+    <string name="d_imp_matching_now">Şimdi eşleştiriliyor: %1$s / %2$s</string>
+    <!-- desktop/lyric-tools -->
+    <!-- Sync these lyrics on a computer (B32): the keys, under the line count. -->
+    <string name="d_sync_keys">Her satır başlarken Boşluk veya Enter\'a bas. ↑ ↓ satır seçer, ← → satırı kaydırır (Shift: daha fazla), Alt + ← → hepsini kaydırır, Backspace geri alır, P çalar veya duraklatır, Ctrl + S kaydeder. O satırdan çalmak için üzerine tıkla.</string>
+    <!-- When another song is playing than the one being synced. -->
+    <string name="d_sync_play_this_song">Satırlarını işaretlemek için bu şarkıyı tekrar çal.</string>
+    <string name="d_lrclib_saved_note">Bu bilgisayara kaydedildi. Başkaları da ulaşsın diye bu senkronlu sözler LRCLIB\'de paylaşılsın mı?</string>
+    <string name="d_lrclib_failed_kept">Senkronlu sözlerin hâlâ bu bilgisayarda kayıtlı.</string>
+    <!-- Picked lyric lines copied as text (B33). -->
+    <string name="d_lyric_lines_copied">Satırlar kopyalandı</string>
+    <!-- desktop/finish-m4 -->
+    <!-- Self-test, diagnostics and crash log (B47). -->
+    <string name="d_override_selftest_info">Art arda birkaç hızlı kontrol ve biri başarısız olursa ne yapılacağı. Yalnızca YouTube\'a ve bir söz servisine sorarlar, tıpkı bir şarkıyı çalmak gibi. Kopyalamadıkça sonuç bu bilgisayarda kalır.</string>
+    <string name="d_override_selftest_fix_online">Bu bilgisayarı internete bağla, sonra yeniden kontrol et.</string>
+    <string name="d_override_selftest_fix_solver">Prism bu bilgisayarda YouTube\'un oynatıcı betiğini çalıştıramadı. Prism güncellemesi olup olmadığını kontrol et, sonra yeniden dene.</string>
+    <string name="d_selftest_copy">Sonucu kopyala</string>
+    <!-- The last crash's row: %1$s is its date and time. -->
+    <string name="d_last_crash_copy">%1$s · ayrıntıları kopyalamak için tıkla</string>
+    <string name="d_crash_info">Prism beklenmedik şekilde kapandı. Neyin yanlış gittiği bu bilgisayarda saklanır (yalnızca son birkaç çökme). Bunu örneğin GitHub üzerinden paylaşmak düzeltilmesine yardım eder. Sen paylaşmadıkça hiçbir şey bir yere gönderilmez.</string>
+    <string name="d_copy_diagnostics">Tanılamayı kopyala</string>
+    <string name="d_copy_diagnostics_info">Günlük, son çökmeler ve ses ayarları metin olarak. Sorun bildirdiğin yere yapıştır.</string>
+    <string name="d_open_diagnostics_folder">Klasörü aç</string>
+    <string name="d_open_diagnostics_folder_info">Günlüğün ve çökmelerin bu bilgisayarda saklandığı yer</string>
+    <!-- Customize Home's "Add a section": how to pin an album, playlist or artist on the desktop. -->
+    <string name="d_override_to_pin_section">Bir albümü veya çalma listesini bölüm olarak sabitlemek için: sayfasını aç ve \"Ana sayfaya sabitle\"ye tıkla.</string>
+    <!-- desktop/spotify-uploads -->
+    <!-- Spotify with your own developer app (B6): the page's words where the phone's say phone or tap. -->
+    <string name="d_spot_about">Spotify\'ın resmî Web API\'si, Spotify\'ın panosunda kendin için oluşturduğun bir geliştirici uygulaması üzerinden. Spotify, Development Mode\'daki bir geliştirici uygulamasına en fazla 5 kullanıcı izin verir ve sahibinin Spotify Premium\'u olmasını ister; seninki yalnızca senin için. Oturumu tarayıcında Spotify\'ın kendi sayfasında açarsın, böylece Prism şifreni hiç görmez; erişimi de yalnızca bu bilgisayarda, Windows hesabın için şifreli olarak tutar, asla yedeklere koymaz. Hiçbir şey Spotify\'dan ve her şarkıyı bulmak için YouTube Music aramasından başka bir yere gitmez.</string>
+    <string name="d_spot_step_2">2. Create app\'e tıkla. Herhangi bir ad ve açıklama ver (örneğin \"My Prism\"). Web sitesi boş kalabilir.</string>
+    <string name="d_spot_step_3">3. Redirect URIs altında bu adresi aynen ekle (Kopyala\'ya tıkla), sonra Add\'e tıkla. Uygulaman zaten telefonunda Prism ile çalışıyorsa bu adres orada zaten vardır: aynı uygulama ve adres ikisinde de çalışır.</string>
+    <string name="d_spot_step_4">4. \"Which API/SDKs are you planning to use?\" altında Web API\'yi işaretle. Spotify\'ın koşullarını kabul et ve Save\'e tıkla.</string>
+    <string name="d_spot_step_6">6. Client ID\'yi buraya yapıştır ve Bağlan\'a tıkla. Spotify tarayıcında onay ister; sonra o sekmeyi kapatabilirsin.</string>
+    <string name="d_spot_browser_done">Spotify yanıt verdi. Bu sekmeyi kapatıp Prism\'e dönebilirsin.</string>
+    <string name="d_spot_no_browser">Prism tarayıcını açamadı. Tekrar dene.</string>
+    <string name="d_spot_keep_in_step_sub">Açıldığında ve günde bir kez yeniden okunur</string>
+    <string name="d_spot_keep_in_step_info">Birini açtığında Prism, Spotify\'a değişip değişmediğini sorar ve değiştiyse yeniden okur. Her hâlükârda Prism açıkken hepsi günde bir kez yeniden okunur.</string>
+    <!-- Under the switches: what the phone has that this computer doesn't yet. -->
+    <string name="d_spot_later">İki yönlü Beğenilen Şarkılar, Son dinlemeler ve En çok dinlenen şarkılar ve sanatçılar telefonunda çalışıyor. Bilgisayara daha sonra gelecek.</string>
+    <!-- Uploads (B9): the page's drop line. -->
+    <string name="d_uploads_drop">Veya buraya bir müzik dosyası bırak: MP3, M4A, WMA, FLAC veya OGG</string>
+    <!-- desktop/podcasts-smart -->
+    <string name="d_podcasts_loading">Podcast\'ler yükleniyor…</string>
+    <string name="d_podcasts_error">Podcast\'ler yüklenemedi</string>
+    <string name="d_podcasts_searching">Podcast\'ler aranıyor…</string>
+    <string name="d_episode_mark_played">Dinlendi olarak işaretle</string>
+    <string name="d_episode_mark_unplayed">Dinlenmedi olarak işaretle</string>
+    <string name="d_episode_forget_progress">İlerlemeyi sıfırla</string>
+    <string name="d_smart_unmeasured_note">%1$d şarkının henüz kayıtlı temposu, tonu veya enerjisi yok (ses taraması daha sonra gelecek).</string>
+    <string name="d_smart_days">Gün</string>
+    <string name="d_tag_delete_confirm">\"%1$s\" etiketi tüm şarkılardan kaldırılsın mı?</string>
+    <!-- desktop/finish-m9 -->
+    <string name="d_open_files_not_ready">Yerel müzik dosyaları henüz açılamıyor.</string>
+    <string name="d_link_opening">Bağlantı açılıyor…</string>
+    <string name="d_link_invalid">Bu bağlantı açılamadı.</string>
+    <string name="d_blend_subtitle">İki zevkten bir çalma listesi. Bir arkadaşın telefonunda QR kodunu taratsın ya da onun kodunu buraya yapıştır.</string>
+    <string name="d_blend_copy_code">Kodumu kopyala</string>
+    <string name="d_blend_paste_hint">PRISMBLEND1: kodunu yapıştır</string>
+    <string name="d_tour_step_search">İstediğin şarkıyı ara ya da istediğin an Ctrl+K\'ya bas.</string>
+    <string name="d_tour_step_player">Şarkı sözlerinin tamamını ve sıranı açmak için oynatıcı çubuğuna tıkla.</string>
+    <string name="d_tour_step_library">Beğendiğin şarkılar, çalma listeleri, podcast\'ler ve Blend\'ler için Kitaplık\'ı aç.</string>
+    <string name="d_tour_step_settings">Bir Görünüm seçmek, sesi ayarlamak ya da Rehber\'i okumak için Ayarlar\'ı aç.</string>
+    <string name="d_guide_playing_body">Space ile oynat ya da duraklat, Ctrl+Sol/Sağ ile şarkı atla, Ctrl+Yukarı/Aşağı ile sesi ayarla, Ctrl+M ile mini oynatıcıyı aç.</string>
+    <string name="d_guide_lyrics_body">Tam pencere şarkı sözleri ve sıra için Ctrl+L\'ye, sakin Ortam ekranı için Ctrl+Shift+A\'ya bas (Esc kapatır).</string>
+    <string name="d_guide_library_body">Beğendiğin şarkılar ve çalma listeleri YouTube Music ile senkron kalır. Bir arkadaşınla QR kodu ya da yapıştırılan kodla zevklerinizi karıştırmak için Kitaplık\'taki Blend\'i kullan.</string>
+    <string name="d_guide_looks_body">Renkleri, camı, arka planları ve yazı tiplerini Ayarlar → Görünümler\'den özelleştir ya da telefonundaki bir Görünüm kodunu yapıştır.</string>
+    <string name="d_guide_links_title">Bağlantılar ve dosyalar</string>
+    <string name="d_guide_links_body">Herhangi bir YouTube Music, YouTube ya da prism:// bağlantısını Prism\'e yapıştır veya sürükle, hemen açılsın.</string>
+    <string name="d_whats_new_intro">Prism Desktop yenilikleri, sürüm %1$s.</string>
+    <string name="d_whats_new_ambient">Ortam ekranı: büyük kapak, saat ve canlı şarkı sözleri. Oynatıcı menüsünden ya da Ctrl+Shift+A ile açılır.</string>
+    <string name="d_whats_new_links">YouTube Music ve prism:// bağlantılarını Ara\'ya yapıştırarak ya da pencereye sürükleyerek aç.</string>
+    <string name="d_whats_new_blend">Blend: zevkini bir arkadaşının telefonu için QR kodu olarak paylaş ya da onun kodunu Kitaplık → Blend\'e yapıştır.</string>
+    <!-- desktop/sing -->
+    <string name="d_mb_download_mb_on_this_computer">%1$s MB indirme, bu bilgisayarda %2$s MB</string>
+    <string name="d_sing_separates_each_song_s_voice">Sing, her şarkının sesini müzikten bu bilgisayarda, sunucu olmadan ayırır. Bir kerelik indirme gerekir: %1$s.</string>
+    <string name="d_sing_quick_slow">Bu bilgisayar tam ayırma için fazla yavaş, bu yüzden Sing hızlı yolu kullanır: karışımın ortasındakini, yani sesin genelde olduğu yeri çıkarır. Daha az temiz olur ve mono bir şarkı olduğu gibi kalır.</string>
+    <string name="d_on_this_computer_click_to_remove">Bu bilgisayarda, %1$s · kaldırmak için tıkla</string>
+    <string name="d_takes_the_singer_s_voice_out">Karaoke için şarkılardan şarkıcının sesini bu bilgisayarda çıkarır. Bir kez indirilir.</string>
+    <string name="d_the_playing_song_and_the_next">Çalan şarkı ve sonraki, Sing kapalıyken bile arka planda ayrılır. Müzik çalarken işlemciyi daha çok kullanır.</string>
+    <string name="d_mic_blocked">Windows uygulamaları mikrofondan uzak tutuyor. Windows gizlilik ayarlarında \"Masaüstü uygulamalarının mikrofonuna erişmesine izin ver\" seçeneğini aç, sonra tekrar dene.</string>
+    <string name="d_mic_busy">Başka bir uygulama mikrofonu kullanıyor. Onu kapat ve tekrar dene.</string>
+    <string name="d_mic_silent">Prism yalnızca sessizlik duyuyor. Windows uygulamaları mikrofondan uzak tutuyor olabilir: Windows gizlilik ayarlarında \"Masaüstü uygulamalarının mikrofonuna erişmesine izin ver\" seçeneğine bak.</string>
+    <string name="d_open_mic_settings">Mikrofon ayarlarını aç</string>
+    <string name="d_recognize_kept">Prism bir sonraki sefer çevrimiçi olduğunda aranacak. Tanınanlar bölümünde bulursun.</string>
+    <string name="d_recognize_hint">Yakında çalan bir şarkıyı tanı</string>
+    <!-- desktop/devices -->
+    <string name="d_this_computer">Bu bilgisayar</string>
+    <string name="d_remote_search_no_answer">Arama yanıt vermedi. Tekrar dene.</string>
+    <string name="d_connect_sign_in_there">Bu bilgisayarda oturum açmak için diğer cihazda Oturum aç\'ı aç ve eşleştirmeyi oradan yap.</string>
+    <string name="d_find_devices">Hoparlörleri, TV\'leri ve Prism\'leri bul</string>
+    <string name="d_find_devices_info">Ev ağında hoparlörleri, TV\'leri, Chromecast\'leri ve Prism olan diğer cihazları arar. Windows, Prism\'in ağı kullanıp kullanamayacağını bir kez sorabilir.</string>
+    <string name="d_move_to">%1$s cihazına taşı</string>
+    <string name="d_type_the_code_shown">Gösterilen altı haneli kodu yaz.</string>
+    <string name="d_prism_tv">Prism TV</string>
+    <!-- desktop/spotify-web -->
+    <string name="d_spot_signin_no_browser">Oturum açmak için bu bilgisayarda Microsoft Edge veya Google Chrome gerekir.</string>
+    <string name="d_spot_signin_window">Spotify\'ın oturum açma sayfası kendi küçük penceresinde açılır. Oturum açtığında kendiliğinden kapanır.</string>
+    <string name="d_spot_signin_waiting">Açılan pencerede Spotify\'da oturum aç…</string>
+    <string name="d_spot_signin_on_computer">Oturumun yalnızca bu bilgisayarda kalır, Windows hesabın için mühürlenir ve asla yedeklere girmez.</string>
+    <string name="d_spot_session_about">Spotify\'ın kendi sayfasında oturum açtın. Oturum yalnızca bu bilgisayarda kalır, Windows hesabın için mühürlenir ve asla yedeklere girmez. Prism yalnızca beğendiğin şarkıları ve çalma listelerini okur. Spotify\'da hiçbir şey değiştirilmez.</string>
+    <string name="d_spot_session_playlists_info">Spotify çalma listelerin Kitaplık\'ta Spotify işaretiyle görünür ve YouTube Music eşleşmeleri üzerinden, Spotify\'ın sırasıyla çalınır. Şarkılar bir kez eşleştirilir ve hatırlanır. Bunu kapatırsan Kitaplık\'tan kalkarlar.</string>
+    <string name="d_spot_session_likes_info">Spotify\'da beğendiğin şarkılar Kitaplık\'ta Spotify işaretli bir çalma listesi olarak görünür ve YouTube Music eşleşmeleri üzerinden çalınır. Spotify\'a hiçbir şey yazılmaz, Prism\'deki beğenilerin olduğu gibi kalır.</string>
+    <string name="d_spot_session_followed_info">Açık: Spotify\'da takip ettiğin çalma listeleri, ilk 50\'si, Kitaplık\'a kendiliğinden gelir ve güncel kalır. Kapalı: yalnızca kendi çalma listelerin gelir.</string>
+    <string name="d_spot_session_later">Son çalınanlar ile En çok dinlenen şarkılar ve sanatçılar için kendi geliştirici uygulaman gerekir: Spotify bunları bu oturuma vermez.</string>
+    <string name="d_spot_session_subtitle">Spotify\'ın kendi sayfasında oturum açıldı · salt okunur</string>
+    <string name="d_imp_library_comes">Beğenilen Şarkılar (%1$s yeni) ve çalma listeleri (%2$s yeni) Kitaplık\'a Spotify listeleri olarak gelir ve şarkılar bulundukça doldurulur. Albümler ve sanatçılar henüz bilgisayara getirilmez.</string>
+    <string name="d_spot_download_subtitle">Spotify veri indirmenden</string>
+    <!-- desktop/offline -->
+    <string name="d_offline_out_of_space">Bu bilgisayarın alanı doldu</string>
+    <string name="d_offline_was_offline">Bu bilgisayar çevrimdışıydı</string>
+    <string name="d_offline_saved_in">%1$s içine kaydedildi</string>
+    <string name="d_offline_downloads_empty">İndirdiğin şarkılar burada internetsiz çalar.</string>
+    <string name="d_offline_pick_folder">İndirmeler için bir klasör seç</string>
+    <string name="d_offline_tile_downloads">Bu bilgisayardaki şarkılar</string>
+    <string name="d_offline_smart_info">Bu bilgisayarda müzik için tek bir alan: önceden yüklenen şarkılar kalır, sırada çalma ihtimalin en yüksek şarkılar da azar azar önceden indirilir. Alan dolunca en az geri döneceğin şarkılar yer açar. Ne çaldığına, bitirdiğine, atladığına ve beğendiğine göre bu bilgisayarda öğrenilir.</string>
+    <string name="d_offline_space_info">Yaklaşık %1$s şarkılık yer · %2$s kullanılıyor · bu bilgisayarda %3$s boş</string>
+    <string name="d_offline_not_here">Çevrimdışısın ve bu şarkı bu bilgisayarda yok</string>
+    <string name="d_offline_own_files_info">Müzik klasörlerinde (Kitaplık → Yerel dosyalar) MP3, AAC (.m4a) veya Ogg/Opus dosyası olarak sahip olduğun şarkılar, akış yerine kendi dosyandan çalar. Prism bir dosyayı yalnızca aynı şarkı olduğundan eminse (aynı ad, sanatçı ve süre) ve akıştan kötü değilse kullanır: 128 kbps altında (Opus için 96) ya da 44,1 kHz altında akış çalar. Aynı şarkının kayıpsız dosyası önce gelir. Dosyaların asla değiştirilmez, taşınmaz veya silinmez.</string>
+    <string name="d_offline_lossless_files">Kayıpsız dosyalarını çal</string>
+    <string name="d_offline_lossless_files_info">Müzik klasörlerindeki (Kitaplık → Yerel dosyalar) eşleşen FLAC, ALAC ve WAV dosyaları, akış yerine tam çözünürlüğünde çalar.</string>
+    <string name="d_offline_tile_local">Klasörlerindeki şarkılar</string>
+    <string name="d_offline_pick_music_folder">Müziğinin olduğu bir klasör seç</string>
+    <string name="d_offline_add_folder">Klasör ekle</string>
+    <string name="d_offline_remove_folder">Bu klasörü çıkar (dosyalar kalır)</string>
+    <string name="d_offline_local_empty">Müziğinin olduğu bir klasör ekle: şarkıları burada görünür ve bu bilgisayardan çalar.</string>
+    <string name="d_offline_nothing_to_play">Prism bu dosyaları çalamıyor</string>
+    <string name="d_offline_lyrics_not_saved">Şarkı sözleri bu dosyaya kaydedilemedi. Dosya çalıyor ya da başka bir programda açık olabilir.</string>
+    <string name="d_offline_size_gb">%1$s GB</string>
+    <string name="d_offline_size_mb">%1$s MB</string>
+    <!-- /desktop/offline -->
+    <!-- desktop/sound -->
+    <string name="d_sound_seconds">%1$s s</string>
+    <!-- /desktop/sound -->
+    <!-- Phone/desktop sync (plan-sync.md, section Q) -->
+    <string name="d_sync_bringing">Prism\'in getiriliyor…</string>
+    <string name="d_sync_here">Telefonundaki çalma listeleri, Look\'lar ve Replay burada</string>
+    <string name="d_sync_failed">Prism\'in getirilemedi: %1$s</string>
+    <string name="d_sync_scan">Bu QR kodunu telefonunun kamerasıyla tara</string>
+    <string name="d_sync_typed">Taranmıyor mu? Telefonunda %1$s seçeneğine dokun ve %2$s ile %3$s yaz.</string>
+    <string name="d_whats_new_sync_2">QR kodunu buradan telefonunun kamerasıyla tara: Prism çalma listelerini, Look\'larını ve Replay\'i getirir, aynı Wi-Fi\'da eşit kalırlar. Yeri: %1$s.</string>
+    <string name="d_sync_too_long">Çok uzun sürdü. Telefonunun aynı Wi-Fi\'da olduğunu ve Prism\'in açık olduğunu kontrol et.</string>
+    <string name="d_sync_not_pairing">%1$s şu anda senkronizasyon için eşleme yapmıyor. Orada %2$s\'yi açın ve tekrar deneyin.</string>
+    <string name="d_sync_sign_in_first">%1$s oturum açmamış. Bunun yerine QR kodunu tarayın: bu, oturum açar ve eşler.</string>
+    <string name="d_sync_scan_signed_out_2">Burada oturum kapalı: QR kodunu telefonunun kamerasıyla tara. Bu bilgisayarı eşitleme için eşler, telefonunda oturum açıksa bilgisayarda da oturum açar.</string>
+    <string name="d_sync_waiting">Telefon bekleniyor. Yakında senkronize olmazsa QR kodunu yeniden tarayın.</string>
+    <string name="d_sync_mark_failed">%1$s üzerinde oturum açıldı ama senkronizasyon eşlemesi kaydedilemedi. QR kodunu yeniden tarayın.</string>
+    <string name="d_sync_firewall">Windows, Prism\'in ağını kullanıp kullanamayacağını sorabilir. İzin ver\'i seç. Evdeki Wi-Fi\'ın Windows ayarlarında Özel ağ olarak ayarlanmış olmalı.</string>
+</resources>

@@ -62,6 +62,17 @@ class SoundQualityMergeTest {
         assertEquals("-12 LUFS", Loudness.label(-12))
     }
 
+    /** 1.8.9.6 (S5): a card says plain words first and never a figure; the LUFS levels are in the ⓘ's text. */
+    @Test fun cardsSayPlainWordsAndTheFiguresAreInTheInfo() {
+        assertEquals("Like Spotify and YouTube", Loudness.detail(-14))
+        assertEquals("Like Apple Music", Loudness.detail(-16))
+        assertEquals("Like TV and radio", Loudness.detail(-23))
+        assertEquals("As each song was mastered", Loudness.detail(Loudness.OFF))
+        assertTrue(Loudness.options.none { "LUFS" in Loudness.detail(it) })
+        assertTrue("Standard: -14 LUFS" in Loudness.levels())
+        assertTrue("Broadcast: -23 LUFS" in Loudness.levels())
+    }
+
     /** Skip silence for songs + for podcasts → one choice (1.8.0; #325): all 2 × 2. */
     @Test fun skipSilenceKeepsAllFour() {
         val seen = HashSet<TrimSilence>()

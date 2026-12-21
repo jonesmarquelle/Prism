@@ -68,6 +68,12 @@ class AutoArtworkTest {
             "ic_auto_playlist" to R.drawable.ic_auto_playlist,
             "ic_auto_shuffle" to R.drawable.ic_auto_shuffle,
             "ic_auto_dj" to R.drawable.ic_auto_dj,
+            // I262 / I271: the root's four folders and Library's Local files.
+            "ic_auto_home" to R.drawable.ic_auto_home,
+            "ic_auto_foryou" to R.drawable.ic_auto_foryou,
+            "ic_auto_recent" to R.drawable.ic_auto_recent,
+            "ic_auto_library" to R.drawable.ic_auto_library,
+            "ic_auto_local" to R.drawable.ic_auto_local,
         )
         for ((name, id) in tiles) {
             val d = ContextCompat.getDrawable(context, id)!!

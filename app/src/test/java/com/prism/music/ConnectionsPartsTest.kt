@@ -105,6 +105,7 @@ class ConnectionsPartsTest {
     private var user by mutableStateOf<String?>(null)
     private var options by mutableStateOf(LastFm.Options())
     private var waiting by mutableStateOf(0)
+    private var loveUnavailable by mutableStateOf(false)
     private var connects = 0
 
     private fun showLastFm() {
@@ -117,6 +118,7 @@ class ConnectionsPartsTest {
                             available, user, options, waiting,
                             scrobbleChanged = options.scrobble != d.scrobble, firstArtistChanged = options.firstArtistOnly != d.firstArtistOnly, loveChanged = options.loveOnLike != d.loveOnLike,
                             onOptions = { options = it }, onConnect = { connects++ }, onDisconnect = { user = null },
+                            loveUnavailable = loveUnavailable,
                         )
                     }
                 }
@@ -174,5 +176,12 @@ class ConnectionsPartsTest {
         assertEquals(listOf("Last.fm"), titles())
         assertEquals(t(R.string.this_copy_of_prism_was_built), rows().single().config[SettingsRowValue])
         assertEquals(SettingsTags.ROW_LINK, rows().single().config[SemanticsProperties.TestTag])
+    }
+
+    @Test fun loveSwitchShowsProRequiredOnceUnavailable() {
+        user = "mina"
+        loveUnavailable = true
+        showLastFm()
+        assertEquals(t(R.string.lastfm_love_needs_pro), row(t(R.string.love_when_i_like_a_song)).fetchSemanticsNode().config[SettingsRowValue])
     }
 }

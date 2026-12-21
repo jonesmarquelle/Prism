@@ -45,7 +45,7 @@ import java.util.zip.ZipOutputStream
 data class LookStep(val label: String, val at: Long, val before: Map<String, String>, val keys: List<String> = emptyList(), val look: Boolean = false)
 
 /** "Undo: …" for the bar that shows after a change; [id] tells two notes with the same words apart. */
-data class UndoNote(val label: String, val id: Long, val undo: (() -> Unit)? = null)
+data class UndoNote(val label: String, val id: Long, val undo: (() -> Unit)? = null, val actionLabel: String? = null)
 
 /**
  * A Look for the day and one for the night (1.7.3), switched at sunrise and sunset ([SunClock], from the time zone, no
@@ -169,9 +169,43 @@ class LookStore(private val app: Context, private val settings: SettingsReposito
         dir.mkdirs()
         File(dir, "${look.id}.json").writeText(json.encodeToString(Look.serializer(), look))
         _mine.value = (_mine.value.filterNot { it.id == look.id } + look).sortedBy { it.created }
+        com.prism.music.sync.SyncSignal.changed()
     }
 
     private fun newId() = "my-" + java.lang.Long.toString(System.currentTimeMillis(), 36) + "-" + (1000..9999).random()
+
+    // ---------------------------------------------------------------- Sync (plan-sync.md, D3: com.prism.music.sync.LookKinds)
+
+    /** The listener's own Looks as saved (JSON), by id, for sync; "Before <Look>" stays on each device. */
+    fun syncedLooks(): Map<String, String> = _mine.value.filter { syncable(it.id) }.associate { it.id to json.encodeToString(Look.serializer(), it) }
+
+    /**
+     * Other devices' Looks: id → its saved JSON, or null: deleted there. A Look that doesn't read is refused (thrown before
+     * anything is written), so sync keeps it waiting rather than reading it as deleted here (review S-1). Its photos and
+     * own font come later (the files aren't sent yet): until then it shows without them.
+     */
+    fun applySynced(changed: Map<String, String?>) {
+        val read = changed.mapValues { (id, v) ->
+            if (v == null || !syncable(id)) null
+            else runCatching { json.decodeFromString(Look.serializer(), v) }.getOrNull()?.takeIf { it.id == id }
+                ?: com.prism.music.sync.LibraryKinds.unreadable(com.prism.music.sync.SyncKinds.LOOK, id)
+        }
+        for ((id, v) in changed) {
+            if (!syncable(id)) continue
+            if (v == null) {
+                if (_mine.value.none { it.id == id }) continue
+                _mine.value = _mine.value.filterNot { it.id == id }
+                if (basis.value == id) setBasis(null)
+                runCatching { File(dir, "$id.json").delete() }
+                continue
+            }
+            val look = read[id] ?: continue
+            // A Look that can't be saved (a full disk) throws too, and waits the same way.
+            write(LookCode.sanitized(look, settings.lookKinds).copy(builtIn = false))
+        }
+    }
+
+    private fun syncable(id: String) = id.startsWith("my-") && id != BEFORE_ID && id.length <= 80 && id.all { it.isLetterOrDigit() || it == '-' || it == '_' }
 
     /**
      * The app's look as it is now, as a Look named [name]: its photos and own font are kept with it, and the
@@ -238,6 +272,7 @@ class LookStore(private val app: Context, private val settings: SettingsReposito
 
     fun delete(id: String) {
         _mine.value = _mine.value.filterNot { it.id == id }
+        com.prism.music.sync.SyncSignal.changed()
         if (basis.value == id) setBasis(null)
         scope.launch(Dispatchers.IO) {
             File(dir, "$id.json").delete()
@@ -303,8 +338,21 @@ class LookStore(private val app: Context, private val settings: SettingsReposito
      * as "Before <Look>" in Your Looks ([BEFORE_ID], one, replaced each time), so they're a tap away however many changes
      * later: History only goes back ten.
      */
+    private fun layoutIsAScheduleLook(p: androidx.datastore.preferences.core.Preferences, look: Look): Boolean {
+        fun layout(m: Map<String, String>) = m.filterKeys { it !in LookColors.names }
+        val now = layout(settings.lookValuesOf(p))
+        val icons = currentIcons()
+        val s = _schedule.value
+        return listOfNotNull(find(s.day), find(s.night), look).any { l -> l.icons == icons && layout(settings.lookAfter(resolved(l))) == now }
+    }
+
     suspend fun apply(look: Look, label: String = tr(R.string.look_2, look.name), scheduled: Boolean = false) = withContext(Dispatchers.IO) {
-        val from = lookNow(settings.prefsLatest())
+        val latest = settings.prefsLatest()
+        val from = lookNow(latest)
+        // 1.8.9.6 (I274): a scheduled turn applies the new Look in full only while the listener's layout (every Look setting
+        // but [LookColors]) is still exactly that of one of the schedule's own two Looks. Once it's been changed (and after a
+        // partial turn it's theirs), a turn changes only the colors and backdrop. Absent keys mean their defaults.
+        val partial = scheduled && !layoutIsAScheduleLook(latest, look)
         // A seasonal Look remembers the Look the listener had, to go back to when its month ends ([endSeasons]).
         if (Seasons.of(look.id) != null && Seasons.of(from?.id) == null) prefs.edit().putString(SEASON_FROM, from?.id ?: BEFORE_ID).apply()
         if (look.id != BEFORE_ID && from == null) runCatching {
@@ -313,11 +361,13 @@ class LookStore(private val app: Context, private val settings: SettingsReposito
             saveCurrent(tr(R.string.before, look.name), BEFORE_ID, note, repoint = false)
             // GitHub #174: the schedule's turn put customizations out of sight, and it looked as if Prism had reset
             // them. They're kept (as above); the next time Prism is open, it says so and where.
-            if (scheduled) noteKept(look.name)
+            // 1.8.9.6 (I274): a scheduled turn changes only colors and backdrop from here on, so it puts nothing out of sight and says nothing.
         }
-        val values = resolved(look)
+        val values = if (partial) {
+            settings.lookValuesOf(latest).filterKeys { it !in LookColors.names } + resolved(look).filterKeys { it in LookColors.names }
+        } else resolved(look)
         var fontChanged = false
-        if (LookValue.text(values[Look.FONT_CHOICE]) == "CUSTOM") look.font?.let { h ->
+        if (!partial && LookValue.text(values[Look.FONT_CHOICE]) == "CUSTOM") look.font?.let { h ->
             val dst = File(app.filesDir, "fonts/${AppFonts.FontSlot.APP.fileName}")
             if (!dst.isFile || sha1(dst.readBytes()) != h) {
                 dst.parentFile?.mkdirs()
@@ -328,14 +378,14 @@ class LookStore(private val app: Context, private val settings: SettingsReposito
         expect = Expect(settings.lookAfter(values), label = label)
         val yours = _mine.value.any { it.id == look.id }
         if (BuiltInLooks.of(look.id) == null && !yours) _other.value = look.copy(id = look.id.ifBlank { "shared" })
-        setBasis(if (yours) look.id else null)
+        if (!partial) setBasis(if (yours) look.id else null)
         // Its fonts made here first, off the main thread (G37: a Look in another font froze the screen ~1 s while its
         // weights were built for the first frame drawn in it).
         listOf(Look.FONT_CHOICE, "title_font", "lyrics_font").mapNotNull { k -> LookValue.text(values[k])?.let(FontChoice::upgrade) }
             .mapNotNull { n -> FontChoice.entries.firstOrNull { it.name == n } }
             .takeIf { it.isNotEmpty() }?.let { runCatching { AppFonts.warm(app, it) } }
         settings.applyLook(values, fontChanged)
-        applyIcons(look.icons)
+        if (!partial) applyIcons(look.icons)
     }
 
     fun currentIcons(): LookIcons {
@@ -512,6 +562,9 @@ class LookStore(private val app: Context, private val settings: SettingsReposito
 
     /** The same Undo bar for something else that can be taken back (L5: a song added to several playlists at once). */
     fun offerUndo(label: String, undo: () -> Unit) { _notes.tryEmit(UndoNote(label, ++noteId, undo)) }
+
+    /** The same bar with a button of its own ([actionLabel]) that runs [run]: "Waiting for Wi-Fi" with "Download now" (I296). */
+    fun offerAction(label: String, actionLabel: String, run: () -> Unit) { _notes.tryEmit(UndoNote(label, ++noteId, run, actionLabel)) }
 
     /** Forgets every step (#152); the look stays as it is now. */
     fun clearHistory() = saveSteps(emptyList())

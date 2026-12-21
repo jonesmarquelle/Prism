@@ -182,7 +182,12 @@ internal fun PlayerLayoutRows() {
         ) { prefs.setGradientDepth(it) }
         PlayerBackground.BLUR -> {
             ShowBackgroundRow()
-            SliderRow(tr(R.string.softness), s.player.blur, 0.5f..1.5f, ::percent, changed = ch("player_blur")) { prefs.setPlayerBlur(it) }
+            // I302 (#815): the cover soft (as it always was) or sharp; how soft only matters while it's blurred.
+            ChoiceRow(
+                tr(R.string.cover_picture), listOf(false, true), s.player.coverSharp, { if (it) tr(R.string.cover_picture_sharp) else tr(R.string.cover_picture_blurred) },
+                info = tr(R.string.cover_picture_info), changed = ch("player_cover_sharp"),
+            ) { prefs.setPlayerCoverSharp(it) }
+            if (!s.player.coverSharp) SliderRow(tr(R.string.softness), s.player.blur, 0.5f..1.5f, ::percent, changed = ch("player_blur")) { prefs.setPlayerBlur(it) }
         }
         PlayerBackground.APPEARANCE -> {
             val own = s.backdrops[com.prism.music.ui.theme.PLAYER_BACKDROP]
@@ -202,10 +207,12 @@ internal fun PlayerLayoutRows() {
         changed = ch("player_buttons_pill"), onPick = { prefs.setButtonsPill(it) },
     ) { ButtonsPillSample(it, s.player.buttons) }
     val video = VideoControls.toMerged(s.view.videoControlsHide to s.view.videoButtonsHide)
-    PickListRow(
+    PickCardsRow(
         tr(R.string.settings_player_controls_over_videos), VideoControls.choices(video), video, { it.label },
         info = words(tr(R.string.while_a_music_video_plays_the), tr(R.string.buttons_on_videos_wait_for_a_tap_info)), changed = ch("video_controls_hide"),
-    ) { v -> v.toStored().let { (controls, buttons) -> prefs.setVideoControlsHide(controls); prefs.setVideoButtonsHide(buttons) } }
+        exampleScale = 1f,
+        onPick = { v -> v.toStored().let { (controls, buttons) -> prefs.setVideoControlsHide(controls); prefs.setVideoButtonsHide(buttons) } },
+    ) { VideoControlsSample(it) }
 }
 
 /** How much of a blurred cover or your own background shows (#309: down to a fully dark player). */
@@ -325,7 +332,7 @@ internal fun PlayerCoverRows() {
     ) { prefs.setCanvasKinds(covers = it, videos = kinds.videos) }
     SheetRow(
         tr(R.string.canvas), canvasWords(s, powerSave),
-        changed = listOf("canvas_use_videos", "canvas_videos_cellular", "canvas_video_first", "canvas_lighter", "canvas_fills_background", "canvas_brightness", "canvas_keep_controls", "canvas_lyrics", "canvas_spotify_first", "canvas_moves_in_saver").any { ch(it) },
+        changed = listOf("canvas_use_videos", "canvas_videos_cellular", "canvas_video_first", "canvas_lighter", "canvas_fills_background", "canvas_edge_cover", "canvas_brightness", "canvas_keep_controls", "canvas_lyrics", "canvas_spotify_first", "canvas_moves_in_saver").any { ch(it) },
     ) { CanvasOptions() }
 }
 
@@ -380,6 +387,10 @@ internal fun CanvasOptions() {
         tr(R.string.canvas_where), listOf(false, true), s.behavior.canvas.fillsBackground, ::canvasPlaceWords,
         info = tr(R.string.the_moving_artwork_fills_the_whole), changed = ch("canvas_fills_background"),
     ) { prefs.setCanvasFillsBackground(it) }
+    // I336 (#831): the loop in the edge-to-edge banner even with the cover itself not edge to edge (with it on, that is how it plays; Full screen has its own look).
+    if (kinds.videos) SwitchRow(
+        tr(R.string.canvas_edge_cover), c.edgeCover, info = tr(R.string.canvas_edge_cover_info), changed = ch("canvas_edge_cover"),
+    ) { prefs.setCanvasEdgeCover(it) }
     // I138 (#690, 1.8.9.5): how bright a full-screen canvas shows through its darkening (0.5..1.5, 1 = as before).
     if (kinds.videos && s.behavior.canvas.fillsBackground) SliderRow(
         tr(R.string.look_canvas_brightness), c.brightness, 0.5f..1.5f, ::percent,
@@ -413,10 +424,15 @@ internal fun PlayerOnItRows() {
     // The player drawn as it is: every part a tap to hide or show it.
     SheetRow(
         tr(R.string.what_s_on_the_player), hiddenPartsWords(s), info = tr(R.string.tap_a_part_of_the_player_to_hide_or_show_it),
-        changed = ch("player_hidden_parts"),
+        changed = ch("player_hidden_parts") || ch("show_playing_from_playlist"),
     ) {
         val now = LocalAppSettings.current
         PlayerPartsPreview(now, Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) { part -> prefs.setPartShown(part, !now.shows(part)) }
+        // I321 (#622, 1.8.9.6): "Playing from <playlist>" on the player and in the queue; tap opens the playlist.
+        SwitchRow(
+            tr(R.string.show_playing_from_playlist), now.player.showPlayingFromPlaylist,
+            info = tr(R.string.show_playing_from_playlist_info), changed = ch("show_playing_from_playlist"),
+        ) { prefs.setShowPlayingFromPlaylist(it) }
     }
     SheetRow(
         tr(R.string.under_the_title), deckWords(s), info = tr(R.string.top_to_bottom_as_they_sit), changed = ch("player_deck"),
@@ -546,7 +562,7 @@ internal fun PlayerModesRows() {
     // 1.8.8.5: the two screen switches share one row and its sheet, so Modes keeps to seven rows with the lock screen on.
     SheetRow(
         tr(R.string.screen), screenWords(b.playerScreenOn, b.sidewaysVideoFull),
-        changed = ch("player_screen_on") || ch("sideways_video_full"),
+        changed = ch("player_screen_on") || ch("sideways_video_full") || ch("video_fill_fullscreen"),
     ) {
         // #484: the plain player keeps the screen on too (lyrics and videos always did).
         SwitchRow(
@@ -556,6 +572,10 @@ internal fun PlayerModesRows() {
         SwitchRow(
             tr(R.string.sideways_video_full), b.sidewaysVideoFull, info = tr(R.string.sideways_video_full_info), changed = ch("sideways_video_full"),
         ) { prefs.setSidewaysVideoFull(it) }
+        // #805 (1.8.9.6): off, a full-screen video fits whole as before; on, it covers the screen.
+        SwitchRow(
+            tr(R.string.fill_the_screen_with_video), s.player.videoFillFullscreen, info = tr(R.string.fill_the_screen_with_video_info), changed = ch("video_fill_fullscreen"),
+        ) { prefs.setVideoFillFullscreen(it) }
     }
 }
 
@@ -677,7 +697,7 @@ val playerLookKeys: List<String> = listOf(
     "player_title_align", "player_title_size", "player_title_weight", "player_title_scroll", "player_artist_links",
     "cover_size", "player_art_corners", "full_bleed_artwork", "video_full_bleed", "bleed_fit", "bleed_roomy", "art_shrink_on_pause",
     "cover_flight", "cover_flight_back", "canvas_fills_background", "canvas_brightness",
-    "player_hidden_parts", "player_handle", "show_playing_from", "player_shuffle_repeat", "hide_volume_bar", "show_output_device",
+    "player_hidden_parts", "player_handle", "show_playing_from", "show_playing_from_playlist", "player_shuffle_repeat", "hide_volume_bar", "show_output_device",
     "player_nav_band", "crossfade_mark", "blend_covers", "player_deck", "player_buttons",
     "panel_player", "queue_headings", "queue_dj_chip", "queue_lengths", "queue_played_moves", "queue_tidy",
     "visualizer", "visualizer_color", "immersive_art", "immersive_lyrics", "immersive_controls", "immersive_video",
@@ -730,6 +750,8 @@ val playerIndex: List<SettingEntry> by lazy {
                 needs = Needs(tr(R.string.turn_on_first, PlayerBackground.MESH.label)) { it.player.background == PlayerBackground.MESH },
             ),
             SettingEntry(page, g.layout, tr(R.string.softness), tr(R.string.blur_background_strength_soft_clear), needs = bg(R.string.blurred_cover, PlayerBackground.BLUR)),
+            // I302 (#815).
+            SettingEntry(page, g.layout, tr(R.string.cover_picture), tr(R.string.cover_picture_keywords), needs = bg(R.string.blurred_cover, PlayerBackground.BLUR)),
             SettingEntry(
                 page, g.layout, tr(R.string.which_background), tr(R.string.player_background_own_design_photo_pattern),
                 needs = Needs(tr(R.string.turn_on_first, PlayerBackground.APPEARANCE.label)) { it.player.background == PlayerBackground.APPEARANCE },
@@ -793,6 +815,10 @@ val playerIndex: List<SettingEntry> by lazy {
                 needs = canvasVideos,
             ),
             SettingEntry(
+                page, g.cover, tr(R.string.canvas_edge_cover), tr(R.string.canvas_edge_cover_keywords),
+                needs = canvasVideos,
+            ),
+            SettingEntry(
                 page, g.cover, tr(R.string.look_canvas_brightness), tr(R.string.canvas_brightness_keywords),
                 needs = turnOn(tr(R.string.full_screen)) { CanvasKinds.shown(it).videos && it.behavior.canvas.fillsBackground },
             ),
@@ -816,6 +842,8 @@ val playerIndex: List<SettingEntry> by lazy {
                     tr(R.string.codec_bitrate_nerd_stats) + " " + tr(R.string.skip_chorus_hook_highlight_most_replayed) + " " + tr(R.string.bluetooth_speaker_headphones) + " " +
                     tr(R.string.player_handle_keywords) + " " + tr(R.string.nav_band_keywords) + " " + tr(R.string.crossfade_songs) + " " + tr(R.string.lyrics_line),
             ),
+            // I321 (#622, 1.8.9.6).
+            SettingEntry(page, g.onIt, tr(R.string.show_playing_from_playlist), tr(R.string.show_playing_from_playlist_keywords)),
             SettingEntry(page, g.onIt, tr(R.string.under_the_title), tr(R.string.order_arrange_rearrange_move_current_lyric)),
             // One line for the row (1.8.4: it was listed twice), with both lines' search words.
             SettingEntry(
@@ -863,9 +891,10 @@ val playerIndex: List<SettingEntry> by lazy {
             SettingEntry(page, g.modes, tr(R.string.lock_screen_hide), tr(R.string.lock_screen_keywords), needs = lockScreen),
             SettingEntry(page, g.modes, tr(R.string.desk_mode), tr(R.string.desk_mode_keywords)),
             // 1.8.8.5 (#484, #422): the "Screen" row and its two switches.
-            SettingEntry(page, g.modes, tr(R.string.screen), tr(R.string.player_screen_on_keywords) + " " + tr(R.string.sideways_video_full_keywords)),
+            SettingEntry(page, g.modes, tr(R.string.screen), tr(R.string.player_screen_on_keywords) + " " + tr(R.string.sideways_video_full_keywords) + " " + tr(R.string.fill_the_screen_with_video_keywords)),
             SettingEntry(page, g.modes, tr(R.string.player_screen_on), tr(R.string.player_screen_on_keywords)),
             SettingEntry(page, g.modes, tr(R.string.sideways_video_full), tr(R.string.sideways_video_full_keywords)),
+            SettingEntry(page, g.modes, tr(R.string.fill_the_screen_with_video), tr(R.string.fill_the_screen_with_video_keywords)),
         )
     }
 }

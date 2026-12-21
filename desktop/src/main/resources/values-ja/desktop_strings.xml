@@ -1,0 +1,473 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Desktop settings words (DesktopWords) -->
+    <string name="d_sidebar_player_bar">サイドバーとプレーヤーバー</string>
+    <string name="d_keys_mouse">キーとマウス</string>
+    <string name="d_sidebar">サイドバー</string>
+    <string name="d_player_bar">プレーヤーバー</string>
+    <string name="d_sidebar_style">サイドバーのスタイル</string>
+    <string name="d_sidebar_labels">サイドバーのラベル</string>
+    <string name="d_sidebar_items">サイドバーの項目</string>
+    <string name="d_sidebar_size">サイドバーの大きさ</string>
+    <string name="d_sidebar_fill">サイドバーの塗り</string>
+    <string name="d_sidebar_tint">サイドバーをアクセントカラーに</string>
+    <string name="d_sidebar_icon_color">サイドバーのアイコンの色</string>
+    <string name="d_sidebar_mark_hidden">開いているページ横の目印を隠す</string>
+    <string name="d_joined">サイドバーとプレーヤーバーを一体化</string>
+    <string name="d_player_bar_style">プレーヤーバーのスタイル</string>
+    <string name="d_player_bar_buttons">プレーヤーバーのボタン</string>
+    <string name="d_player_bar_progress">プレーヤーバーの進行状況</string>
+    <string name="d_player_bar_cover">プレーヤーバーのジャケットを大きく</string>
+    <string name="d_cover_click">ジャケットをクリック</string>
+    <string name="d_cover_double_click">ジャケットをダブルクリック</string>
+    <string name="d_cover_right_click">ジャケットを右クリック</string>
+    <string name="d_scroll_on_cover">ジャケット上でスクロール</string>
+    <string name="d_side_scroll_left">ジャケット上で左にスクロール</string>
+    <string name="d_side_scroll_right">ジャケット上で右にスクロール</string>
+    <string name="d_bar_scroll_left">プレーヤーバー上で左にスクロール</string>
+    <string name="d_bar_scroll_right">プレーヤーバー上で右にスクロール</string>
+    <string name="d_bar_scroll_up">プレーヤーバー上で上にスクロール</string>
+    <string name="d_bar_scroll_down">プレーヤーバー上で下にスクロール</string>
+    <string name="d_media_buttons">トレイとミニプレーヤーのボタン</string>
+    <string name="d_hover_add">ポインターを合わせたときの「キューに追加」ボタン</string>
+    <string name="d_whole_player">ジャケットのマウス操作をプレーヤー全体で使う</string>
+    <string name="d_cover_beside_lyrics">歌詞横の小さなジャケットをクリックして再生・一時停止</string>
+    <string name="d_keep_playing_in_tray">トレイで再生を続ける</string>
+    <string name="d_keep_playing_in_tray_info">オン：ウィンドウを閉じても終了せず、Prism はトレイで再生を続けます。</string>
+    <string name="d_pause_on_mute">Windows がミュートされたら一時停止</string>
+    <string name="d_windows_notification">新作リリースを Windows の通知で知らせる</string>
+    <string name="d_full_window_view">ウィンドウ全体表示</string>
+    <string name="d_keep_screen_on">ウィンドウ全体表示中は画面をスリープさせない</string>
+    <string name="d_lyrics_window">歌詞を最前面のウィンドウに表示</string>
+    <string name="d_copy_look_code">ルックのコードをコピー</string>
+    <string name="d_item_names">サイドバーの項目名</string>
+    <string name="d_player_bar_progress_color">プレーヤーバーの進行状況の色</string>
+    <string name="d_every_tab">すべてのタブ</string>
+    <string name="d_always_on_top_lyrics_info">歌っている行を表示する小さなウィンドウです。ほかのウィンドウより手前に表示されます。</string>
+    <string name="d_hue">色相</string>
+    <string name="d_lightness">明るさ</string>
+
+    <!-- Desktop wording overrides for phone-only strings -->
+    <string name="d_override_big_cover_click">大きなジャケット。クリックでコントロールを表示</string>
+    <string name="d_override_bars_come_back">現在のまま：クリックするかスクロールを止めると再び表示されます</string>
+    <string name="d_override_immersive_controls">歌詞とキューがウィンドウ全体になります。コントロールはクリックで表示</string>
+    <string name="d_override_lyrics_synced_here">このパソコンで同期した歌詞</string>
+    <string name="d_override_system_volume">Windows の音量</string>
+    <string name="d_override_perf_mode_subtitle">動作の遅いパソコン向け：軽く、エフェクト少なめ</string>
+    <string name="d_override_double_click_seeks">ダブルクリックでシーク</string>
+    <string name="d_override_look_keeps">ルックは、色、文字、アイコン、背景、プレーヤーと歌詞の見た目をまとめて保存します。選ぶとすべてが一度に変わります。</string>
+    <string name="d_override_look_step_go_back">%1$s · クリックでこの前の状態に戻る</string>
+    <string name="d_override_look_step_undo">%1$s · クリックで元に戻す</string>
+    <string name="d_override_click_still_changes">クリックでも曲を切り替えられます</string>
+    <string name="d_override_cover_click_info">プレーヤーのジャケットを1回クリックしたときの動作です。ジャケットのレイアウトや全画面の動画の上では、クリックは引き続きコントロールの表示・非表示になります。</string>
+    <string name="d_override_mouse_actions_work_info">ジャケットのクリック、ダブルクリック、右クリックが使える場所です。どこでも：ボタンやバーの周りの空いた部分や、開いた歌詞の下のコントロールでも使えます。歌詞以外のどこでも：ボタンやバーの周りで使えますが、歌詞を開いている間は使えません。ボタンとバーは自分のクリックをそのまま受け取り、歌詞のスクロールはスクロールのままです。</string>
+    <string name="d_override_lyrics_cover_plays_info">歌詞を開いているとき、小さなジャケットをクリックすると再生または一時停止し、右クリックすると歌詞を閉じます。オフの場合：クリックで歌詞を閉じます。</string>
+    <string name="d_override_hover_add_info">曲の行にポインターを合わせると、すばやく「キューに追加」できるボタンを表示します。</string>
+    <string name="d_override_mouse_and_scroll">マウスとスクロール</string>
+    <string name="d_override_about_data_info">データはここにとどまります。Prism にはサーバーがありません。履歴と設定はこのパソコンの中だけにあります。</string>
+    <string name="d_override_keeps_audio_log">音声の動作ログをこのパソコンに保存します。共有しない限り、どこにも送信されません。</string>
+    <string name="d_override_support_prism_info">応援は、Prism の制作に使うテスト用の端末やツールの費用になります。応援してもしなくても、すべての機能は無料のままです。ブラウザで Ko-fi が開きます。</string>
+    <string name="d_override_lossless_info">常に利用できる最高の音質で再生し、ハイレゾはそのままの解像度を保ちます。</string>
+    <string name="d_override_volume_leveling_info">各曲をこのパソコン上で測定し、同じレベルにそろえます。大きい曲は下げ、小さい曲は上げ、リミッターで音割れを防ぎます。</string>
+    <string name="d_override_artist_link_info">タイトルの下に複数のアーティストがいるとき、それぞれの名前をクリックするとそのアーティストのページを開けます。名前と名前の間や、区別できなかった名前をクリックした場合は、これまでどおりどのアーティストか尋ねます。</string>
+    <string name="d_override_one_click_asks">クリックでどれか尋ねる</string>
+    <string name="d_override_visualizer_info">Prism 自身の音を使い（マイクは使いません）、プレーヤーが開いていて再生中のときだけ動作します。古いパソコンでは、オフにするとプレーヤーが最も軽くなります。</string>
+    <string name="d_override_player_bg_white_info">プレーヤーの背景です。ホワイトは、ライトテーマに合わせた、文字とコントロールが濃い色の白いプレーヤーです。歌詞やキューを開くと、カラー メッシュと同じように暗くぼかしたジャケットに変わります。</string>
+    <string name="d_override_right_hand_time_info">プログレスバーの右端に表示する時間です。プレーヤーでクリックしても切り替わります。</string>
+    <string name="d_override_explicit_songs_info">YouTube Music が不適切な表現を含む (E) と示している曲です。表示する：今までどおり。スキップする：E マーク付きでリストには残りますが、再生はされません。ラジオ、自動再生、ミックスからは除かれ、キューに入ったものは飛ばされます。非表示にする：検索、ホーム、曲のリストにも表示されません。YouTube Music がマークを付けた曲だけが対象です。マークなしでローカルに保存されている曲は引き続き再生されます。</string>
+    <string name="d_override_music_videos_info">どこでも動画：ミュージック ビデオを動画として再生します。ラジオでは曲で：自動再生とラジオでは、動画の代わりにその曲を再生します。どこでも曲で：クリックしたミュージック ビデオはすべて曲として再生され、動画ボタンで動画も見られます。</string>
+    <string name="d_override_pause_fade_info">一時停止すると 0.25 秒かけて音がフェードアウトし、再生時も同じようにフェードインします。システム側の一時停止（ヘッドホンを抜いたときなど）はすぐに止まります。</string>
+    <string name="d_override_keep_shuffle_info">前のキューがシャッフルだった場合、リストでクリックした曲を最初に再生し、そのリストの残りをシャッフルします。ラジオ、1 曲だけの再生、動画はそのままです。</string>
+    <string name="d_override_shuffle_button_info">シャッフルとスマートシャッフル：クリックするたびに、オフ → シャッフル → スマートシャッフル → オフと切り替わります。シャッフルのみ：ボタンはシャッフルのオンとオフだけを切り替えます。</string>
+    <string name="d_override_played_click_title">シャッフル中に再生済みの曲をクリック</string>
+    <string name="d_override_queue_click_skips_title">先の曲をクリックすると間の曲をスキップ</string>
+    <string name="d_override_queue_click_skips_info">シャッフル中に「次の再生元」の下のほうの曲をクリックすると、その曲を再生し、そこからリストを下へ続けます。それより上の曲はスキップ扱いになって「再生済み」に戻り、後から再生されることはありません。</string>
+    <string name="d_override_click_song_title">リストで曲をクリックしたとき</string>
+    <string name="d_override_glass_blur_info">ガラスの後ろの色をどこまで広げるかを決めます。リキッドグラスでは、どこまで上げても文字のような小さなものにうっすらと輪郭が残ります。すりガラスではそれも溶けます。100% が Prism 標準です。それより上げると処理が重くなり、動作の遅いパソコンでは負担になります。</string>
+    <string name="d_override_glass_kinds_info">すりガラス: バーやコントロールの後ろをやわらかくぼかします。リキッドグラス: 後ろにあるものを本物のガラスのように曲げて見せます。標準は後ろの色を広げて暗くし、クリアは色をそのままにします。どちらでも、バーの後ろの文字は読めません。</string>
+    <string name="d_override_glass_more_detail">カード、チップ、丸いボタン</string>
+    <string name="d_override_theme_info">システムは Windows のダークモードに合わせます。ブラックは真っ黒の上のダークです：選んだ背景の色や模様は、控えめになって黒の上に残ります。システムとライトは最後に選んだブラックを覚えています：夜に黒いページにしたいときは、ブラックを選んでからシステムを選んでください。</string>
+    <string name="d_override_hist_info">再生や検索したもののうち Prism がこのパソコンに残すもの、そしてログイン中に YouTube Music の履歴へ伝えるものです。</string>
+    <string name="d_override_tune_familiar_new_info">このパソコンでのあなたの履歴に基づくため正確です。再生した曲と再生していない曲を分けます。「おなじみ」寄りにすると、あなた自身の音楽もラジオに加わります。</string>
+    <string name="d_override_tune_radios_info">すべてのラジオと自動再生に適用されます。真ん中では、ラジオはそのまま再生されます。各スライダーは、Prism が曲について把握している情報だけを使い、何もわからない曲は動かしません。</string>
+    <string name="d_override_artist_show_info">あなたとこのアーティスト：初めての再生、再生回数、再生時間、トップソング。このパソコンで集計します。あなたのためのエッセンシャル：あなたの再生に合わせて並べたトップソング。いいねした曲：そのアーティストの曲でいいねしたもの（ある場合）。Wikipedia のプロフィール：Prism が本人だと確信できるときに、あなたの言語で短いプロフィールを表示します。</string>
+    <string name="d_override_drag_section_info">セクションのハンドルをドラッグして移動し、クリックして表示 / 非表示を切り替えます。</string>
+    <string name="d_override_speed_dial_ytm_info">スピード ダイヤルは YouTube Music 自身のタイルから始まり、このパソコンでよく再生するもので埋まっていきます。オンにすると YouTube Music のものだけになります。YouTube Music のタイルがない場合（ログアウト中やオフライン時）は、あなたのものが表示されます。</string>
+    <string name="d_override_speed_dial_plays_first_info">YouTube が Prism に送るのはウェブサイト用のタイルで、アプリのものとは異なり、聴いている曲に沿うとは限りません。オンにすると、過去 3 か月にこのパソコンでよく聴いたものが先に並び、残りを YouTube のタイルが埋めます。</string>
+    <string name="d_override_pick_plays_similar">クリックした曲を再生し、続けて似た曲を再生します</string>
+    <string name="d_override_pick_plays_quick_picks">クリックした曲から、クイック ピックを順番に再生します</string>
+    <string name="d_override_last_album_info">最後に再生していたアルバム（12 月は Rewind）をホームの挨拶の下に表示します。クリックすると開きます。</string>
+    <string name="d_override_sidebar_items_info">項目を最大 %1$s 個までチェックし、ドラッグで移動します。項目名をクリックすると名前を変更できます。設定にいつでも行けるよう、ホーム、ライブラリ、設定のいずれかは残してください。</string>
+    <string name="d_override_romanize_info">韓国語、日本語、ロシア語、ギリシャ語はこのパソコン上で表記します（カラオケでは単語ごと）。ほかの文字は Google 翻訳で表記し、送られるのは歌詞のテキストだけです。</string>
+    <string name="d_override_lyrics_offset_info">各曲のタイミングに加えて、すべての曲の歌詞を少し早く、または遅くずらします。音が遅れて出るスピーカーやヘッドホンで、言葉が再び歌声と一緒に光るようにするためのものです。再生中の曲にもすぐ反映されます。</string>
+    <string name="d_override_lyrics_source_button_info">歌詞の取得元を表示するボタン。クリックすると別のソースを選べます。</string>
+    <string name="d_override_system_language">Windows の言語</string>
+    <string name="d_override_text_size_info">Windows の文字サイズ設定に上乗せされます。</string>
+    <string name="d_override_controls_style_info">Prism 独自の、あなたの光で照らされたものか、Prism 1.6 のもの（アクセントカラーのクラシックなコントロール）。</string>
+    <string name="d_override_video_crop_info">YouTube の動画の画像は横長で、上下に黒帯があります。オンにすると Prism が黒帯を切り取り、画像の中央を正方形のジャケットとして使います（プレーヤーとリスト）。</string>
+    <string name="d_override_sound_output_not_responding">ヘッドフォンまたはスピーカーが応答していません。接続し直すか、別の出力デバイスを選んでください</string>
+
+    <!-- Tray, window chrome, theme menu & mini player -->
+    <string name="d_open_prism">Prism を開く</string>
+    <string name="d_mini_player">ミニプレーヤー</string>
+    <string name="d_quit">終了</string>
+    <string name="d_forward">進む</string>
+    <string name="d_switch_to_light">ライトテーマに切り替え</string>
+    <string name="d_switch_to_dark">ダークテーマに切り替え</string>
+    <string name="d_minimize">最小化</string>
+    <string name="d_maximize">最大化</string>
+    <string name="d_same_as_windows">Windows に合わせる</string>
+    <string name="d_reset_look">ルックをリセット</string>
+    <string name="d_apply">適用</string>
+    <string name="d_theme_and_looks">テーマとルック</string>
+    <string name="d_album_cover">アルバムのジャケット</string>
+    <string name="d_cover">ジャケット</string>
+    <string name="d_pick_a_song_to_play">再生する曲を選んでください</string>
+    <string name="d_repeat_state">リピート：%1$s</string>
+    <string name="d_prism_mini_player">Prism ミニプレーヤー</string>
+    <string name="d_close_mini_player">ミニプレーヤーを閉じる</string>
+    <string name="d_close_player">プレーヤーを閉じる</string>
+
+    <!-- Update banner (UpdateStrings) -->
+    <string name="d_update_is_out">Prism %1$s が公開されました</string>
+    <string name="d_update_downloading">Prism %1$s をダウンロード中…</string>
+    <string name="d_update_downloading_percent">Prism %1$s をダウンロード中… %2$d%%</string>
+    <string name="d_update_installing">インストーラーを開いています。更新のため Prism を終了します。</string>
+
+    <!-- About page (AboutStrings) -->
+    <string name="d_about_prism">Prism について</string>
+    <string name="d_about_version">バージョン %1$s</string>
+    <string name="d_about_version_preview">バージョン %1$s（プレビュー）</string>
+    <string name="d_about_free_software">Prism は GNU 一般公衆利用許諾書（バージョン 3 以降）のもとで提供されるフリー ソフトウェアです。使用、研究、共有、改変ができます。コピーや改変版は、ソースコードとともに同じライセンスのもとで提供する必要があります。</string>
+    <string name="d_about_source_code">ソースコード</string>
+    <string name="d_about_gpl_3">GNU GPL 3.0</string>
+    <string name="d_about_prisms_license">Prism のライセンス</string>
+    <string name="d_about_built_with">使用しているソフトウェア</string>
+    <string name="d_about_click_one">クリックするとライセンスが表示されます。</string>
+    <string name="d_about_project_page">プロジェクト ページ</string>
+
+    <!-- Sign-in & Prism Connect (SignInStrings) -->
+    <string name="d_signin_title">あなたの YouTube Music を持ってくる</string>
+    <string name="d_signin_intro">いいね、プレイリスト、履歴を使えます。ログイン情報は Windows アカウント用に暗号化してこのパソコンにだけ保存します。Prism にはサーバーがありません。</string>
+    <string name="d_signin_from_phone">スマホから</string>
+    <string name="d_signin_from_phone_how_2">スマホのカメラでこれをスキャンして Prism で開いてください。このパソコンを同期用にペア設定し、スマホがログイン中ならこのパソコンもログインします。</string>
+    <string name="d_signin_or_enter">コード %1$s</string>
+    <string name="d_signin_link">または、このリンクをスマホで開いてください：</string>
+    <string name="d_signin_phone_version">スマホの Prism は、ログイン情報をパソコンに送れるバージョンである必要があります。</string>
+    <string name="d_signin_no_network">このパソコンはスマホから接続できるネットワークにありません。代わりにバックアップ ファイルを使ってください。</string>
+    <string name="d_signin_port_busy">Prism はここでスマホからの接続を待ち受けられませんでした。代わりにバックアップ ファイルを使ってください。</string>
+    <string name="d_signin_waiting">スマホを待っています…</string>
+    <string name="d_signin_paired_with">%1$s とペア設定しました。ログイン情報を待っています…</string>
+    <string name="d_signin_paired_sync">%1$s と同期用にペア設定しました。ログインもするには、ログイン中のスマホでQRコードをスキャンしてください。</string>
+    <string name="d_signin_from_backup">バックアップ ファイルから</string>
+    <string name="d_signin_from_backup_how">スマホで作成したバックアップを選んでください（設定 › バックアップと情報で「アカウント」にチェック）。使うのはログイン情報だけです。</string>
+    <string name="d_signin_choose_file">ファイルを選択</string>
+    <string name="d_signin_pick_title">Prism のバックアップを選択</string>
+    <string name="d_signin_no_sign_in">このバックアップにはログイン情報がありません</string>
+    <string name="d_signin_not_a_backup">Prism のバックアップではありません</string>
+    <string name="d_signin_could_not_save">Prism はログイン情報をこのパソコンに保存できませんでした</string>
+    <string name="d_signin_signed_in">ログイン済み</string>
+    <string name="d_signin_signed_in_as">%1$s としてログイン中</string>
+    <string name="d_signin_sign_out_note">ログアウトすると、ログイン情報はこのパソコンから削除されます。</string>
+    <string name="d_signin_sign_out_and_forget">ログアウトしてスマホの登録を解除</string>
+    <string name="d_signin_sign_out_failed">ログイン情報のファイルを削除できなかったため、次回また自動でログインされます。Prism を再起動して、もう一度ログアウトしてください。</string>
+    <string name="d_signin_link_stopped">Prism はスマホからの接続の待ち受けを終了しました。もう一度「ログイン」を開くか、バックアップ ファイルを使ってください。</string>
+    <string name="d_signin_paired_phones">ペア設定したスマホ</string>
+    <string name="d_signin_paired_phones_note">このページを開いている間、これらのスマホはログイン情報をここに送れます。使わなくなったものは解除してください。</string>
+    <string name="d_signin_forget">解除</string>
+    <string name="d_signin_switch_title">アカウントを切り替えますか？</string>
+    <string name="d_signin_switch_ask">%1$s が、このパソコンのログインを %3$s から %2$s に切り替えようとしています。</string>
+    <string name="d_signin_switch_no">今のままにする</string>
+    <string name="d_signin_another_account">別のアカウント</string>
+    <string name="d_signin_phone_too_old">このパソコンにログインするには、先にスマホの Prism を更新してください</string>
+    <string name="d_signin_only_sign_in">このパソコンが受け取るのはログイン情報だけです</string>
+    <string name="d_signin_not_pairing">%1$s は現在ペア設定を受け付けていません。パソコンで「ログイン」を開いてください</string>
+    <string name="d_signin_too_many_tries">ペア設定の試行回数が多すぎます。1 分ほど待ってください</string>
+    <string name="d_signin_code_didnt_match">コードが一致しませんでした。もう一度お試しください</string>
+    <string name="d_signin_not_paired_any_more">%1$s は %2$s とペア設定されていません</string>
+    <string name="d_signin_signed_in_from">%1$s からログインしました</string>
+    <string name="d_signin_only_phone">このパソコンにログインできるのはスマホだけです</string>
+    <string name="d_signin_pairing_busy">別のスマホがペア設定中です。少し待ってからもう一度お試しください</string>
+    <string name="d_signin_switch_declined">このパソコンはログイン中のアカウントを維持しました</string>
+
+    <!-- Bring library & startup notices (BringLibraryStrings) -->
+    <string name="d_bring_title">スマホからライブラリを持ってくる</string>
+    <string name="d_bring_how">スマホのバックアップから、再生履歴、いいね、Prism 独自のプレイリストを取り込みます。スマホで：設定 › バックアップと情報で「再生履歴と Replay」にチェックしてください。YouTube Music アカウントは変更されません。</string>
+    <string name="d_bring_choose">バックアップ ファイルを選択</string>
+    <string name="d_bring_working">ライブラリを取り込んでいます…</string>
+    <string name="d_bring_done">完了：%1$sと%2$sを取り込みました。</string>
+    <string name="d_bring_kept">このパソコンの以前のライブラリは %1$s に保存しました。</string>
+    <string name="d_bring_ask_title">このパソコンのライブラリを置き換えますか？</string>
+    <string name="d_bring_ask_text">このパソコンには独自の再生履歴やいいねがあります。スマホのライブラリに置き換わりますが、このパソコンの分はコピーを保存するので、何も失われません。</string>
+    <string name="d_bring_replace">置き換える</string>
+    <string name="d_bring_no_library">このバックアップにはライブラリがありません。「再生履歴と Replay」にチェックして作り直してください。</string>
+    <string name="d_bring_failed">ライブラリを取り込めませんでした。何も変更されていません。</string>
+    <string name="d_bring_no_database">現在 Prism はライブラリを保存できないため、取り込み先がありません。</string>
+    <string name="d_bring_too_new">このパソコンのライブラリは、より新しい Prism で作られたものです。開くには Prism を更新してください。それまで再生は通常どおりできますが、新しい記録は保存されません。ライブラリはそのまま残ります。</string>
+    <string name="d_bring_unreadable">Prism はこのパソコンのライブラリを開けなかったため、今は新しい記録を保存しません。ファイルはそのまま残ります。</string>
+
+    <!-- Library actions & song/playlist menus -->
+    <string name="d_lib_couldnt_sync_like">いいねを同期できませんでした：%1$s</string>
+    <plurals name="d_lib_not_on_youtube">
+        <item quantity="other">%1$d 件のいいねがまだ YouTube Music に反映されていません。Prism ではいいねのままです。</item>
+    </plurals>
+    <string name="d_lib_added_to_playlist">プレイリストに追加しました</string>
+    <string name="d_lib_already_in_playlist">すでにプレイリストに入っています</string>
+    <string name="d_lib_couldnt_add_to_playlist">プレイリストに追加できませんでした</string>
+    <string name="d_lib_enter_playlist_name">プレイリスト名を入力してください</string>
+    <string name="d_lib_playlist_created">プレイリストを作成しました</string>
+    <string name="d_lib_couldnt_create_playlist">プレイリストを作成できませんでした</string>
+    <string name="d_lib_removed_from_playlist">プレイリストから削除しました</string>
+    <string name="d_lib_couldnt_remove_from_playlist">プレイリストから削除できませんでした</string>
+    <string name="d_lib_playlist_renamed">プレイリスト名を変更しました</string>
+    <string name="d_lib_couldnt_rename_playlist">プレイリスト名を変更できませんでした</string>
+    <string name="d_lib_playlist_deleted">プレイリストを削除しました</string>
+    <string name="d_lib_couldnt_delete_playlist">プレイリストを削除できませんでした</string>
+    <string name="d_song_menu_more_options">%1$s のその他のオプション</string>
+    <string name="d_song_menu_add_to_playlist_ellipsis">プレイリストに追加…</string>
+    <string name="d_song_menu_sign_in_to_add">ログインしてプレイリストに追加</string>
+    <string name="d_song_menu_remove_from_playlist">このプレイリストから削除</string>
+    <string name="d_song_menu_sign_in_to_remove">ログインして削除</string>
+    <string name="d_playlist_no_playlists_yet">プレイリストはまだありません。</string>
+    <string name="d_playlist_name_label">プレイリスト名</string>
+    <string name="d_playlist_adds_song">「%1$s」を追加します</string>
+    <string name="d_playlist_rename_title">プレイリスト名を変更</string>
+    <string name="d_playlist_delete_confirm">「%1$s」を YouTube Music のライブラリから削除しますか？この操作は元に戻せません。</string>
+    <string name="d_playlist_options">プレイリストのオプション</string>
+    <string name="d_playlist_sign_in_to_rename">ログインして名前を変更</string>
+    <string name="d_playlist_sign_in_to_delete">ログインして削除</string>
+
+    <!-- Common & desktop screens -->
+    <string name="d_ok">OK</string>
+    <string name="d_retry">再試行</string>
+    <string name="d_related">関連</string>
+    <string name="d_loading">読み込み中…</string>
+    <string name="d_loading_named">%1$s を読み込み中…</string>
+    <string name="d_replay_subtitle">すべてのデバイスの再生統計</string>
+    <string name="d_home_shortcuts_hint">Space 再生/一時停止 · Ctrl → 次へ · Ctrl L 歌詞</string>
+    <string name="d_home_loading">ホームを読み込み中…</string>
+    <string name="d_home_error">ホームを読み込めませんでした</string>
+    <string name="d_home_empty_title">ホームにはまだ何もありません</string>
+    <string name="d_home_empty_subtitle">「探索」や「検索」で音楽を見つけましょう。</string>
+    <string name="d_coming_soon_search">近日公開。今は「検索」(Ctrl K) で曲を探してキューに追加できます。</string>
+    <string name="d_explore_loading">「探索」を読み込み中…</string>
+    <string name="d_explore_error">「探索」を読み込めませんでした</string>
+    <string name="d_explore_empty_title">今は探索できるものがありません</string>
+    <string name="d_explore_empty_subtitle">少し待ってからもう一度お試しください。</string>
+    <string name="d_explore_category_error">カテゴリを読み込めませんでした</string>
+    <string name="d_library_sign_in_title">ログインしてライブラリを表示</string>
+    <string name="d_library_sign_in_subtitle">ログインすると、プレイリスト、アルバム、アーティスト、いいねした曲がここに表示されます。</string>
+    <string name="d_library_loading">ライブラリを読み込み中…</string>
+    <string name="d_library_error">ライブラリを読み込めませんでした</string>
+    <string name="d_library_empty_title">ライブラリは空です</string>
+    <string name="d_library_empty_subtitle">曲にいいねするか、アルバムやプレイリストを保存すると、ここに表示されます。</string>
+    <string name="d_library_tab_empty">%1$sには何もありません</string>
+    <string name="d_artist_loading">アーティストを読み込み中…</string>
+    <string name="d_artist_error">アーティストを読み込めませんでした</string>
+    <string name="d_artist_not_found">アーティストが見つかりません</string>
+    <string name="d_artist_empty">このアーティストには何も掲載されていません</string>
+    <string name="d_collection_album_error">アルバムを読み込めませんでした</string>
+    <string name="d_collection_playlist_error">プレイリストを読み込めませんでした</string>
+    <string name="d_collection_album_not_found">アルバムが見つかりません</string>
+    <string name="d_collection_playlist_empty">プレイリストは空です</string>
+    <string name="d_collection_album_no_tracks">曲が掲載されていません</string>
+    <string name="d_collection_playlist_no_tracks">このプレイリストには曲がありません</string>
+    <string name="d_mix_fallback">ミックス</string>
+    <string name="d_mix_gone_title">このミックスはもうありません</string>
+    <string name="d_mix_gone_subtitle">「あなた向け」には毎日新しいミックスができます。</string>
+    <string name="d_search_results_for">「%1$s」の検索結果</string>
+    <string name="d_search_hint">サイドバーの検索ボックス (Ctrl K) に入力して、曲、アルバム、アーティスト、プレイリストを検索できます。</string>
+    <string name="d_search_searching">YouTube Music を検索中…</string>
+    <string name="d_search_failed">検索に失敗しました</string>
+    <string name="d_search_no_results">結果が見つかりませんでした。</string>
+    <string name="d_search_unreachable">YouTube Music に接続できませんでした</string>
+    <string name="d_player_queue_hint">「検索」から曲をキューに追加してください</string>
+    <string name="d_player_up_next_count">次に再生 · %1$d</string>
+    <string name="d_player_related_none">この曲に関連するものは見つかりませんでした</string>
+    <string name="d_player_no_track">曲が選択されていません。</string>
+    <string name="d_player_queue_empty">キューは空です</string>
+    <string name="d_player_drag_reorder">ドラッグして並べ替え</string>
+    <string name="d_player_remove_from_queue">キューから削除</string>
+    <string name="d_lyrics_loading">歌詞を読み込み中...</string>
+    <string name="d_lyrics_none">この曲の歌詞はありません</string>
+    <string name="d_lyrics_romanize">ローマ字表記</string>
+    <string name="d_lyrics_word_synced">単語ごとに同期</string>
+    <string name="d_lyrics_synced">同期</string>
+    <string name="d_lyrics_plain">テキストのみ</string>
+    <string name="d_lyrics_embedded">埋め込み</string>
+    <string name="d_lyrics_synced_by_you">自分で同期</string>
+    <string name="d_eq_correction_info">サウンドデバイスごとに専用の補正が保存され、Windows がそのデバイスで Prism を再生するときに使われます。補正は AutoEq プロジェクト（Jaakko Pasanen、MIT ライセンス）のもので、oratory1990、crinacle などの測定に基づいています。GitHub で検索されるのはヘッドホンの名前だけです。</string>
+    <!-- desktop/extras1 -->
+    <string name="d_lastfm">Last.fm</string>
+    <string name="d_lastfm_waiting">ブラウザの Last.fm のページで Prism を許可してください… クリックすると待機をやめます。</string>
+    <string name="d_lastfm_failed">Last.fm に接続できませんでした。クリックして、もう一度試してください。</string>
+    <string name="d_discord_no_app">Discord アプリを待っています</string>
+    <string name="d_discord_info">Discord のプロフィールに、曲と再生の進み具合が表示されます。このパソコンで開いている Discord アプリを通して表示されます。Prism に Discord のサインインはありません。オンの間は、聴いている曲名とアーティスト名が Discord に送られます。</string>
+    <!-- desktop/replay -->
+    <string name="d_rewind_ready_text">音楽で振り返る 1 年：よく聴いた曲やアーティストなどを、このパソコンで作成しました。</string>
+    <string name="d_share_save">画像として保存…</string>
+    <string name="d_share_copy">画像をコピー</string>
+    <string name="d_share_saved">保存しました：%1$s</string>
+    <string name="d_share_copied">画像をコピーしました</string>
+    <string name="d_share_failed">画像を作成できませんでした</string>
+    <string name="d_story_keys">クリックまたは → で次へ、← で戻る、Space で一時停止、Esc で閉じる</string>
+    <!-- desktop/backup -->
+    <string name="d_backup_library_detail">タグ、Prism のプレイリスト、フォルダーとピン留め、スター付きアーティスト、カバー、Blend</string>
+    <string name="d_restore_it_holds">含まれるもの：%1$s。このパソコンでは、これらがバックアップの内容に置き換わります。ほかはそのままです。そのあと Prism が再起動します。</string>
+    <string name="d_restore_open_again">Prism を終了します。復元を終えるには、もう一度開いてください。</string>
+    <string name="d_restore_undone">バックアップを反映できなかったため、何も変更されていません。</string>
+    <string name="d_imp_subtitle">Spotify と YouTube Music から、このパソコンで読み込みます</string>
+    <string name="d_imp_row_detail">Spotify または YouTube Music から</string>
+    <string name="d_imp_group_info">Spotify のデータダウンロードから再生履歴を、Google Takeout から YouTube Music の履歴を取り込みます。このパソコンで読み込まれ、Prism 自身の再生履歴とは分けて保存されます。</string>
+    <string name="d_imp_bring_from_info">Spotify：spotify.com で［アカウント］→［プライバシー］→［データをダウンロード］。アカウントデータは数日で届きます（1 年分の再生）。拡張ストリーミング履歴は最大 30 日で届きます（登録後のすべての再生）。届いた zip か、その中のファイルを選んでください。\n\nYouTube Music：takeout.google.com で YouTube と YouTube Music を選び、履歴のみを JSON 形式で選びます。zip か watch-history.json を選んでください。\n\nどこにも送信されません。各曲を見つけるために、Prism は検索と同じように曲を探します。</string>
+    <string name="d_imp_spotify_detail">そのデータダウンロード：再生履歴</string>
+    <string name="d_imp_brought">%2$s 曲の再生 %1$s 回を取り込みました。Prism が照合しています。</string>
+    <string name="d_imp_library_on_phone">その高評価の曲、プレイリスト、アルバム、アーティストは、パソコンではまだ取り込めません。それらはスマホでこのダウンロードを取り込んでください。</string>
+    <string name="d_imp_remove_text">その再生履歴は Replay、Rewind、ミックスから外れます。</string>
+    <string name="d_imp_matching_now">照合中：%1$s / %2$s</string>
+    <!-- desktop/lyric-tools -->
+    <!-- Sync these lyrics on a computer (B32): the keys, under the line count. -->
+    <string name="d_sync_keys">各行が始まるタイミングで Space または Enter を押します。↑ ↓ で行を選択、← → で移動 (Shift で大きく移動)、Alt + ← → で全体を移動、Backspace で元に戻す、P で再生/一時停止、Ctrl + S で保存。行をクリックするとそこから再生します。</string>
+    <!-- When another song is playing than the one being synced. -->
+    <string name="d_sync_play_this_song">行をマークするには、この曲をもう一度再生してください。</string>
+    <string name="d_lrclib_saved_note">このパソコンに保存しました。この同期歌詞を LRCLIB に共有して、ほかの人も使えるようにしますか？</string>
+    <string name="d_lrclib_failed_kept">同期した歌詞はこのパソコンに保存されたままです。</string>
+    <!-- Picked lyric lines copied as text (B33). -->
+    <string name="d_lyric_lines_copied">行をコピーしました</string>
+    <!-- desktop/finish-m4 -->
+    <!-- Self-test, diagnostics and crash log (B47). -->
+    <string name="d_override_selftest_info">いくつかの簡単なチェックを順に行い、失敗したときの対処を表示します。通信先は、曲の再生と同じく YouTube と歌詞サービス 1 つだけです。結果は、コピーしない限りこのパソコンの中にとどまります。</string>
+    <string name="d_override_selftest_fix_online">このパソコンをインターネットに接続してから、もう一度チェックしてください。</string>
+    <string name="d_override_selftest_fix_solver">このパソコンで YouTube の再生スクリプトを実行できませんでした。Prism のアップデートを確認してから、もう一度チェックしてください。</string>
+    <string name="d_selftest_copy">結果をコピー</string>
+    <!-- The last crash's row: %1$s is its date and time. -->
+    <string name="d_last_crash_copy">%1$s · クリックで詳細をコピー</string>
+    <string name="d_crash_info">Prism が予期せず終了しました。何が起きたかはこのパソコンに保存されています（直近の数回分のみ）。GitHub などで共有していただくと修正に役立ちます。共有しない限り、どこにも送信されません。</string>
+    <string name="d_copy_diagnostics">診断情報をコピー</string>
+    <string name="d_copy_diagnostics_info">ログ、直近のクラッシュ、オーディオ設定をテキストでコピーします。問題を報告する場所に貼り付けてください。</string>
+    <string name="d_open_diagnostics_folder">フォルダーを開く</string>
+    <string name="d_open_diagnostics_folder_info">このパソコンでログとクラッシュが保存されている場所</string>
+    <!-- Customize Home's "Add a section": how to pin an album, playlist or artist on the desktop. -->
+    <string name="d_override_to_pin_section">アルバムやプレイリストをセクションとして固定するには、そのページを開いて「ホームに固定」をクリックしてください。</string>
+    <!-- desktop/spotify-uploads -->
+    <!-- Spotify with your own developer app (B6): the page's words where the phone's say phone or tap. -->
+    <string name="d_spot_about">Spotify 公式の Web API を、Spotify のダッシュボードで自分用に作る開発者アプリを通して使います。Development Mode の開発者アプリで使えるのは最大 5 ユーザーで、アプリの所有者には Spotify Premium が必要です。あなたのアプリはあなた専用です。ログインはブラウザーで Spotify 自身のページから行うので、Prism がパスワードを見ることはありません。アクセス権は Windows アカウント用に暗号化してこのパソコンにだけ保存され、バックアップには含まれません。データの送り先は Spotify と、各曲を探すための YouTube Music の検索だけです。</string>
+    <string name="d_spot_step_2">2.「Create app」をクリックします。名前と説明は何でもかまいません (例：「My Prism」)。Website は空欄のままで大丈夫です。</string>
+    <string name="d_spot_step_3">3.「Redirect URIs」にこのアドレスをそのまま追加し (「コピー」をクリック)、「Add」をクリックします。すでにスマホの Prism でアプリを使っている場合は登録済みです。同じアプリとアドレスが両方で使えます。</string>
+    <string name="d_spot_step_4">4.「Which API/SDKs are you planning to use?」で「Web API」にチェックを入れます。Spotify の規約に同意して「Save」をクリックします。</string>
+    <string name="d_spot_step_6">6. ここに Client ID を貼り付けて「接続」をクリックします。ブラウザーで Spotify の同意画面が出るので、同意したらそのタブを閉じてかまいません。</string>
+    <string name="d_spot_browser_done">Spotify から応答がありました。このタブを閉じて Prism に戻ってください。</string>
+    <string name="d_spot_no_browser">ブラウザーを開けませんでした。もう一度お試しください。</string>
+    <string name="d_spot_keep_in_step_sub">開いたときと、1 日 1 回読み込み直します</string>
+    <string name="d_spot_keep_in_step_info">いずれかを開くと、Prism は Spotify に変更があったか確認し、あれば読み込み直します。それとは別に、Prism を開いている間はすべてを 1 日 1 回読み込み直します。</string>
+    <!-- Under the switches: what the phone has that this computer doesn't yet. -->
+    <string name="d_spot_later">お気に入りの曲を双方向に、最近の再生、トップの曲とアーティストはスマホで使えます。パソコンには今後対応予定です。</string>
+    <!-- Uploads (B9): the page's drop line. -->
+    <string name="d_uploads_drop">または音楽ファイルをここにドロップ：MP3、M4A、WMA、FLAC、OGG</string>
+    <!-- desktop/podcasts-smart -->
+    <string name="d_podcasts_loading">ポッドキャストを読み込み中…</string>
+    <string name="d_podcasts_error">ポッドキャストを読み込めませんでした</string>
+    <string name="d_podcasts_searching">ポッドキャストを検索中…</string>
+    <string name="d_episode_mark_played">再生済みにする</string>
+    <string name="d_episode_mark_unplayed">未再生にする</string>
+    <string name="d_episode_forget_progress">再生位置をリセット</string>
+    <string name="d_smart_unmeasured_note">%1$d 曲にはまだテンポ、キー、エネルギーが保存されていません（オーディオ解析は今後対応予定です）。</string>
+    <string name="d_smart_days">日</string>
+    <string name="d_tag_delete_confirm">すべての曲からタグ「%1$s」を削除しますか？</string>
+    <!-- desktop/finish-m9 -->
+    <string name="d_open_files_not_ready">ローカルの音楽ファイルはまだ開けません。</string>
+    <string name="d_link_opening">リンクを開いています…</string>
+    <string name="d_link_invalid">そのリンクを開けませんでした。</string>
+    <string name="d_blend_subtitle">2人の好みを合わせたプレイリストです。友だちにスマホであなたの QR コードをスキャンしてもらうか、友だちのコードをここに貼り付けてください。</string>
+    <string name="d_blend_copy_code">自分のコードをコピー</string>
+    <string name="d_blend_paste_hint">PRISMBLEND1: コードを貼り付け</string>
+    <string name="d_tour_step_search">好きな曲を検索できます。Ctrl+K でいつでも開けます。</string>
+    <string name="d_tour_step_player">プレーヤーバーをクリックすると、歌詞全体とキューが開きます。</string>
+    <string name="d_tour_step_library">ライブラリで、いいねした曲、プレイリスト、ポッドキャスト、Blend を開けます。</string>
+    <string name="d_tour_step_settings">設定でルックを選んだり、音を調整したり、ガイドを読んだりできます。</string>
+    <string name="d_guide_playing_body">スペースキーで再生／一時停止、Ctrl+左／右でスキップ、Ctrl+上／下で音量、Ctrl+M でミニプレーヤーです。</string>
+    <string name="d_guide_lyrics_body">Ctrl+L でウィンドウ全体の歌詞とキュー、Ctrl+Shift+A で落ち着いたアンビエントのデスク画面になります（Esc で閉じます）。</string>
+    <string name="d_guide_library_body">いいねした曲とプレイリストは YouTube Music と同期されます。ライブラリの Blend で、QR コードや貼り付けたコードを使って友だちと好みを合わせられます。</string>
+    <string name="d_guide_looks_body">設定 → ルックで、色、ガラス、背景、フォントをカスタマイズできます。スマホのルックのコードを貼り付けることもできます。</string>
+    <string name="d_guide_links_title">リンクとファイル</string>
+    <string name="d_guide_links_body">YouTube Music、YouTube、prism:// のリンクを Prism に貼り付けるかドロップすると、すぐに開けます。</string>
+    <string name="d_whats_new_intro">Prism Desktop %1$s の新機能です。</string>
+    <string name="d_whats_new_ambient">アンビエントのデスク画面：大きなジャケット、時計、リアルタイムの歌詞。プレーヤーのメニューまたは Ctrl+Shift+A で開きます。</string>
+    <string name="d_whats_new_links">YouTube Music や prism:// のリンクを、検索に貼り付けるかウィンドウにドロップして開けます。</string>
+    <string name="d_whats_new_blend">Blend：好みを QR コードにして友だちのスマホで共有するか、友だちのコードをライブラリ → Blend に貼り付けます。</string>
+    <!-- desktop/sing -->
+    <string name="d_mb_download_mb_on_this_computer">ダウンロード %1$s MB、このパソコンで %2$s MB</string>
+    <string name="d_sing_separates_each_song_s_voice">シングは、このパソコンで各曲のボーカルを音楽から分離します。サーバーは使いません。一度だけダウンロードが必要です：%1$s。</string>
+    <string name="d_sing_quick_slow">このパソコンはフル分離には処理が遅いため、シングは簡易方式を使います。ボーカルが入っていることの多いミックスの中央部分を取り除きます。仕上がりはやや粗く、モノラルの曲はそのままです。</string>
+    <string name="d_on_this_computer_click_to_remove">このパソコンに保存済み、%1$s · クリックで削除</string>
+    <string name="d_takes_the_singer_s_voice_out">このパソコンで曲から歌声を取り除き、カラオケにします。ダウンロードは一度だけです。</string>
+    <string name="d_the_playing_song_and_the_next">シングがオフでも、再生中の曲と次の曲はバックグラウンドで分離されます。音楽の再生中はプロセッサをより多く使います。</string>
+    <string name="d_mic_blocked">Windows がアプリのマイク使用をブロックしています。Windows のプライバシー設定で「デスクトップ アプリがマイクにアクセスできるようにする」をオンにして、もう一度お試しください。</string>
+    <string name="d_mic_busy">別のアプリがマイクを使っています。そのアプリを閉じてもう一度お試しください。</string>
+    <string name="d_mic_silent">Prism には無音しか聞こえません。Windows がアプリのマイク使用をブロックしている可能性があります。Windows のプライバシー設定で「デスクトップ アプリがマイクにアクセスできるようにする」を確認してください。</string>
+    <string name="d_open_mic_settings">マイクの設定を開く</string>
+    <string name="d_recognize_kept">次に Prism がオンラインになったときに調べます。認識した曲で見られます。</string>
+    <string name="d_recognize_hint">近くで流れている曲を認識</string>
+    <!-- desktop/devices -->
+    <string name="d_this_computer">このパソコン</string>
+    <string name="d_remote_search_no_answer">検索の応答がありませんでした。もう一度お試しください。</string>
+    <string name="d_connect_sign_in_there">このパソコンにログインするには、そのパソコンでログインを開き、そこからペアリングしてください。</string>
+    <string name="d_find_devices">スピーカー、テレビ、Prism を探す</string>
+    <string name="d_find_devices_info">ホームネットワーク上のスピーカー、テレビ、Chromecast、Prism のあるその他のデバイスを探します。Windows から、Prism にネットワークの使用を許可するか一度確認されることがあります。</string>
+    <string name="d_move_to">%1$s に移動</string>
+    <string name="d_type_the_code_shown">表示された6桁のコードを入力してください。</string>
+    <string name="d_prism_tv">Prism TV</string>
+    <!-- desktop/spotify-web -->
+    <string name="d_spot_signin_no_browser">ログインには、このパソコンに Microsoft Edge または Google Chrome が必要です。</string>
+    <string name="d_spot_signin_window">Spotify のログインページは専用の小さなウィンドウで開きます。ログインすると自動で閉じます。</string>
+    <string name="d_spot_signin_waiting">開いたウィンドウで Spotify にログインしてください…</string>
+    <string name="d_spot_signin_on_computer">ログイン情報はこのパソコンにだけ残り、Windows アカウント用に保護され、バックアップには含まれません。</string>
+    <string name="d_spot_session_about">Spotify 自身のページでログインしました。ログイン情報はこのパソコンにだけ残り、Windows アカウント用に保護され、バックアップには含まれません。Prism が読み取るのは、いいねした曲とプレイリストだけです。Spotify 側は一切変更されません。</string>
+    <string name="d_spot_session_playlists_info">Spotify のプレイリストは Spotify の印付きでライブラリに表示され、Spotify の順序のまま、対応する YouTube Music の曲で再生されます。曲の照合は一度だけで、結果は保存されます。オフにすると、ライブラリから消えます。</string>
+    <string name="d_spot_session_likes_info">Spotify のお気に入りの曲は、Spotify の印付きのプレイリストとしてライブラリに表示され、対応する YouTube Music の曲で再生されます。Spotify には何も書き込まれず、Prism のいいねもそのままです。</string>
+    <string name="d_spot_session_followed_info">オン：Spotify でフォローしているプレイリストが自動でライブラリに入ります（最初の50件）。その後も同期されます。オフ：自分のプレイリストだけが入ります。</string>
+    <string name="d_spot_session_later">最近の再生と人気の曲・アーティストには、自分用のデベロッパー アプリが必要です。Spotify はこのログインには提供していません。</string>
+    <string name="d_spot_session_subtitle">Spotify 自身のページでログイン済み · 読み取り専用</string>
+    <string name="d_imp_library_comes">お気に入りの曲（新規 %1$s 件）とプレイリスト（新規 %2$s 件）は、Spotify のリストとしてライブラリに入り、曲が見つかるたびに埋まっていきます。アルバムとアーティストは、パソコンではまだ取り込めません。</string>
+    <string name="d_spot_download_subtitle">Spotify のデータダウンロードから</string>
+    <!-- desktop/offline -->
+    <string name="d_offline_out_of_space">このパソコンの空き容量がなくなりました</string>
+    <string name="d_offline_was_offline">このパソコンはオフラインでした</string>
+    <string name="d_offline_saved_in">%1$s に保存</string>
+    <string name="d_offline_downloads_empty">ダウンロードした曲は、ここでインターネットなしで再生できます。</string>
+    <string name="d_offline_pick_folder">ダウンロード用のフォルダを選択</string>
+    <string name="d_offline_tile_downloads">このパソコンの曲</string>
+    <string name="d_offline_smart_info">このパソコンの音楽用の共有スペースです。先読みした曲は残り、次に再生しそうな曲が少しずつ先にダウンロードされます。いっぱいになると、また聴く可能性がいちばん低い曲から空きを作ります。再生、最後まで聴いた、スキップ、いいねをもとに、このパソコンで学習します。</string>
+    <string name="d_offline_space_info">約 %1$s 曲分の空き · %2$s 使用中 · このパソコンの空き %3$s</string>
+    <string name="d_offline_not_here">オフラインで、これはこのパソコンにありません</string>
+    <string name="d_offline_own_files_info">音楽フォルダ（ライブラリ → ローカル ファイル）にある MP3、AAC（.m4a）、Ogg/Opus ファイルの曲は、ストリームではなくそのファイルから再生されます。Prism は、同じ曲だと確実にわかる場合（タイトル、アーティスト、長さが同じ）で、ストリームより劣らない場合だけファイルを使います。128 kbps（Opus は 96）未満または 44.1 kHz 未満の場合は、ストリームを再生します。同じ曲のロスレス ファイルがあれば、それが優先です。ファイルが変更、移動、削除されることはありません。</string>
+    <string name="d_offline_lossless_files">ロスレス ファイルを再生</string>
+    <string name="d_offline_lossless_files_info">音楽フォルダ（ライブラリ → ローカル ファイル）にある一致する FLAC、ALAC、WAV ファイルを、ストリームの代わりにフル解像度で再生します。</string>
+    <string name="d_offline_tile_local">フォルダ内の曲</string>
+    <string name="d_offline_pick_music_folder">音楽のあるフォルダを選択</string>
+    <string name="d_offline_add_folder">フォルダを追加</string>
+    <string name="d_offline_remove_folder">このフォルダを外す（ファイルは残ります）</string>
+    <string name="d_offline_local_empty">音楽のあるフォルダを追加してください。曲がここに表示され、このパソコンから再生されます。</string>
+    <string name="d_offline_nothing_to_play">Prism ではそれらのファイルを再生できません</string>
+    <string name="d_offline_lyrics_not_saved">歌詞をこのファイルに保存できませんでした。再生中か、別のプログラムで開いている可能性があります。</string>
+    <string name="d_offline_size_gb">%1$s GB</string>
+    <string name="d_offline_size_mb">%1$s MB</string>
+    <!-- /desktop/offline -->
+    <!-- desktop/sound -->
+    <string name="d_sound_seconds">%1$s s</string>
+    <!-- /desktop/sound -->
+    <!-- Phone/desktop sync (plan-sync.md, section Q) -->
+    <string name="d_sync_bringing">Prismを移しています…</string>
+    <string name="d_sync_here">スマホのプレイリスト、Look、Replayが届きました</string>
+    <string name="d_sync_failed">Prismを移せませんでした: %1$s</string>
+    <string name="d_sync_scan">このQRコードをスマホのカメラでスキャン</string>
+    <string name="d_sync_typed">スキャンできない場合は、スマホで「%1$s」をタップし、%2$s と %3$s を入力します。</string>
+    <string name="d_whats_new_sync_2">ここのQRコードをスマホのカメラでスキャンすると、Prismがプレイリスト、Look、Replayを移し、同じWi-Fiなら同期されたままになります。場所: %1$s</string>
+    <string name="d_sync_too_long">時間がかかりすぎました。スマホが同じWi-Fiにつながり、Prismが開いているか確認してください。</string>
+    <string name="d_sync_not_pairing">%1$s は今、同期のペアリングをしていません。そちらで「%2$s」を開いてから、もう一度お試しください。</string>
+    <string name="d_sync_sign_in_first">%1$s はログインしていません。代わりにその QR コードをスキャンしてください。ログインしてペアリングします。</string>
+    <string name="d_sync_scan_signed_out_2">ここではログアウトしています。スマホのカメラでQRコードをスキャンしてください。このパソコンを同期用にペア設定し、スマホがログイン中ならこのパソコンもログインします。</string>
+    <string name="d_sync_waiting">スマートフォンを待っています。すぐに同期されない場合は、QR コードをもう一度スキャンしてください。</string>
+    <string name="d_sync_mark_failed">%1$s にログインしましたが、同期のペアリングを保存できませんでした。その QR コードをもう一度スキャンしてください。</string>
+    <string name="d_sync_firewall">Prism がネットワークを使ってよいか Windows から確認されることがあります。「許可する」を選んでください。自宅の Wi-Fi は Windows の設定で「プライベート ネットワーク」にしておいてください。</string>
+</resources>

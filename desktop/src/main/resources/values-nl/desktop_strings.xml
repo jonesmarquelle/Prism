@@ -1,0 +1,474 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Desktop settings words (DesktopWords) -->
+    <string name="d_sidebar_player_bar">Zijbalk &amp; spelerbalk</string>
+    <string name="d_keys_mouse">Toetsen &amp; muis</string>
+    <string name="d_sidebar">Zijbalk</string>
+    <string name="d_player_bar">Spelerbalk</string>
+    <string name="d_sidebar_style">Stijl van de zijbalk</string>
+    <string name="d_sidebar_labels">Labels in de zijbalk</string>
+    <string name="d_sidebar_items">Onderdelen van de zijbalk</string>
+    <string name="d_sidebar_size">Grootte van de zijbalk</string>
+    <string name="d_sidebar_fill">Vulling van de zijbalk</string>
+    <string name="d_sidebar_tint">Zijbalk in accentkleur</string>
+    <string name="d_sidebar_icon_color">Kleur van de iconen in de zijbalk</string>
+    <string name="d_sidebar_mark_hidden">Markering naast de geopende pagina verbergen</string>
+    <string name="d_joined">Zijbalk en spelerbalk als één geheel</string>
+    <string name="d_player_bar_style">Stijl van de spelerbalk</string>
+    <string name="d_player_bar_buttons">Knoppen in de spelerbalk</string>
+    <string name="d_player_bar_progress">Voortgang in de spelerbalk</string>
+    <string name="d_player_bar_cover">Grotere cover in de spelerbalk</string>
+    <string name="d_cover_click">Klik op de cover</string>
+    <string name="d_cover_double_click">Dubbelklik op de cover</string>
+    <string name="d_cover_right_click">Rechtsklik op de cover</string>
+    <string name="d_scroll_on_cover">Scrollen op de cover</string>
+    <string name="d_side_scroll_left">Naar links scrollen op de cover</string>
+    <string name="d_side_scroll_right">Naar rechts scrollen op de cover</string>
+    <string name="d_bar_scroll_left">Naar links scrollen op de spelerbalk</string>
+    <string name="d_bar_scroll_right">Naar rechts scrollen op de spelerbalk</string>
+    <string name="d_bar_scroll_up">Omhoog scrollen op de spelerbalk</string>
+    <string name="d_bar_scroll_down">Omlaag scrollen op de spelerbalk</string>
+    <string name="d_media_buttons">Knoppen in systeemvak en minispeler</string>
+    <string name="d_hover_add">Knop Toevoegen aan wachtrij bij aanwijzen</string>
+    <string name="d_whole_player">Muisacties van de cover op de hele speler</string>
+    <string name="d_cover_beside_lyrics">Klik op de kleine cover naast de songtekst om af te spelen of te pauzeren</string>
+    <string name="d_keep_playing_in_tray">Blijven afspelen in het systeemvak</string>
+    <string name="d_keep_playing_in_tray_info">Aan: als je het venster sluit, blijft Prism in het systeemvak spelen in plaats van af te sluiten.</string>
+    <string name="d_pause_on_mute">Pauzeren als Windows gedempt is</string>
+    <string name="d_windows_notification">Windows-meldingen bij nieuwe releases</string>
+    <string name="d_full_window_view">Volledige vensterweergave</string>
+    <string name="d_keep_screen_on">Scherm aan houden in de volledige vensterweergave</string>
+    <string name="d_lyrics_window">Songtekst in een venster bovenop</string>
+    <string name="d_copy_look_code">Look-code kopiëren</string>
+    <string name="d_item_names">Namen in de zijbalk</string>
+    <string name="d_player_bar_progress_color">Voortgangskleur van de spelerbalk</string>
+    <string name="d_every_tab">Elk tabblad</string>
+    <string name="d_always_on_top_lyrics_info">Een klein venster met de regel die nu gezongen wordt, bovenop je andere vensters.</string>
+    <string name="d_hue">Tint</string>
+    <string name="d_lightness">Helderheid</string>
+
+    <!-- Desktop wording overrides for phone-only strings -->
+    <string name="d_override_big_cover_click">Een grote cover; klik erop voor de bediening</string>
+    <string name="d_override_bars_come_back">Zoals nu: ze komen terug als je klikt of stopt met scrollen</string>
+    <string name="d_override_immersive_controls">De songtekst en de wachtrij krijgen het hele venster; klik voor de bediening</string>
+    <string name="d_override_lyrics_synced_here">Songteksten die je op deze computer hebt gesynchroniseerd</string>
+    <string name="d_override_system_volume">Windows-volume</string>
+    <string name="d_override_perf_mode_subtitle">Voor tragere computers: lichter, minder effecten</string>
+    <string name="d_override_double_click_seeks">Dubbelklikken spoelt</string>
+    <string name="d_override_look_keeps">Een Look houdt kleuren, letters, iconen, achtergronden en de stijl van de speler en songteksten bij elkaar. Kies er een en alles verandert tegelijk.</string>
+    <string name="d_override_look_step_go_back">%1$s · klik om terug te gaan naar vóór deze stap</string>
+    <string name="d_override_look_step_undo">%1$s · klik om ongedaan te maken</string>
+    <string name="d_override_click_still_changes">Een klik wisselt nog steeds van nummer</string>
+    <string name="d_override_cover_click_info">Wat een enkele klik op de cover van de speler doet. In de indeling Cover of boven een video op volledig scherm toont of verbergt klikken nog steeds de bediening.</string>
+    <string name="d_override_mouse_actions_work_info">Waar klikken, dubbelklikken en rechtsklikken van de cover werken. Overal: ook in de ruimte rond de knoppen en balken, en op de bediening onder de geopende songtekst. Overal behalve op de songtekst: rond de knoppen en balken, maar niet terwijl de songtekst open is. De knoppen en balken houden hun eigen klikken, en door de songtekst scrollen blijft gewoon scrollen.</string>
+    <string name="d_override_lyrics_cover_plays_info">Met geopende songtekst speelt een klik op de kleine cover af of pauzeert, en een rechtsklik sluit de songtekst. Uit: een klik sluit de songtekst.</string>
+    <string name="d_override_hover_add_info">Toon een snelle knop Toevoegen aan wachtrij als je een nummer aanwijst.</string>
+    <string name="d_override_mouse_and_scroll">Muis &amp; scrollen</string>
+    <string name="d_override_about_data_info">Je gegevens blijven hier: Prism heeft geen server. Je geschiedenis en instellingen staan alleen op deze computer.</string>
+    <string name="d_override_keeps_audio_log">Houdt op deze computer een logboek bij van wat het geluid doet. Er wordt niets verzonden, tenzij je het deelt.</string>
+    <string name="d_override_support_prism_info">Met steun worden de testapparaten en tools betaald waarmee Prism wordt gemaakt. Alle functies blijven gratis, of je Prism nu steunt of niet. Opent Ko-fi in je browser.</string>
+    <string name="d_override_lossless_info">Speelt altijd het beste geluid dat er is en houdt hi-res op volledige resolutie.</string>
+    <string name="d_override_volume_leveling_info">Elk nummer wordt op deze computer gemeten en op hetzelfde niveau gebracht: harde omlaag, zachte omhoog, met een limiter zodat niets vervormt.</string>
+    <string name="d_override_artist_link_info">Met meer dan één artiest onder de titel kan elke naam met een klik zijn eigen pagina openen. Een klik tussen de namen, of op een naam die niet goed te onderscheiden was, vraagt nog steeds welke artiest.</string>
+    <string name="d_override_one_click_asks">Eén klik vraagt welke</string>
+    <string name="d_override_visualizer_info">Hij luistert naar het eigen geluid van Prism (geen microfoon) en draait alleen als de speler open is en afspeelt. Op een oudere computer houdt Uit de speler het lichtst.</string>
+    <string name="d_override_player_bg_white_info">Wat er achter de speler staat. Wit is een witte speler met donkere tekst en bediening, passend bij het lichte thema; met de songtekst of de wachtrij open wordt het de donkere vervaagde cover, net als bij Kleurenmesh.</string>
+    <string name="d_override_right_hand_time_info">De tijd rechts van de voortgangsbalk. Erop klikken in de speler verandert dit ook.</string>
+    <string name="d_override_explicit_songs_info">Nummers die YouTube Music als expliciet (E) markeert. Tonen: zoals nu. Overslaan: ze blijven in lijsten met hun E, maar spelen nooit: radio's, automatisch afspelen en mixen laten ze weg, en de wachtrij slaat de nummers over die er toch in kwamen. Verbergen: ook weggelaten uit zoeken, Home en lijsten met nummers. Een nummer telt pas als YouTube Music het heeft gemarkeerd; lokaal bewaarde nummers zonder die markering spelen nog steeds.</string>
+    <string name="d_override_music_videos_info">Overal video's: een muziekvideo speelt als video. Nummers in radio's: automatisch afspelen en radio's spelen in plaats daarvan het nummer van de video. Overal nummers: elke muziekvideo waarop je klikt, speelt als het nummer, en de knop Video toont nog steeds de video.</string>
+    <string name="d_override_pause_fade_info">Pauzeren laat het geluid in een kwart seconde uitfaden, en afspelen laat het op dezelfde manier opkomen. Pauzes van het systeem (een losgekoppelde koptelefoon) stoppen nog steeds meteen.</string>
+    <string name="d_override_keep_shuffle_info">Als de vorige wachtrij geshuffeld was, speelt een nummer dat je in een lijst aanklikt eerst en wordt de rest van die lijst geshuffeld. Radio's, losse nummers en video's blijven zoals ze zijn.</string>
+    <string name="d_override_shuffle_button_info">Shuffle en Slimme shuffle: elke klik gaat van uit naar Shuffle naar Slimme shuffle en weer terug naar uit. Alleen shuffle: de knop zet Shuffle alleen aan en uit.</string>
+    <string name="d_override_played_click_title">Op een gespeeld nummer klikken bij shuffle</string>
+    <string name="d_override_queue_click_skips_title">Vooruit klikken slaat de nummers erboven over</string>
+    <string name="d_override_queue_click_skips_info">Bij shuffle speelt een klik op een nummer verder omlaag in ‘Hierna uit’ dat nummer en gaat vanaf daar de lijst door. De nummers erboven tellen als overgeslagen en gaan terug naar Afgespeeld, in plaats van erna te spelen.</string>
+    <string name="d_override_click_song_title">Klikken op een nummer in een lijst</string>
+    <string name="d_override_glass_blur_info">Hoe ver de kleuren achter het glas uitspreiden. Kleine dingen zoals tekst houden achter Liquid Glass een vage omlijning, hoe hoog je dit ook zet; Matglas laat ze ook smelten. 100% is de eigen waarde van Prism. Daarboven is het zwaarder voor een tragere computer.</string>
+    <string name="d_override_glass_kinds_info">Matglas: een zachte vervaging achter de balken en bediening. Liquid Glass: ze buigen wat erachter zit als echt glas. Normaal spreidt de kleuren erachter uit en dempt ze; Helder laat de kleuren zoals ze zijn. Bij allebei is tekst achter een balk niet te lezen.</string>
+    <string name="d_override_glass_more_detail">Kaarten, chips en ronde knoppen</string>
+    <string name="d_override_theme_info">Systeem volgt de donkere modus van Windows. Zwart is Donker op echt zwart: welke achtergrond je ook kiest, de kleuren en patronen blijven, rustiger, over zwart. Systeem en Licht onthouden het zwart dat je het laatst koos: kies Zwart en dan Systeem voor zwarte pagina's 's nachts.</string>
+    <string name="d_override_hist_info">Wat Prism op deze computer bewaart van wat je afspeelt en zoekt, en wat het je YouTube Music-geschiedenis laat weten als je bent ingelogd.</string>
+    <string name="d_override_tune_familiar_new_info">Gaat af op je eigen geschiedenis op deze computer, dus het is exact: nummers die je hebt afgespeeld tegenover nummers die je niet hebt afgespeeld. Richting Bekend voegt ook je eigen muziek zich bij de radio.</string>
+    <string name="d_override_tune_radios_info">Voor elke radio en voor automatisch afspelen. In het midden speelt een radio zoals hij binnenkomt. Elke schuifregelaar gaat alleen af op wat Prism van een nummer weet, en een nummer waar het niets van weet, wordt niet verschoven.</string>
+    <string name="d_override_artist_show_info">Jij en deze artiest: je eerste keer afspelen, keren afgespeeld, tijd en topnummer, geteld op deze computer. Essentials voor jou: hun topnummers, geordend naar wat jij afspeelt. Je gelikete nummers: hun nummers die je hebt geliket, als die er zijn. Bio van Wikipedia: een korte bio in jouw taal, als Prism zeker weet dat het om hen gaat.</string>
+    <string name="d_override_drag_section_info">Sleep aan de greep van een sectie om hem te verplaatsen; klik erop om hem te tonen of te verbergen.</string>
+    <string name="d_override_speed_dial_ytm_info">Snelkiezen begint met de eigen tegels van YouTube Music en vult aan met wat je het meest afspeelt op deze computer. Aan: alleen die van YouTube Music. Als YouTube Music er geen heeft (uitgelogd of offline), zie je die van jou nog steeds.</string>
+    <string name="d_override_speed_dial_plays_first_info">YouTube stuurt Prism de tegels van zijn website. Die zijn anders dan in de app en volgen niet altijd wat je afspeelt. Als dit aan staat, komt eerst wat je de afgelopen drie maanden het meest op deze computer hebt afgespeeld, en vullen de tegels van YouTube de rest aan.</string>
+    <string name="d_override_pick_plays_similar">Een keuze aanklikken speelt die af, en daarna vergelijkbare nummers</string>
+    <string name="d_override_pick_plays_quick_picks">Een keuze aanklikken speelt Snelle keuzes op volgorde vanaf daar</string>
+    <string name="d_override_last_album_info">Het album dat je het laatst afspeelde (of je Rewind, in december), onder de begroeting van Home. Klik erop om het te openen.</string>
+    <string name="d_override_sidebar_items_info">Vink tot %1$s onderdelen aan en sleep er een om hem te verplaatsen; klik op de naam van een onderdeel om die te wijzigen. Houd Home, Bibliotheek of Instellingen, zodat Instellingen altijd bereikbaar is.</string>
+    <string name="d_override_romanize_info">Koreaans, Japans, Russisch en Grieks worden op deze computer uitgeschreven (woord voor woord bij karaoke); andere schriften door Google Translate, dat alleen de tekst van de songtekst krijgt.</string>
+    <string name="d_override_lyrics_offset_info">Verschuift de songtekst van elk nummer iets eerder of later, bovenop de eigen timing van een nummer. Voor een speaker of koptelefoon die het geluid te laat afspeelt, zodat de woorden weer oplichten met de stem. Het verandert meteen, ook voor het nummer dat speelt.</string>
+    <string name="d_override_lyrics_source_button_info">Een knop die laat zien waar de songtekst vandaan komt; klik erop om een andere bron te kiezen.</string>
+    <string name="d_override_system_language">Taal van Windows</string>
+    <string name="d_override_text_size_info">Bovenop de tekstgrootte van Windows.</string>
+    <string name="d_override_controls_style_info">Die van Prism, verlicht met jouw licht, of die van Prism 1.6: klassieke bediening in je accentkleur.</string>
+    <string name="d_override_video_crop_info">De videoafbeeldingen van YouTube zijn breed, met zwarte balken boven en onder. Aan: Prism snijdt de balken weg en gebruikt het midden van de afbeelding als vierkante cover: in de speler en in lijsten.</string>
+    <string name="d_override_sound_output_not_responding">Je koptelefoon of speaker reageert niet. Probeer opnieuw te verbinden of kies een ander uitvoerapparaat</string>
+
+    <!-- Tray, window chrome, theme menu & mini player -->
+    <string name="d_open_prism">Prism openen</string>
+    <string name="d_mini_player">Minispeler</string>
+    <string name="d_quit">Afsluiten</string>
+    <string name="d_forward">Vooruit</string>
+    <string name="d_switch_to_light">Naar licht thema</string>
+    <string name="d_switch_to_dark">Naar donker thema</string>
+    <string name="d_minimize">Minimaliseren</string>
+    <string name="d_maximize">Maximaliseren</string>
+    <string name="d_same_as_windows">Zelfde als Windows</string>
+    <string name="d_reset_look">Uiterlijk resetten</string>
+    <string name="d_apply">Toepassen</string>
+    <string name="d_theme_and_looks">Thema en Looks</string>
+    <string name="d_album_cover">Albumcover</string>
+    <string name="d_cover">Cover</string>
+    <string name="d_pick_a_song_to_play">Kies een nummer om af te spelen</string>
+    <string name="d_repeat_state">Herhalen: %1$s</string>
+    <string name="d_prism_mini_player">Prism-minispeler</string>
+    <string name="d_close_mini_player">Minispeler sluiten</string>
+    <string name="d_close_player">Speler sluiten</string>
+
+    <!-- Update banner (UpdateStrings) -->
+    <string name="d_update_is_out">Prism %1$s is uit</string>
+    <string name="d_update_downloading">Prism %1$s downloaden…</string>
+    <string name="d_update_downloading_percent">Prism %1$s downloaden… %2$d%%</string>
+    <string name="d_update_installing">Het installatieprogramma wordt geopend. Prism sluit zodat het kan bijwerken.</string>
+
+    <!-- About page (AboutStrings) -->
+    <string name="d_about_prism">Over Prism</string>
+    <string name="d_about_version">Versie %1$s</string>
+    <string name="d_about_version_preview">Versie %1$s (preview)</string>
+    <string name="d_about_free_software">Prism is vrije software onder de GNU General Public License, versie 3 of later. Je mag hem gebruiken, bestuderen, delen en aanpassen; kopieën en aangepaste versies moeten onder dezelfde licentie blijven, met hun broncode.</string>
+    <string name="d_about_source_code">Broncode</string>
+    <string name="d_about_gpl_3">GNU GPL 3.0</string>
+    <string name="d_about_prisms_license">Licentie van Prism</string>
+    <string name="d_about_built_with">Gebouwd met</string>
+    <string name="d_about_click_one">Klik op een item om de licentie te lezen.</string>
+    <string name="d_about_project_page">Projectpagina</string>
+
+    <!-- Sign-in & Prism Connect (SignInStrings) -->
+    <string name="d_signin_title">Neem je YouTube Music mee</string>
+    <string name="d_signin_intro">Je likes, playlists en geschiedenis. De login blijft op deze computer, verzegeld voor je Windows-account; Prism heeft geen server.</string>
+    <string name="d_signin_from_phone">Vanaf je telefoon</string>
+    <string name="d_signin_from_phone_how_2">Scan dit met de camera van je telefoon en open het in Prism. Dat koppelt deze computer om te synchroniseren en logt hem in als je telefoon is ingelogd.</string>
+    <string name="d_signin_or_enter">Code %1$s</string>
+    <string name="d_signin_link">Of open deze link op de telefoon:</string>
+    <string name="d_signin_phone_version">Je telefoon heeft een Prism-versie nodig die zijn login naar een computer kan sturen.</string>
+    <string name="d_signin_no_network">Deze computer zit niet op een netwerk dat de telefoon kan bereiken. Gebruik in plaats daarvan een back-upbestand.</string>
+    <string name="d_signin_port_busy">Prism kon hier niet naar de telefoon luisteren. Gebruik in plaats daarvan een back-upbestand.</string>
+    <string name="d_signin_waiting">Wachten op je telefoon…</string>
+    <string name="d_signin_paired_with">Gekoppeld met %1$s. Wachten op de login…</string>
+    <string name="d_signin_paired_sync">Gekoppeld met %1$s om te synchroniseren. Wil je ook inloggen, scan dan de QR-code met een telefoon die is ingelogd.</string>
+    <string name="d_signin_from_backup">Uit een back-upbestand</string>
+    <string name="d_signin_from_backup_how">Kies een back-up die op je telefoon is gemaakt (Instellingen › Back-up &amp; over, met Accounts aangevinkt). Alleen de login wordt gebruikt.</string>
+    <string name="d_signin_choose_file">Bestand kiezen</string>
+    <string name="d_signin_pick_title">Kies een Prism-back-up</string>
+    <string name="d_signin_no_sign_in">In deze back-up zit geen login</string>
+    <string name="d_signin_not_a_backup">Dat is geen Prism-back-up</string>
+    <string name="d_signin_could_not_save">Prism kon de login niet op deze computer bewaren</string>
+    <string name="d_signin_signed_in">Ingelogd</string>
+    <string name="d_signin_signed_in_as">Ingelogd als %1$s</string>
+    <string name="d_signin_sign_out_note">Uitloggen verwijdert de login van deze computer.</string>
+    <string name="d_signin_sign_out_and_forget">Uitloggen en telefoons vergeten</string>
+    <string name="d_signin_sign_out_failed">Prism kon het loginbestand niet verwijderen, dus de volgende keer ben je weer ingelogd. Start Prism opnieuw en log nog eens uit.</string>
+    <string name="d_signin_link_stopped">Prism luistert niet meer naar de telefoon. Open Inloggen opnieuw of gebruik een back-upbestand.</string>
+    <string name="d_signin_paired_phones">Gekoppelde telefoons</string>
+    <string name="d_signin_paired_phones_note">Deze telefoons kunnen hun login hierheen sturen zolang deze pagina open is. Vergeet er een die je niet meer gebruikt.</string>
+    <string name="d_signin_forget">Vergeten</string>
+    <string name="d_signin_switch_title">Van account wisselen?</string>
+    <string name="d_signin_switch_ask">%1$s wil deze computer inloggen als %2$s in plaats van %3$s.</string>
+    <string name="d_signin_switch_no">Huidige houden</string>
+    <string name="d_signin_another_account">een ander account</string>
+    <string name="d_signin_phone_too_old">Werk eerst Prism op je telefoon bij om op deze computer in te loggen</string>
+    <string name="d_signin_only_sign_in">Deze computer neemt alleen een login aan</string>
+    <string name="d_signin_not_pairing">%1$s is nu niet aan het koppelen: open Inloggen op de computer</string>
+    <string name="d_signin_too_many_tries">Te veel koppelpogingen. Wacht een minuut</string>
+    <string name="d_signin_code_didnt_match">Die code klopte niet. Probeer het opnieuw</string>
+    <string name="d_signin_not_paired_any_more">%1$s is niet meer gekoppeld met %2$s</string>
+    <string name="d_signin_signed_in_from">Ingelogd via %1$s</string>
+    <string name="d_signin_only_phone">Alleen een telefoon kan deze computer inloggen</string>
+    <string name="d_signin_pairing_busy">Er is nu een andere telefoon aan het koppelen. Probeer het zo opnieuw</string>
+    <string name="d_signin_switch_declined">Deze computer heeft het account gehouden waarmee hij is ingelogd</string>
+
+    <!-- Bring library & startup notices (BringLibraryStrings) -->
+    <string name="d_bring_title">Haal je bibliotheek van je telefoon</string>
+    <string name="d_bring_how">Je afspeelbeurten, likes en de eigen playlists van Prism uit een telefoonback-up. Op je telefoon: Instellingen › Back-up &amp; over, met ‘Luistergeschiedenis &amp; Replay’ aangevinkt. Je YouTube Music-account verandert niet.</string>
+    <string name="d_bring_choose">Een back-upbestand kiezen</string>
+    <string name="d_bring_working">Je bibliotheek wordt overgezet…</string>
+    <string name="d_bring_done">Klaar: %1$s en %2$s staan nu hier.</string>
+    <string name="d_bring_kept">De eerdere bibliotheek van deze computer is bewaard in %1$s.</string>
+    <string name="d_bring_ask_title">De bibliotheek van deze computer vervangen?</string>
+    <string name="d_bring_ask_text">Deze computer heeft al eigen afspeelbeurten of likes. De bibliotheek van de telefoon komt ervoor in de plaats; er wordt een kopie van die van de computer bewaard, dus er gaat niets verloren.</string>
+    <string name="d_bring_replace">Vervangen</string>
+    <string name="d_bring_no_library">In die back-up zit geen bibliotheek. Maak hem opnieuw met ‘Luistergeschiedenis &amp; Replay’ aangevinkt.</string>
+    <string name="d_bring_failed">Kon de bibliotheek niet overzetten. Er is niets veranderd.</string>
+    <string name="d_bring_no_database">Prism kan nu geen bibliotheek bewaren, dus er is geen plek om hem naartoe te halen.</string>
+    <string name="d_bring_too_new">Je bibliotheek op deze computer komt van een nieuwere Prism. Werk Prism bij om hem te openen. Tot dan speelt Prism zoals altijd, maar bewaart niets nieuws; je bibliotheek blijft precies zoals hij is.</string>
+    <string name="d_bring_unreadable">Prism kon je bibliotheek op deze computer niet openen en bewaart daarom voorlopig niets nieuws. Je bestand blijft zoals het is.</string>
+
+    <!-- Library actions & song/playlist menus -->
+    <string name="d_lib_couldnt_sync_like">Kan like niet synchroniseren: %1$s</string>
+    <plurals name="d_lib_not_on_youtube">
+        <item quantity="one">%1$d like staat nog niet op YouTube Music. In Prism blijft hij geliket.</item>
+        <item quantity="other">%1$d likes staan nog niet op YouTube Music. In Prism blijven ze geliket.</item>
+    </plurals>
+    <string name="d_lib_added_to_playlist">Toegevoegd aan playlist</string>
+    <string name="d_lib_already_in_playlist">Staat al in de playlist</string>
+    <string name="d_lib_couldnt_add_to_playlist">Kan niet aan de playlist toevoegen</string>
+    <string name="d_lib_enter_playlist_name">Voer een naam voor de playlist in</string>
+    <string name="d_lib_playlist_created">Playlist gemaakt</string>
+    <string name="d_lib_couldnt_create_playlist">Kan de playlist niet maken</string>
+    <string name="d_lib_removed_from_playlist">Verwijderd uit playlist</string>
+    <string name="d_lib_couldnt_remove_from_playlist">Kan niet uit de playlist verwijderen</string>
+    <string name="d_lib_playlist_renamed">Naam van playlist gewijzigd</string>
+    <string name="d_lib_couldnt_rename_playlist">Kan de naam van de playlist niet wijzigen</string>
+    <string name="d_lib_playlist_deleted">Playlist verwijderd</string>
+    <string name="d_lib_couldnt_delete_playlist">Kan de playlist niet verwijderen</string>
+    <string name="d_song_menu_more_options">Meer opties voor %1$s</string>
+    <string name="d_song_menu_add_to_playlist_ellipsis">Toevoegen aan playlist…</string>
+    <string name="d_song_menu_sign_in_to_add">Log in om aan een playlist toe te voegen</string>
+    <string name="d_song_menu_remove_from_playlist">Verwijderen uit deze playlist</string>
+    <string name="d_song_menu_sign_in_to_remove">Log in om te verwijderen</string>
+    <string name="d_playlist_no_playlists_yet">Nog geen playlists.</string>
+    <string name="d_playlist_name_label">Naam van de playlist</string>
+    <string name="d_playlist_adds_song">Voegt \"%1$s\" toe</string>
+    <string name="d_playlist_rename_title">Naam van playlist wijzigen</string>
+    <string name="d_playlist_delete_confirm">\"%1$s\" uit je YouTube Music-bibliotheek verwijderen? Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="d_playlist_options">Opties voor playlist</string>
+    <string name="d_playlist_sign_in_to_rename">Log in om de naam te wijzigen</string>
+    <string name="d_playlist_sign_in_to_delete">Log in om te verwijderen</string>
+
+    <!-- Common & desktop screens -->
+    <string name="d_ok">OK</string>
+    <string name="d_retry">Opnieuw proberen</string>
+    <string name="d_related">Verwant</string>
+    <string name="d_loading">Laden…</string>
+    <string name="d_loading_named">%1$s laden…</string>
+    <string name="d_replay_subtitle">Luisterstatistieken van al je apparaten</string>
+    <string name="d_home_shortcuts_hint">Spatie afspelen/pauzeren · Ctrl → volgende · Ctrl L songtekst</string>
+    <string name="d_home_loading">Home laden…</string>
+    <string name="d_home_error">Kan Home niet laden</string>
+    <string name="d_home_empty_title">Nog niets op Home</string>
+    <string name="d_home_empty_subtitle">Probeer Ontdekken of Zoeken om muziek te vinden.</string>
+    <string name="d_coming_soon_search">Komt binnenkort. Gebruik Zoeken (Ctrl K) om nu al nummers te vinden en in de wachtrij te zetten.</string>
+    <string name="d_explore_loading">Ontdekken laden…</string>
+    <string name="d_explore_error">Kan Ontdekken niet laden</string>
+    <string name="d_explore_empty_title">Nu niets te ontdekken</string>
+    <string name="d_explore_empty_subtitle">Probeer het zo opnieuw.</string>
+    <string name="d_explore_category_error">Kan categorie niet laden</string>
+    <string name="d_library_sign_in_title">Log in om je bibliotheek te zien</string>
+    <string name="d_library_sign_in_subtitle">Je playlists, albums, artiesten en gelikete nummers verschijnen hier zodra je inlogt.</string>
+    <string name="d_library_loading">Je bibliotheek laden…</string>
+    <string name="d_library_error">Kan bibliotheek niet laden</string>
+    <string name="d_library_empty_title">Je bibliotheek is leeg</string>
+    <string name="d_library_empty_subtitle">Like nummers of bewaar albums en playlists om ze hier te zien.</string>
+    <string name="d_library_tab_empty">Niets in %1$s</string>
+    <string name="d_artist_loading">Artiest laden…</string>
+    <string name="d_artist_error">Kan artiest niet laden</string>
+    <string name="d_artist_not_found">Artiest niet gevonden</string>
+    <string name="d_artist_empty">Niets vermeld voor deze artiest</string>
+    <string name="d_collection_album_error">Kan album niet laden</string>
+    <string name="d_collection_playlist_error">Kan playlist niet laden</string>
+    <string name="d_collection_album_not_found">Album niet gevonden</string>
+    <string name="d_collection_playlist_empty">Playlist is leeg</string>
+    <string name="d_collection_album_no_tracks">Geen tracks vermeld</string>
+    <string name="d_collection_playlist_no_tracks">Geen tracks in deze playlist</string>
+    <string name="d_mix_fallback">muziek</string>
+    <string name="d_mix_gone_title">Deze mix is er niet meer</string>
+    <string name="d_mix_gone_subtitle">Voor jou gemaakt maakt elke dag nieuwe mixen.</string>
+    <string name="d_search_results_for">Resultaten voor \"%1$s\"</string>
+    <string name="d_search_hint">Typ in het zoekvak in de zijbalk (Ctrl K) om nummers, albums, artiesten en playlists te zoeken.</string>
+    <string name="d_search_searching">Zoeken op YouTube Music…</string>
+    <string name="d_search_failed">Zoeken mislukt</string>
+    <string name="d_search_no_results">Geen resultaten gevonden.</string>
+    <string name="d_search_unreachable">Kan YouTube Music niet bereiken</string>
+    <string name="d_player_queue_hint">Zet een nummer uit Zoeken in de wachtrij</string>
+    <string name="d_player_up_next_count">HIERNA · %1$d</string>
+    <string name="d_player_related_none">Niets gerelateerds gevonden voor dit nummer</string>
+    <string name="d_player_no_track">Geen track geselecteerd.</string>
+    <string name="d_player_queue_empty">De wachtrij is leeg</string>
+    <string name="d_player_drag_reorder">Sleep om de volgorde te wijzigen</string>
+    <string name="d_player_remove_from_queue">Verwijderen uit de wachtrij</string>
+    <string name="d_lyrics_loading">Songtekst laden...</string>
+    <string name="d_lyrics_none">Geen songtekst voor dit nummer</string>
+    <string name="d_lyrics_romanize">Romaniseren</string>
+    <string name="d_lyrics_word_synced">Woord voor woord</string>
+    <string name="d_lyrics_synced">Gesynchroniseerd</string>
+    <string name="d_lyrics_plain">Alleen tekst</string>
+    <string name="d_lyrics_embedded">Ingesloten</string>
+    <string name="d_lyrics_synced_by_you">Door jou gesynchroniseerd</string>
+    <string name="d_eq_correction_info">Elk geluidsapparaat houdt zijn eigen correctie, die wordt gebruikt zodra Windows Prism erdoor afspeelt. Correcties komen van het AutoEq-project (Jaakko Pasanen, MIT-licentie), uit metingen van oratory1990, crinacle en anderen. Alleen de naam van de koptelefoon wordt opgezocht, op GitHub.</string>
+    <!-- desktop/extras1 -->
+    <string name="d_lastfm">Last.fm</string>
+    <string name="d_lastfm_waiting">Sta Prism toe op de pagina van Last.fm in je browser… Klik om niet meer te wachten.</string>
+    <string name="d_lastfm_failed">Last.fm kon geen verbinding maken. Klik om het opnieuw te proberen.</string>
+    <string name="d_discord_no_app">Wachten op de Discord-app</string>
+    <string name="d_discord_info">Je Discord-profiel toont het nummer en hoever het is, via de Discord-app die op deze computer openstaat. In Prism is er geen Discord-aanmelding. Zolang het aanstaat, gaan nummernamen en artiesten naar Discord terwijl je luistert.</string>
+    <!-- desktop/replay -->
+    <string name="d_rewind_ready_text">Je jaar in muziek: je topnummers, artiesten en meer, gemaakt op deze computer.</string>
+    <string name="d_share_save">Opslaan als afbeelding…</string>
+    <string name="d_share_copy">Afbeelding kopiëren</string>
+    <string name="d_share_saved">Opgeslagen: %1$s</string>
+    <string name="d_share_copied">Afbeelding gekopieerd</string>
+    <string name="d_share_failed">De afbeelding kon niet worden gemaakt</string>
+    <string name="d_story_keys">Klik of druk op → voor de volgende, ← om terug te gaan, spatie om te pauzeren, Esc om te sluiten</string>
+    <!-- desktop/backup -->
+    <string name="d_backup_library_detail">Je tags, Prism-playlists, mappen en vastgezette items, artiesten met een ster, je covers en Blends</string>
+    <string name="d_restore_it_holds">Het bevat: %1$s. Die worden op deze computer vervangen door die van de back-up; de rest blijft zoals het is. Daarna start Prism opnieuw op.</string>
+    <string name="d_restore_open_again">Prism sluit nu af. Open het opnieuw om het herstellen af te maken.</string>
+    <string name="d_restore_undone">Je back-up kon niet worden toegepast, dus er is niets veranderd.</string>
+    <string name="d_imp_subtitle">Van Spotify en YouTube Music, gelezen op deze computer</string>
+    <string name="d_imp_row_detail">Van Spotify of YouTube Music</string>
+    <string name="d_imp_group_info">Haal je afspeelbeurten uit de gegevensdownload van Spotify, of je YouTube Music-geschiedenis uit Google Takeout. Ze worden op deze computer gelezen en apart gehouden van de eigen afspeelbeurten van Prism.</string>
+    <string name="d_imp_bring_from_info">Spotify: op spotify.com, Account → Privacy → Download je gegevens. Accountgegevens komen na een paar dagen (een jaar aan afspeelbeurten); de uitgebreide streaminggeschiedenis komt binnen maximaal 30 dagen (elke afspeelbeurt sinds je je aanmeldde). Kies de zip die je krijgt, of de bestanden erin.\n\nYouTube Music: kies op takeout.google.com YouTube en YouTube Music, alleen de geschiedenis, als JSON. Kies de zip of watch-history.json.\n\nEr wordt niets ergens naartoe gestuurd. Om elk nummer te vinden, zoekt Prism ernaar, net als zijn zoekfunctie.</string>
+    <string name="d_imp_spotify_detail">De gegevensdownload ervan: je afspeelbeurten</string>
+    <string name="d_imp_brought">%1$s afspeelbeurten van %2$s nummers opgehaald. Prism koppelt ze nu.</string>
+    <string name="d_imp_library_on_phone">De gelikete nummers, playlists, albums en artiesten ervan worden nog niet op de computer opgehaald. Haal deze download daarvoor op je telefoon op.</string>
+    <string name="d_imp_remove_text">De afspeelbeurten ervan verdwijnen uit Replay, Rewind en je mixes.</string>
+    <string name="d_imp_matching_now">Nu koppelen: %1$s van %2$s</string>
+    <!-- desktop/lyric-tools -->
+    <!-- Sync these lyrics on a computer (B32): the keys, under the line count. -->
+    <string name="d_sync_keys">Druk op spatie of Enter zodra elke regel begint. ↑ ↓ kiest een regel, ← → verschuift hem (Shift: verder), Alt + ← → verschuift alles, Backspace maakt ongedaan, P speelt of pauzeert, Ctrl + S slaat op. Klik op een regel om vanaf daar te spelen.</string>
+    <!-- When another song is playing than the one being synced. -->
+    <string name="d_sync_play_this_song">Speel dit nummer opnieuw af om de regels te markeren.</string>
+    <string name="d_lrclib_saved_note">Opgeslagen op deze computer. Deze gesynchroniseerde songtekst delen met LRCLIB, zodat anderen hem ook krijgen?</string>
+    <string name="d_lrclib_failed_kept">Je gesynchroniseerde songtekst blijft opgeslagen op deze computer.</string>
+    <!-- Picked lyric lines copied as text (B33). -->
+    <string name="d_lyric_lines_copied">Regels gekopieerd</string>
+    <!-- desktop/finish-m4 -->
+    <!-- Self-test, diagnostics and crash log (B47). -->
+    <string name="d_override_selftest_info">Een paar snelle controles, de een na de ander, en wat je kunt doen als er een mislukt. Ze vragen alleen YouTube en één songtekstdienst, net als het afspelen van een nummer. Het resultaat blijft op deze computer, tenzij je het kopieert.</string>
+    <string name="d_override_selftest_fix_online">Verbind deze computer met internet en controleer dan opnieuw.</string>
+    <string name="d_override_selftest_fix_solver">Prism kon het spelerscript van YouTube niet uitvoeren op deze computer. Controleer op een update voor Prism en controleer dan opnieuw.</string>
+    <string name="d_selftest_copy">Resultaat kopiëren</string>
+    <!-- The last crash's row: %1$s is its date and time. -->
+    <string name="d_last_crash_copy">%1$s · klik om de details te kopiëren</string>
+    <string name="d_crash_info">Prism is onverwacht gesloten. Wat er misging, wordt op deze computer bewaard (alleen de laatste paar crashes). Door het te delen, bijvoorbeeld via GitHub, help je het op te lossen. Er wordt niets verstuurd tenzij je het deelt.</string>
+    <string name="d_copy_diagnostics">Diagnose kopiëren</string>
+    <string name="d_copy_diagnostics_info">Het logboek, de laatste crashes en de audio-instellingen, als tekst. Plak ze waar je een probleem meldt.</string>
+    <string name="d_open_diagnostics_folder">Map openen</string>
+    <string name="d_open_diagnostics_folder_info">Waar het logboek en de crashes op deze computer worden bewaard</string>
+    <!-- Customize Home's "Add a section": how to pin an album, playlist or artist on the desktop. -->
+    <string name="d_override_to_pin_section">Een album of playlist als sectie vastzetten: open de pagina ervan en klik op \"Vastzetten op Home\".</string>
+    <!-- desktop/spotify-uploads -->
+    <!-- Spotify with your own developer app (B6): the page's words where the phone's say phone or tap. -->
+    <string name="d_spot_about">De officiële Web API van Spotify, via een ontwikkelaarsapp die je voor jezelf maakt in het dashboard van Spotify. Spotify staat een ontwikkelaarsapp in de Development Mode toe voor maximaal 5 gebruikers en vereist dat de eigenaar Spotify Premium heeft; die van jou is alleen voor jou. Je logt in op de eigen pagina van Spotify in je browser, dus Prism ziet je wachtwoord nooit, en het bewaart de toegang alleen op deze computer, verzegeld voor je Windows-account, nooit in back-ups. Niets gaat ergens anders heen dan naar Spotify en, om elk nummer te vinden, naar de zoekfunctie van YouTube Music.</string>
+    <string name="d_spot_step_2">2. Klik op Create app. Geef hem een willekeurige naam en beschrijving (bijvoorbeeld \"My Prism\"). Website mag leeg blijven.</string>
+    <string name="d_spot_step_3">3. Voeg onder Redirect URIs precies dit adres toe (klik op Kopiëren) en klik dan op Add. Als je app al werkt met Prism op je telefoon, staat het adres er al: dezelfde app en hetzelfde adres werken op allebei.</string>
+    <string name="d_spot_step_4">4. Vink onder \"Which API/SDKs are you planning to use?\" Web API aan. Ga akkoord met de voorwaarden van Spotify en klik op Save.</string>
+    <string name="d_spot_step_6">6. Plak de Client ID hier en klik op Koppelen. Spotify vraagt je akkoord te gaan in je browser; daarna kun je dat tabblad sluiten.</string>
+    <string name="d_spot_browser_done">Spotify heeft geantwoord. Je kunt dit tabblad sluiten en teruggaan naar Prism.</string>
+    <string name="d_spot_no_browser">Prism kon je browser niet openen. Probeer het opnieuw.</string>
+    <string name="d_spot_keep_in_step_sub">Opnieuw gelezen bij openen, en één keer per dag</string>
+    <string name="d_spot_keep_in_step_info">Als je er een opent, vraagt Prism aan Spotify of hij is veranderd en leest hem opnieuw als dat zo is. Hoe dan ook worden ze allemaal één keer per dag opnieuw gelezen terwijl Prism open is.</string>
+    <!-- Under the switches: what the phone has that this computer doesn't yet. -->
+    <string name="d_spot_later">Gelikete nummers aan beide kanten, Onlangs afgespeeld en Topnummers en -artiesten werken op je telefoon. Ze komen later naar de computer.</string>
+    <!-- Uploads (B9): the page's drop line. -->
+    <string name="d_uploads_drop">Of sleep een muziekbestand hierheen: MP3, M4A, WMA, FLAC of OGG</string>
+    <!-- desktop/podcasts-smart -->
+    <string name="d_podcasts_loading">Podcasts laden…</string>
+    <string name="d_podcasts_error">Kon podcasts niet laden</string>
+    <string name="d_podcasts_searching">Podcasts zoeken…</string>
+    <string name="d_episode_mark_played">Markeren als afgespeeld</string>
+    <string name="d_episode_mark_unplayed">Markeren als niet afgespeeld</string>
+    <string name="d_episode_forget_progress">Voortgang wissen</string>
+    <string name="d_smart_unmeasured_note">%1$d nummers hebben nog geen tempo, toonsoort of energie opgeslagen (audioscannen komt later).</string>
+    <string name="d_smart_days">Dagen</string>
+    <string name="d_tag_delete_confirm">De tag \"%1$s\" van elk nummer verwijderen?</string>
+    <!-- desktop/finish-m9 -->
+    <string name="d_open_files_not_ready">Lokale muziekbestanden kunnen nog niet worden geopend.</string>
+    <string name="d_link_opening">Link openen…</string>
+    <string name="d_link_invalid">Die link kon niet worden geopend.</string>
+    <string name="d_blend_subtitle">Een playlist van twee smaken. Laat een vriend jouw QR-code scannen met zijn telefoon, of plak hier zijn code.</string>
+    <string name="d_blend_copy_code">Mijn code kopiëren</string>
+    <string name="d_blend_paste_hint">Plak een PRISMBLEND1:-code</string>
+    <string name="d_tour_step_search">Zoek naar elk nummer, of druk altijd op Ctrl+K.</string>
+    <string name="d_tour_step_player">Klik op de spelerbalk voor de volledige songtekst en je wachtrij.</string>
+    <string name="d_tour_step_library">Open Bibliotheek voor je gelikete nummers, playlists, podcasts en Blends.</string>
+    <string name="d_tour_step_settings">Open Instellingen om een Look te kiezen, het geluid af te stemmen of de Gids te lezen.</string>
+    <string name="d_guide_playing_body">Druk op Spatie om af te spelen of te pauzeren, Ctrl+Links/Rechts om te springen, Ctrl+Omhoog/Omlaag voor het volume en Ctrl+M voor de minispeler.</string>
+    <string name="d_guide_lyrics_body">Druk op Ctrl+L voor de songtekst op het hele scherm en je wachtrij, of op Ctrl+Shift+A voor het rustige Sfeer-bureauscherm (Esc sluit het).</string>
+    <string name="d_guide_library_body">Je gelikete nummers en playlists blijven gesynchroniseerd met YouTube Music. Gebruik Blend in Bibliotheek om smaken te mixen met een vriend via een QR-code of geplakte code.</string>
+    <string name="d_guide_looks_body">Pas kleuren, glas, achtergronden en lettertypen aan in Instellingen → Looks, of plak een Look-code van je telefoon.</string>
+    <string name="d_guide_links_title">Links en bestanden</string>
+    <string name="d_guide_links_body">Plak of sleep een YouTube Music-, YouTube- of prism://-link op Prism om hem meteen te openen.</string>
+    <string name="d_whats_new_intro">Dit is er nieuw in Prism Desktop %1$s.</string>
+    <string name="d_whats_new_ambient">Sfeer-bureauscherm: grote cover, klok en live songtekst via het spelermenu of Ctrl+Shift+A.</string>
+    <string name="d_whats_new_links">Open YouTube Music- en prism://-links door ze in Zoeken te plakken of op het venster te slepen.</string>
+    <string name="d_whats_new_blend">Blend: deel je smaak als QR-code voor de telefoon van een vriend, of plak zijn code in Bibliotheek → Blend.</string>
+    <!-- desktop/sing -->
+    <string name="d_mb_download_mb_on_this_computer">Download van %1$s MB, %2$s MB op deze computer</string>
+    <string name="d_sing_separates_each_song_s_voice">Meezingen scheidt de stem van elk nummer van de muziek op deze computer, zonder server. Er is eenmalig een download nodig: %1$s.</string>
+    <string name="d_sing_quick_slow">Deze computer is te traag voor de volledige scheiding, dus Meezingen gebruikt de snelle manier: het haalt weg wat in het midden van de mix zit, waar de stem meestal is. Het is minder zuiver, en een mononummer blijft zoals het is.</string>
+    <string name="d_on_this_computer_click_to_remove">Op deze computer, %1$s · klik om te verwijderen</string>
+    <string name="d_takes_the_singer_s_voice_out">Haalt de stem van de zanger uit nummers, op deze computer, voor karaoke. Eenmalig gedownload.</string>
+    <string name="d_the_playing_song_and_the_next">Het huidige nummer en het volgende worden op de achtergrond gescheiden, ook als Meezingen uit staat. Dit gebruikt meer van de processor terwijl er muziek speelt.</string>
+    <string name="d_mic_blocked">Windows houdt apps buiten de microfoon. Zet \"Apps op het bureaublad toegang geven tot de microfoon\" aan in de privacyinstellingen van Windows en probeer het opnieuw.</string>
+    <string name="d_mic_busy">Een andere app gebruikt de microfoon. Sluit die af en probeer het opnieuw.</string>
+    <string name="d_mic_silent">Prism hoort alleen stilte. Windows houdt apps misschien buiten de microfoon: controleer \"Apps op het bureaublad toegang geven tot de microfoon\" in de privacyinstellingen van Windows.</string>
+    <string name="d_open_mic_settings">Microfooninstellingen openen</string>
+    <string name="d_recognize_kept">Het wordt opgezocht zodra Prism weer online is. Je vindt het onder Herkend.</string>
+    <string name="d_recognize_hint">Herken een nummer dat bij jou in de buurt speelt</string>
+    <!-- desktop/devices -->
+    <string name="d_this_computer">Deze computer</string>
+    <string name="d_remote_search_no_answer">Zoeken gaf geen antwoord. Probeer het opnieuw.</string>
+    <string name="d_connect_sign_in_there">Om op deze computer in te loggen, open je Inloggen erop en koppel je het van daaruit.</string>
+    <string name="d_find_devices">Speakers, tv\'s en Prisms zoeken</string>
+    <string name="d_find_devices_info">Zoekt op je thuisnetwerk naar speakers, tv\'s, Chromecasts en andere apparaten met Prism. Windows vraagt misschien eenmalig of Prism je netwerk mag gebruiken.</string>
+    <string name="d_move_to">Verplaatsen naar %1$s</string>
+    <string name="d_type_the_code_shown">Typ de zescijferige code die het toont.</string>
+    <string name="d_prism_tv">Prism TV</string>
+    <!-- desktop/spotify-web -->
+    <string name="d_spot_signin_no_browser">Inloggen vereist Microsoft Edge of Google Chrome op deze computer.</string>
+    <string name="d_spot_signin_window">De inlogpagina van Spotify opent in een eigen klein venster. Het sluit vanzelf zodra je bent ingelogd.</string>
+    <string name="d_spot_signin_waiting">Log in bij Spotify in het venster dat is geopend…</string>
+    <string name="d_spot_signin_on_computer">Je login blijft op deze computer, afgeschermd voor je Windows-account, nooit in back-ups.</string>
+    <string name="d_spot_session_about">Je bent ingelogd op de eigen pagina van Spotify. De login blijft alleen op deze computer, afgeschermd voor je Windows-account, nooit in back-ups. Prism leest alleen je gelikete nummers en playlists. Er wordt nooit iets gewijzigd op Spotify.</string>
+    <string name="d_spot_session_playlists_info">Je Spotify-playlists verschijnen in Bibliotheek met het label Spotify en worden afgespeeld via hun YouTube Music-matches, in de volgorde van Spotify. Nummers worden eenmalig gematcht en onthouden. Als je dit uitzet, verdwijnen ze uit Bibliotheek.</string>
+    <string name="d_spot_session_likes_info">Je Gelikete nummers van Spotify verschijnen in Bibliotheek als een playlist met het label Spotify, afgespeeld via hun YouTube Music-matches. Er wordt niets naar Spotify geschreven, en je likes in Prism blijven zoals ze zijn.</string>
+    <string name="d_spot_session_followed_info">Aan: de playlists die je op Spotify volgt komen vanzelf in Bibliotheek, de eerste 50, en blijven bijgewerkt. Uit: alleen je eigen playlists komen binnen.</string>
+    <string name="d_spot_session_later">Recent afgespeeld en Topnummers en -artiesten hebben je eigen ontwikkelaarsapp nodig: Spotify geeft ze niet aan deze login.</string>
+    <string name="d_spot_session_subtitle">Ingelogd op de eigen pagina van Spotify · alleen lezen</string>
+    <string name="d_imp_library_comes">De Gelikete nummers (%1$s nieuw) en playlists (%2$s nieuw) komen in Bibliotheek als Spotify-lijsten, aangevuld zodra hun nummers zijn gevonden. Albums en artiesten worden nog niet naar de computer gehaald.</string>
+    <string name="d_spot_download_subtitle">Uit je Spotify-gegevensdownload</string>
+    <!-- desktop/offline -->
+    <string name="d_offline_out_of_space">Deze computer zat vol</string>
+    <string name="d_offline_was_offline">Deze computer was offline</string>
+    <string name="d_offline_saved_in">Opgeslagen in %1$s</string>
+    <string name="d_offline_downloads_empty">Nummers die je downloadt, spelen hier zonder internet.</string>
+    <string name="d_offline_pick_folder">Kies een map voor downloads</string>
+    <string name="d_offline_tile_downloads">Nummers op deze computer</string>
+    <string name="d_offline_smart_info">Eén ruimte voor muziek op deze computer: vooraf geladen nummers blijven staan, en de nummers die je waarschijnlijk straks afspeelt, worden vooraf gedownload, beetje bij beetje. Als de ruimte vol is, maken de nummers waar je waarschijnlijk niet naar terugkomt plaats. Geleerd op deze computer uit wat je afspeelt, afmaakt, overslaat en liket.</string>
+    <string name="d_offline_space_info">Ruimte voor ongeveer %1$s nummers · %2$s gebruikt · %3$s vrij op deze computer</string>
+    <string name="d_offline_not_here">Je bent offline, en dit staat niet op deze computer</string>
+    <string name="d_offline_own_files_info">Nummers die je hebt als MP3-, AAC- (.m4a) of Ogg/Opus-bestanden in je muziekmappen (Bibliotheek → Lokale bestanden) spelen vanuit je bestand in plaats van de stream. Prism gebruikt alleen een bestand waarvan het zeker weet dat het hetzelfde nummer is (dezelfde titel, artiest en lengte), en alleen als het niet slechter is dan de stream: onder 128 kbps (96 voor Opus) of 44,1 kHz speelt de stream. Een lossless bestand van hetzelfde nummer gaat voor. Je bestanden worden nooit gewijzigd, verplaatst of verwijderd.</string>
+    <string name="d_offline_lossless_files">Je lossless bestanden afspelen</string>
+    <string name="d_offline_lossless_files_info">Passende FLAC-, ALAC- en WAV-bestanden in je muziekmappen (Bibliotheek → Lokale bestanden) spelen in plaats van de stream, in volledige resolutie.</string>
+    <string name="d_offline_tile_local">Nummers in je mappen</string>
+    <string name="d_offline_pick_music_folder">Kies een map met je muziek</string>
+    <string name="d_offline_add_folder">Een map toevoegen</string>
+    <string name="d_offline_remove_folder">Deze map verwijderen (de bestanden blijven)</string>
+    <string name="d_offline_local_empty">Voeg een map met je muziek toe: de nummers verschijnen hier en spelen vanaf deze computer.</string>
+    <string name="d_offline_nothing_to_play">Prism kan die bestanden niet afspelen</string>
+    <string name="d_offline_lyrics_not_saved">De songtekst kon niet in dit bestand worden opgeslagen. Het wordt misschien afgespeeld of is geopend in een ander programma.</string>
+    <string name="d_offline_size_gb">%1$s GB</string>
+    <string name="d_offline_size_mb">%1$s MB</string>
+    <!-- /desktop/offline -->
+    <!-- desktop/sound -->
+    <string name="d_sound_seconds">%1$s s</string>
+    <!-- /desktop/sound -->
+    <!-- Phone/desktop sync (plan-sync.md, section Q) -->
+    <string name="d_sync_bringing">Je Prism komt eraan…</string>
+    <string name="d_sync_here">De playlists, Looks en Replay van je telefoon zijn er</string>
+    <string name="d_sync_failed">Je Prism kon niet komen: %1$s</string>
+    <string name="d_sync_scan">Scan deze QR-code met de camera van je telefoon</string>
+    <string name="d_sync_typed">Lukt scannen niet? Tik op je telefoon op %1$s en voer %2$s en %3$s in.</string>
+    <string name="d_whats_new_sync_2">Scan de QR-code hier met de camera van je telefoon: Prism brengt je playlists, Looks en Replay, en op hetzelfde wifi blijven ze gesynchroniseerd. Te vinden in %1$s.</string>
+    <string name="d_sync_too_long">Dat duurde te lang. Controleer of je telefoon op hetzelfde wifi zit met Prism open.</string>
+    <string name="d_sync_not_pairing">%1$s koppelt nu niet voor synchronisatie. Open daar %2$s en probeer het opnieuw.</string>
+    <string name="d_sync_sign_in_first">%1$s is niet ingelogd. Scan in plaats daarvan de QR-code: dan logt hij in en koppelt hij.</string>
+    <string name="d_sync_scan_signed_out_2">Hier uitgelogd: scan de QR-code met de camera van je telefoon. Dat koppelt deze computer om te synchroniseren en logt hem in als je telefoon is ingelogd.</string>
+    <string name="d_sync_waiting">Wachten op de telefoon. Synchroniseert hij niet snel, scan de QR-code dan opnieuw.</string>
+    <string name="d_sync_mark_failed">Ingelogd op %1$s, maar de koppeling voor synchronisatie kon niet worden opgeslagen. Scan de QR-code opnieuw.</string>
+    <string name="d_sync_firewall">Windows kan vragen of Prism je netwerk mag gebruiken. Kies Toestaan. Je wifi thuis moet in de Windows-instellingen op Privénetwerk staan.</string>
+</resources>

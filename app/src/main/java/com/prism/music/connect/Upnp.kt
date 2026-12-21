@@ -50,6 +50,9 @@ data class Renderer(
 
     /** The port a Google Cast device listens on (8009 for most; speaker groups have their own). */
     val port: Int get() = runCatching { URI(location).port }.getOrDefault(-1)
+
+    /** 1.8.9.6 I269 (#793): a Google speaker group (Google Home's "Google Cast Group"), not one speaker. */
+    val isCastGroup: Boolean get() = kind == RendererKind.GOOGLE_CAST && model.equals(GoogleCastDevices.GROUP_MODEL, ignoreCase = true)
 }
 
 /** XML as UPnP devices write it, read with the platform's DOM parser (the same on the phone and in tests). */

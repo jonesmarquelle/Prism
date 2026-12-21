@@ -29,10 +29,12 @@ object BackupValue {
         else -> null
     }
 
-    fun put(p: MutablePreferences, name: String, tagged: String) {
+    /** Puts [tagged] into [p] as [name]; false when it doesn't read (an unknown kind, or a value not of its kind). */
+    fun put(p: MutablePreferences, name: String, tagged: String): Boolean {
         val kind = tagged.substringBefore(':', "")
         val text = tagged.substringAfter(':', "")
-        runCatching {
+        if (kind !in KINDS) return false
+        return runCatching {
             when (kind) {
                 "b" -> p[booleanPreferencesKey(name)] = text.toBooleanStrict()
                 "i" -> p[intPreferencesKey(name)] = text.toInt()
@@ -42,6 +44,11 @@ object BackupValue {
                 "s" -> p[stringPreferencesKey(name)] = text
                 "S" -> p[stringSetPreferencesKey(name)] = Json.decodeFromString(ListSerializer(String.serializer()), text).toSet()
             }
-        }
+        }.isSuccess
     }
+
+    /** Whether [tagged] reads as a value [put] would take. */
+    fun reads(tagged: String): Boolean = put(androidx.datastore.preferences.core.mutablePreferencesOf(), "v", tagged)
+
+    private val KINDS = setOf("b", "i", "l", "f", "d", "s", "S")
 }

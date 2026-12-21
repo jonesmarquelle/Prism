@@ -9,17 +9,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
-/** YouTube's "Most replayed" curve for a video: how much each stretch of [segmentMs] is replayed, 0..1. */
-data class Heatmap(val segmentMs: Long, val intensity: List<Float>) {
-    val durationMs: Long get() = segmentMs * intensity.size
-
-    fun encode(): String = intensity.joinToString(",") { "%.3f".format(java.util.Locale.ROOT, it) }
-
-    companion object {
-        fun decode(segmentMs: Long, s: String): Heatmap? =
-            s.split(',').mapNotNull { it.toFloatOrNull() }.takeIf { it.size >= 10 }?.let { Heatmap(segmentMs, it) }
-    }
-}
+// Heatmap (YouTube's "Most replayed" curve) and its parsing are in :core (core/.../data/Heatmap.kt), in this package.
 
 /**
  * Where a song's best part starts: the stretch YouTube's listeners replay most (the "Most replayed" heat markers on
@@ -29,6 +19,11 @@ data class Heatmap(val segmentMs: Long, val intensity: List<Float>) {
 object BestPart {
     /** Nothing in a song's opening seconds counts: everyone "replays" the start, so it's always hot. */
     const val SKIP_HEAD_MS = 5_000L
+    /**
+     * 1.9.0 swipe feed: its cards skip a song's opening 20 s. With 5 s the opening's own heat won for 6 of 30 songs in
+     * the trial (`.claude/trials-1.9.0/feed.md`); with 20 s none started in the opening.
+     */
+    const val FEED_SKIP_HEAD_MS = 20_000L
     /** A best part needs some song left after it. */
     const val SKIP_TAIL_MS = 30_000L
     /** Shorter songs (interludes, skits) have no best part to skip to. */
@@ -40,22 +35,8 @@ object BestPart {
     /** The trend around a moment: the median of the curve this far either side. */
     private const val TREND_HALF_MS = 45_000.0
 
-    /** The heat markers in a youtube.com `next` answer, or null when YouTube has none for the video (too few views). */
-    fun parse(res: JsonObject): Heatmap? {
-        val entity = res.findAll("macroMarkersListEntity").firstOrNull { it.str("markersList", "markerType") == "MARKER_TYPE_HEATMAP" }
-            ?: return null
-        val markers = entity.arr("markersList", "markers")?.mapNotNull { m ->
-            val start = m.str("startMillis")?.toLongOrNull() ?: return@mapNotNull null
-            val length = m.str("durationMillis")?.toLongOrNull() ?: return@mapNotNull null
-            val heat = m.str("intensityScoreNormalized")?.toFloatOrNull() ?: return@mapNotNull null
-            Triple(start, length, heat.coerceIn(0f, 1f))
-        }?.sortedBy { it.first } ?: return null
-        if (markers.size < 10) return null
-        // YouTube's segments are equal (the length / 100); the median is used in case one is cut short at the end.
-        val segment = markers.map { it.second }.sorted()[markers.size / 2]
-        if (segment <= 0) return null
-        return Heatmap(segment, markers.map { it.third })
-    }
+    /** The heat markers in a youtube.com `next` answer, or null when YouTube has none ([Heatmap.parse]). */
+    fun parse(res: JsonObject): Heatmap? = Heatmap.parse(res)
 
     /**
      * Where the most replayed stretch begins, in ms, for a song [durationMs] long (the heatmap's own length if 0).
@@ -65,7 +46,7 @@ object BestPart {
      * always near the start. What marks the best part is a bump above that trend: each moment is measured against
      * the median of the curve around it (about 45 s either side), and the biggest rise wins.
      */
-    fun peakMs(h: Heatmap, durationMs: Long = 0): Long? {
+    fun peakMs(h: Heatmap, durationMs: Long = 0, skipHeadMs: Long = SKIP_HEAD_MS): Long? {
         val duration = durationMs.takeIf { it > 0 } ?: h.durationMs
         if (duration < MIN_SONG_MS || h.intensity.size < 10) return null
         val seg = h.segmentMs
@@ -85,7 +66,7 @@ object BestPart {
             window[window.size / 2]
         }
         fun rise(i: Int) = smooth[i] / trend[i].coerceAtLeast(0.05f) - 1f
-        val head = maxOf(SKIP_HEAD_MS, 2 * seg)
+        val head = maxOf(skipHeadMs, 2 * seg)
         val candidates = (0 until n).filter { i -> i * seg >= head && i * seg <= duration - SKIP_TAIL_MS }
         if (candidates.isEmpty()) return null
         val peak = candidates.maxBy { rise(it) }
@@ -102,9 +83,10 @@ object BestPart {
 
     /**
      * The first time the chorus comes round, from time-synced lyrics: the earliest line of the most repeated lyric
-     * (and the lines of that block before it). Null when nothing repeats.
+     * (and the lines of that block before it). Null when nothing repeats. [skipHeadMs]: nothing before it counts (the
+     * swipe feed skips a song's opening 20 s, [FEED_SKIP_HEAD_MS]).
      */
-    fun chorusMs(lines: List<LyricLine>, durationMs: Long): Long? {
+    fun chorusMs(lines: List<LyricLine>, durationMs: Long, skipHeadMs: Long = SKIP_HEAD_MS): Long? {
         if (durationMs in 1 until MIN_SONG_MS) return null
         val timed = lines.filter { it.timeMs >= 0 && !it.isGap && it.text.isNotBlank() }
         if (timed.size < 4) return null
@@ -114,10 +96,10 @@ object BestPart {
         if (most < 2) return null
         val limit = if (durationMs > 0) durationMs - SKIP_TAIL_MS else Long.MAX_VALUE
         // The first line of the chorus block: walk back over lines that repeat as often (they're the same block).
-        val first = keys.indices.firstOrNull { i -> counts[keys[i]] == most && timed[i].timeMs >= SKIP_HEAD_MS && timed[i].timeMs <= limit } ?: return null
+        val first = keys.indices.firstOrNull { i -> counts[keys[i]] == most && timed[i].timeMs >= skipHeadMs && timed[i].timeMs <= limit } ?: return null
         var start = first
         while (start - 1 >= 0 && (counts[keys[start - 1]] ?: 0) >= 2 && (counts[keys[start - 1]] ?: 0) >= most - 1 &&
-            timed[start - 1].timeMs >= SKIP_HEAD_MS && first - start < 4
+            timed[start - 1].timeMs >= skipHeadMs && first - start < 4
         ) start--
         return timed[start].timeMs
     }

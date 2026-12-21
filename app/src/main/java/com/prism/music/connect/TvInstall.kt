@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
 /**
- * Prism on a TV (1.8.0): while Settings → Speakers, TVs & browser → "Share Prism with a TV" is on, this phone hands its
+ * Prism on a TV (1.8.0): while Settings → Speakers & TVs → "Share Prism with a TV" is on, this phone hands its
  * own copy of Prism to a TV on the same Wi-Fi. A TV can't scan a QR code and a phone can't install an app on another
  * device, so the TV fetches it: the address goes into the Downloader app (or a TV browser), and the address itself is
  * the APK (no page to click through with a remote). Local network only ([Lan.isLocal]); stops when the page goes.

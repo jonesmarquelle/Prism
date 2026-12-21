@@ -201,6 +201,114 @@ class AndroidAutoResumeTest {
         assertEquals(61_000L, s.player.currentPosition)
     }
 
+    /** Marks [ids] as the finished downloads in Prism's downloads (as the downloads' own state holds it). */
+    private fun markDownloaded(vararg ids: String) {
+        // Its own background load of the index runs once after creation: let it finish first so it can't overwrite this.
+        app.container.downloads
+        Thread.sleep(500); idle()
+        val infos = ids.associateWith { id -> com.prism.music.download.DownloadInfo(songs.first { it.id == id }, androidx.media3.exoplayer.offline.Download.STATE_COMPLETED, 100f, 1L) }
+        for (name in listOf("_media", "_downloads")) {
+            val field = app.container.downloads.javaClass.getDeclaredField(name).apply { isAccessible = true }
+            @Suppress("UNCHECKED_CAST")
+            (field.get(app.container.downloads) as kotlinx.coroutines.flow.MutableStateFlow<Map<String, com.prism.music.download.DownloadInfo>>).value = infos
+        }
+    }
+
+    /**
+     * I203 (1.8.9.6): offline, a restored song that is downloaded still plays from here, so the car gets it ready, paused
+     * (it used to show nothing). A song that isn't downloaded stays as it was ([offlineTheCarConnectingLeavesTheRestoredQueueAsItWas]).
+     */
+    @Test fun offlineADownloadedRestoredSongIsReadyForTheCarPaused() {
+        online(false)
+        val s = restarted()
+        markDownloaded("car2")
+        connect(s, gearhead)
+        assertNotEquals(Player.STATE_IDLE, s.player.playbackState)
+        assertFalse(s.player.playWhenReady)
+        assertEquals("car2", s.player.currentMediaItem?.mediaId)
+        assertEquals(61_000L, s.player.currentPosition)
+        idle()
+        assertFalse(s.player.playWhenReady)
+        assertFalse(s.player.isPlaying)
+        assertEquals("car2", s.player.currentMediaItem?.mediaId)
+    }
+
+    /**
+     * I203, second read: the download list loads in the background, so after a restart the car can connect before it
+     * has arrived. Then the song is got ready, paused, as soon as the list says it is downloaded.
+     */
+    @Test fun offlineTheDownloadListArrivingAfterTheCarGetsTheSongReadyPaused() {
+        online(false)
+        val s = restarted()
+        app.container.downloads
+        Thread.sleep(500); idle()
+        connect(s, gearhead)
+        idle()
+        assertEquals("not downloaded as far as the list knows yet", Player.STATE_IDLE, s.player.playbackState)
+        markDownloaded("car2")
+        idle()
+        assertNotEquals(Player.STATE_IDLE, s.player.playbackState)
+        assertFalse(s.player.playWhenReady)
+        assertFalse(s.player.isPlaying)
+        assertEquals("car2", s.player.currentMediaItem?.mediaId)
+        assertEquals(61_000L, s.player.currentPosition)
+    }
+
+    /**
+     * 1.9.0 check P3: with the car connected, Prism swiped away stops the player for good (I330); a download finishing
+     * afterwards got it ready again, and its notification and Play came back.
+     */
+    @Test fun aDownloadFinishingAfterPrismWasSwipedAwayLeavesThePlayerStopped() {
+        online(false)
+        val s = restarted()
+        markDownloaded("car2")
+        connect(s, gearhead)
+        assertNotEquals(Player.STATE_IDLE, s.player.playbackState)
+        s.onTaskRemoved(null)
+        assertEquals(Player.STATE_IDLE, s.player.playbackState)
+        markDownloaded("car1", "car2")
+        idle()
+        assertEquals(Player.STATE_IDLE, s.player.playbackState)
+    }
+
+    /** The same when the restored song was still waiting for the download list as Prism was swiped away. */
+    @Test fun theDownloadListArrivingAfterPrismWasSwipedAwayLeavesThePlayerStopped() {
+        online(false)
+        val s = restarted()
+        app.container.downloads
+        Thread.sleep(500); idle()
+        connect(s, gearhead)
+        s.onTaskRemoved(null)
+        markDownloaded("car2")
+        idle()
+        assertEquals(Player.STATE_IDLE, s.player.playbackState)
+    }
+
+    /** Closed in an earlier run ("notification_closed" is kept on disk), I203 still holds: a restarted Prism gets the car its song. */
+    @Test fun swipedAwayInAnEarlierRunTheListArrivingStillGetsTheSongReady() {
+        app.getSharedPreferences("playback_service", android.content.Context.MODE_PRIVATE).edit().putBoolean("notification_closed", true).commit()
+        online(false)
+        val s = restarted()
+        app.container.downloads
+        Thread.sleep(500); idle()
+        connect(s, gearhead)
+        markDownloaded("car2")
+        idle()
+        assertNotEquals(Player.STATE_IDLE, s.player.playbackState)
+        assertFalse(s.player.playWhenReady)
+    }
+
+    /** Offline, only the current song counts: another song being downloaded doesn't get the car anything. */
+    @Test fun offlineADownloadOfAnotherSongLeavesTheQueueAsItWas() {
+        online(false)
+        val s = restarted()
+        markDownloaded("car1")
+        connect(s, gearhead)
+        idle()
+        assertEquals(Player.STATE_IDLE, s.player.playbackState)
+        assertFalse(s.player.playWhenReady)
+    }
+
     /**
      * The car's getting-ready fails (here: the next song couldn't be had, the error that otherwise moves on and plays at
      * once): the restored song stays current, paused.

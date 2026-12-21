@@ -78,8 +78,16 @@ val rootIndex: List<SettingEntry> by lazy {
         SettingEntry(null, tr(R.string.performance), tr(R.string.performance_mode_is_on), tr(R.string.paused_effects_turn_off)),
         SettingEntry(null, tr(R.string.performance), tr(R.string.performance_mode_pauses), tr(R.string.performance_mode_pauses_keywords)),
         SettingEntry(null, tr(R.string.performance), tr(R.string.screen_speed), tr(R.string.screen_speed_keywords) + " " + tr(R.string.smooth_scrolling)),
+        // 1.8.9.6 (S6): the Guide's row is on the root (App group); the result opens the Guide itself.
+        SettingEntry(
+            null, "", tr(R.string.guide), tr(R.string.guide_keywords) + " " + tr(R.string.take_the_tour),
+            route = Routes.GUIDE, routeTitle = tr(R.string.settings),
+        ),
     )
 }
+
+/** The Guide's row on the root (its [settingsRootEntry] key; not a page of the map). */
+internal const val GUIDE_ROOT_ENTRY = "guide"
 
 /** On a root entry's row: the key of the page it opens (for tests; the row's test tag is the kit's Link row's). */
 val SettingsRootEntry = SemanticsPropertyKey<String>("settings_root_entry")
@@ -193,7 +201,7 @@ internal fun SettingsRootContent(
             SwitchRow(
                 tr(R.string.performance_mode), settings.performanceMode,
                 value = if (settings.performanceMode) tr(R.string.on_prism_is_drawn_lightly) else tr(R.string.for_slower_phones_lighter_fewer_effects),
-                info = tr(R.string.pauses_every_feature_still_works_and, PERFORMANCE_PAUSES.lowercase()),
+                info = tr(R.string.pauses_every_feature_still_works_and, PERFORMANCE_PAUSES),
                 onChange = onPerformance,
             )
             // #614 (1.8.8.5): what it pauses, while it's on: every part ticked as before; untick one to keep it running
@@ -224,6 +232,8 @@ internal fun SettingsRootContent(
                 // Each group's tiles are one stop of the listener's light, red at the top to violet at the foot.
                 val tile = PrismTokens.spectrumAt(i / (groupCount - 1).coerceAtLeast(1).toFloat())
                 SettingsGroup(group.title) {
+                    // 1.8.9.6 (S6): the Guide is a row of the root's last group, one tap away, not in Backup & about's About.
+                    if (group == SettingsRootGroup.APP) RootRow(GUIDE_ROOT_ENTRY, PrismIcons.Bookmark, tile, tr(R.string.guide), tr(R.string.guide_info)) { onRoute(Routes.GUIDE) }
                     pages.forEach { p ->
                         RootRow(p.key, p.icon, tile, p.title, p.value(settings, dark), selected = p == selected) { onOpen(p, null) }
                     }
@@ -266,7 +276,8 @@ internal fun RootRow(pageKey: String, icon: ImageVector, tile: Color, title: Str
             Text(title, style = MaterialTheme.typography.titleMedium, color = scheme.onSurface)
             if (value.isNotBlank()) Text(
                 value, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface.copy(alpha = 0.7f),
-                maxLines = if (large) Int.MAX_VALUE else 1, overflow = TextOverflow.Ellipsis,
+                // 1.9.0 walk: two lines, so a longer summary (Guide's, or a long language's) isn't cut mid-word.
+                maxLines = if (large) Int.MAX_VALUE else 2, overflow = TextOverflow.Ellipsis,
             )
         }
         Spacer(Modifier.width(12.dp))

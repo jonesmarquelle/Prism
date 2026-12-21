@@ -358,6 +358,8 @@ class Backup(private val c: AppContainer) {
             put(com.prism.music.data.spotify.SpotifyStore.AUTH_PREFS, null)
             // The Discord sign-in is a key to the whole Discord account; Prism Connect's pairings belong to this phone.
             listOf("discord", "connect_remote", "connect_handoff").forEach { put(it, null) }
+            // 1.9.0: sync's computers' last addresses on this phone's home network.
+            put(com.prism.music.AppContainer.SYNC_ADDRESSES, null)
             // The song cache's formats describe this phone's cache, which a backup doesn't carry.
             put("cache_formats", null)
             // What this sitting's mixes have played (1.8.2): over within hours, nothing a restored phone would want.
@@ -396,7 +398,20 @@ class Backup(private val c: AppContainer) {
             // 1.8.7 §3.2: the music videos' songs as YouTube and Prism's matches paired them, learned again when missing.
             // (The listener's picks go with the Library, download stand-ins with the Downloads, in their own files.)
             put(com.prism.music.data.meta.PlaysAs.DIR, null)
+            // Sync's own data (plan-sync.md): never in a backup. A restore starts it afresh ([applyPending]).
+            put(SYNC_DIR, null)
+            // I341 (#831): work and cache folders went into "Settings & looks" (a backup over 500 MB) because anything not
+            // named here counts as Settings. lyrics-tags holds work copies of audio files, seasonal the holiday mixes and
+            // covers made ahead, autoeq the downloaded headphone index, karaoke the made reference pitch of each song:
+            // all made or downloaded again when missing.
+            listOf("lyrics-tags", "seasonal", "autoeq", "karaoke").forEach { put(it, null) }
+            // What the listener chose is a setting: their own Looks (and the photos and fonts those use), the font picked
+            // in Settings, and the photos picked as backgrounds.
+            listOf("looks", "fonts", "backdrops").forEach { put(it, BackupPart.SETTINGS) }
         }
+
+        /** Sync's folder under files/ (com.prism.music.sync.PhoneSync). */
+        const val SYNC_DIR = "sync"
 
         internal fun prefsPart(name: String): BackupPart? = if (name in PREFS_PARTS) PREFS_PARTS[name] else BackupPart.SETTINGS
         internal fun filePart(top: String): BackupPart? = if (top in FILE_PARTS) FILE_PARTS[top] else BackupPart.SETTINGS
@@ -458,6 +473,9 @@ class Backup(private val c: AppContainer) {
                     File(files, RESTORED_SETTINGS).writeText(InnerTube.json.encodeToString(RestoredSettings.serializer(), RestoredSettings(m.parts.orEmpty(), values)))
                 }
                 if (!m.withDownloads && m.downloads.isNotEmpty()) manifestFile.copyTo(File(files, REDOWNLOAD), overwrite = true)
+                // Sync starts afresh, as a new device: it never reuses its old change numbers, and its first exchange with
+                // each other device only adds (the restored copy deletes nothing there).
+                File(files, SYNC_DIR).deleteRecursively()
             }
             staging.deleteRecursively()
         }

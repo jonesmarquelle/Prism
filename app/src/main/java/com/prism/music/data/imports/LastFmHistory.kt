@@ -96,9 +96,26 @@ object LastFmHistory {
         while (page <= pages) {
             var p: Page? = null
             for (attempt in 1..TRIES) {
-                p = runCatching { page(fetch(page), later) }.getOrNull()
+                val body = try {
+                    fetch(page)
+                } catch (e: kotlinx.coroutines.CancellationException) {
+                    throw e
+                } catch (e: com.prism.music.data.lastfm.LastFm.LastFmError) {
+                    if (e.code == com.prism.music.data.lastfm.LastFm.ERROR_PRO_REQUIRED) throw e
+                    null
+                } catch (_: Exception) {
+                    null
+                }
+                if (body != null) {
+                    errorOf(body)?.let { (code, msg) ->
+                        if (code == com.prism.music.data.lastfm.LastFm.ERROR_PRO_REQUIRED) {
+                            throw com.prism.music.data.lastfm.LastFm.LastFmError(code, msg)
+                        }
+                    }
+                    p = page(body, later)
+                }
                 if (p != null) break
-                delay(pause * attempt * 4)
+                if (attempt < TRIES) delay(pause * attempt * 4)
             }
             p ?: return Read(read, finished = false)
             pages = p.totalPages.coerceAtLeast(1)

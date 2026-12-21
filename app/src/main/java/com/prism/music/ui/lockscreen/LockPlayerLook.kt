@@ -95,7 +95,7 @@ internal class LockPlayerLook(val ground: @Composable () -> Unit, val bar: LockB
 internal fun rememberLockPlayerLook(s: AppSettings, art: String?, hidden: Boolean, wave: FloatArray? = null): LockPlayerLook? {
     if (!s.view.lockScreenPlayerLook) return null
     val cover = art.takeUnless { hidden }
-    val bg = s.player.background
+    val bg = s.player.background.resolve(androidx.compose.foundation.isSystemInDarkTheme())
     // Only the one that's up is worked out, as on the player.
     val mesh = rememberArtworkMesh(cover.takeIf { bg == PlayerBackground.MESH || bg == PlayerBackground.WHITE })
     val gradient = rememberCoverGradient(cover.takeIf { bg == PlayerBackground.GRADIENT || bg == PlayerBackground.ONE_COLOR })
@@ -116,7 +116,7 @@ internal fun LockPlayerGround(s: AppSettings, mesh: ArtworkMesh?, blur: ImageBit
     val show = s.player.backdropShow
     // Clipped: the blurred cover and the drawn backgrounds reach a little past their edges.
     Box(Modifier.fillMaxSize().clipToBounds().background(Color.Black)) {
-        when (s.player.background) {
+        when (s.player.background.resolve(androidx.compose.foundation.isSystemInDarkTheme())) {
             PlayerBackground.MESH, PlayerBackground.WHITE ->
                 if (!hidden) ArtworkMeshBackdrop(mesh, speed = 0f, intensity = s.meshIntensity, blur = s.player.blur, liveBlur = false)
             PlayerBackground.BLUR -> if (!hidden) {
@@ -136,7 +136,7 @@ internal fun LockPlayerGround(s: AppSettings, mesh: ArtworkMesh?, blur: ImageBit
                 Blackout(show)
             }
             PlayerBackground.THEME -> ThemeBackdrop()
-            PlayerBackground.BLACK -> {}
+            PlayerBackground.BLACK, PlayerBackground.FOLLOW_PHONE -> {}
             PlayerBackground.GRADIENT -> if (!hidden) CoverGradientBackdrop(gradient, s.view.gradientDepth)
             PlayerBackground.ONE_COLOR -> if (!hidden) CoverGradientBackdrop(gradient?.oneColor(), s.view.gradientDepth)
         }

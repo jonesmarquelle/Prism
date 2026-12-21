@@ -40,11 +40,22 @@ class LikedPlaylist(private val c: AppContainer) {
         c.scope.launch { c.library.likedIds.drop(1).debounce(4_000).collect { if (playlistId.value != null) sync() } }
     }
 
-    /** Oldest like first (any just-liked song the ordered list hasn't caught up with goes last). */
-    private fun likedOldestFirst(): List<String> {
-        val ordered = c.library.liked.value.asReversed().map { it.id }
-        // Files on the phone aren't on YouTube, so they can't go in a YouTube playlist.
-        return (ordered + c.library.likedIds.value).distinct().filterNot { it.startsWith(com.prism.music.data.model.Song.LOCAL_PREFIX) }
+    private val received = c.app.getSharedPreferences(com.prism.music.sync.PhoneSync.RECEIVED_LIKES, Context.MODE_PRIVATE)
+
+    /**
+     * Oldest like first (any just-liked song the ordered list hasn't caught up with goes last). A like that came from
+     * another device over home sync isn't the account's: it never goes to YouTube, this playlist included.
+     */
+    private fun likedOldestFirst(): List<String> =
+        mirrorIds(c.library.liked.value.asReversed().map { it.id }, c.library.likedIds.value, com.prism.music.sync.PhoneSync.receivedLikes(received))
+
+    companion object {
+        /**
+         * The songs the playlist holds, oldest like first: [ordered], then liked ids it hasn't caught up with. Never a
+         * file on the phone (not on YouTube), nor a like that came from another device over home sync ([received]).
+         */
+        fun mirrorIds(ordered: List<String>, likedIds: Collection<String>, received: Set<String>): List<String> =
+            (ordered + likedIds).distinct().filterNot { it.startsWith(com.prism.music.data.model.Song.LOCAL_PREFIX) || it in received }
     }
 
     /** Makes the playlist from every liked song and starts keeping it up to date. */

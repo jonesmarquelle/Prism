@@ -31,8 +31,13 @@ internal fun DiscoverMixSection(cfg: HomeSectionConfig, online: Boolean) {
     LaunchedEffect(id) { c.scope.launch { runCatching { c.discover.refresh(id) } } }
     val mixes by c.discover.mixes.collectAsState()
     val mix = mixes[id] ?: return
-    // Offline, only what plays without a connection (new songs mostly don't).
-    val songs = remember(mix, online) { if (online) mix.songs else mix.songs.filter { c.availableOffline(it.id) } }
+    val disliked by c.library.dislikedIds.collectAsState()
+    // Offline, only what plays without a connection (new songs mostly don't); disliked songs leave right away (I338 #625).
+    val songs = remember(mix, online, disliked) {
+        val clean = com.prism.music.data.foryou.MadeForYou.filterDisliked(mix.id, mix.songs, disliked)
+        if (online) clean else clean.filter { c.availableOffline(it.id) }
+    }
+    if (songs.isEmpty()) return
     SongSection(
         cfg, cfg.titled(), mix.subtitle, songs,
         // A mix's queue: its skips and listens teach recommendations, as a Daily Mix's do.

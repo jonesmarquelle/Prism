@@ -1,0 +1,456 @@
+# Every stored setting of the phone, its settings page and its desktop class, from C:/Dev/Prism/.claude/desktop/settings-map.md (2026-12-06).
+# A: same on a computer. B: a desktop version. C: no meaning on a computer. D: waits for a feature not on the desktop yet. X: not a choice.
+# Columns (tab-separated): page, key, class, "look" when a Look carries it, what it does, the desktop note.
+Settings root	performance_keeps	B		Parts Performance mode keeps running	Same list, trimmed to desktop parts
+Settings root	screen_speed	C		Asks the phone screen for a refresh rate	Windows sets refresh rate
+Settings root	performance_mode	A		Pauses heavy looks and effects	
+Settings root	performance_offered	X		Slow-phone offer was answered	
+Theme & colors	theme_mode	A	look	System, light or dark theme	Follow Windows theme
+Theme & colors	pure_black	A	look	Pure black dark theme	
+Theme & colors	color_source	A	look	Where the accent comes from	Check wallpaper-based option on Windows
+Theme & colors	accent	A	look	Accent color	
+Theme & colors	liquid_glass	A	look	Refracting Liquid Glass	Needs a Skia shader
+Theme & colors	glass_kind	A	look	Regular or clear glass	
+Theme & colors	light_style	A	look	Split light in spectrum or white	
+Theme & colors	accent_exact	A	look	Accent exactly as picked	
+Theme & colors	accent_light	A	look	Different accent on light pages	
+Theme & colors	spectrum_preset	A	look	Split-light color preset	
+Theme & colors	spectrum_stops	A	look	Custom split-light colors	
+Theme & colors	spectrum_bands	A	look	Split light in hard bands	
+Theme & colors	surface_tint	A	look	What tints the surfaces	
+Theme & colors	surface_tint_strength	A	look	How strong the tint is	
+Theme & colors	surface_color	A	look	Custom surface tint color	
+Theme & colors	contrast_level	A	look	Contrast level	
+Theme & colors	artwork_swatch	A	look	Which cover color is used	
+Theme & colors	artwork_vivid	A	look	Keep cover colors lively	
+Theme & colors	artwork_change	A	look	How colors change between songs	
+Theme & colors	page_picture_accent	A	look	Pages take accent from their picture	
+Theme & colors	frosted_glass	A	look	Floating bars blur what's behind	Player bar and panels
+Theme & colors	backdrops	A	look	Background per screen (style, photo, color)	Screen list changes to desktop screens
+Theme & colors	backdrop_dim	A	look	Theme wash over backgrounds	
+Theme & colors	backdrop_motion	A	look	Backgrounds move	
+Theme & colors	reduce_motion	A	look	Turns animations down	
+Theme & colors	playing_page_color	A	look	Playing row in page picture color	
+Theme & colors	frosted_pages	A	look	Frosted page headers	
+Theme & colors	page_slide	A		Pages slide in	
+Theme & colors	screen_fades	A		Pages fade into each other	
+Theme & colors	backdrop_fade	A	look	Now playing background crossfades covers	
+Theme & colors	glass_blur	A	look	Glass blur amount	
+Theme & colors	glass_frost	A	look	Glass frost amount	
+Theme & colors	glass_more	A	look	Glass in more places	
+Text & icons	square_video_covers	A		Square covers for videos	
+Text & icons	font_choice	A	look	App font	
+Text & icons	app_font_name	X	look	Imported app font's name	Written with font_choice
+Text & icons	font_stamp	X		Font import time stamp	
+Text & icons	text_scale	A	look	Text size	
+Text & icons	corners	A	look	Corner style	
+Text & icons	corner_scale	A	look	Corner roundness amount	
+Text & icons	cover_shape_songs	A	look	Song cover shape	
+Text & icons	cover_shape_albums	A	look	Album cover shape	
+Text & icons	cover_shape_artists	A	look	Artist picture shape	
+Text & icons	button_shape	A	look	Button shape	
+Text & icons	play_outlined	A	look	Outlined play button	
+Text & icons	type_classic	A	look	Classic 1.6 type	
+Text & icons	controls_classic	A	look	Classic 1.6 switches and sliders	
+Text & icons	type_weight	A	look	Text weight	
+Text & icons	type_spacing	A	look	Letter spacing	
+Text & icons	title_font	A	look	Separate title font	
+Player	full_bleed_artwork	B	look	Cover runs edge to edge	Cover fills the left half of full player
+Player	video_full_bleed	D	look	Video fills top of player	Video picture
+Player	immersive_player	B		Cover fills screen, lyrics over it	Full-window / full-screen view
+Player	immersive_art	B	look	How the immersive cover is sized	Full-window view
+Player	immersive_lyrics	B	look	Where immersive lyrics sit	Full-window view
+Player	immersive_controls	B	look	Immersive keeps transport shown	Full window: stay vs show on mouse move
+Player	player_shuffle_repeat	A	look	Shuffle and repeat on player	
+Player	canvas_enabled	A		Canvas (moving covers) on	With Animated covers (desktop/picture)
+Player	hide_volume_bar	A	look	Hide the volume slider	
+Player	show_playing_from	A	look	"Playing from" line	
+Player	lyrics_on_player	B		Current lyric under the cover	Line under cover when lyrics panel is closed
+Player	show_quality	A		Stream quality under progress bar	
+Player	best_part_button	A		Skip to best part button	
+Player	show_video_switch	A		Song / Video switch	Music videos (desktop/picture)
+Player	show_track_length	A		Right time: length or time left	
+Player	cover_shape_player	A	look	Player cover shape	
+Player	player_title_weight	A	look	Player title weight	
+Player	play_ring	A	look	Split-light ring on play button	
+Player	player_background	A	look	Player background style	8 styles
+Player	player_backdrop_show	A	look	How much background shows through	
+Player	player_art_corners	A	look	Player cover corner radius	
+Player	transport_style	A	look	Play/skip button style	
+Player	cover_size	A	look	Player cover size	Relative to the pane
+Player	scrubber_style	A	look	Progress bar style	5 styles
+Player	art_shrink_on_pause	A	look	Cover shrinks when paused	
+Player	show_output_device	B	look	Output device name on player	Output device button in player bar
+Player	player_layout	A	look	Standard, cover, lyrics, minimal, vinyl, cassette	Each redrawn for a wide window
+Player	vinyl_tonearm	A	look	Vinyl tonearm	
+Player	vinyl_tonearm_style	A	look	Tonearm style	
+Player	player_deck	A	look	Order of control rows under cover	
+Player	player_buttons	B	look	Which buttons the player row has	Full player / player bar button picker
+Player	scrubber_color	A	look	Progress bar color	
+Player	player_title_align	A	look	Title alignment	
+Player	player_title_size	A	look	Title size	
+Player	player_title_scroll	A	look	Long titles scroll	
+Player	player_times	A	look	Which times show	
+Player	mesh_speed	A	look	Color mesh speed	
+Player	mesh_intensity	A	look	Color mesh strength	
+Player	player_blur	A	look	Background blur amount	
+Player	canvas_fills_background	A	look	Canvas fills the whole player	Canvas sheet (desktop/picture)
+Player	scrubber_thickness	A	look	Progress bar thickness	
+Player	scrubber_thumb	A	look	Progress bar handle	
+Player	volume_matches_progress	A	look	Volume slider styled like progress bar	
+Player	player_handle	C	look	Drag-down handle on player	
+Player	player_nav_band	C	look	Band behind Android navigation bar	
+Player	visualizer	A	look	Visualizer style	Needs audio levels from desktop audio
+Player	visualizer_color	A	look	Visualizer color	
+Player	immersive_background	B	look	Background in immersive mode	Full-window view
+Player	volume_control	B		Slider changes phone or Prism volume	Windows volume or Prism volume
+Player	panel_player	B	look	Controls while lyrics/queue are open	Full view auto-hide / compact controls
+Player	queue_headings	A	look	Played / Up next headings	
+Player	queue_dj_chip	D	look	DJ button in queue	DJ mode
+Player	immersive_video	D	look	Video behind immersive lyrics	Video picture
+Player	bleed_fit	B	look	Edge-to-edge cover: crop or whole	Left-half cover fill
+Player	cover_flight	B	look	Cover flies from mini player	Cover flies from player bar
+Player	video_controls_hide	D	look	Controls hide over video	Video picture
+Player	desk_mode	C		Ambient screen while phone charges	
+Player	player_remembers_page	B		Reopen on cover, lyrics or queue	Remember open side panel
+Player	lyrics_steady	B		Lyric scrolling snaps back less eagerly	Mouse-wheel scroll behavior
+Player	cover_flight_back	B	look	Cover flies back on close	Back into the player bar
+Player	video_buttons_hide	D	look	Buttons hide over video	Video picture
+Player	bleed_roomy	B	look	Smaller controls over full picture	Left-half cover fill
+Player	queue_lengths	A	look	Song lengths in queue	
+Player	queue_played_moves	A	look	Drag already played songs	
+Player	queue_tidy	B	look	No remove buttons in queue	Show remove on hover / right-click only
+Player	scroll_shows_controls	B		Scrolling up brings controls back	Goes with auto-hiding controls
+Player	crossfade_mark	D	look	Crossfade mark on progress bar	Mix
+Player	blend_covers	D	look	Covers dissolve during crossfade	Mix
+Player	player_buttons_pill	A	look	Button row in one capsule	
+Player	crossfade_shape	D	look	Progress bar tapers at crossfade	Mix
+Player	player_artist_links	A	look	Each artist name opens its page	
+Player	player_gradient_depth	A	look	Gradient background darkness	
+Player	lock_screen_player	C		Prism lock screen	
+Player	lock_screen_layout	C		Lock screen layout	
+Player	lock_screen_volume	C		Lock screen volume	
+Player	lock_screen_like	C		Lock screen like button	
+Player	lock_screen_output	C		Lock screen output	
+Player	lock_screen_repeat	C		Lock screen repeat	
+Player	lock_screen_up_next	C		Lock screen up next	
+Player	lock_screen_paused	C		Lock screen stays when paused	
+Player	lock_screen_hide_song	C		Hide song on lock screen	
+Player	player_screen_on	B		Keep screen on with player open	Block Windows display sleep in full view
+Player	sideways_video_full	C		Turned phone fills screen with video	
+Player	canvas_covers	A		Animated covers play	
+Player	canvas_use_videos	A		Loops cut from music videos	Canvas sheet (desktop/picture)
+Player	canvas_video_first	A		Video loop before animated cover	Canvas sheet (desktop/picture)
+Player	canvas_keep_controls	A		Controls stay over Canvas	Canvas sheet (desktop/picture)
+Player	canvas_lyrics	A		Sung line over Canvas	Canvas sheet (desktop/picture)
+Player	canvas_lighter	A		Lower-resolution loops	Canvas sheet (desktop/picture)
+Player	canvas_videos_cellular	C		Video loops on mobile data	
+Player	canvas_spotify_first	A		Spotify's canvas first	Canvas sheet, while signed in with the Spotify session (desktop/picture)
+Player	canvas_spotify_offered	X		Spotify canvas offer answered	
+Player	canvas_moves_in_saver	D		Canvas moves in battery saver	Canvas
+Player	canvas_immersive_source	D		Canvas source in immersive	Canvas
+Player	canvas_brightness	A	look	Canvas brightness	Canvas sheet (desktop/picture)
+Player	lock_screen_player_look	C	look	Lock screen copies player look	
+Player	player_hidden_parts	B	look	Hidden player parts	Desktop full player's part list
+Player	player_menu_hidden	B		Hidden items in player menu	Player ⋯ / right-click menu
+Player	player_menu_tiles	B		Big tiles in player menu	Top items of player menu
+Lyrics & Sing	lyrics_blur	A	look	Blur other lines	
+Lyrics & Sing	lyrics_progress_line	A	look	Progress line on lyrics	
+Lyrics & Sing	lyrics_source_button	A	look	Source button on lyrics	
+Lyrics & Sing	lyrics_sing_button	A		Sing button on lyrics	Sing
+Lyrics & Sing	lyrics_order	A		Lyric source order	
+Lyrics & Sing	lyrics_off	A		Lyric sources turned off	
+Lyrics & Sing	prefer_synced	A		Prefer synced lyrics	
+Lyrics & Sing	skip_censored	A		Skip censored sources	
+Lyrics & Sing	lyrics_translate	A		Translate lyrics	
+Lyrics & Sing	lyrics_translate_to	A		Translation language	
+Lyrics & Sing	lyrics_translate_only	A		Translation replaces original	
+Lyrics & Sing	lyrics_file_words	D		Word timing in saved files	Downloads
+Lyrics & Sing	lyrics_file_translation	D		Translation in saved files	Downloads
+Lyrics & Sing	romanize_lyrics	A		Romanized lyrics	
+Lyrics & Sing	romanize_all	A		Romanize own-language script too	
+Lyrics & Sing	sing_always_ready	A		Prepare Sing ahead	Sing
+Lyrics & Sing	sing_cache_mb	A		Space for separated vocals	Sing
+Lyrics & Sing	lyrics_scale	A	look	Lyric size	
+Lyrics & Sing	lyrics_font	A	look	Lyric font	
+Lyrics & Sing	lyrics_font_name	X		Imported lyric font's name	
+Lyrics & Sing	lyrics_align	A	look	Lyric alignment	
+Lyrics & Sing	lyrics_style	A	look	Lyric style preset	6 presets
+Lyrics & Sing	lyrics_blur_amount	A	look	Blur amount	
+Lyrics & Sing	lyrics_spacing	A	look	Line spacing	
+Lyrics & Sing	lyrics_others_alpha	A	look	Fade of other lines	
+Lyrics & Sing	lyrics_sung_color	A	look	Sung text color	
+Lyrics & Sing	lyrics_sung_custom	A	look	Custom sung color	
+Lyrics & Sing	lyrics_other_color	A	look	Unsung text color	
+Lyrics & Sing	lyrics_other_custom	A	look	Custom unsung color	
+Lyrics & Sing	lyrics_weight	A	look	Lyric weight	
+Lyrics & Sing	lyrics_backing_size	A	look	Backing vocal size	
+Lyrics & Sing	lyrics_shadow	A	look	Text shadow	
+Lyrics & Sing	lyrics_uppercase	A	look	All capitals	
+Lyrics & Sing	lyrics_ahead	A	look	How upcoming lines show	
+Lyrics & Sing	lyrics_position	A	look	Where the sung line sits	
+Lyrics & Sing	lyrics_extra_size	A	look	Translation/romanization size	
+Lyrics & Sing	lyrics_extra_color	A	look	Translation/romanization color	
+Lyrics & Sing	lyrics_extra_italic	A	look	Translation/romanization italic	
+Lyrics & Sing	lyrics_extra_place	A	look	Translation/romanization above or below	
+Lyrics & Sing	lyrics_background	A	look	Lyrics background	The Canvas choice waits for Canvas
+Lyrics & Sing	lyrics_bg_color	A	look	Background color	
+Lyrics & Sing	lyrics_bg_color2	A	look	Second background color	
+Lyrics & Sing	lyrics_gap_mark	A	look	Dots or note in gaps	
+Lyrics & Sing	lyrics_strip_align	B	look	Alignment of current-lyric strip	Line under the cover
+Lyrics & Sing	lyrics_strip_two_lines	B	look	Strip shows two lines	Line under the cover
+Lyrics & Sing	lyrics_motion	A	look	Active word animation	5 motions
+Lyrics & Sing	lyrics_word_by_word	A	look	Word-by-word highlight	
+Lyrics & Sing	lyrics_card	A	look	Lyrics on a card	
+Lyrics & Sing	lyrics_halo	A	look	Glow around sung words	
+Lyrics & Sing	lyrics_bold_lines	A	look	Bold lines	
+Lyrics & Sing	embedded_lyrics	A		Lyrics stored in song files	
+Lyrics & Sing	lyrics_offset_ms	A		Global lyric timing offset	
+Lyrics & Sing	lyrics_on_videos	A	look	Lyrics over music videos	Music videos (desktop/picture)
+Lyrics & Sing	floating_lyrics	B		Floating lyrics bubble	Always-on-top lyrics window
+Lyrics & Sing	lyrics_motion_speed	A	look	Lyric animation speed	
+Home & library	replay_card	A	look	Home Replay card look	Replay stats
+Home & library	search_keyboard	C		Search opens the on-screen keyboard	Desktop just focuses the box
+Home & library	home_layout	A		Home sections and order	
+Home & library	auto_add_sections	A		Add new Home sections	
+Home & library	home_hide_kinds	A		Hidden kinds of Home items	
+Home & library	search_sections	A		Sections on empty Search	
+Home & library	search_chips	A		Search filter chip order	
+Home & library	home_header	A	look	Greeting, none, picture, now playing	
+Home & library	home_header_height	A	look	Header height	
+Home & library	home_header_picture	A		Header picture	
+Home & library	greeting_text	A		Custom greeting	
+Home & library	greeting_show_name	A		Name in greeting	
+Home & library	home_shortcuts	A		Shortcut tiles	Hide Downloads, EQ, Together, Replay tiles
+Home & library	home_recent_tiles	A		Number of recent tiles	
+Home & library	home_playlists	A		Pinned playlists on Home	
+Home & library	home_customize_button	A		Customize button on Home	
+Home & library	home_continue	A		Continue listening	
+Home & library	quick_picks_radio	A		Quick pick click starts radio	
+Home & library	speed_dial_youtube_only	A		Only YouTube's Speed dial tiles	
+Home & library	home_customize_top_button	A		Customize button at top	
+Home & library	home_podcasts_button	A		Podcasts button on Home	Assumes podcasts on desktop
+Home & library	merge_liked_videos	A		Liked song and video show once	
+Home & library	library_view	A	look	Grid or list	
+Home & library	library_views	A	look	View per Library tab	
+Home & library	library_columns	B	look	Grid column count	Columns or card size by window width
+Home & library	library_subtitles	A	look	Subtitles under items	
+Home & library	library_start_tab	A		Library opens on this tab	
+Home & library	library_tiles	A		Library's top tiles	
+Home & library	library_playlists_first	A		Playlists first	
+Home & library	playlist_hero_cover	B	look	Full-width playlist picture	Wide page banner
+Home & library	list_rows	A	look	Plain, lined or alternating rows	
+Home & library	recent_shows	A		Recently played: songs or albums	
+Home & library	quick_picks_source	A		Prism's or YouTube's Quick picks	
+Home & library	speed_dial_yours_first	A		Your plays first in Speed dial	
+Home & library	playlist_genres	A		Genre chips on playlists	
+Home & library	artist_bio	A		Artist bio	
+Home & library	artist_you	A		"You and this artist"	Uses local play history
+Home & library	artist_essentials	A		Top songs moved by your plays	
+Home & library	artist_liked	A		Your liked songs on artist page	
+Home & library	downloads_albums	D	look	Album name in Downloads rows	Downloads
+Home & library	replay_card_graph	A	look	Replay card graph	Replay stats
+Home & library	locate_playing	A		Jump-to-playing button	
+Home & library	library_hidden_tabs	A		Hidden Library tabs	
+Home & library	speed_dial_rows	A		Speed dial rows	
+Home & library	album_hero_cover	B	look	Full-width album picture	Wide page banner
+Tabs & mini player	tab_icon_tint	B	look	Tab icon color	Sidebar icon color
+Tabs & mini player	tab_line_hidden	B	look	Hide line under current tab	Sidebar selection mark
+Tabs & mini player	ui_density	A	look	Compact or comfortable	
+Tabs & mini player	title_size	A	look	Page title size	
+Tabs & mini player	card_size	A	look	Card size	
+Tabs & mini player	nav_style	B	look	Floating, docked, minimal tab bar	Sidebar style
+Tabs & mini player	nav_labels	B	look	Tab labels	Sidebar labels / icons-only rail
+Tabs & mini player	nav_hide_on_scroll	C	look	Tab bar hides on scroll	
+Tabs & mini player	nav_tabs	B	look	Which tabs, in order	Sidebar items and order
+Tabs & mini player	tab_names	B	look	Renamed tabs	Renamed sidebar items
+Tabs & mini player	nav_bar_size	B	look	Tab bar size	Sidebar width / item size
+Tabs & mini player	nav_bar_fill	B	look	Glass, see-through or solid bar	Sidebar fill
+Tabs & mini player	mini_player_joined	B	look	Mini player and tabs as one	Sidebar and player bar as one piece
+Tabs & mini player	start_tab	A	look	Page the app opens on	
+Tabs & mini player	mini_player_style	B	look	Card, slim or pill	Player bar style
+Tabs & mini player	mini_skip_buttons	B	look	Skip button on mini player	Player bar buttons
+Tabs & mini player	mini_prev_button	B	look	Previous button on mini player	Player bar buttons
+Tabs & mini player	mini_progress	B	look	Line, fill or none	Player bar progress
+Tabs & mini player	mini_progress_color	B	look	Progress color	Player bar progress color
+Tabs & mini player	mini_fill_strength	B	look	Fill tint strength	Player bar tint
+Tabs & mini player	mini_cover_color	B	look	Tint in cover color	Player bar tint
+Tabs & mini player	mini_large_cover	B	look	Larger cover	Player bar cover size
+Tabs & mini player	mini_play_button	B	look	Play button on mini player	Player bar buttons
+Tabs & mini player	hide_status_bar_player	C	look	Hide status bar on player	
+Tabs & mini player	hide_status_bar	C	look	Hide status bar	
+Tabs & mini player	tab_bar_position	C		Tablet tabs at bottom or side	Desktop always has the sidebar
+Tabs & mini player	nav_bar_tint	B	look	Tab bar in accent color	Sidebar tint
+Playback	autoplay	A		Autoplay when queue ends	
+Playback	autoplay_source	A		Your music, radio or both	
+Playback	radio_songs_only	A		Radios play songs, not videos	
+Playback	songs_everywhere	A		Songs instead of videos everywhere	
+Playback	stop_on_swipe_away	C		Swiping app away stops music	Close button: quit or keep in tray
+Playback	video_continues	A		Next song stays on video	Music videos (desktop/picture)
+Playback	mix	A		Crossfade on	Mix
+Playback	mix_seconds	A		Crossfade length	Mix
+Playback	mix_auto	A		Automatic crossfade length	Mix
+Playback	mix_beat_match	A		Beat matching	Mix
+Playback	mix_keep_albums	A		No blend inside albums	Mix
+Playback	mix_automix	A		Automix	Mix
+Playback	pause_on_mute	B		Volume at zero pauses	Pause when Windows volume is muted
+Playback	autoplay_no_repeats	A		No repeats this session	
+Playback	own_in_mix	A		How much of your own music	
+Playback	autoplay_max_minutes	A		Skip long songs in autoplay	
+Playback	explicit_content	A		Show, skip or hide explicit	
+Playback	keep_shuffle	A		Next list stays shuffled	
+Playback	shuffle_button	A		What Shuffle steps through	
+Playback	add_to_queue	A		Add to queue: end or next	
+Playback	tap_song	A		Click a song: play list or insert	
+Playback	played_tap	A		Click a played song when shuffled	
+Playback	queue_tap_skips	A		Queue click skips songs above	
+Playback	face_down_pause	C		Face-down phone pauses	
+Playback	pause_on_duck	C		Pause for navigation voice	No clear Windows equivalent
+Playback	crossfade_curve	A		Crossfade curve	Mix
+Playback	music_speed	A		Default playback speed	Needs time-stretching in desktop audio
+Playback	music_pitch	A		Default pitch	Needs pitch shifting in desktop audio
+Playback	sleep_fade	A		Sleep timer fade	
+Playback	pause_fade	A		Fade on pause	
+Playback	skip_blend	A		Blend when skipping	Mix
+Sound & quality	soft_spatial	A		Spatial sound	
+Sound & quality	soft_spatial_amount	A		Spatial strength	
+Sound & quality	audio_quality	A		Streaming quality	
+Sound & quality	cellular_quality	C		Quality on mobile data	
+Sound & quality	premium_stream	A		Premium 256 kbps streams	
+Sound & quality	lossless	A		Always the best stream	Check output format support
+Sound & quality	lossless_local	A		Play matching lossless local files	
+Sound & quality	normalize	A		Volume leveling	
+Sound & quality	skip_silence	A		Skip silence	Needs processing in desktop audio
+Sound & quality	video_max_height	A		Video resolution limit	Music videos (desktop/picture)
+Sound & quality	eq	A		Equalizer settings	
+Sound & quality	eq_compatible	C		Android-compatible equalizer mode	
+Sound & quality	normalize_target	A		Leveling target	
+Sound & quality	normalize_albums	A		Level albums as a whole	
+Sound & quality	skip_silence_episodes	A		Skip silence in episodes	Assumes podcasts on desktop
+Gestures & buttons	haptics	C		Vibration feedback	
+Gestures & buttons	car_lyrics_on_phone	C		Lyrics in phone notification	
+Gestures & buttons	hold_seek_seconds	B		Hold skip to seek	Hold skip button / arrow key
+Gestures & buttons	double_tap_seek_seconds	B		Double-tap cover to seek	Double-click sides / arrow-key step
+Gestures & buttons	swipe_tabs	C		Swipe between tabs	
+Gestures & buttons	session_buttons	B		Notification and lock screen buttons	Tray menu / mini window buttons
+Gestures & buttons	cover_tap	B		Cover tap action	Cover click
+Gestures & buttons	cover_swipe_left	B		Cover swipe left	Keyboard shortcut / trackpad swipe
+Gestures & buttons	cover_swipe_right	B		Cover swipe right	Keyboard shortcut / trackpad swipe
+Gestures & buttons	cover_swipe_up	B		Cover swipe up	Keyboard shortcut / scroll wheel
+Gestures & buttons	cover_double_tap	B		Cover double tap	Cover double-click
+Gestures & buttons	cover_long_press	B		Cover long press	Cover right-click
+Gestures & buttons	mini_swipe_left	B		Mini player swipe left	Player bar mouse action or shortcut
+Gestures & buttons	mini_swipe_right	B		Mini player swipe right	Player bar mouse action or shortcut
+Gestures & buttons	mini_swipe_down	B		Mini player swipe down	Player bar mouse action or shortcut
+Gestures & buttons	mini_swipe_up	B		Mini player swipe up	Player bar mouse action or shortcut
+Gestures & buttons	lock_portrait	C		Lock to portrait	
+Gestures & buttons	player_gestures_everywhere	B		Cover gestures around controls too	Cover mouse actions over whole player
+Gestures & buttons	pip_mode	D		Video picture-in-picture	Video picture
+Gestures & buttons	panel_swipes	C		Swipe up for queue/lyrics	Buttons and shortcuts cover it
+Gestures & buttons	player_gestures_under_lyrics	C		Gestures below the lyrics	
+Gestures & buttons	row_swipes	B		Swipe row to add to queue	Hover button on rows
+Gestures & buttons	lyrics_cover_plays	B		Small cover tap plays/pauses	Click on cover beside lyrics
+Downloads & data	preload	A		How much to load ahead	
+Downloads & data	preload_cellular	C		Load ahead on mobile data	
+Downloads & data	canvas_on_cellular	C		Canvas on mobile data	
+Downloads & data	sing_cellular	C		Sing downloads on mobile data	
+Downloads & data	lyrics_on_mobile_data	C		Lyrics on mobile data	
+Downloads & data	canvas_with_downloads	D		Save Canvas with downloads	Downloads
+Downloads & data	canvas_with_downloads_cellular	C		Same, on mobile data	
+Downloads & data	data_saver	C		Mobile data saver	
+Downloads & data	mix_tempo_cellular	C		Tempo analysis on mobile data	
+Downloads & data	download_wifi_only	C		Download only on Wi-Fi	
+Downloads & data	download_likes	A		Download liked songs	Downloads; a sync downloads only new likes
+Downloads & data	smart_downloads	A		Smart Downloads	
+Downloads & data	offline_gb	A		Space for downloads and cache	
+Downloads & data	smart_downloads_cellular	C		Smart Downloads on mobile data	
+Downloads & data	local_sections	D		Local files sections	Local files
+Downloads & data	no_video_on_data	C		No video on mobile data	
+Downloads & data	local_skip_folders	D		Folders left out	Local files
+Downloads & data	kept_playlists	D		Playlists kept downloaded	Downloads
+Downloads & data	own_lossy_files	A		Use own song files	
+Recommendations & history	release_notifications	B		New release notification	Windows notification
+Recommendations & history	rewind_notification	B		Rewind ready notification	Windows notification
+Recommendations & history	replay_hours	A		Replay time in hours	Replay stats
+Recommendations & history	replay_theme_colors	A	look	Replay in theme colors	Replay stats
+Recommendations & history	radio_tune_newness	A		Radio: newer or familiar	
+Recommendations & history	radio_tune_depth	A		Radio: hits or deep cuts	
+Recommendations & history	radio_tune_energy	A		Radio: energy	
+Recommendations & history	replay_story_font	A	look	Stories in your font	Replay stats
+Recommendations & history	history_paused_until	A		Pause listening history	
+Recommendations & history	play_count_seconds	A		Seconds before a play counts	
+Recommendations & history	play_count_account	A		YouTube history waits too	
+Recommendations & history	recap_notify	B		Monthly recap notice	Windows notification
+Recommendations & history	milestone_notify	B		Milestone notice	Windows notification
+Recommendations & history	finish_lyric	A		Finish-the-lyric game	Replay stats
+Car	car_lyrics	C		Android Auto lyrics	
+Car	car_lyrics_style	C		Car lyric style	
+Car	car_lyrics_keep_title	C		Car keeps title	
+Car	auto_grid	C		Android Auto tiles	
+Car	car_lyrics_lines	C		Car lyric lines	
+Car	car_screen_on	C		Screen on in car	
+Car	car_device_key	C		Which Bluetooth device is the car	
+Car	car_device_name	C		Car device's name	
+Car	car_lyrics_translation	C		Translation in car	
+Speakers, TVs & browser	web_remote	A		Browser remote	Connect and casting
+Speakers, TVs & browser	handoff_available	A		Others can move playback here	Connect and casting
+Speakers, TVs & browser	sync_look_settings	A		Keep look and settings the same on synced devices	Phone/desktop sync (plan-sync.md D3)
+Accounts & sharing	discord_presence	B		Discord status	Through the Discord app on this computer (local pipe), no Discord sign-in
+Accounts & sharing	share_youtube_links	A		Share youtube.com links	
+Accounts & sharing	playlist_mirror	A		Keep Prism's playlists in the YouTube account	Sync 1b: the same switch and mirrors (PrismPlaylistMirror)
+Accounts & sharing	playlist_mirror_offered	X		Playlists-in-account question answered	
+Accounts & sharing	spotify_mobile_data	C		Spotify refresh on mobile data	
+Language & region	content_country	A		YouTube Music country	
+Backup & about	audio_diagnostics	A		Playback diagnostics log	
+Backup & about	supported	A		"I've supported Prism"	Turns support asks off
+Not on a page	onboarded	X		First run done	
+Not on a page	new_install_look	X		New-install defaults written	
+Not on a page	cookie	X		YouTube sign-in cookie	
+Not on a page	visitor_data	X		Visitor token	
+Not on a page	data_sync_id	X		Account request id	
+Not on a page	auth_user	X		Which account of the session	Set by account switcher
+Not on a page	account_name	X		Account name copy	
+Not on a page	account_email	X		Account email copy	
+Not on a page	account_avatar	X		Account picture copy	
+Not on a page	dj_flow	D		DJ mode energy curve	DJ mode
+Not on a page	nerd_stats	X		Dead key	
+Not on a page	cache_size_mb	X		Pre-1.6.3 cache size (legacy)	
+Not on a page	smart_download_gb	X		Pre-1.6.3 space (legacy)	
+Not on a page	local_sort	D		Local files sort	Local files
+Not on a page	lyrics_everywhere	X	look	Dead key (still in Looks)	
+Not on a page	app_volume	A		Prism's own volume level	Player bar volume
+Not on a page	cast_mark	X	look	Dead key (still in Looks)	
+Not on a page	tv_ambient_minutes	C		TV ambient delay	TV only
+Not on a page	tv_lyrics_scale	C		TV lyric size	TV only
+Not on a page	tv_welcomed	X		TV welcome shown	
+Not on a page	tv_home_layout	C		TV Home rows	TV only
+Not on a page	tv_backdrop_dim	C		TV background darkness	TV only
+Not on a page	tv_ambient_black	C		TV black rest screen	TV only
+Not on a page	account_saved_at	X		When sign-in was saved	
+Not on a page	queue_locked	A		Lock queue order	
+Not on a page	smooth_scrolling	X		Legacy, replaced by screen_speed	
+Not on a page	floating_lyrics_place	X		Remembered bubble position	Desktop saves window position
+Not on a page	library_folders_last	A		Folders first or last	
+Not on a page	car_lyrics_on_phone_split_184	X		One-time migration flag	
+Not on a page	new_install_look_repaired_1876	X		One-time migration flag	
+Not on a page	smart_downloads_kept_1811	X		One-time migration flag	
+# desktop/on-core: phone settings merged in from main (1.8.9.6); the orchestrator may re-sort them.
+Playback	face_down_stay_paused	C		Picking the phone up leaves the music paused	Phone sensor
+Playback	face_down_sensitivity	C		How long the phone lies face down before the pause	Phone sensor
+Home & library	library_last_tab	D		The Library tab last used, for "Open Library on" Last used	Waits for Last used on the desktop's Library
+Home & library	library_hide_buttons	D		Library > Playlists' hidden action buttons	Waits for those buttons on the desktop
+Player	video_fill_fullscreen	D		A full-screen music video covers the screen, cropped	Waits for full-screen video on the desktop
+Not on a page	tv_backdrop_style	C		TV player background: color mesh or blurred cover	TV only
+Car	car_folders	C		Android Auto browse folders	
+Car	car_hold_seeks	C		Holding a car button seeks	
+Lyrics & Sing	floating_lyrics_size	D		Floating lyrics bubble text size	Waits for a text size on the desktop's lyrics window (its window can be resized)
+Home & library	playlist_length_format	D		How a playlist's length is written	Waits for playlist length on the desktop's playlist pages
+Playback	prefer_explicit	D		A clean song that plays gives way to its explicit copy	Waits for the explicit-copy lookup on the desktop
+Playback	video_as_song	D		A video tapped in search or Home plays as its song	Waits for the video-to-song lookup on the desktop
+Player	show_playing_from_playlist	D	look	"Playing from <playlist>" on the player and in the queue	Waits for the playlist name in the desktop's "Playing from" line
+Recommendations & history	swipe_feed	D		A swipe feed of new songs from an Explore card (1.9.0)	Waits for the feed on the desktop
+Lyrics & Sing	lyrics_sing_score	D		Scores your singing against the song while Sing plays (1.9.0)	Waits for the microphone score on the desktop
+Player	player_cover_sharp	D		Player background cover drawn sharp, not blurred (1.9.0)	Waits for a sharp background on the desktop player
+Player	canvas_edge_cover	D		Canvas edge to edge at the top while the cover stays (1.9.0)	Canvas sheet; waits for an edge-to-edge banner on the desktop player
+Home & library	home_youtube_only	D		Home shows only YouTube's own sections (1.9.0)	Waits for the switch in the desktop's Customize Home
+Recommendations & history	skip_ai_songs	D		Skips songs by AI-made artists (1.9.0 I335)	Waits for AI skipping in the desktop's radio and queue (the phone does it in Exclusions)

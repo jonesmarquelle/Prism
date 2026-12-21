@@ -40,7 +40,7 @@ class ArtistPrefs(context: Context) {
         val rest = favorites.value.filterNot { it.id == artist.id }
         val next = if (on) listOf(artist.copy(at = System.currentTimeMillis())) + rest else rest
         favorites.value = next
-        prefs.edit().putString("favorites", InnerTube.json.encodeToString(listSerializer, next)).apply()
+        prefs.edit().putString("favorites", InnerTube.json.encodeToString(listSerializer, next)).apply().also { com.prism.music.sync.SyncSignal.changed() }
     }
 
     /** Takes [ids] off the starred list in one go. */
@@ -48,7 +48,7 @@ class ArtistPrefs(context: Context) {
         if (ids.isEmpty()) return
         val next = favorites.value.filterNot { it.id in ids }
         favorites.value = next
-        prefs.edit().putString("favorites", InnerTube.json.encodeToString(listSerializer, next)).apply()
+        prefs.edit().putString("favorites", InnerTube.json.encodeToString(listSerializer, next)).apply().also { com.prism.music.sync.SyncSignal.changed() }
     }
 
     /**

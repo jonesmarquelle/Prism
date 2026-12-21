@@ -30,6 +30,7 @@ internal class FloatingLyricsBubble(
     private val onMovedEnd: () -> Unit,
     private val onOpen: () -> Unit,
     private val onClose: () -> Unit,
+    textScale: Float = 1f,
 ) : LinearLayout(context) {
     /** What it says now. */
     var shown: FloatingLyricsRules.Shown? = null
@@ -95,6 +96,7 @@ internal class FloatingLyricsBubble(
         importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_YES
         background = GradientDrawable().apply { cornerRadius = dp(18).toFloat(); setColor(0xE6161618.toInt()) }
         setPadding(dp(14), dp(10), dp(14), dp(10))
+        setTextScale(textScale)
         // WRAP_CONTENT, not the vertical layout's default MATCH_PARENT: a wrap-content LinearLayout takes its width from its
         // other children only, so the bold line was squeezed to the dimmer next line's width at its one-line height
         // ("Line 10" showed as "Line").
@@ -114,6 +116,19 @@ internal class FloatingLyricsBubble(
         // The break mark "♪" isn't spoken: a break with nothing to come is silent.
         contentDescription = listOfNotNull(s.line.takeIf { it != FloatingLyricsRules.BREAK }, s.next).joinToString("\n").ifBlank { null }
     }
+
+    /** Scales the bubble's lyric text (I317, #830); 1f = 100%, today's exact size. */
+    internal fun setTextScale(scale: Float) {
+        val s = scale.coerceIn(0.8f, 1.6f)
+        lineView.textSize = BASE_LINE_SP * s
+        nextView.textSize = BASE_NEXT_SP * s
+        val maxW = dp((BASE_MAX_WIDTH_DP * s.coerceAtLeast(1f)).toInt())
+        lineView.maxWidth = maxW
+        nextView.maxWidth = maxW
+    }
+
+    internal val lineTextSizePx: Float get() = lineView.textSize
+    internal val nextTextSizePx: Float get() = nextView.textSize
 
     /** Close shows for a few seconds: the long press's answer. */
     internal fun showClose() {
@@ -158,7 +173,10 @@ internal class FloatingLyricsBubble(
         super.onDetachedFromWindow()
     }
 
-    private companion object {
+    internal companion object {
         const val CLOSE_SHOWN_MS = 4_000L
+        const val BASE_LINE_SP = 15f
+        const val BASE_NEXT_SP = 13f
+        const val BASE_MAX_WIDTH_DP = 260
     }
 }

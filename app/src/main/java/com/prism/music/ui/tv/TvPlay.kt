@@ -96,6 +96,30 @@ object TvPlay {
         withContext(Dispatchers.Main) { c.player.playSingle(song) }
     }
 
+    /** A watch link carrying a temporary queue, radio, or playlist (`watch?v=…&list=…`, I326). */
+    suspend fun watchQueue(c: AppContainer, videoId: String, playlistId: String) {
+        val loaded = withContext(Dispatchers.IO) {
+            com.prism.music.loadWatchQueue(
+                videoId = videoId,
+                playlistId = playlistId,
+                defaultMixTitle = tr(R.string.mix_2),
+                defaultPlaylistTitle = tr(R.string.playlist),
+                fetchRadio = { v, list -> c.radio(v, list, keepFirst = true) },
+                fetchNext = { v, list, cont -> c.ytm.next(v, list, continuation = cont) },
+            )
+        }
+        if (loaded == null) { single(c, videoId); return }
+        c.queue.counterparts.putAll(loaded.counterparts)
+        withContext(Dispatchers.Main) { c.player.playQueue(loaded.songs, loaded.startIndex, loaded.source, rest = loaded.rest) }
+    }
+
+    /** An ad-hoc multi-video link (`watch_videos?video_ids=…`, I326). */
+    suspend fun videoQueue(c: AppContainer, videoIds: List<String>) {
+        val songs = withContext(Dispatchers.IO) { runCatching { c.ytm.queue(videoIds) }.getOrNull().orEmpty() }
+        if (songs.isEmpty()) { videoIds.firstOrNull()?.let { single(c, it) }; return }
+        withContext(Dispatchers.Main) { c.player.playQueue(songs, 0, QueueSource(QueueKind.PLAYLIST, tr(R.string.queue))) }
+    }
+
     private const val LIVE_CHECK_MS = 8_000L
 }
 

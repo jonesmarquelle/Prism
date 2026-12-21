@@ -23,6 +23,24 @@ object LinkReach {
     /** Addresses tried at most, from one lookup. */
     const val MOST = 5
 
+    /** Tries at a device that answered a moment ago, or whose QR code was just scanned ([open]). */
+    const val JUST_SEEN_TRIES = 3
+
+    /**
+     * A connection to a device known to be there now (its QR code just scanned, or just paired with): tried again when
+     * nothing came back in time, up to [tries] times, as a poor Wi-Fi loses a single try easily (16 Dec: a computer paired
+     * from its QR code, then the sign-in's one try got lost, and the computer waited for it for good). Something that
+     * answers "no" is answered at once. [connect] makes one try and throws when it fails.
+     */
+    fun <T> open(tries: Int = JUST_SEEN_TRIES, connect: () -> T): T {
+        var n = 1
+        while (true) {
+            try { return connect() } catch (t: Throwable) {
+                if (n++ >= tries || failure(t) !in setOf(Failure.TIMEOUT, Failure.NO_HOST)) throw t
+            }
+        }
+    }
+
     /** How an address didn't answer. */
     enum class Failure {
         /** Something answered there, but nothing listens on Prism's port: Prism isn't open (or not taking connections). */

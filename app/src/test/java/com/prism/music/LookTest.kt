@@ -47,6 +47,23 @@ class LookTest {
         assertTrue("Look settings without a label: ${inLook.filterNot(LookLabels::named)}", inLook.all(LookLabels::named))
     }
 
+    /**
+     * 1.8.9.6 (I274): a scheduled Day and night turn over settings changed on top of the old Look changes only
+     * [LookColors.names] and keeps the rest. Every Look setting is in exactly one of the two sets, so a new one is
+     * decided on when it's added (colors and backdrop: add it to LookColors; anything else: list it in [kept] below).
+     */
+    @Test
+    fun everyLookSettingIsEitherColorsAndBackdropOrKeptByTheSchedule() {
+        val inLook = repo().lookKinds.keys
+        val colors = com.prism.music.data.looks.LookColors.names
+        assertTrue("LookColors names that are no Look setting: ${colors - inLook}", (colors - inLook).isEmpty())
+        val kept = KEPT_BY_SCHEDULE
+        assertTrue("In both sets: ${colors.intersect(kept)}", colors.intersect(kept).isEmpty())
+        assertTrue("Kept names that are no Look setting: ${kept - inLook}", (kept - inLook).isEmpty())
+        val undecided = inLook - colors - kept
+        assertTrue("Look settings in neither LookColors nor KEPT_BY_SCHEDULE (decide which): $undecided", undecided.isEmpty())
+    }
+
     @Test
     fun aLookGoesInAndComesBackWhole(): Unit = runBlocking {
         val r = repo()
@@ -199,5 +216,37 @@ class LookTest {
         assertEquals(22.53, ZonePlaces.of(table, ZoneId.of("Asia/Calcutta")).first, 0.01)
         // A zone with no place: its offset's longitude.
         assertEquals(-45.0, ZonePlaces.of(table, ZoneId.of("GMT-03:00")).second, 0.01)
+    }
+
+    private companion object {
+        /** Look settings a scheduled turn keeps as the listener has them (everything but [com.prism.music.data.looks.LookColors]). */
+        val KEPT_BY_SCHEDULE: Set<String> = setOf(
+        "reduce_motion", "font_choice", "app_font_name", "lyrics_font", "text_scale", "corners", "ui_density",
+        "title_size", "card_size", "nav_style", "nav_labels", "nav_hide_on_scroll", "nav_tabs", "start_tab",
+        "tab_names", "nav_bar_size", "backdrop_motion", "mesh_speed", "mini_player_joined", "mini_player_style", "mini_skip_buttons",
+        "mini_prev_button", "mini_play_button", "mini_progress", "mini_large_cover",
+        "play_ring", "player_art_corners", "transport_style", "cover_size", "scrubber_style", "art_shrink_on_pause",
+        "show_output_device", "full_bleed_artwork", "video_full_bleed", "hide_volume_bar", "show_playing_from", "show_playing_from_playlist",
+        "player_shuffle_repeat", "immersive_art", "immersive_lyrics", "immersive_controls", "player_layout",
+        "vinyl_tonearm", "vinyl_tonearm_style", "player_deck", "player_buttons", "player_title_align",
+        "player_title_size", "player_title_scroll", "player_times", "canvas_fills_background", "scrubber_thickness",
+        "scrubber_thumb", "visualizer", "volume_matches_progress", "player_handle", "hide_status_bar_player",
+        "player_nav_band", "lyrics_align", "lyrics_blur", "lyrics_progress_line", "lyrics_source_button",
+        "lyrics_scale", "library_view", "library_views", "library_columns", "library_subtitles",
+        "playlist_hero_cover", "home_header", "home_header_height", "replay_card", "hide_status_bar", "corner_scale",
+        "cover_shape_songs", "cover_shape_albums", "cover_shape_artists", "cover_shape_player", "button_shape",
+        "play_outlined", "type_weight", "type_spacing", "title_font", "tab_line_hidden", "player_title_weight",
+        "type_classic", "controls_classic", "panel_player", "queue_headings", "queue_dj_chip", "cast_mark",
+        "immersive_video", "bleed_fit", "cover_flight", "video_controls_hide", "crossfade_mark", "blend_covers",
+        "player_buttons_pill", "player_hidden_parts", "crossfade_shape", "cover_flight_back", "video_buttons_hide",
+        "bleed_roomy", "queue_lengths", "queue_played_moves", "queue_tidy", "downloads_albums",
+        "player_artist_links", "replay_card_graph", "replay_story_font", "lock_screen_player_look",
+        "album_hero_cover", "list_rows", "canvas_brightness", "lyrics_on_videos", "lyrics_style",
+        "lyrics_blur_amount", "lyrics_spacing", "lyrics_others_alpha", "lyrics_weight", "lyrics_backing_size",
+        "lyrics_shadow", "lyrics_uppercase", "lyrics_ahead", "lyrics_position", "lyrics_extra_size",
+        "lyrics_extra_italic", "lyrics_extra_place", "lyrics_everywhere", "lyrics_strip_align",
+        "lyrics_strip_two_lines", "lyrics_gap_mark", "lyrics_motion_speed", "lyrics_motion", "lyrics_word_by_word",
+        "lyrics_card", "lyrics_halo", "lyrics_bold_lines",
+        )
     }
 }

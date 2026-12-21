@@ -285,7 +285,19 @@ class LyricsSingPageTest {
             Case("lyrics_file_translation", { it.lyrics.fileTranslation }) { chip(tr(R.string.ls_when_saving), tr(R.string.ls_translation)) },
         ) + if (com.prism.music.data.ModelStore.Model.singRuntime() == null) emptyList() else listOf(
             Case("sing_always_ready", { it.singAlwaysReady }) { toggle(tr(R.string.get_songs_ready_while_sing_is)) },
-            Case("sing_cache_mb", { it.singCacheMb }) { slide(tr(R.string.room_for_sung_songs), 2048f) },
+            // 1.9.0 Karaoke: turned on with the microphone allowed, it's on (without it, Android is asked first).
+            Case("lyrics_sing_score", { it.lyrics.singScore }) {
+                org.robolectric.Shadows.shadowOf(RuntimeEnvironment.getApplication()).grantPermissions(android.Manifest.permission.RECORD_AUDIO)
+                toggle(tr(R.string.sing_score))
+            },
+            // 1.9.0: the room is in its own sheet (with "Clear sung songs"), so the group has room for the score.
+            Case("sing_cache_mb", { it.singCacheMb }) {
+                row(tr(R.string.room_for_sung_songs)).performSemanticsAction(SemanticsActions.OnClick)
+                until("the room's sheet") { sheetOpen() }
+                compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.SetProgress) and hasAnyAncestor(hasTestTag(SettingsTags.SHEET)))
+                    .performSemanticsAction(SemanticsActions.SetProgress) { it(2048f) }
+                compose.waitForIdle()
+            },
         )
     }
 
@@ -324,6 +336,18 @@ class LyricsSingPageTest {
         assertTrue("Stored settings of Lyrics & Sing with no row that changes them: $missing", missing.isEmpty())
     }
 
+    /** 1.9.0 Karaoke: without the microphone allowed, turning the score on asks Android first and stays off meanwhile. */
+    @Test fun theScoreAsksForTheMicrophoneFirst() {
+        org.junit.Assume.assumeTrue(com.prism.music.data.ModelStore.Model.singRuntime() != null)
+        org.robolectric.Shadows.shadowOf(RuntimeEnvironment.getApplication()).denyPermissions(android.Manifest.permission.RECORD_AUDIO)
+        show()
+        toggle(tr(R.string.sing_score))
+        Thread.sleep(300)
+        compose.waitForIdle()
+        assertFalse(stored.lyrics.singScore)
+        assertTrue("lyrics_sing_score" in container.settings.notLookNames)
+    }
+
     // ------------------------------------------------------------------ §2.6, §2.7 and the new row
 
     @Test fun theSourceButtonStaysAndMusicFilesAreReadFromTheSourceList() {
@@ -350,6 +374,26 @@ class LyricsSingPageTest {
         // The lyrics font is here now.
         assertEquals(SettingsTags.ROW_PICK, row(tr(R.string.lyrics_font)).fetchSemanticsNode().config[SemanticsProperties.TestTag])
         assertEquals(tr(R.string.app_font), valueOf(tr(R.string.lyrics_font)))
+    }
+
+    /**
+     * B3 (1.8.9.6): the by-hand lyrics tools exist only per song in the player's ⋯ menu, so the page has a "Lyrics tools"
+     * row in Sources and timing that says where (behind its ⓘ), and Settings' search finds it.
+     */
+    @Test fun lyricsToolsRowSaysWhereTheByHandToolsAreAndSearchFindsIt() {
+        show()
+        val title = tr(R.string.ls_tools)
+        assertEquals(SettingsTags.ROW_LINK, row(title).fetchSemanticsNode().config[SemanticsProperties.TestTag])
+        assertEquals(tr(R.string.ls_tools_value), valueOf(title))
+        // Its explanation is behind its own ⓘ, not drawn on the page.
+        val words = ArrayList<String>().also { all -> descendants(compose.onRoot(useUnmergedTree = true).fetchSemanticsNode()).forEach { n -> n.config.getOrNull(SemanticsProperties.Text)?.forEach { all += it.text } } }
+        assertFalse(tr(R.string.ls_tools_info) in words)
+        compose.onNode(androidx.compose.ui.test.hasContentDescription(tr(R.string.more_about, title)), useUnmergedTree = true).assertExists()
+        // The search line names the group the row is in and answers to the words people use.
+        val entry = SettingsPageId.LYRICS_SING.index.first { it.title == title }
+        assertEquals(tr(R.string.ls_sources_and_timing), entry.group)
+        assertTrue(com.prism.music.ui.screens.SettingsIndex.search("sync lyrics by hand").any { it.title == title })
+        assertTrue(com.prism.music.ui.screens.SettingsIndex.search("lyrics tools").any { it.title == title })
     }
 
     /** Reddit (1.8.8): a switch for Sing's button on the lyrics, in Sing's group, on as it comes, its why behind the ⓘ. */

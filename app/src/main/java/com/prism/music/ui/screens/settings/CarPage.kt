@@ -26,6 +26,10 @@ import androidx.compose.ui.unit.dp
 import com.prism.music.R
 import com.prism.music.data.lyrics.Lyrics
 import com.prism.music.data.prefs.AppSettings
+import com.prism.music.ui.screens.ShowOption
+import com.prism.music.playback.CAR_ROOT_FOLDERS
+import com.prism.music.playback.MediaTree
+import com.prism.music.playback.rootFolderIds
 import com.prism.music.data.prefs.CarLyricsLines
 import com.prism.music.data.prefs.CarLyricsStyle
 import com.prism.music.playback.CarLyricsCard
@@ -61,6 +65,27 @@ internal fun carKeepsTitle(s: AppSettings): Boolean = s.carLyricsKeepTitle && s.
  */
 internal fun carLongLinesApply(s: AppSettings): Boolean = !carKeepsTitle(s)
 
+/** A root folder's name in the car ([CAR_ROOT_FOLDERS]), as the car lists it. */
+internal fun carFolderLabel(id: String): String = when (id) {
+    MediaTree.HOME -> tr(R.string.home)
+    MediaTree.MADE_FOR_YOU -> tr(R.string.made_for_you)
+    MediaTree.RECENT -> tr(R.string.recents)
+    else -> tr(R.string.library)
+}
+
+/** The stored list after [id] is ticked or unticked: appended in the order ticked, and the last one can't be unticked. */
+internal fun carFoldersAfter(stored: String, id: String, show: Boolean): String {
+    val now = rootFolderIds(stored)
+    val next = if (show) (now + id).distinct() else now - id
+    // Nothing left would be the usual four again, which is not what unticking meant: keep the last one.
+    if (next.isEmpty()) return stored
+    // All four in the usual order is the usual root: store nothing.
+    return if (next == CAR_ROOT_FOLDERS) "" else next.joinToString(",")
+}
+
+/** The row's value in a "reset" line: the folders' names, or the usual four's. */
+internal fun carFoldersValue(stored: String): String = rootFolderIds(stored).joinToString(" · ") { carFolderLabel(it) }
+
 /** Where "Buttons in the car" leads: the buttons' one home, Gestures & buttons → Notification and car. */
 internal val carButtonsRoute: String get() = Routes.settings(SettingsPageId.GESTURES_BUTTONS.key, tr(R.string.notification_and_car))
 
@@ -88,6 +113,7 @@ fun CarPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = true, o
     val linesChanged = reset.add(tr(R.string.car_long_lines), s.behavior.carLyricsLines, d.behavior.carLyricsLines, { it.label }) { prefs.setCarLyricsLines(it) }
     val translationChanged = reset.add(tr(R.string.car_translated_line), s.behavior.carTranslation, d.behavior.carTranslation, onOff) { prefs.setCarLyricsTranslation(it) }
     val gridChanged = reset.add(tr(R.string.covers_in_a_grid), s.autoGrid, d.autoGrid, onOff) { prefs.setAutoGrid(it) }
+    val foldersChanged = reset.add(tr(R.string.car_folders), s.behavior.carFolders, d.behavior.carFolders, { carFoldersValue(it) }) { prefs.setCarFolders(it) }
     val screenChanged = reset.add(tr(R.string.car_screen_on), s.behavior.carScreenOn, d.behavior.carScreenOn, onOff) { prefs.setCarScreenOn(it) }
     val container = LocalContainer.current
     // Said after a tap that found no Bluetooth output; gone when a car is marked or forgotten, or the page is left.
@@ -119,6 +145,15 @@ fun CarPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = true, o
                 ) { prefs.setCarLyricsTranslation(it) }
             }
             SwitchRow(tr(R.string.covers_in_a_grid), s.autoGrid, info = tr(R.string.the_car_shows_home_s_sections), changed = gridChanged) { prefs.setAutoGrid(it) }
+            // I262 (#791): which folders the car's home lists, in the order they are ticked. Nothing stored is the usual four.
+            val shownFolders = rootFolderIds(s.behavior.carFolders)
+            ShowChipsRow(
+                tr(R.string.car_folders),
+                CAR_ROOT_FOLDERS.map { id ->
+                    ShowOption(carFolderLabel(id), id in shownFolders) { show -> prefs.setCarFolders(carFoldersAfter(s.behavior.carFolders, id, show)) }
+                },
+                info = tr(R.string.car_folders_info), changed = foldersChanged,
+            )
             // 1.8.7.5: the value is the buttons themselves (as on Gestures & buttons); the sentence moved behind the ⓘ.
             LinkRow(
                 tr(R.string.buttons_in_the_car), value = carButtonsValue(s.sessionButtons.map { it.label }),
@@ -210,7 +245,10 @@ private fun CarLyricsExample(style: CarLyricsStyle) {
 
 /** The root's line for Car: lyrics in the car and their style when on, else just "Android Auto". */
 fun carValue(s: AppSettings, dark: Boolean): String =
-    if (s.carLyrics) tr(R.string.lyrics_in_the_car) + " · " + s.carLyricsStyle.label else tr(R.string.android_auto)
+    if (s.carLyrics) tr(R.string.lyrics_in_the_car) + " · " + s.carLyricsStyle.label
+    // With its own folders (I262) and no lyrics, the line says which: the root's line is true to what is set.
+    else if (s.behavior.carFolders.isNotBlank()) tr(R.string.android_auto) + " · " + carFoldersValue(s.behavior.carFolders)
+    else tr(R.string.android_auto)
 
 /** The look settings "Reset this page" puts back: none (the car isn't part of a look; the page resets its rows itself). */
 val carLookKeys: List<String> = emptyList()
@@ -245,6 +283,7 @@ val carIndex: List<SettingEntry> by lazy {
         SettingEntry(page, auto, tr(R.string.car_long_lines), tr(R.string.car_long_lines_keywords), needs = lyricsSomewhere),
         SettingEntry(page, auto, tr(R.string.car_translated_line), tr(R.string.car_translated_line_keywords), needs = carTranslationNeeded),
         SettingEntry(page, auto, tr(R.string.covers_in_a_grid), tr(R.string.android_auto_car_home_tiles_grid)),
+        SettingEntry(page, auto, tr(R.string.car_folders), tr(R.string.car_folders_keywords)),
         SettingEntry(page, auto, tr(R.string.buttons_in_the_car), tr(R.string.android_auto_car_buttons_shuffle_like)),
         // #616: the Bluetooth car's group.
         SettingEntry(page, tr(R.string.car_bluetooth_group), tr(R.string.car_screen_on), tr(R.string.car_screen_on_keywords)),

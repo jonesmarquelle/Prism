@@ -1,0 +1,7 @@
+{"contents":{"twoColumnWatchNextResults":{"results":{"results":{"contents":[
+ {"videoPrimaryInfoRenderer":{"title":{"runs":[{"text":"Walk My Walk"}]},
+  "badges":[{"metadataBadgeRenderer":{"icon":{"iconType":"INFO"},"style":"BADGE_STYLE_TYPE_SIMPLE","label":"AI","trackingParams":"x"}}],
+  "viewCount":{"videoViewCountRenderer":{"viewCount":{"simpleText":"1,234 views"}}}}},
+ {"videoSecondaryInfoRenderer":{"owner":{"videoOwnerRenderer":{"title":{"runs":[{"text":"Some Channel"}]}}}}},
+ {"itemSectionRenderer":{"contents":[{"howThisWasMadeSectionViewModel":{"headline":{"content":"How this was made"},"learnMoreUrl":"https://support.google.com/youtube/answer/15447836"}}]}}
+]}}}}}

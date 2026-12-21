@@ -154,12 +154,17 @@ class ModelStore(private val context: Context, private val http: OkHttpClient) {
         val dir = dir(m)
         dir.deleteRecursively()
         dir.mkdirs()
+        val rootPath = dir.canonicalPath + File.separator
         ZipInputStream(zip.inputStream().buffered()).use { z ->
             while (true) {
                 val e = z.nextEntry ?: break
+                // Entries are flattened to their file name, and anything that still resolves outside the
+                // model's folder (`..`, a crafted name) is skipped rather than written.
                 val name = File(e.name).name
                 if (e.isDirectory || name.isBlank()) continue
-                File(dir, name).outputStream().use { z.copyTo(it) }
+                val file = File(dir, name).canonicalFile
+                if (!file.path.startsWith(rootPath)) continue
+                file.outputStream().use { z.copyTo(it) }
             }
         }
         // Native code loaded from here is kept read-only (Android 14 asks that of anything loaded at run time).

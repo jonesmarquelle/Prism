@@ -46,7 +46,7 @@ class SavedLyricLevelsTest {
             }
         }
         return LyricsRepository(OkHttpClient(), dao, YouTubeMusic(InnerTube(OkHttpClient(), { settings })), { settings }).apply {
-            levelCache = ApplicationProvider.getApplicationContext<Context>().getSharedPreferences("lyrics_level_test", Context.MODE_PRIVATE)
+            levelCache = ApplicationProvider.getApplicationContext<Context>().getSharedPreferences("lyrics_level_test", Context.MODE_PRIVATE).asStore()
             rowStamps = { stampQueries++; rows.values.map { LyricsStamp(it.songId, 1, it.fetchedAt) } }
         }
     }

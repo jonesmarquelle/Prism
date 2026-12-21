@@ -26,8 +26,8 @@ android {
         applicationId = "com.prism.music"
         minSdk = 26
         targetSdk = 36
-        versionCode = 72
-        versionName = "1.8.9.5"
+        versionCode = 73
+        versionName = "1.9.0"
         vectorDrawables { useSupportLibrary = true }
         // The name under the launcher icon; a side-by-side build (below) is called "Prism Dev" so it can't be mistaken for Prism.
         manifestPlaceholders["appLabel"] = "@string/app_name"
@@ -232,6 +232,8 @@ androidComponents {
 }
 
 dependencies {
+    // Prism's engine (YouTube Music, models, lyrics, streams), shared with the desktop app (1.9.0 plan, D1).
+    implementation(project(":core"))
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs_nio:2.1.5")
 
     val composeBom = platform("androidx.compose:compose-bom:2026.09.00")

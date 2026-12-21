@@ -1,0 +1,473 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Desktop settings words (DesktopWords) -->
+    <string name="d_sidebar_player_bar">사이드바 및 플레이어 바</string>
+    <string name="d_keys_mouse">키 및 마우스</string>
+    <string name="d_sidebar">사이드바</string>
+    <string name="d_player_bar">플레이어 바</string>
+    <string name="d_sidebar_style">사이드바 스타일</string>
+    <string name="d_sidebar_labels">사이드바 라벨</string>
+    <string name="d_sidebar_items">사이드바 항목</string>
+    <string name="d_sidebar_size">사이드바 크기</string>
+    <string name="d_sidebar_fill">사이드바 채우기</string>
+    <string name="d_sidebar_tint">사이드바에 강조 색상 사용</string>
+    <string name="d_sidebar_icon_color">사이드바 아이콘 색상</string>
+    <string name="d_sidebar_mark_hidden">열린 페이지 옆 표시 숨기기</string>
+    <string name="d_joined">사이드바와 플레이어 바를 하나로</string>
+    <string name="d_player_bar_style">플레이어 바 스타일</string>
+    <string name="d_player_bar_buttons">플레이어 바 버튼</string>
+    <string name="d_player_bar_progress">플레이어 바 진행 표시</string>
+    <string name="d_player_bar_cover">플레이어 바 커버 크게</string>
+    <string name="d_cover_click">커버 클릭</string>
+    <string name="d_cover_double_click">커버 두 번 클릭</string>
+    <string name="d_cover_right_click">커버 오른쪽 클릭</string>
+    <string name="d_scroll_on_cover">커버에서 스크롤</string>
+    <string name="d_side_scroll_left">커버에서 왼쪽으로 스크롤</string>
+    <string name="d_side_scroll_right">커버에서 오른쪽으로 스크롤</string>
+    <string name="d_bar_scroll_left">플레이어 바에서 왼쪽으로 스크롤</string>
+    <string name="d_bar_scroll_right">플레이어 바에서 오른쪽으로 스크롤</string>
+    <string name="d_bar_scroll_up">플레이어 바에서 위로 스크롤</string>
+    <string name="d_bar_scroll_down">플레이어 바에서 아래로 스크롤</string>
+    <string name="d_media_buttons">트레이 및 미니 플레이어 버튼</string>
+    <string name="d_hover_add">마우스를 올리면 \'대기열에 추가\' 버튼 표시</string>
+    <string name="d_whole_player">커버의 마우스 동작을 플레이어 전체에 적용</string>
+    <string name="d_cover_beside_lyrics">가사 옆 작은 커버를 클릭해 재생 또는 일시중지</string>
+    <string name="d_keep_playing_in_tray">트레이에서 계속 재생</string>
+    <string name="d_keep_playing_in_tray_info">켜짐: 창을 닫아도 종료하지 않고 Prism이 트레이에서 계속 재생해요.</string>
+    <string name="d_pause_on_mute">Windows를 음소거하면 일시중지</string>
+    <string name="d_windows_notification">새 발매를 Windows 알림으로 받기</string>
+    <string name="d_full_window_view">전체 창 보기</string>
+    <string name="d_keep_screen_on">전체 창에서 화면 켜진 상태 유지</string>
+    <string name="d_lyrics_window">항상 위 창에 가사 표시</string>
+    <string name="d_copy_look_code">룩 코드 복사</string>
+    <string name="d_item_names">사이드바 이름</string>
+    <string name="d_player_bar_progress_color">플레이어 바 진행 표시 색상</string>
+    <string name="d_every_tab">모든 탭</string>
+    <string name="d_always_on_top_lyrics_info">지금 부르는 줄을 보여 주는 작은 창이에요. 다른 창보다 위에 있어요.</string>
+    <string name="d_hue">색조</string>
+    <string name="d_lightness">밝기</string>
+
+    <!-- Desktop wording overrides for phone-only strings -->
+    <string name="d_override_big_cover_click">큰 커버. 클릭하면 컨트롤이 나타나요</string>
+    <string name="d_override_bars_come_back">지금처럼: 클릭하거나 스크롤을 멈추면 다시 나타나요</string>
+    <string name="d_override_immersive_controls">가사와 대기열이 창 전체를 차지해요. 컨트롤은 클릭하면 나타나요</string>
+    <string name="d_override_lyrics_synced_here">이 컴퓨터에서 직접 싱크를 맞춘 가사</string>
+    <string name="d_override_system_volume">Windows 볼륨</string>
+    <string name="d_override_perf_mode_subtitle">느린 컴퓨터용: 더 가볍게, 효과는 적게</string>
+    <string name="d_override_double_click_seeks">두 번 클릭으로 탐색</string>
+    <string name="d_override_look_keeps">룩은 색상, 글꼴, 아이콘, 배경, 플레이어와 가사의 모양을 한데 묶어 둬요. 하나를 고르면 모든 것이 한 번에 바뀌어요.</string>
+    <string name="d_override_look_step_go_back">%1$s · 클릭해서 이 단계 이전으로 돌아가기</string>
+    <string name="d_override_look_step_undo">%1$s · 클릭해서 실행 취소</string>
+    <string name="d_override_click_still_changes">클릭하면 그대로 곡이 바뀌어요</string>
+    <string name="d_override_cover_click_info">플레이어의 커버를 한 번 클릭할 때의 동작이에요. 커버 레이아웃이나 전체 화면 동영상 위에서는 클릭이 그대로 컨트롤을 표시하거나 숨겨요.</string>
+    <string name="d_override_mouse_actions_work_info">커버 클릭, 두 번 클릭, 오른쪽 클릭이 작동하는 곳이에요. 어디서나: 버튼과 바 주변의 빈 공간, 열린 가사 아래의 컨트롤에서도 작동해요. 가사 말고 어디서나: 버튼과 바 주변에서 작동하지만 가사가 열려 있을 때는 작동하지 않아요. 버튼과 바는 각자의 클릭을 그대로 받고, 가사 스크롤은 스크롤로만 동작해요.</string>
+    <string name="d_override_lyrics_cover_plays_info">가사가 열려 있을 때 작은 커버를 클릭하면 재생하거나 일시중지하고, 오른쪽 클릭하면 가사가 닫혀요. 꺼짐: 클릭하면 가사가 닫혀요.</string>
+    <string name="d_override_hover_add_info">곡 줄에 마우스를 올리면 빠른 \'대기열에 추가\' 버튼을 보여 줘요.</string>
+    <string name="d_override_mouse_and_scroll">마우스 및 스크롤</string>
+    <string name="d_override_about_data_info">내 데이터는 여기에만 있어요. Prism에는 서버가 없어요. 기록과 설정은 이 컴퓨터에만 저장돼요.</string>
+    <string name="d_override_keeps_audio_log">오디오 동작 로그를 이 컴퓨터에 보관해요. 직접 공유하지 않는 한 어디에도 보내지 않아요.</string>
+    <string name="d_override_support_prism_info">후원금은 Prism을 만드는 데 쓰는 테스트 기기와 도구 비용에 쓰여요. 후원 여부와 상관없이 모든 기능은 계속 무료예요. 브라우저에서 Ko-fi가 열려요.</string>
+    <string name="d_override_lossless_info">항상 가장 좋은 음질로 재생하고, 고해상도 음원은 원래 해상도를 유지해요.</string>
+    <string name="d_override_volume_leveling_info">각 곡을 이 컴퓨터에서 측정해 같은 레벨로 맞춰요. 큰 곡은 줄이고 작은 곡은 키우며, 리미터로 소리가 깨지지 않게 해요.</string>
+    <string name="d_override_artist_link_info">제목 아래에 아티스트가 여러 명이면, 이름을 클릭할 때마다 그 아티스트의 페이지가 열려요. 이름 사이를 클릭하거나 구분할 수 없었던 이름을 클릭하면 여전히 어떤 아티스트인지 물어봐요.</string>
+    <string name="d_override_one_click_asks">클릭하면 누구인지 물어봄</string>
+    <string name="d_override_visualizer_info">Prism 자체 소리를 사용하며(마이크 사용 안 함) 플레이어가 열려 있고 재생 중일 때만 작동해요. 오래된 컴퓨터에서는 끄는 것이 플레이어를 가장 가볍게 해요.</string>
+    <string name="d_override_player_bg_white_info">플레이어 뒤에 보이는 것이에요. 흰색은 어두운 글자와 컨트롤이 있는 흰색 플레이어로, 라이트 테마와 어울려요. 가사나 대기열을 열면 컬러 메시처럼 흐린 어두운 커버로 바뀌어요.</string>
+    <string name="d_override_right_hand_time_info">진행 표시줄 오른쪽에 보이는 시간이에요. 플레이어에서 클릭해도 바뀌어요.</string>
+    <string name="d_override_explicit_songs_info">YouTube Music이 청소년 유해(E)로 표시한 곡이에요. 표시: 지금처럼요. 건너뛰기: 목록에는 E 표시와 함께 남지만 재생되지 않아요. 라디오, 자동재생, 믹스에서 빠지고, 대기열에 들어간 곡은 건너뛰어요. 숨기기: 검색, 홈, 곡 목록에서도 빠져요. YouTube Music이 표시한 곡만 해당돼요. 표시 없이 로컬에 보관된 곡은 그대로 재생돼요.</string>
+    <string name="d_override_music_videos_info">어디서나 동영상: 뮤직비디오를 동영상으로 재생해요. 라디오에서는 노래로: 자동재생과 라디오에서는 동영상 대신 그 노래를 재생해요. 어디서나 노래로: 클릭한 뮤직비디오는 모두 노래로 재생되고, 동영상 버튼으로 동영상도 볼 수 있어요.</string>
+    <string name="d_override_pause_fade_info">일시중지하면 0.25초 동안 소리가 서서히 작아지고, 재생하면 같은 방식으로 커져요. 시스템의 일시중지(헤드폰 분리)는 여전히 바로 멈춰요.</string>
+    <string name="d_override_keep_shuffle_info">마지막 대기열이 셔플 상태였다면, 목록에서 클릭한 곡이 먼저 재생되고 그 목록의 나머지는 섞여요. 라디오, 한 곡 재생, 동영상은 그대로 둬요.</string>
+    <string name="d_override_shuffle_button_info">셔플 및 스마트 셔플: 클릭할 때마다 끄기에서 셔플, 스마트 셔플을 거쳐 다시 끄기로 바뀌어요. 셔플만: 버튼이 셔플을 켜고 끄기만 해요.</string>
+    <string name="d_override_played_click_title">셔플 중 재생한 곡을 클릭할 때</string>
+    <string name="d_override_queue_click_skips_title">뒤쪽 곡을 클릭하면 앞의 곡 건너뛰기</string>
+    <string name="d_override_queue_click_skips_info">셔플 중에 \'다음 재생\' 아래쪽의 곡을 클릭하면 그 곡을 재생하고 거기서부터 목록을 이어 가요. 위의 곡들은 건너뛴 것으로 보고 \'재생함\'으로 돌아가며, 뒤이어 재생되지 않아요.</string>
+    <string name="d_override_click_song_title">목록에서 곡을 클릭하면</string>
+    <string name="d_override_glass_blur_info">유리 뒤의 색이 얼마나 퍼질지 정해요. 리퀴드 글래스에서는 아무리 높여도 글자 같은 작은 것이 희미한 윤곽으로 남고, 반투명 유리에서는 그것도 녹아 사라져요. 100%가 Prism 기본값이에요. 그보다 높이면 처리가 무거워져 느린 컴퓨터에서는 부담이 돼요.</string>
+    <string name="d_override_glass_kinds_info">반투명 유리: 바와 컨트롤 뒤를 부드럽게 흐려요. 리퀴드 글래스: 뒤에 있는 것을 진짜 유리처럼 휘어 보여 줘요. 보통은 뒤의 색을 퍼뜨려 어둡게 하고, 투명은 색을 그대로 둬요. 어느 쪽이든 바 뒤의 글자는 읽을 수 없어요.</string>
+    <string name="d_override_glass_more_detail">카드, 칩, 둥근 버튼</string>
+    <string name="d_override_theme_info">시스템은 Windows의 다크 모드를 따라요. 검은색은 완전한 검정 위의 다크예요. 어떤 배경을 골랐든 그 색상과 패턴이 더 은은하게 검정 위에 남아요. 시스템과 라이트는 마지막으로 고른 검은색을 기억해요. 밤에 검은 페이지를 보려면 검은색을 고른 다음 시스템을 고르세요.</string>
+    <string name="d_override_hist_info">재생하고 검색한 것 중 Prism이 이 컴퓨터에 보관하는 것과, 로그인했을 때 YouTube Music 기록에 알려 주는 것이에요.</string>
+    <string name="d_override_tune_familiar_new_info">이 컴퓨터의 내 재생 기록을 따르므로 정확해요. 재생한 곡과 재생하지 않은 곡을 비교해요. 익숙함 쪽으로 갈수록 내 음악도 라디오에 함께 들어가요.</string>
+    <string name="d_override_tune_radios_info">모든 라디오와 자동재생에 적용돼요. 가운데에서는 라디오가 그대로 재생돼요. 각 슬라이더는 Prism이 곡에 대해 아는 정보만 따르고, 아무것도 모르는 곡은 움직이지 않아요.</string>
+    <string name="d_override_artist_show_info">나와 이 아티스트: 첫 재생, 재생 횟수, 재생 시간, 인기곡을 이 컴퓨터에서 집계해요. 나를 위한 필수 곡: 내가 듣는 곡에 맞춰 정렬한 아티스트의 인기곡이에요. 좋아요 표시한 곡: 그 아티스트의 곡 중 내가 좋아요를 누른 곡이에요(있을 때만). Wikipedia 소개: Prism이 그 아티스트가 맞다고 확신할 때 내 언어로 된 짧은 소개를 보여 줘요.</string>
+    <string name="d_override_drag_section_info">섹션의 손잡이를 드래그해서 이동하고, 클릭해서 표시하거나 숨기세요.</string>
+    <string name="d_override_speed_dial_ytm_info">스피드 다이얼은 YouTube Music의 타일로 시작하고, 이 컴퓨터에서 가장 많이 재생한 항목으로 채워져요. 켜면 YouTube Music 항목만 표시돼요. YouTube Music 항목이 없을 때(로그아웃 상태나 오프라인)는 내 항목이 계속 표시돼요.</string>
+    <string name="d_override_speed_dial_plays_first_info">YouTube는 Prism에 웹사이트용 타일을 보내는데, 앱의 타일과 다르고 내가 듣는 곡을 항상 따르지는 않아요. 켜면 지난 3개월 동안 이 컴퓨터에서 가장 많이 들은 곡이 먼저 나오고 나머지는 YouTube 타일로 채워져요.</string>
+    <string name="d_override_pick_plays_similar">곡을 클릭하면 그 곡을 재생한 뒤 비슷한 곡을 이어서 재생해요</string>
+    <string name="d_override_pick_plays_quick_picks">곡을 클릭하면 그 곡부터 빠른 선곡을 순서대로 재생해요</string>
+    <string name="d_override_last_album_info">마지막으로 듣던 앨범(12월에는 Rewind)이 홈 인사말 아래에 표시돼요. 클릭하면 열려요.</string>
+    <string name="d_override_sidebar_items_info">항목을 최대 %1$s개까지 체크하고, 드래그해서 옮기세요. 항목 이름을 클릭하면 이름을 바꿀 수 있어요. 설정에 항상 갈 수 있도록 홈, 보관함, 설정 중 하나는 남겨 두세요.</string>
+    <string name="d_override_romanize_info">한국어, 일본어, 러시아어, 그리스어는 이 컴퓨터에서 표기해요(노래방 가사는 단어별로). 다른 문자는 Google 번역을 사용하며, 가사 텍스트만 전송돼요.</string>
+    <string name="d_override_lyrics_offset_info">곡마다의 타이밍에 더해 모든 곡의 가사를 조금 빠르게 또는 늦게 옮겨요. 소리가 늦게 나오는 스피커나 헤드폰에서 단어가 다시 목소리와 함께 빛나도록 해 줘요. 재생 중인 곡에도 바로 적용돼요.</string>
+    <string name="d_override_lyrics_source_button_info">가사의 출처를 보여 주는 버튼이에요. 클릭하면 다른 출처를 고를 수 있어요.</string>
+    <string name="d_override_system_language">Windows 언어</string>
+    <string name="d_override_text_size_info">Windows의 텍스트 크기에 더해 적용돼요.</string>
+    <string name="d_override_controls_style_info">내 빛으로 밝힌 Prism 고유 컨트롤, 또는 Prism 1.6처럼 강조 색상의 클래식 컨트롤.</string>
+    <string name="d_override_video_crop_info">YouTube 동영상 이미지는 가로로 넓고 위아래에 검은 띠가 있어요. 켜면 Prism이 띠를 잘라 내고 이미지 가운데를 정사각형 커버로 사용해요. 플레이어와 목록에 적용돼요.</string>
+    <string name="d_override_sound_output_not_responding">헤드폰이나 스피커가 응답하지 않아요. 다시 연결하거나 다른 출력 기기를 골라 보세요</string>
+
+    <!-- Tray, window chrome, theme menu & mini player -->
+    <string name="d_open_prism">Prism 열기</string>
+    <string name="d_mini_player">미니 플레이어</string>
+    <string name="d_quit">종료</string>
+    <string name="d_forward">앞으로</string>
+    <string name="d_switch_to_light">라이트 테마로 전환</string>
+    <string name="d_switch_to_dark">다크 테마로 전환</string>
+    <string name="d_minimize">최소화</string>
+    <string name="d_maximize">최대화</string>
+    <string name="d_same_as_windows">Windows 설정과 동일</string>
+    <string name="d_reset_look">룩 초기화</string>
+    <string name="d_apply">적용</string>
+    <string name="d_theme_and_looks">테마 및 룩</string>
+    <string name="d_album_cover">앨범 커버</string>
+    <string name="d_cover">커버</string>
+    <string name="d_pick_a_song_to_play">재생할 곡을 고르세요</string>
+    <string name="d_repeat_state">반복: %1$s</string>
+    <string name="d_prism_mini_player">Prism 미니 플레이어</string>
+    <string name="d_close_mini_player">미니 플레이어 닫기</string>
+    <string name="d_close_player">플레이어 닫기</string>
+
+    <!-- Update banner (UpdateStrings) -->
+    <string name="d_update_is_out">Prism %1$s 버전이 나왔어요</string>
+    <string name="d_update_downloading">Prism %1$s 다운로드 중…</string>
+    <string name="d_update_downloading_percent">Prism %1$s 다운로드 중… %2$d%%</string>
+    <string name="d_update_installing">설치 프로그램을 여는 중이에요. 업데이트할 수 있도록 Prism이 종료돼요.</string>
+
+    <!-- About page (AboutStrings) -->
+    <string name="d_about_prism">Prism 정보</string>
+    <string name="d_about_version">버전 %1$s</string>
+    <string name="d_about_version_preview">버전 %1$s (미리 보기)</string>
+    <string name="d_about_free_software">Prism은 GNU 일반 공중 사용 허가서 버전 3 이상을 따르는 자유 소프트웨어예요. 자유롭게 사용하고, 연구하고, 공유하고, 수정할 수 있어요. 사본과 수정본은 소스 코드와 함께 같은 라이선스를 따라야 해요.</string>
+    <string name="d_about_source_code">소스 코드</string>
+    <string name="d_about_gpl_3">GNU GPL 3.0</string>
+    <string name="d_about_prisms_license">Prism 라이선스</string>
+    <string name="d_about_built_with">사용한 라이브러리</string>
+    <string name="d_about_click_one">클릭하면 라이선스를 볼 수 있어요.</string>
+    <string name="d_about_project_page">프로젝트 페이지</string>
+
+    <!-- Sign-in & Prism Connect (SignInStrings) -->
+    <string name="d_signin_title">내 YouTube Music 가져오기</string>
+    <string name="d_signin_intro">좋아요, 재생목록, 기록을 가져와요. 로그인 정보는 Windows 계정용으로 암호화되어 이 컴퓨터에만 남아요. Prism에는 서버가 없어요.</string>
+    <string name="d_signin_from_phone">휴대전화에서</string>
+    <string name="d_signin_from_phone_how_2">휴대전화 카메라로 이 코드를 스캔해 Prism에서 여세요. 이 컴퓨터를 동기화용으로 페어링하고, 휴대전화가 로그인되어 있으면 이 컴퓨터도 로그인합니다.</string>
+    <string name="d_signin_or_enter">코드 %1$s</string>
+    <string name="d_signin_link">또는 휴대전화에서 이 링크를 여세요:</string>
+    <string name="d_signin_phone_version">휴대전화에 로그인 정보를 컴퓨터로 보낼 수 있는 버전의 Prism이 필요해요.</string>
+    <string name="d_signin_no_network">이 컴퓨터는 휴대전화가 접속할 수 있는 네트워크에 있지 않아요. 대신 백업 파일을 사용하세요.</string>
+    <string name="d_signin_port_busy">여기서는 Prism이 휴대전화의 연결을 기다릴 수 없었어요. 대신 백업 파일을 사용하세요.</string>
+    <string name="d_signin_waiting">휴대전화를 기다리는 중…</string>
+    <string name="d_signin_paired_with">%1$s과(와) 페어링됐어요. 로그인 정보를 기다리는 중…</string>
+    <string name="d_signin_paired_sync">%1$s과(와) 동기화용으로 페어링됐습니다. 로그인도 하려면 로그인된 휴대전화로 QR 코드를 스캔하세요.</string>
+    <string name="d_signin_from_backup">백업 파일에서</string>
+    <string name="d_signin_from_backup_how">휴대전화에서 만든 백업을 고르세요(설정 › 백업 및 정보에서 \'계정\' 체크). 로그인 정보만 사용해요.</string>
+    <string name="d_signin_choose_file">파일 선택</string>
+    <string name="d_signin_pick_title">Prism 백업 선택</string>
+    <string name="d_signin_no_sign_in">이 백업에는 로그인 정보가 없어요</string>
+    <string name="d_signin_not_a_backup">Prism 백업 파일이 아니에요</string>
+    <string name="d_signin_could_not_save">Prism이 이 컴퓨터에 로그인 정보를 저장할 수 없었어요</string>
+    <string name="d_signin_signed_in">로그인됨</string>
+    <string name="d_signin_signed_in_as">%1$s(으)로 로그인됨</string>
+    <string name="d_signin_sign_out_note">로그아웃하면 이 컴퓨터에서 로그인 정보가 삭제돼요.</string>
+    <string name="d_signin_sign_out_and_forget">로그아웃하고 휴대전화 등록 해제</string>
+    <string name="d_signin_sign_out_failed">로그인 파일을 삭제할 수 없어서 다음에 다시 로그인돼요. Prism을 다시 시작한 후 다시 로그아웃하세요.</string>
+    <string name="d_signin_link_stopped">Prism이 휴대전화의 연결 대기를 멈췄어요. 로그인을 다시 열거나 백업 파일을 사용하세요.</string>
+    <string name="d_signin_paired_phones">페어링된 휴대전화</string>
+    <string name="d_signin_paired_phones_note">이 페이지가 열려 있는 동안 이 휴대전화들은 여기로 로그인 정보를 보낼 수 있어요. 더 이상 쓰지 않는 기기는 삭제하세요.</string>
+    <string name="d_signin_forget">삭제</string>
+    <string name="d_signin_switch_title">계정을 전환할까요?</string>
+    <string name="d_signin_switch_ask">%1$s에서 이 컴퓨터의 로그인을 %3$s 대신 %2$s(으)로 바꾸려고 해요.</string>
+    <string name="d_signin_switch_no">현재 계정 유지</string>
+    <string name="d_signin_another_account">다른 계정</string>
+    <string name="d_signin_phone_too_old">이 컴퓨터에 로그인하려면 먼저 휴대전화의 Prism을 업데이트하세요</string>
+    <string name="d_signin_only_sign_in">이 컴퓨터는 로그인 정보만 받아요</string>
+    <string name="d_signin_not_pairing">%1$s은(는) 지금 페어링 중이 아니에요. 컴퓨터에서 로그인을 여세요</string>
+    <string name="d_signin_too_many_tries">페어링 시도가 너무 많아요. 1분 정도 기다리세요</string>
+    <string name="d_signin_code_didnt_match">코드가 일치하지 않아요. 다시 시도하세요</string>
+    <string name="d_signin_not_paired_any_more">%1$s이(가) 더 이상 %2$s과(와) 페어링되어 있지 않아요</string>
+    <string name="d_signin_signed_in_from">%1$s에서 로그인했어요</string>
+    <string name="d_signin_only_phone">휴대전화만 이 컴퓨터에 로그인시킬 수 있어요</string>
+    <string name="d_signin_pairing_busy">다른 휴대전화가 페어링 중이에요. 잠시 후 다시 시도하세요</string>
+    <string name="d_signin_switch_declined">이 컴퓨터는 로그인된 계정을 그대로 유지했어요</string>
+
+    <!-- Bring library & startup notices (BringLibraryStrings) -->
+    <string name="d_bring_title">휴대전화에서 보관함 가져오기</string>
+    <string name="d_bring_how">휴대전화 백업에서 재생 기록, 좋아요, Prism 자체 재생목록을 가져와요. 휴대전화에서: 설정 › 백업 및 정보에서 \"감상 기록 및 Replay\"를 체크하세요. YouTube Music 계정은 바뀌지 않아요.</string>
+    <string name="d_bring_choose">백업 파일 선택</string>
+    <string name="d_bring_working">보관함을 가져오는 중…</string>
+    <string name="d_bring_done">완료: %1$s 및 %2$s이(가) 이제 여기에 있어요.</string>
+    <string name="d_bring_kept">이 컴퓨터의 이전 보관함은 %1$s에 보관했어요.</string>
+    <string name="d_bring_ask_title">이 컴퓨터의 보관함을 바꿀까요?</string>
+    <string name="d_bring_ask_text">이 컴퓨터에 이미 자체 재생 기록이나 좋아요가 있어요. 휴대전화의 보관함이 그 자리를 대신해요. 이 컴퓨터의 것은 사본을 보관하므로 잃는 것은 없어요.</string>
+    <string name="d_bring_replace">바꾸기</string>
+    <string name="d_bring_no_library">이 백업에는 보관함이 없어요. \"감상 기록 및 Replay\"를 체크해 다시 만드세요.</string>
+    <string name="d_bring_failed">보관함을 가져올 수 없었어요. 아무것도 바뀌지 않았어요.</string>
+    <string name="d_bring_no_database">지금은 Prism이 보관함을 저장할 수 없어서 가져올 곳이 없어요.</string>
+    <string name="d_bring_too_new">이 컴퓨터의 보관함은 더 새로운 Prism에서 만든 것이에요. 열려면 Prism을 업데이트하세요. 그때까지 재생은 평소처럼 되지만 새로 저장되는 것은 없고, 보관함은 그대로 남아요.</string>
+    <string name="d_bring_unreadable">Prism이 이 컴퓨터의 보관함을 열 수 없어서 당분간 새로 저장하지 않아요. 파일은 그대로 남아요.</string>
+
+    <!-- Library actions & song/playlist menus -->
+    <string name="d_lib_couldnt_sync_like">좋아요를 동기화할 수 없어요: %1$s</string>
+    <plurals name="d_lib_not_on_youtube">
+        <item quantity="other">좋아요 %1$d개가 아직 YouTube Music에 반영되지 않았어요. Prism에서는 좋아요 상태로 남아요.</item>
+    </plurals>
+    <string name="d_lib_added_to_playlist">재생목록에 추가했어요</string>
+    <string name="d_lib_already_in_playlist">이미 재생목록에 있어요</string>
+    <string name="d_lib_couldnt_add_to_playlist">재생목록에 추가할 수 없어요</string>
+    <string name="d_lib_enter_playlist_name">재생목록 이름을 입력하세요</string>
+    <string name="d_lib_playlist_created">재생목록을 만들었어요</string>
+    <string name="d_lib_couldnt_create_playlist">재생목록을 만들 수 없어요</string>
+    <string name="d_lib_removed_from_playlist">재생목록에서 삭제했어요</string>
+    <string name="d_lib_couldnt_remove_from_playlist">재생목록에서 삭제할 수 없어요</string>
+    <string name="d_lib_playlist_renamed">재생목록 이름을 바꿨어요</string>
+    <string name="d_lib_couldnt_rename_playlist">재생목록 이름을 바꿀 수 없어요</string>
+    <string name="d_lib_playlist_deleted">재생목록을 삭제했어요</string>
+    <string name="d_lib_couldnt_delete_playlist">재생목록을 삭제할 수 없어요</string>
+    <string name="d_song_menu_more_options">%1$s 옵션 더보기</string>
+    <string name="d_song_menu_add_to_playlist_ellipsis">재생목록에 추가…</string>
+    <string name="d_song_menu_sign_in_to_add">재생목록에 추가하려면 로그인하세요</string>
+    <string name="d_song_menu_remove_from_playlist">이 재생목록에서 삭제</string>
+    <string name="d_song_menu_sign_in_to_remove">삭제하려면 로그인하세요</string>
+    <string name="d_playlist_no_playlists_yet">재생목록이 아직 없어요.</string>
+    <string name="d_playlist_name_label">재생목록 이름</string>
+    <string name="d_playlist_adds_song">\"%1$s\" 추가</string>
+    <string name="d_playlist_rename_title">재생목록 이름 바꾸기</string>
+    <string name="d_playlist_delete_confirm">YouTube Music 보관함에서 \"%1$s\"을(를) 삭제할까요? 되돌릴 수 없어요.</string>
+    <string name="d_playlist_options">재생목록 옵션</string>
+    <string name="d_playlist_sign_in_to_rename">이름을 바꾸려면 로그인하세요</string>
+    <string name="d_playlist_sign_in_to_delete">삭제하려면 로그인하세요</string>
+
+    <!-- Common & desktop screens -->
+    <string name="d_ok">확인</string>
+    <string name="d_retry">다시 시도</string>
+    <string name="d_related">관련</string>
+    <string name="d_loading">불러오는 중…</string>
+    <string name="d_loading_named">%1$s 불러오는 중…</string>
+    <string name="d_replay_subtitle">모든 기기의 감상 통계</string>
+    <string name="d_home_shortcuts_hint">Space 재생/일시중지 · Ctrl → 다음 · Ctrl L 가사</string>
+    <string name="d_home_loading">홈 불러오는 중…</string>
+    <string name="d_home_error">홈을 불러올 수 없어요</string>
+    <string name="d_home_empty_title">홈에 아직 아무것도 없어요</string>
+    <string name="d_home_empty_subtitle">탐색이나 검색에서 음악을 찾아보세요.</string>
+    <string name="d_coming_soon_search">곧 출시돼요. 지금은 검색(Ctrl K)으로 곡을 찾아 대기열에 추가하세요.</string>
+    <string name="d_explore_loading">탐색 불러오는 중…</string>
+    <string name="d_explore_error">탐색을 불러올 수 없어요</string>
+    <string name="d_explore_empty_title">지금은 탐색할 것이 없어요</string>
+    <string name="d_explore_empty_subtitle">잠시 후 다시 시도하세요.</string>
+    <string name="d_explore_category_error">카테고리를 불러올 수 없어요</string>
+    <string name="d_library_sign_in_title">로그인하고 보관함 보기</string>
+    <string name="d_library_sign_in_subtitle">로그인하면 재생목록, 앨범, 아티스트, 좋아요 표시한 곡이 여기에 표시돼요.</string>
+    <string name="d_library_loading">보관함 불러오는 중…</string>
+    <string name="d_library_error">보관함을 불러올 수 없어요</string>
+    <string name="d_library_empty_title">보관함이 비어 있어요</string>
+    <string name="d_library_empty_subtitle">곡에 좋아요를 누르거나 앨범과 재생목록을 저장하면 여기에 보여요.</string>
+    <string name="d_library_tab_empty">%1$s에 아무것도 없어요</string>
+    <string name="d_artist_loading">아티스트 불러오는 중…</string>
+    <string name="d_artist_error">아티스트를 불러올 수 없어요</string>
+    <string name="d_artist_not_found">아티스트를 찾을 수 없어요</string>
+    <string name="d_artist_empty">이 아티스트에 등록된 항목이 없어요</string>
+    <string name="d_collection_album_error">앨범을 불러올 수 없어요</string>
+    <string name="d_collection_playlist_error">재생목록을 불러올 수 없어요</string>
+    <string name="d_collection_album_not_found">앨범을 찾을 수 없어요</string>
+    <string name="d_collection_playlist_empty">재생목록이 비어 있어요</string>
+    <string name="d_collection_album_no_tracks">등록된 트랙이 없어요</string>
+    <string name="d_collection_playlist_no_tracks">이 재생목록에 트랙이 없어요</string>
+    <string name="d_mix_fallback">믹스</string>
+    <string name="d_mix_gone_title">이 믹스는 더 이상 없어요</string>
+    <string name="d_mix_gone_subtitle">맞춤 추천에서 매일 새 믹스를 만들어요.</string>
+    <string name="d_search_results_for">\"%1$s\" 검색 결과</string>
+    <string name="d_search_hint">사이드바 검색창(Ctrl K)에 입력해 곡, 앨범, 아티스트, 재생목록을 검색하세요.</string>
+    <string name="d_search_searching">YouTube Music 검색 중…</string>
+    <string name="d_search_failed">검색에 실패했어요</string>
+    <string name="d_search_no_results">검색 결과가 없어요.</string>
+    <string name="d_search_unreachable">YouTube Music에 연결할 수 없었어요</string>
+    <string name="d_player_queue_hint">검색에서 곡을 대기열에 추가하세요</string>
+    <string name="d_player_up_next_count">다음 트랙 · %1$d</string>
+    <string name="d_player_related_none">이 곡과 관련된 항목을 찾지 못했습니다</string>
+    <string name="d_player_no_track">선택한 트랙이 없어요.</string>
+    <string name="d_player_queue_empty">대기열이 비어 있어요</string>
+    <string name="d_player_drag_reorder">드래그해서 순서 바꾸기</string>
+    <string name="d_player_remove_from_queue">대기열에서 삭제</string>
+    <string name="d_lyrics_loading">가사 불러오는 중...</string>
+    <string name="d_lyrics_none">이 곡의 가사가 없어요</string>
+    <string name="d_lyrics_romanize">로마자 표기</string>
+    <string name="d_lyrics_word_synced">단어별 싱크</string>
+    <string name="d_lyrics_synced">싱크</string>
+    <string name="d_lyrics_plain">일반 텍스트</string>
+    <string name="d_lyrics_embedded">내장 가사</string>
+    <string name="d_lyrics_synced_by_you">내가 싱크 맞춤</string>
+    <string name="d_eq_correction_info">사운드 장치마다 별도의 보정을 저장하며, Windows가 그 장치로 Prism을 재생할 때마다 적용돼요. 보정은 oratory1990, crinacle 등의 측정을 바탕으로 한 AutoEq 프로젝트(Jaakko Pasanen, MIT 라이선스)에서 가져와요. GitHub에서는 헤드폰 이름만 조회해요.</string>
+    <!-- desktop/extras1 -->
+    <string name="d_lastfm">Last.fm</string>
+    <string name="d_lastfm_waiting">브라우저의 Last.fm 페이지에서 Prism을 허용해 주세요… 클릭하면 기다리기를 멈춰요.</string>
+    <string name="d_lastfm_failed">Last.fm에 연결되지 않았어요. 클릭해서 다시 시도해 주세요.</string>
+    <string name="d_discord_no_app">Discord 앱을 기다리는 중</string>
+    <string name="d_discord_info">Discord 프로필에 노래와 재생 위치가 표시돼요. 이 컴퓨터에서 열려 있는 Discord 앱을 통해서요. Prism에는 Discord 로그인이 없어요. 켜 두면 듣는 동안 노래 제목과 아티스트가 Discord로 전달돼요.</string>
+    <!-- desktop/replay -->
+    <string name="d_rewind_ready_text">음악으로 보는 한 해: 가장 많이 들은 곡과 아티스트 등을 이 컴퓨터에서 만들었어요.</string>
+    <string name="d_share_save">이미지로 저장…</string>
+    <string name="d_share_copy">이미지 복사</string>
+    <string name="d_share_saved">저장했어요: %1$s</string>
+    <string name="d_share_copied">이미지를 복사했어요</string>
+    <string name="d_share_failed">이미지를 만들지 못했어요</string>
+    <string name="d_story_keys">클릭하거나 →를 누르면 다음, ←는 뒤로, Space는 일시정지, Esc는 닫기</string>
+    <!-- desktop/backup -->
+    <string name="d_backup_library_detail">태그, Prism 재생목록, 폴더와 고정 항목, 별표한 아티스트, 커버, Blend</string>
+    <string name="d_restore_it_holds">들어 있는 것: %1$s. 이 컴퓨터에서는 이 항목들이 백업의 것으로 바뀌어요. 나머지는 그대로 있어요. 그다음 Prism이 다시 시작돼요.</string>
+    <string name="d_restore_open_again">Prism이 지금 닫혀요. 복원을 마치려면 다시 여세요.</string>
+    <string name="d_restore_undone">백업을 적용하지 못해서 아무것도 바뀌지 않았어요.</string>
+    <string name="d_imp_subtitle">Spotify와 YouTube Music에서, 이 컴퓨터에서 읽어요</string>
+    <string name="d_imp_row_detail">Spotify 또는 YouTube Music에서</string>
+    <string name="d_imp_group_info">Spotify 데이터 다운로드에서 재생 기록을, Google Takeout에서 YouTube Music 기록을 가져와요. 이 컴퓨터에서 읽고, Prism 자체 재생 기록과는 따로 보관해요.</string>
+    <string name="d_imp_bring_from_info">Spotify: spotify.com에서 계정 → 개인정보 보호 → 데이터 다운로드. 계정 데이터는 며칠 안에 와요(1년치 재생). 확장 스트리밍 기록은 최대 30일 걸려요(가입 이후의 모든 재생). 받은 zip이나 그 안의 파일을 고르세요.\n\nYouTube Music: takeout.google.com에서 YouTube와 YouTube Music을 고르고, 기록만 JSON으로 선택하세요. zip이나 watch-history.json을 고르세요.\n\n어디로도 전송되지 않아요. 각 곡을 찾기 위해 Prism이 검색할 때처럼 곡을 검색해요.</string>
+    <string name="d_imp_spotify_detail">그 데이터 다운로드: 내 재생 기록</string>
+    <string name="d_imp_brought">곡 %2$s개의 재생 %1$s회를 가져왔어요. 지금 Prism이 맞추고 있어요.</string>
+    <string name="d_imp_library_on_phone">그 좋아요 표시한 곡, 재생목록, 앨범, 아티스트는 아직 컴퓨터에서 가져오지 못해요. 그것들은 휴대전화에서 이 다운로드를 가져오세요.</string>
+    <string name="d_imp_remove_text">그 재생 기록이 Replay, Rewind, 믹스에서 빠져요.</string>
+    <string name="d_imp_matching_now">지금 맞추는 중: %1$s / %2$s</string>
+    <!-- desktop/lyric-tools -->
+    <!-- Sync these lyrics on a computer (B32): the keys, under the line count. -->
+    <string name="d_sync_keys">각 줄이 시작할 때 Space 또는 Enter를 누르세요. ↑ ↓ 줄 선택, ← → 이동(Shift: 더 멀리), Alt + ← → 전체 이동, Backspace 실행 취소, P 재생/일시정지, Ctrl + S 저장. 줄을 클릭하면 거기서부터 재생해요.</string>
+    <!-- When another song is playing than the one being synced. -->
+    <string name="d_sync_play_this_song">줄을 표시하려면 이 곡을 다시 재생하세요.</string>
+    <string name="d_lrclib_saved_note">이 컴퓨터에 저장됐어요. 다른 사람도 볼 수 있게 이 싱크 가사를 LRCLIB에 공유할까요?</string>
+    <string name="d_lrclib_failed_kept">싱크한 가사는 여전히 이 컴퓨터에 저장돼 있어요.</string>
+    <!-- Picked lyric lines copied as text (B33). -->
+    <string name="d_lyric_lines_copied">줄을 복사했어요</string>
+    <!-- desktop/finish-m4 -->
+    <!-- Self-test, diagnostics and crash log (B47). -->
+    <string name="d_override_selftest_info">간단한 점검을 차례로 하고, 실패하면 어떻게 해야 하는지 알려 줘요. 곡을 재생할 때처럼 YouTube와 가사 서비스 한 곳에만 요청해요. 복사하지 않는 한 결과는 이 컴퓨터에만 남아요.</string>
+    <string name="d_override_selftest_fix_online">이 컴퓨터를 인터넷에 연결한 뒤 다시 점검하세요.</string>
+    <string name="d_override_selftest_fix_solver">Prism이 이 컴퓨터에서 YouTube 플레이어 스크립트를 실행하지 못했어요. Prism 업데이트를 확인한 뒤 다시 점검하세요.</string>
+    <string name="d_selftest_copy">결과 복사</string>
+    <!-- The last crash's row: %1$s is its date and time. -->
+    <string name="d_last_crash_copy">%1$s · 클릭해서 세부 정보 복사</string>
+    <string name="d_crash_info">Prism이 예기치 않게 종료됐어요. 문제 내용은 이 컴퓨터에 저장돼요(최근 몇 건만). GitHub 등으로 공유하면 문제 해결에 도움이 돼요. 직접 공유하지 않으면 어디에도 전송되지 않아요.</string>
+    <string name="d_copy_diagnostics">진단 정보 복사</string>
+    <string name="d_copy_diagnostics_info">로그, 최근 오류, 오디오 설정을 텍스트로 복사해요. 문제를 제보하는 곳에 붙여 넣으세요.</string>
+    <string name="d_open_diagnostics_folder">폴더 열기</string>
+    <string name="d_open_diagnostics_folder_info">이 컴퓨터에 로그와 오류 기록이 보관되는 위치</string>
+    <!-- Customize Home's "Add a section": how to pin an album, playlist or artist on the desktop. -->
+    <string name="d_override_to_pin_section">앨범이나 재생목록을 섹션으로 고정하려면 해당 페이지를 열고 \"홈에 고정\"을 클릭하세요.</string>
+    <!-- desktop/spotify-uploads -->
+    <!-- Spotify with your own developer app (B6): the page's words where the phone's say phone or tap. -->
+    <string name="d_spot_about">Spotify 대시보드에서 직접 만드는 개발자 앱을 통한 Spotify의 공식 Web API예요. Spotify는 Development Mode의 개발자 앱에 사용자를 5명까지 허용하고, 앱 소유자에게 Spotify Premium이 필요해요. 내 앱은 나만 써요. 로그인은 브라우저의 Spotify 자체 페이지에서 하므로 Prism은 비밀번호를 볼 수 없고, 액세스 권한은 Windows 계정용으로 봉인되어 이 컴퓨터에만 남으며 백업에는 절대 넣지 않아요. 아무것도 Spotify와, 각 곡을 찾기 위한 YouTube Music 검색 말고는 어디에도 가지 않아요.</string>
+    <string name="d_spot_step_2">2. Create app을 클릭하세요. 이름과 설명은 아무거나 입력하세요(예: \"My Prism\"). 웹사이트는 비워 둬도 돼요.</string>
+    <string name="d_spot_step_3">3. Redirect URIs에 이 주소를 정확히 추가하고(복사 클릭) Add를 클릭하세요. 휴대전화의 Prism에서 이미 앱이 동작하고 있다면 이미 들어가 있어요. 같은 앱과 주소가 양쪽에서 모두 동작해요.</string>
+    <string name="d_spot_step_4">4. \"Which API/SDKs are you planning to use?\"에서 Web API를 체크하세요. Spotify 약관에 동의하고 Save를 클릭하세요.</string>
+    <string name="d_spot_step_6">6. 여기에 Client ID를 붙여 넣고 연결을 클릭하세요. 브라우저에서 Spotify가 동의를 요청해요. 끝난 뒤 그 탭을 닫아도 돼요.</string>
+    <string name="d_spot_browser_done">Spotify가 응답했어요. 이 탭을 닫고 Prism으로 돌아가도 돼요.</string>
+    <string name="d_spot_no_browser">Prism이 브라우저를 열지 못했어요. 다시 시도하세요.</string>
+    <string name="d_spot_keep_in_step_sub">열 때, 그리고 하루에 한 번 다시 읽기</string>
+    <string name="d_spot_keep_in_step_info">재생목록을 열면 Prism이 Spotify에 바뀐 게 있는지 묻고, 바뀌었으면 다시 읽어요. 어쨌든 Prism이 열려 있는 동안 하루에 한 번 모두 다시 읽어요.</string>
+    <!-- Under the switches: what the phone has that this computer doesn't yet. -->
+    <string name="d_spot_later">양쪽에서 좋아요 표시한 곡, 최근 재생, 인기 곡과 아티스트는 휴대전화에서 동작해요. 컴퓨터에는 나중에 추가될 예정이에요.</string>
+    <!-- Uploads (B9): the page's drop line. -->
+    <string name="d_uploads_drop">또는 음악 파일을 여기에 놓으세요: MP3, M4A, WMA, FLAC 또는 OGG</string>
+    <!-- desktop/podcasts-smart -->
+    <string name="d_podcasts_loading">팟캐스트 불러오는 중…</string>
+    <string name="d_podcasts_error">팟캐스트를 불러오지 못했어요</string>
+    <string name="d_podcasts_searching">팟캐스트 검색 중…</string>
+    <string name="d_episode_mark_played">재생함으로 표시</string>
+    <string name="d_episode_mark_unplayed">재생 안 함으로 표시</string>
+    <string name="d_episode_forget_progress">진행률 초기화</string>
+    <string name="d_smart_unmeasured_note">%1$d곡에 아직 템포, 키, 에너지가 저장되지 않았어요(오디오 분석은 나중에 지원돼요).</string>
+    <string name="d_smart_days">일</string>
+    <string name="d_tag_delete_confirm">모든 곡에서 \"%1$s\" 태그를 제거할까요?</string>
+    <!-- desktop/finish-m9 -->
+    <string name="d_open_files_not_ready">로컬 음악 파일은 아직 열 수 없어요.</string>
+    <string name="d_link_opening">링크를 여는 중…</string>
+    <string name="d_link_invalid">이 링크를 열 수 없어요.</string>
+    <string name="d_blend_subtitle">두 사람의 취향으로 만든 재생목록이에요. 친구가 휴대전화로 내 QR 코드를 스캔하게 하거나, 친구의 코드를 여기에 붙여넣으세요.</string>
+    <string name="d_blend_copy_code">내 코드 복사</string>
+    <string name="d_blend_paste_hint">PRISMBLEND1: 코드 붙여넣기</string>
+    <string name="d_tour_step_search">듣고 싶은 노래를 검색하세요. Ctrl+K를 누르면 언제든 열려요.</string>
+    <string name="d_tour_step_player">플레이어 바를 클릭하면 전체 가사와 대기열이 열려요.</string>
+    <string name="d_tour_step_library">보관함에서 좋아요 표시한 곡, 재생목록, 팟캐스트, Blend를 볼 수 있어요.</string>
+    <string name="d_tour_step_settings">설정에서 룩을 고르고, 소리를 조정하고, 가이드를 읽어 보세요.</string>
+    <string name="d_guide_playing_body">스페이스바로 재생/일시정지, Ctrl+왼쪽/오른쪽으로 건너뛰기, Ctrl+위/아래로 볼륨, Ctrl+M으로 미니 플레이어를 열어요.</string>
+    <string name="d_guide_lyrics_body">Ctrl+L은 전체 창 가사와 대기열, Ctrl+Shift+A는 차분한 앰비언트 데스크 화면이에요(Esc로 닫아요).</string>
+    <string name="d_guide_library_body">좋아요 표시한 곡과 재생목록은 YouTube Music과 동기화돼요. 보관함의 Blend로 QR 코드나 붙여넣은 코드를 써서 친구와 취향을 섞어 보세요.</string>
+    <string name="d_guide_looks_body">설정 → 룩에서 색상, 유리, 배경, 글꼴을 바꾸거나 휴대전화의 룩 코드를 붙여넣으세요.</string>
+    <string name="d_guide_links_title">링크와 파일</string>
+    <string name="d_guide_links_body">YouTube Music, YouTube, prism:// 링크를 Prism에 붙여넣거나 끌어다 놓으면 바로 열려요.</string>
+    <string name="d_whats_new_intro">Prism Desktop %1$s의 새로운 기능이에요.</string>
+    <string name="d_whats_new_ambient">앰비언트 데스크 화면: 큰 커버, 시계, 실시간 가사를 플레이어 메뉴나 Ctrl+Shift+A로 열어요.</string>
+    <string name="d_whats_new_links">YouTube Music과 prism:// 링크를 검색에 붙여넣거나 창에 끌어다 놓아서 열어요.</string>
+    <string name="d_whats_new_blend">Blend: 내 취향을 QR 코드로 만들어 친구 휴대전화로 공유하거나, 친구의 코드를 보관함 → Blend에 붙여넣으세요.</string>
+    <!-- desktop/sing -->
+    <string name="d_mb_download_mb_on_this_computer">다운로드 %1$s MB, 이 컴퓨터에서 %2$s MB</string>
+    <string name="d_sing_separates_each_song_s_voice">따라 부르기는 이 컴퓨터에서 각 곡의 보컬을 음악에서 분리해요. 서버는 쓰지 않아요. 한 번만 다운로드하면 돼요: %1$s.</string>
+    <string name="d_sing_quick_slow">이 컴퓨터는 전체 분리를 하기에 너무 느려서, 따라 부르기가 빠른 방식을 써요. 보컬이 보통 있는 믹스의 가운데 부분을 빼내요. 덜 깔끔하고, 모노 곡은 그대로예요.</string>
+    <string name="d_on_this_computer_click_to_remove">이 컴퓨터에 있음, %1$s · 클릭하면 삭제</string>
+    <string name="d_takes_the_singer_s_voice_out">이 컴퓨터에서 곡의 가수 목소리를 빼서 노래방처럼 즐겨요. 한 번만 다운로드해요.</string>
+    <string name="d_the_playing_song_and_the_next">따라 부르기가 꺼져 있어도 재생 중인 곡과 다음 곡은 백그라운드에서 분리돼요. 음악이 나오는 동안 프로세서를 더 많이 써요.</string>
+    <string name="d_mic_blocked">Windows가 앱의 마이크 사용을 막고 있어요. Windows 개인정보 설정에서 \"데스크톱 앱에서 마이크에 액세스하도록 허용\"을 켠 다음 다시 해 보세요.</string>
+    <string name="d_mic_busy">다른 앱이 마이크를 쓰고 있어요. 그 앱을 닫고 다시 해 보세요.</string>
+    <string name="d_mic_silent">Prism에는 무음만 들려요. Windows가 앱의 마이크 사용을 막고 있을 수 있어요. Windows 개인정보 설정에서 \"데스크톱 앱에서 마이크에 액세스하도록 허용\"을 확인하세요.</string>
+    <string name="d_open_mic_settings">마이크 설정 열기</string>
+    <string name="d_recognize_kept">Prism이 다음에 온라인이 되면 찾아볼게요. 인식한 노래에서 볼 수 있어요.</string>
+    <string name="d_recognize_hint">주변에서 나오는 노래 인식하기</string>
+    <!-- desktop/devices -->
+    <string name="d_this_computer">이 컴퓨터</string>
+    <string name="d_remote_search_no_answer">검색에 응답이 없어요. 다시 해 보세요.</string>
+    <string name="d_connect_sign_in_there">이 컴퓨터에 로그인하려면 그 컴퓨터에서 로그인을 열고 거기서 페어링하세요.</string>
+    <string name="d_find_devices">스피커, TV, Prism 찾기</string>
+    <string name="d_find_devices_info">집 네트워크에서 스피커, TV, Chromecast 및 Prism이 있는 다른 기기를 찾아요. Windows가 Prism의 네트워크 사용을 허용할지 한 번 물어볼 수 있어요.</string>
+    <string name="d_move_to">%1$s(으)로 이동</string>
+    <string name="d_type_the_code_shown">표시된 여섯 자리 코드를 입력하세요.</string>
+    <string name="d_prism_tv">Prism TV</string>
+    <!-- desktop/spotify-web -->
+    <string name="d_spot_signin_no_browser">로그인하려면 이 컴퓨터에 Microsoft Edge나 Google Chrome이 필요해요.</string>
+    <string name="d_spot_signin_window">Spotify 로그인 페이지가 별도의 작은 창으로 열려요. 로그인하면 저절로 닫혀요.</string>
+    <string name="d_spot_signin_waiting">열린 창에서 Spotify에 로그인하세요…</string>
+    <string name="d_spot_signin_on_computer">로그인 정보는 이 컴퓨터에만 남고, Windows 계정에 맞춰 암호화되며, 백업에는 포함되지 않아요.</string>
+    <string name="d_spot_session_about">Spotify 자체 페이지에서 로그인했어요. 로그인 정보는 이 컴퓨터에만 남고, Windows 계정에 맞춰 암호화되며, 백업에는 포함되지 않아요. Prism은 좋아요 표시한 곡과 재생목록만 읽어요. Spotify에서는 아무것도 바뀌지 않아요.</string>
+    <string name="d_spot_session_playlists_info">Spotify 재생목록이 Spotify 표시와 함께 보관함에 나타나고, Spotify의 순서대로 YouTube Music에서 찾은 곡으로 재생돼요. 곡은 한 번 매칭하면 기억해요. 끄면 보관함에서 사라져요.</string>
+    <string name="d_spot_session_likes_info">Spotify의 좋아요 표시한 곡이 Spotify 표시가 붙은 재생목록으로 보관함에 나타나고, YouTube Music에서 찾은 곡으로 재생돼요. Spotify에는 아무것도 기록되지 않고, Prism의 좋아요도 그대로예요.</string>
+    <string name="d_spot_session_followed_info">켜짐: Spotify에서 팔로우하는 재생목록이 처음 50개까지 저절로 보관함에 들어오고 계속 맞춰져요. 꺼짐: 내 재생목록만 들어와요.</string>
+    <string name="d_spot_session_later">최근 재생과 인기 곡·아티스트는 내 개발자 앱이 필요해요. Spotify가 이 로그인에는 제공하지 않아요.</string>
+    <string name="d_spot_session_subtitle">Spotify 자체 페이지에서 로그인함 · 읽기 전용</string>
+    <string name="d_imp_library_comes">좋아요 표시한 곡(새로운 %1$s곡)과 재생목록(새로운 %2$s개)이 Spotify 목록으로 보관함에 들어오고, 곡을 찾는 대로 채워져요. 앨범과 아티스트는 아직 컴퓨터로 가져오지 않아요.</string>
+    <string name="d_spot_download_subtitle">내 Spotify 데이터 다운로드에서</string>
+    <!-- desktop/offline -->
+    <string name="d_offline_out_of_space">이 컴퓨터의 공간이 부족해요</string>
+    <string name="d_offline_was_offline">이 컴퓨터가 오프라인이었어요</string>
+    <string name="d_offline_saved_in">%1$s에 저장됨</string>
+    <string name="d_offline_downloads_empty">다운로드한 곡은 인터넷 없이 여기서 재생돼요.</string>
+    <string name="d_offline_pick_folder">다운로드 폴더 선택</string>
+    <string name="d_offline_tile_downloads">이 컴퓨터의 노래</string>
+    <string name="d_offline_smart_info">이 컴퓨터의 음악을 위한 하나의 공간이에요. 미리 불러온 곡은 남고, 다음에 들을 가능성이 큰 곡은 조금씩 미리 다운로드돼요. 가득 차면 다시 들을 가능성이 가장 낮은 곡이 자리를 내줘요. 이 컴퓨터에서 재생, 끝까지 듣기, 건너뛰기, 좋아요를 보고 학습해요.</string>
+    <string name="d_offline_space_info">약 %1$s곡 분량 · %2$s 사용 중 · 이 컴퓨터에 %3$s 남음</string>
+    <string name="d_offline_not_here">오프라인이고, 이 컴퓨터에는 없어요</string>
+    <string name="d_offline_own_files_info">음악 폴더(보관함 → 로컬 파일)에 MP3, AAC(.m4a), Ogg/Opus 파일로 있는 곡은 스트림 대신 내 파일로 재생돼요. Prism은 같은 곡이 확실할 때(제목, 아티스트, 길이가 같을 때)만, 그리고 스트림보다 나쁘지 않을 때만 파일을 써요. 128kbps(Opus는 96) 미만이거나 44.1kHz 미만이면 스트림이 재생돼요. 같은 곡의 무손실 파일이 있으면 그 파일이 먼저예요. 내 파일은 절대 바뀌거나, 옮겨지거나, 삭제되지 않아요.</string>
+    <string name="d_offline_lossless_files">무손실 파일 재생</string>
+    <string name="d_offline_lossless_files_info">음악 폴더(보관함 → 로컬 파일)에서 일치하는 FLAC, ALAC, WAV 파일이 스트림 대신 원래 해상도로 재생돼요.</string>
+    <string name="d_offline_tile_local">내 폴더의 노래</string>
+    <string name="d_offline_pick_music_folder">음악이 있는 폴더 선택</string>
+    <string name="d_offline_add_folder">폴더 추가</string>
+    <string name="d_offline_remove_folder">이 폴더 빼기(파일은 그대로 남아요)</string>
+    <string name="d_offline_local_empty">음악이 있는 폴더를 추가하세요. 곡이 여기에 나타나고 이 컴퓨터에서 재생돼요.</string>
+    <string name="d_offline_nothing_to_play">Prism이 이 파일을 재생할 수 없어요</string>
+    <string name="d_offline_lyrics_not_saved">이 파일에 가사를 저장할 수 없었어요. 재생 중이거나 다른 프로그램에서 열려 있을 수 있어요.</string>
+    <string name="d_offline_size_gb">%1$s GB</string>
+    <string name="d_offline_size_mb">%1$s MB</string>
+    <!-- /desktop/offline -->
+    <!-- desktop/sound -->
+    <string name="d_sound_seconds">%1$s s</string>
+    <!-- /desktop/sound -->
+    <!-- Phone/desktop sync (plan-sync.md, section Q) -->
+    <string name="d_sync_bringing">Prism을 가져오는 중…</string>
+    <string name="d_sync_here">휴대폰의 플레이리스트, Look, Replay가 도착했습니다</string>
+    <string name="d_sync_failed">Prism을 가져오지 못했습니다: %1$s</string>
+    <string name="d_sync_scan">이 QR 코드를 휴대폰 카메라로 스캔하세요</string>
+    <string name="d_sync_typed">스캔이 안 되나요? 휴대폰에서 \'%1$s\'를 탭하고 %2$s와 %3$s를 입력하세요.</string>
+    <string name="d_whats_new_sync_2">여기 QR 코드를 휴대전화 카메라로 스캔하면 Prism이 플레이리스트, Look, Replay를 가져오고, 같은 Wi-Fi에서는 계속 동기화됩니다. 위치: %1$s</string>
+    <string name="d_sync_too_long">시간이 너무 오래 걸렸습니다. 휴대폰이 같은 Wi-Fi에 있고 Prism이 열려 있는지 확인하세요.</string>
+    <string name="d_sync_not_pairing">%1$s은(는) 지금 동기화를 위한 페어링 중이 아닙니다. 그 기기에서 %2$s을 열고 다시 시도하세요.</string>
+    <string name="d_sync_sign_in_first">%1$s에 로그인되어 있지 않습니다. 대신 QR 코드를 스캔하세요. 로그인하고 페어링합니다.</string>
+    <string name="d_sync_scan_signed_out_2">여기는 로그아웃 상태입니다. 휴대전화 카메라로 QR 코드를 스캔하세요. 이 컴퓨터를 동기화용으로 페어링하고, 휴대전화가 로그인되어 있으면 이 컴퓨터도 로그인합니다.</string>
+    <string name="d_sync_waiting">휴대전화를 기다리는 중입니다. 곧 동기화되지 않으면 QR 코드를 다시 스캔하세요.</string>
+    <string name="d_sync_mark_failed">%1$s에 로그인했지만 동기화 페어링을 저장하지 못했습니다. QR 코드를 다시 스캔하세요.</string>
+    <string name="d_sync_firewall">Windows에서 Prism이 네트워크를 사용해도 되는지 물을 수 있습니다. 허용을 선택하세요. 집 Wi-Fi는 Windows 설정에서 개인 네트워크로 지정해야 합니다.</string>
+</resources>

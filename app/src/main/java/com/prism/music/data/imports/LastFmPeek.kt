@@ -50,11 +50,16 @@ object LastFmPeek {
                 } catch (e: kotlinx.coroutines.CancellationException) {
                     // Cancelled (the sheet closed): not a failed page, so no half answer.
                     throw e
+                } catch (e: LastFm.LastFmError) {
+                    if (e.code == LastFm.ERROR_PRO_REQUIRED) throw e
+                    onOldestError("page $pageNum failed: $e")
+                    return null
                 } catch (e: Exception) {
                     onOldestError("page $pageNum failed: $e")
                     return null
                 }
                 LastFmHistory.errorOf(body)?.let { (code, msg) ->
+                    if (code == LastFm.ERROR_PRO_REQUIRED) throw LastFm.LastFmError(code, msg)
                     onOldestError("page $pageNum error $code: $msg")
                     return null
                 }

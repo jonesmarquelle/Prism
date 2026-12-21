@@ -29,6 +29,8 @@ data class RssEpisode(
     val id: String,
     val title: String,
     val audioUrl: String,
+    /** The feed's video file for this episode (I307b): the picture when the listener turns Video on. Went through [RssGuard.link] too. */
+    val videoUrl: String? = null,
     val description: String? = null,
     val publishedAt: Long? = null,
     val durationSec: Int = 0,
@@ -61,6 +63,7 @@ fun RssEpisode.song(show: RssShow) = Song(
     thumbnail = image ?: show.image,
     isEpisode = true,
     podcastId = show.id,
+    hasVideo = videoUrl != null,
 )
 
 @Serializable
@@ -85,11 +88,17 @@ class RssPodcasts(private val dir: File, private val client: OkHttpClient) {
     /** A removed show's links, so the episode playing as it goes keeps playing and seeking. For this run only. */
     private val goneLinks = ConcurrentHashMap<String, String>()
 
+    private val goneVideos = ConcurrentHashMap<String, String>()
+
     fun show(id: String): RssShow? = _shows.value.firstOrNull { it.id == id }
 
     /** Where episode [id]'s audio is: only ever a link from a feed the listener added. Null for anything else. */
     fun audioUrl(id: String): String? =
         show(id.substringBeforeLast(':'))?.episodes?.firstOrNull { it.id == id }?.audioUrl ?: goneLinks[id]
+
+    /** Where episode [id]'s video file is, when its feed publishes one. */
+    fun videoUrl(id: String): String? =
+        show(id.substringBeforeLast(':'))?.episodes?.firstOrNull { it.id == id }?.videoUrl ?: goneVideos[id]
 
     /** Reads the feed the listener pasted and keeps the show (one already here is brought up to date). Throws [RssException]. */
     suspend fun add(address: String): RssShow = withContext(Dispatchers.IO) {
@@ -137,7 +146,7 @@ class RssPodcasts(private val dir: File, private val client: OkHttpClient) {
     /** The show goes, with its episodes. Their ids, for what else remembers them. */
     suspend fun remove(id: String): List<String> = withContext(Dispatchers.IO) {
         val gone = show(id)?.episodes.orEmpty()
-        gone.forEach { goneLinks[it.id] = it.audioUrl }
+        gone.forEach { e -> goneLinks[e.id] = e.audioUrl; e.videoUrl?.let { goneVideos[e.id] = it } }
         change { list -> list.filterNot { it.id == id } }
         gone.map { it.id }
     }
@@ -168,7 +177,7 @@ class RssPodcasts(private val dir: File, private val client: OkHttpClient) {
     }
 
     private fun episodes(showId: String, feed: ParsedFeed): List<RssEpisode> = feed.items
-        .map { i -> RssEpisode(episodeId(showId, i.key), i.title.orEmpty(), i.audioUrl, i.description, i.publishedAt, i.durationSec, i.image) }
+        .map { i -> RssEpisode(episodeId(showId, i.key), i.title.orEmpty(), i.audioUrl, i.videoUrl, i.description, i.publishedAt, i.durationSec, i.image) }
         .distinctBy { it.id }
         // Newest first whatever order the feed lists them in; undated ones keep their order, after those.
         .sortedByDescending { it.publishedAt ?: 0L }

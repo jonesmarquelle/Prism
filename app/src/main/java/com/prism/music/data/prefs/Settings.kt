@@ -44,7 +44,7 @@ enum class ContrastLevel(val label: String, val minRatio: Float) { STANDARD(tr(R
 enum class ArtworkSwatch(val label: String) { VIBRANT(tr(R.string.vibrant)), MUTED(tr(R.string.muted)), DOMINANT(tr(R.string.main_color)) }
 /** How the "Now playing" color moves between songs. */
 enum class ArtworkChange(val label: String, val ms: Int) { INSTANT(tr(R.string.at_once), 0), FADE(tr(R.string.fade), 900), SLOW(tr(R.string.slow_fade), 2400), ALBUM(tr(R.string.new_albums_only), 900) }
-enum class AudioQuality(val label: String) { HIGH(tr(R.string.high)), NORMAL(tr(R.string.normal)), LOW(tr(R.string.low)) }
+// AudioQuality is in :core (core/.../prefs/CoreSettings.kt), in this same package.
 /** How lyrics show on Android Auto's player. */
 enum class CarLyricsStyle(val label: String, val detail: String) {
     KARAOKE(tr(R.string.karaoke_2), tr(R.string.the_line_on_the_cover_art)),
@@ -52,23 +52,7 @@ enum class CarLyricsStyle(val label: String, val detail: String) {
     TEXT(tr(R.string.title_only), tr(R.string.the_current_line_in_place_of)),
 }
 
-/** Where lyrics come from; [detail] says what each is good for, in Settings → Lyrics → Sources (#51). */
-enum class LyricsSource(val label: String, val detail: String) {
-    APPLE(tr(R.string.better_lyrics), tr(R.string.apple_music_s_lyrics_word_by)),
-    LYRICSPLUS(tr(R.string.lyricsplus), tr(R.string.apple_music_musixmatch_and_spotify_s)),
-    BINI(tr(R.string.bini), tr(R.string.bini_detail)),
-    QQ(tr(R.string.qq_portato), tr(R.string.qq_music_word_by_word_the)),
-    LRCLIB("LRCLIB", tr(R.string.open_lyrics_database_line_by_line)),
-    NETEASE(tr(R.string.netease), tr(R.string.netease_cloud_music_word_by_word)),
-    KUGOU(tr(R.string.kugou), tr(R.string.kugou_word_by_word_many_asian)),
-    UNISON(tr(R.string.unison), tr(R.string.lyrics_listeners_submit_few_songs_so)),
-    YTMUSIC(tr(R.string.lyrics_source_ytm), tr(R.string.lyricfind_lines_or_plain)),
-    GENIUS(tr(R.string.genius), tr(R.string.plain_text_also_fills_in_starred)),
-    /** #344 (1.8.2): the lyrics in the song's own file's tags. Off until asked for ([AppSettings.lyricsSourceOn]). Keep it last in [defaultLyricsOrder]. */
-    EMBEDDED(tr(R.string.your_music_files), tr(R.string.the_lyrics_saved_inside_the_song_s_file)),
-    /** 1.8.9 (S1): synced line by line by the listener on this phone; per-song only, not in [defaultLyricsOrder]. */
-    USER(tr(R.string.synced_by_you), tr(R.string.lyrics_you_synced_on_this_phone)),
-}
+// LyricsSource is in :core (core/.../prefs/CoreSettings.kt), in this same package.
 
 /** Tiles in Home's greeting section. */
 enum class HomeShortcut(val label: String) {
@@ -338,6 +322,14 @@ data class BehaviorPrefs(
     val tabBarPosition: TabBarPosition = TabBarPosition.SIDE,
     /** #216 (1.8.1): explicit songs shown and played (as before), skipped when they'd play, or hidden too. */
     val explicitContent: ExplicitContent = ExplicitContent.SHOW,
+    /** I294 (1.8.9.6, #810): a clean song plays as its explicit version (the same recording) when YouTube has one. Off by default. */
+    val preferExplicit: Boolean = false,
+    /** I296 (1.8.9.6, #810): a video tapped in search or Home opens as its song (no picture) when YouTube Music has one. Off by default. */
+    val videoAsSong: Boolean = false,
+    /** I335 (1.9.0, Reddit): songs by AI artists (a bundled community list, and YouTube's own "AI" label) are left out of what Prism picks. Off by default. */
+    val skipAiSongs: Boolean = false,
+    /** 1.9.0: the swipe feed (preview): a card on Explore opens songs new to the listener, each from its best part. Off by default. */
+    val swipeFeed: Boolean = false,
     /**
      * #296 (1.8.1): history is paused until this time (0: not paused; Long.MAX_VALUE: until turned back on). See
      * [com.prism.music.data.HistoryPause].
@@ -431,6 +423,8 @@ data class BehaviorPrefs(
     val carDeviceKey: String = "",
     /** #616: that device's name, as it was when marked (shown on the Car page). */
     val carDeviceName: String = "",
+    /** I262 (1.8.9.6, #791): the folders Android Auto's root lists, by id ("home,foryou,recent,library"), in the listener's order; "" is the usual four. */
+    val carFolders: String = "",
     /**
      * #484 (1.8.8.5): "Keep the screen on in the player": the screen stays on while the full player is open and music
      * plays. Off by default. See [com.prism.music.ui.player.playerKeepsScreenOn].
@@ -451,8 +445,17 @@ data class BehaviorPrefs(
     val finishLyric: Boolean = false,
     /** 1.8.5: laying the phone screen-down pauses; picking it up within a few minutes plays on. */
     val faceDownPause: Boolean = false,
+    /** I287 (1.8.9.6): picking the phone up leaves the music paused (needs [faceDownPause]). */
+    val faceDownStayPaused: Boolean = false,
+    /** I287 (1.8.9.6): how long the phone lies face down before the pause: 0 Low (long), 1 Medium (as before), 2 High (short). */
+    val faceDownSensitivity: Int = 1,
     /** I41 (1.8.9.5, #627): pause the music instead of lowering it while navigation or another app speaks, then resume. */
     val pauseOnDuck: Boolean = false,
+    /**
+     * I297 (1.8.9.6, #812): holding next or previous in the car seeks through the song by the hold step
+     * ([AppSettings.holdSeekSeconds]) instead of skipping song after song. Off by default. See [com.prism.music.playback.CarHoldSeek].
+     */
+    val carHoldSeeks: Boolean = false,
     /** #464 (1.8.5): with the lyrics open, a tap on the small cover plays or pauses and a long press closes them; off, a tap closes them. */
     val lyricsCoverPlays: Boolean = false,
     /**
@@ -477,6 +480,12 @@ data class BehaviorPrefs(
     val performanceKeeps: Set<PerformancePart> = emptySet(),
     /** I55 (1.8.9): re-read Spotify playlists and Liked Songs daily on mobile data too, not only Wi-Fi. Off by default. */
     val spotifyMobileData: Boolean = false,
+    /**
+     * Phone/desktop sync (plan-sync.md D3): Looks and the settings that mean the same on both devices are kept the same
+     * across the devices this one syncs with. On by default (D3, the owner's word 14 Dec 2026); per-device settings never
+     * sync. Settings → Speakers & TVs → Sync.
+     */
+    val syncLookSettings: Boolean = true,
     /** 1.8.6: Canvas's choices beyond Off / On the cover / Full screen ([CanvasPrefs.enabled], [CanvasPrefs.fillsBackground]). */
     val canvas: CanvasPrefs = CanvasPrefs(),
     /**
@@ -519,6 +528,11 @@ data class CanvasPrefs(
     val enabled: Boolean = true,
     /** An animated cover fills the whole player behind everything, not only the cover. */
     val fillsBackground: Boolean = false,
+    /**
+     * I336 (1.9.0, #831): with the cover not edge to edge, the loop still plays in the edge-to-edge banner at the top that
+     * "Edge to edge at the top" gives it, over a cover that stays square the rest of the time. Off by default; not a look.
+     */
+    val edgeCover: Boolean = false,
     val onCellular: Boolean = true,
     /** Downloaded songs save their animated cover too. */
     val withDownloads: Boolean = true,
@@ -624,6 +638,11 @@ data class HomePrefs(
     val podcastsButton: Boolean = true,
     /** I196 (1.8.9.5, #730): how many rows Home's Speed dial has (3 as before, or 5 or 6). */
     val speedDialRows: Int = 3,
+    /**
+     * I316 (1.9.0, #826): "YouTube's Home only". On, Home shows only what YouTube Music sends (see [AppSettings.homeAsShown]); the
+     * sections below stay stored as the listener set them, so turning it off puts everything back. Off by default.
+     */
+    val youtubeOnly: Boolean = false,
 )
 
 /** Library's views, columns, tabs and tiles (1.8.7: moved out of [AppSettings] into a group of their own). */
@@ -644,7 +663,26 @@ data class LibraryPrefs(
     val hiddenTabs: Set<String> = emptySet(),
     /** I168 (1.8.9.5): Library → Playlists' folders after the playlists instead of first (pinned ones stay on top). */
     val foldersLast: Boolean = false,
+    /** I285 (1.8.9.6, #799): the Library tab the listener was last on, for "Open Library on" → "Last used". */
+    val lastTab: String = "PLAYLISTS",
+    /** I167 (1.8.9.6): Library → Playlists' action buttons hidden ("LINK", "FOLDER", "SMART"); default shows all three. */
+    val hideButtons: Set<String> = emptySet(),
+    /** I318 (1.8.9.6, #659, #750): how a playlist's total length shows in its header (default keeps days). */
+    val playlistLength: PlaylistLengthFormat = PlaylistLengthFormat.DAYS_AND_HOURS,
+    /**
+     * Sync 1b (1.9.0, plan-sync.md): "Keep Prism's playlists in your YouTube account": each Prism playlist kept in step
+     * with a private YouTube playlist (data.mirror.PlaylistMirror). Off as Prism comes.
+     */
+    val mirror: Boolean = false,
+    /** Sync 1b (D2): the one question at pairing was answered, or the switch was set by hand: it isn't asked again. */
+    val mirrorOffered: Boolean = false,
 )
+
+/** How a playlist's total length is shown in its header (I318, #659, #750). */
+enum class PlaylistLengthFormat(val label: String) {
+    DAYS_AND_HOURS(tr(R.string.playlist_length_days_hours)),
+    HOURS_AND_MINUTES(tr(R.string.playlist_length_hours_minutes)),
+}
 
 /**
  * Lyrics: where they come from, how they're shown and saved (1.8.7: moved out of [AppSettings] into a group of their own;
@@ -691,6 +729,13 @@ data class LyricsPrefs(
     val floating: Boolean = false,
     /** L2: where the bubble was left ("x,y" in px of the screen; blank: its starting place). Set by dragging it. */
     val floatingPlace: String = "",
+    /** I317 (1.8.9.6, #830): floating lyrics text size multiplier (0.8..1.6; 1f = 100%, today's exact size). */
+    val floatingSize: Float = 1f,
+    /**
+     * 1.9.0 Karaoke (preview): Sing scores the singer's pitch through the microphone against the song's own vocals, while
+     * Sing plays the backing ([com.prism.music.playback.karaoke.Karaoke]). Off by default; nothing heard is kept or sent.
+     */
+    val singScore: Boolean = false,
 )
 
 /** The player's layout, background, title, times, buttons and handle (1.8.7: moved out of [AppSettings] into a group of their own). */
@@ -721,6 +766,12 @@ data class PlayerPrefs(
     val navBand: Boolean = true,
     /** #591 (1.8.8.5): the Vinyl layout's tonearm as it was, or with its head bent in toward the spindle as on a real turntable. */
     val tonearm: TonearmStyle = TonearmStyle.CLASSIC,
+    /** #805 (1.8.9.6): a music video in full screen covers the whole screen (cropped) instead of fitting inside black bars. */
+    val videoFillFullscreen: Boolean = false,
+    /** I321 (1.8.9.6, #622): shows "Playing from <playlist>" on the player and in the queue; tapping opens the playlist. */
+    val showPlayingFromPlaylist: Boolean = false,
+    /** I302 (1.9.0, #815): the "Blurred cover" background drawn sharp (the cover itself, dimmed) instead of blurred. Off: blurred, as before. */
+    val coverSharp: Boolean = false,
 )
 
 /** #591: the Vinyl layout's tonearm. */
@@ -739,6 +790,13 @@ object NewInstall {
      * the next cover. These may be dropped after a smoothness check on a budget phone.
      */
     val motion: List<String> = listOf("cover_flight", "cover_flight_back", "backdrop_fade")
+
+    /**
+     * Another platform's own new-install defaults beside [on] (Prism for Windows: the player bar's Previous button,
+     * owner 2026-12-14). Empty on the phone. Set before a settings store is made: the first run and the look resets write
+     * them in the same change as the rest.
+     */
+    @Volatile var platformOn: List<String> = emptyList()
 
     /** How Prism comes on a phone without [BehaviorPrefs.newInstallLook]: the data classes' defaults. */
     internal val comes: AppSettings by lazy { AppSettings() }
@@ -877,6 +935,8 @@ data class TvPrefs(
     val backdropDim: Int = 0,
     /** #636 (1.8.9): pure black resting screen on TV (off by default: cover, song and lyrics). */
     val ambientBlack: Boolean = false,
+    /** I293 (#807): what the TV's player and lyrics sit on: the cover's color mesh (as it comes) or the blurred cover itself. */
+    val backdropStyle: TvBackdropStyle = TvBackdropStyle.MESH,
 ) {
     companion object {
         const val DIM_LIGHTER = -1
@@ -889,6 +949,9 @@ data class TvPrefs(
         fun videoShade(dim: Int): Float = when (dim.coerceIn(DIM_LIGHTER, DIM_DARKEST)) { -1 -> 0.6f; 1 -> 1.2f; 2 -> 1.4f; 3 -> 1.6f; else -> 1f }
     }
 }
+
+/** I293 (#807): the picture behind the TV's player and lyrics ([TvPrefs.backdropStyle]). */
+enum class TvBackdropStyle(val label: String) { MESH(tr(R.string.color_mesh)), BLURRED(tr(R.string.blurred_cover)) }
 
 /** Picture-in-picture for a playing video (1.7.8, #167). */
 enum class PipMode(val label: String) { AUTO(tr(R.string.when_you_leave_prism)), MENU(tr(R.string.only_with_its_button)) }
@@ -1343,6 +1406,11 @@ enum class PlayerBackground(val label: String) {
      * screen ([ViewLook.gradientDepth]). Only when picked.
      */
     ONE_COLOR(tr(R.string.one_color)),
+    /** I272 (#797): [BLACK] while the phone is in dark mode, [WHITE] in light mode ([resolve]). Only when picked. */
+    FOLLOW_PHONE(tr(R.string.follow_the_phone));
+
+    /** What is drawn: [FOLLOW_PHONE] becomes Black or White by the phone's mode; every other pick is itself. */
+    fun resolve(phoneDark: Boolean): PlayerBackground = if (this == FOLLOW_PHONE) (if (phoneDark) BLACK else WHITE) else this
 }
 enum class TransportStyle(val label: String) { GLYPHS(tr(R.string.classic)), BUTTON(tr(R.string.transport_filled_play)), OUTLINE(tr(R.string.rings)) }
 /** How wide the player's cover is: [extra] is how far it reaches into each side margin. */
@@ -1622,6 +1690,10 @@ object HomeSections {
     const val NEW_TO_YOU = "local:new_to_you"
     const val DEEP_CUTS = "local:deep_cuts"
     const val ON_THIS_DAY = "local:on_this_day"
+    /** Music files on this phone (1.8.9.6, #791). Not on anyone's Home until added from Customize Home. */
+    const val LOCAL_FILES = "local:local_files"
+    /** A search bar on Home that opens Search (1.8.9.6, #791). Not on anyone's Home until added from Customize Home. */
+    const val SEARCH = "local:search"
     /** A holiday mix pinned on its own: "pin:holiday:<mix key>". */
     const val HOLIDAY_PIN = "holiday"
     const val YT_PREFIX = "yt:shelf:"
@@ -1656,6 +1728,8 @@ object HomeSections {
             NEW_TO_YOU -> com.prism.music.R.string.section_new_to_you
             DEEP_CUTS -> com.prism.music.R.string.section_deep_cuts
             ON_THIS_DAY -> com.prism.music.R.string.section_on_this_day
+            LOCAL_FILES -> com.prism.music.R.string.local_files
+            SEARCH -> com.prism.music.R.string.search
             else -> return s
         }
         return s.copy(title = com.prism.music.tr(id))
@@ -1674,6 +1748,9 @@ object HomeSections {
     /** Kinds of YouTube Music's own sections that can be left off Home (1.7.6). */
     const val KIND_VIDEOS = "VIDEOS"
     const val KIND_PODCASTS = "PODCASTS"
+
+    /** I316: whether a Home section is YouTube Music's own (its shelves, Moods, Quick picks, Speed dial), not made by Prism. */
+    fun isYouTubes(key: String) = key.startsWith(YT_PREFIX) || key == MOODS || key == QUICK_PICKS || key == SPEED_DIAL
 
     val defaults = listOf(
         HomeSectionConfig(REPLAY, "Replay teaser", style = SectionStyle.HERO),
@@ -1694,6 +1771,8 @@ object HomeSections {
         HomeSectionConfig(NEW_TO_YOU, "New to you"),
         HomeSectionConfig(DEEP_CUTS, "Deep cuts"),
         HomeSectionConfig(ON_THIS_DAY, "On this day"),
+        HomeSectionConfig(LOCAL_FILES, "Local files"),
+        HomeSectionConfig(SEARCH, "Search"),
     )
 
     /** What a fresh install's Home shows (and what Reset goes back to). */
@@ -1767,14 +1846,17 @@ val defaultLyricsOrder = listOf(
 /** "Room for sung songs" at its last step: no limit (#238). */
 const val SING_ROOM_UNLIMITED = Int.MAX_VALUE
 
+/** [AppSettings] fields its text ([AppSettings.toString]) never shows: the sign-in and who is signed in. */
+private val HIDDEN_IN_TEXT = setOf("cookie", "visitorData", "dataSyncId", "accountName", "accountEmail", "accountAvatar")
+
 data class AppSettings(
     val onboarded: Boolean = false,
     // Account
-    val cookie: String = "",
-    val visitorData: String = "",
-    val dataSyncId: String = "",
+    override val cookie: String = "",
+    override val visitorData: String = "",
+    override val dataSyncId: String = "",
     /** Which of the Google accounts signed in on this phone's session requests go out as (X-Goog-AuthUser). */
-    val authUser: Int = 0,
+    override val authUser: Int = 0,
     /** Discord shows what's playing (Settings → Discord). Off until the listener signs in to Discord there. */
     val discordPresence: Boolean = false,
     val accountName: String = "",
@@ -1840,9 +1922,9 @@ data class AppSettings(
     val backdropDim: Float = 0.35f,
     val backdropMotion: Boolean = true,
     // Lyrics
-    val preferSynced: Boolean = true,
+    override val preferSynced: Boolean = true,
     /** Pass over sources whose lyrics star out swear words when another has them in full. */
-    val skipCensored: Boolean = true,
+    override val skipCensored: Boolean = true,
     /** Romanized lyrics (Lyrics → Display). */
     val romanize: RomanizeMode = RomanizeMode.UNDER,
     /** Also scripts of the phone's own language (off: a Korean phone isn't shown Korean in Latin letters). */
@@ -1889,10 +1971,10 @@ data class AppSettings(
     val showVideoSwitch: Boolean = true,
     /** Holding previous / next seeks back / forward this many seconds, again every moment it's held (0 = off). */
     val holdSeekSeconds: Int = 10,
-    val audioQuality: AudioQuality = AudioQuality.HIGH,
-    val cellularQuality: AudioQuality = AudioQuality.HIGH,
+    override val audioQuality: AudioQuality = AudioQuality.HIGH,
+    override val cellularQuality: AudioQuality = AudioQuality.HIGH,
     /** Ask for songs as the signed-in account so Music Premium's 256 kbps streams come (StreamResolver.premiumFormats). */
-    val premiumStream: Boolean = false,
+    override val premiumStream: Boolean = false,
     val autoplay: Boolean = true,
     /** Where Autoplay's songs come from: your own music, YouTube Music's radio, or both (offline it's always yours). */
     val autoplaySource: AutoplaySource = AutoplaySource.MIXED,
@@ -1919,21 +2001,21 @@ data class AppSettings(
      * Data saver, on mobile data (#40): smaller pictures, no artist header photos or animated covers, and covers
      * and lyrics only fetched for what's on screen. Wi-Fi is unaffected.
      */
-    val dataSaver: Boolean = false,
+    override val dataSaver: Boolean = false,
     /** With a music video showing, the next song plays as its video too (until switched back to the song). */
     val videoContinues: Boolean = true,
     /** Lossless playback: always the best stream, hi-res output, and the lossless add-on when it's on. */
-    val lossless: Boolean = true,
+    override val lossless: Boolean = true,
     /** The lossless add-on: play matching FLAC/WAV/AIFF files on the phone instead of the stream. */
     val losslessLocal: Boolean = false,
     val normalize: Boolean = true,
     val skipSilence: Boolean = false,
-    val videoMaxHeight: Int = 1080,
+    override val videoMaxHeight: Int = 1080,
     /**
      * The country YouTube Music is asked as (ISO code, e.g. "US"); blank follows the phone. Where YouTube Music
      * isn't offered, asking as a country where it is brings Home, charts and search back.
      */
-    val contentCountry: String = "",
+    override val contentCountry: String = "",
     // Storage & downloads
     val cacheSizeMb: Int = 4096,
     val downloadWifiOnly: Boolean = true,
@@ -2089,8 +2171,23 @@ data class AppSettings(
      */
     val performanceMode: Boolean = false,
     val performanceOffered: Boolean = false,
-) {
-    val isLoggedIn: Boolean get() = cookie.contains("SAPISID")
+) : CoreSettings {
+    override val isLoggedIn: Boolean get() = cookie.contains("SAPISID")
+
+    /**
+     * The generated data-class text, with the sign-in and the account's identity left out, so settings written to a log
+     * or a crash report never carry the cookie (hardening from the desktop review, 1.8.9.6). Each value hidden shows only
+     * whether it is set.
+     */
+    override fun toString(): String = javaClass.declaredFields
+        .filter { !java.lang.reflect.Modifier.isStatic(it.modifiers) && !it.isSynthetic }
+        .joinToString(", ", prefix = javaClass.simpleName + "(", postfix = ")") { f ->
+            f.isAccessible = true
+            val v = f.get(this)
+            if (f.name in HIDDEN_IN_TEXT) "${f.name}=${if (v is String && v.isEmpty()) "" else "<hidden>"}" else "${f.name}=$v"
+        }
+    /** :core's name for [BehaviorPrefs.embeddedLyrics] ([LyricsSettings]); a getter, so no slot in the constructor. */
+    override val embeddedLyrics: Boolean get() = behavior.embeddedLyrics
 
     // The lyrics' look, read as before (1.7.7 moved them into [lyricsLook]; see [LyricsLookPrefs]).
     val lyricsStyle: LyricsStyle get() = lyricsLook.style
@@ -2124,6 +2221,24 @@ data class AppSettings(
      * visualizer, the drifting color mesh, focus blur and glow in the lyrics, the picture at the top of Home, and
      * motion (as Reduce motion). Nothing stored changes.
      */
+    /**
+     * I316 (1.9.0, #826): Home as it is drawn. With [HomePrefs.youtubeOnly] off this is the settings as they are. On, it is
+     * the same settings seen through Home's own switches: every section that isn't YouTube Music's (Prism's mixes, Replay,
+     * shortcuts, pins, rules...) hidden, videos left off, podcasts kept, Quick picks and Speed dial as YouTube sends them.
+     * Nothing stored changes, so turning it off puts back exactly what the listener had set.
+     */
+    fun homeAsShown(): AppSettings {
+        if (!home.youtubeOnly) return this
+        return copy(
+            home = home.copy(
+                layout = home.layout.map { if (HomeSections.isYouTubes(it.key)) it else it.copy(visible = false) },
+                hideKinds = home.hideKinds + HomeSections.KIND_VIDEOS - HomeSections.KIND_PODCASTS,
+            ),
+            behavior = behavior.copy(quickPicksSource = QuickPicksSource.YOUTUBE),
+            speedDialYouTubeOnly = true,
+        )
+    }
+
     fun effective(): AppSettings {
         if (!performanceMode) return this
         // #614 (1.8.8.5): the parts the listener keeps running stay as they chose them.
@@ -2188,7 +2303,7 @@ data class AppSettings(
     val fullWidthPictures: FullWidthPictures get() = FullWidthPictures.of(playlistHeroCover, view.albumHeroCover)
 
     /** The lyric sources Prism asks, in the listener's order: the ones turned off are left out (#51). */
-    val lyricsSources: List<LyricsSource> get() = lyrics.order.filter(::lyricsSourceOn).ifEmpty { lyrics.order.filter { it != LyricsSource.EMBEDDED && it != LyricsSource.USER } }
+    override val lyricsSources: List<LyricsSource> get() = lyrics.order.filter(::lyricsSourceOn).ifEmpty { lyrics.order.filter { it != LyricsSource.EMBEDDED && it != LyricsSource.USER } }
 
     /** Whether [src] is asked: every source until it's switched off, but a file's own lyrics only once they're switched on (#344), and per-song user sync is never a global source. */
     fun lyricsSourceOn(src: LyricsSource) = when (src) {
@@ -2203,7 +2318,7 @@ class SettingsRepository(
     private val context: Context,
     scope: CoroutineScope,
     writer: kotlinx.coroutines.CoroutineDispatcher = kotlinx.coroutines.Dispatchers.IO,
-) {
+) : CurrentSettings {
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
 
     private object K {
@@ -2543,6 +2658,7 @@ class SettingsRepository(
         val tvHomeLayout = stringPreferencesKey("tv_home_layout")
         val tvBackdropDim = intPreferencesKey("tv_backdrop_dim")
         val tvAmbientBlack = booleanPreferencesKey("tv_ambient_black")
+        val tvBackdropStyle = stringPreferencesKey("tv_backdrop_style")
         val pauseOnMute = booleanPreferencesKey("pause_on_mute")
         val pipMode = stringPreferencesKey("pip_mode")
         val panelSwipes = booleanPreferencesKey("panel_swipes")
@@ -2590,6 +2706,12 @@ class SettingsRepository(
         val backdropFade = booleanPreferencesKey("backdrop_fade")
         /** 1.8.1 (#216, [BehaviorPrefs.explicitContent]). */
         val explicitContent = stringPreferencesKey("explicit_content")
+        /** 1.8.9.6 (I294, #810, [BehaviorPrefs.preferExplicit]). */
+        val preferExplicit = booleanPreferencesKey("prefer_explicit")
+        val videoAsSong = booleanPreferencesKey("video_as_song")
+        val skipAiSongs = booleanPreferencesKey("skip_ai_songs")
+        /** 1.9.0 ([BehaviorPrefs.swipeFeed]). */
+        val swipeFeed = booleanPreferencesKey("swipe_feed")
         // 1.8.1 ([ViewLook.replayGraph], [ViewLook.replayStoryFont]; [BehaviorPrefs]' history choices).
         val replayGraph = stringPreferencesKey("replay_card_graph")
         val replayStoryFont = booleanPreferencesKey("replay_story_font")
@@ -2624,23 +2746,36 @@ class SettingsRepository(
         val carScreenOn = booleanPreferencesKey("car_screen_on")
         val carDeviceKey = stringPreferencesKey("car_device_key")
         val carDeviceName = stringPreferencesKey("car_device_name")
+        val carFolders = stringPreferencesKey("car_folders")
         // 1.8.8.5 (#484, [BehaviorPrefs.playerScreenOn]).
         val playerScreenOn = booleanPreferencesKey("player_screen_on")
         // 1.8.8.5 (#422, [BehaviorPrefs.sidewaysVideoFull]).
         val sidewaysVideoFull = booleanPreferencesKey("sideways_video_full")
+        // 1.8.9.6 (#805, [PlayerPrefs.videoFillFullscreen]).
+        val videoFillFullscreen = booleanPreferencesKey("video_fill_fullscreen")
+        // 1.8.9.6 (I321, #622, [PlayerPrefs.showPlayingFromPlaylist]).
+        val showPlayingFromPlaylist = booleanPreferencesKey("show_playing_from_playlist")
+        // 1.9.0 (I302, #815, [PlayerPrefs.coverSharp]).
+        val playerCoverSharp = booleanPreferencesKey("player_cover_sharp")
         val locatePlaying = booleanPreferencesKey("locate_playing")
         // 1.8.5 ([BehaviorPrefs.recapNotify] and on).
         val recapNotify = booleanPreferencesKey("recap_notify")
         val milestoneNotify = booleanPreferencesKey("milestone_notify")
         val finishLyric = booleanPreferencesKey("finish_lyric")
         val faceDownPause = booleanPreferencesKey("face_down_pause")
+        val faceDownStayPaused = booleanPreferencesKey("face_down_stay_paused")
+        val faceDownSensitivity = intPreferencesKey("face_down_sensitivity")
         val pauseOnDuck = booleanPreferencesKey("pause_on_duck")
+        /** I297 (1.8.9.6, [BehaviorPrefs.carHoldSeeks]). */
+        val carHoldSeeks = booleanPreferencesKey("car_hold_seeks")
         val lyricsCoverPlays = booleanPreferencesKey("lyrics_cover_plays")
         val smoothScrolling = booleanPreferencesKey("smooth_scrolling")
         /** #614 (1.8.8.5, [BehaviorPrefs.performanceKeeps]): part names, comma-separated. */
         val performanceKeeps = stringPreferencesKey("performance_keeps")
         /** I55 (1.8.9, [BehaviorPrefs.spotifyMobileData]): daily Spotify re-read on mobile data too. */
         val spotifyMobileData = booleanPreferencesKey("spotify_mobile_data")
+        /** Phone/desktop sync ([BehaviorPrefs.syncLookSettings]): Looks and settings kept the same across synced devices. */
+        val syncLookSettings = booleanPreferencesKey("sync_look_settings")
         /** 1.8.7.6 ([BehaviorPrefs.supported]). */
         val supported = booleanPreferencesKey("supported")
         // 1.8.6 ([CanvasPrefs], in [BehaviorPrefs]).
@@ -2650,6 +2785,8 @@ class SettingsRepository(
         val canvasKeepControls = booleanPreferencesKey("canvas_keep_controls")
         val canvasLyrics = booleanPreferencesKey("canvas_lyrics")
         val canvasLighter = booleanPreferencesKey("canvas_lighter")
+        // 1.9.0 (I336, #831, [CanvasPrefs.edgeCover]).
+        val canvasEdgeCover = booleanPreferencesKey("canvas_edge_cover")
         val canvasVideosCellular = booleanPreferencesKey("canvas_videos_cellular")
         /** 1.8.7.6 ([CanvasPrefs.spotifyFirst], [CanvasPrefs.spotifyOffered]). */
         val canvasSpotifyFirst = booleanPreferencesKey("canvas_spotify_first")
@@ -2662,6 +2799,8 @@ class SettingsRepository(
         val lyricsOnVideos = booleanPreferencesKey("lyrics_on_videos")
         val floatingLyrics = booleanPreferencesKey("floating_lyrics")
         val floatingLyricsPlace = stringPreferencesKey("floating_lyrics_place")
+        val floatingLyricsSize = floatPreferencesKey("floating_lyrics_size")
+        val lyricsSingScore = booleanPreferencesKey("lyrics_sing_score")
         val carLyricsTranslation = booleanPreferencesKey("car_lyrics_translation")
         val lyricsMotionSpeed = floatPreferencesKey("lyrics_motion_speed")
         val eqCompatible = booleanPreferencesKey("eq_compatible")
@@ -2669,8 +2808,15 @@ class SettingsRepository(
         val canvasBrightness = floatPreferencesKey("canvas_brightness")
         val screenSpeed = stringPreferencesKey("screen_speed")
         val libraryHiddenTabs = stringPreferencesKey("library_hidden_tabs")
+        val libraryHideButtons = stringPreferencesKey("library_hide_buttons")
+        val playlistLengthFormat = stringPreferencesKey("playlist_length_format")
+        val playlistMirror = booleanPreferencesKey("playlist_mirror")
+        val playlistMirrorOffered = booleanPreferencesKey("playlist_mirror_offered")
         val libraryFoldersLast = booleanPreferencesKey("library_folders_last")
+        val libraryLastTab = stringPreferencesKey("library_last_tab")
         val speedDialRows = intPreferencesKey("speed_dial_rows")
+        // 1.9.0 (I316, #826, [HomePrefs.youtubeOnly]).
+        val homeYoutubeOnly = booleanPreferencesKey("home_youtube_only")
         val lockScreenPlayerLook = booleanPreferencesKey("lock_screen_player_look")
         val albumHeroCover = booleanPreferencesKey("album_hero_cover")
         // 1.8.0 player editor ([PlayerParts]): the hidden parts are part of a Look, the menu's choices aren't.
@@ -2740,7 +2886,7 @@ class SettingsRepository(
                 miniPlayerStyle to 's', miniSkipButtons to 'b', miniPrevButton to 'b', miniPlayButton to 'b', miniProgress to 's', miniProgressColor to 's', miniFillStrength to 'f', miniCoverColor to 'b', miniLargeCover to 'b', playRing to 'b', playingInPageColor to 'b',
                 playerBackground to 's', playerBackdropShow to 'f', playerArtCorners to 'i', transportStyle to 's', coverSize to 's',
                 scrubberStyle to 's', artShrinkOnPause to 'b', showOutputDevice to 'b', fullBleedArtwork to 'b', videoFullBleed to 'b', hideVolumeBar to 'b',
-                showPlayingFrom to 'b', playerShuffleRepeat to 'b', immersiveArt to 's', immersiveLyrics to 's', immersiveControls to 'b',
+                showPlayingFrom to 'b', showPlayingFromPlaylist to 'b', playerShuffleRepeat to 'b', immersiveArt to 's', immersiveLyrics to 's', immersiveControls to 'b',
                 playerLayout to 's', vinylTonearm to 'b', vinylTonearmStyle to 's', playerDeck to 's', playerButtons to 's', scrubberColor to 's', playerTitleAlign to 's',
                 playerTitleSize to 's', playerTitleScroll to 'b', playerTimes to 's', meshSpeed to 'f', meshIntensity to 'f', playerBlur to 'f',
                 canvasFillsBackground to 'b', scrubberThickness to 'f', scrubberThumb to 's', visualizer to 's', visualizerColor to 's',
@@ -2789,7 +2935,7 @@ class SettingsRepository(
                 "home_layout", "auto_add_sections", "home_hide_kinds", "home_header_picture", "search_sections", "search_chips", "replay_hours", "greeting_text", "greeting_show_name", "home_shortcuts",
                 "home_recent_tiles", "home_playlists", "home_customize_button", "home_continue", "quick_picks_radio",
                 "home_customize_top_button", "home_podcasts_button", "font_stamp", "lyrics_font_name", "local_sections", "local_sort",
-                "library_start_tab", "library_tiles", "library_playlists_first",
+                "library_start_tab", "library_last_tab", "library_tiles", "library_playlists_first",
                 // 1.7.4: what buttons and gestures do is how you use Prism, not how it looks.
                 "session_buttons", "cover_tap", "cover_swipe_left", "cover_swipe_right", "cover_swipe_up", "cover_double_tap", "cover_long_press",
                 "mini_swipe_left", "mini_swipe_right", "mini_swipe_down", "mini_swipe_up",
@@ -2798,7 +2944,7 @@ class SettingsRepository(
                 "lock_screen_repeat", "lock_screen_up_next",
                 "lock_portrait", "pause_on_mute", "pip_mode", "panel_swipes", "recent_shows", "queue_locked", "scroll_shows_controls", "playlist_genres", "artist_bio", "artist_you", "artist_essentials", "artist_liked", "screen_fades", "player_gestures_everywhere", "page_slide", "tab_bar_position",
                 // 1.8.0 ([TvPrefs]): how Prism behaves on a TV and in desk mode.
-                "tv_ambient_minutes", "desk_mode", "tv_lyrics_scale", "tv_welcomed", "tv_home_layout", "tv_backdrop_dim", "tv_ambient_black",
+                "tv_ambient_minutes", "desk_mode", "tv_lyrics_scale", "tv_welcomed", "tv_home_layout", "tv_backdrop_dim", "tv_ambient_black", "tv_backdrop_style",
                 // 1.7.8 ([SoundPrefs]).
                 "crossfade_curve", "normalize_target", "normalize_albums", "music_speed", "music_pitch",
                 "skip_silence_episodes", "sleep_fade", "pause_fade",
@@ -2812,6 +2958,12 @@ class SettingsRepository(
                 "played_tap",
                 // 1.8.9.5 (I231, #767).
                 "queue_tap_skips",
+                // 1.8.9.6 (I294, #810): which copy of a song plays.
+                "prefer_explicit", "video_as_song",
+                // 1.9.0 (I335): Skip AI-made songs.
+                "skip_ai_songs",
+                // 1.9.0: the swipe feed (preview), a way to find songs, not a look.
+                "swipe_feed",
                 // 1.8.8 (plan-mix §3.2): Automix, how songs meet, as the other mix keys.
                 "mix_automix",
                 // 1.8.1 (#216): what plays and shows, not a look.
@@ -2833,9 +2985,9 @@ class SettingsRepository(
                 // 1.8.4 (#406, #404, #416, D57, PR #400, D54): how Prism behaves, not how it looks.
                 "row_swipes", "lyrics_offset_ms", "keep_shuffle", "shuffle_button", "car_lyrics_lines", "locate_playing",
                 // 1.8.5: Replay's notices and game, pausing face down, and the small cover's tap over the lyrics (#464).
-                "recap_notify", "milestone_notify", "finish_lyric", "face_down_pause", "lyrics_cover_plays",
+                "recap_notify", "milestone_notify", "finish_lyric", "face_down_pause", "face_down_stay_paused", "face_down_sensitivity", "lyrics_cover_plays",
                 // 1.8.6 ([CanvasPrefs]): where a canvas comes from, its controls, its quality and its data: behaviour, not a look.
-                "canvas_use_videos", "canvas_video_first", "canvas_keep_controls", "canvas_lighter", "canvas_videos_cellular",
+                "canvas_use_videos", "canvas_video_first", "canvas_keep_controls", "canvas_lighter", "canvas_videos_cellular", "canvas_edge_cover",
                 "canvas_covers", "canvas_lyrics",
                 // 1.8.7 (#336): the screen's refresh rate is the phone's own matter, not a look.
                 "smooth_scrolling",
@@ -2843,6 +2995,9 @@ class SettingsRepository(
                 "performance_keeps",
                 // 1.8.9 (I55): whether Spotify's daily re-read runs on mobile data too is about data usage, not a look.
                 "spotify_mobile_data",
+                // Phone/desktop sync (D3): whether Looks and settings are kept the same across devices is a choice about
+                // syncing, never part of a Look.
+                "sync_look_settings",
                 // 1.8.7.6: "I've supported Prism" is the listener's word, never a Look's.
                 "supported",
                 // 1.8.7.6: where a canvas comes from (Spotify, with the listener's own sign-in), and its one-time offer.
@@ -2850,7 +3005,7 @@ class SettingsRepository(
                 // 1.8.8: whether Sing's button shows on the lyrics is how you use Sing, not a look.
                 "lyrics_sing_button",
                 // 1.8.8.5 (#616): the screen in a car without Android Auto, and which Bluetooth device is the car: this phone's own.
-                "car_screen_on", "car_device_key", "car_device_name",
+                "car_screen_on", "car_device_key", "car_device_name", "car_folders",
                 // 1.8.8.5 (#550): Canvas moving in battery saver is about the phone's battery, not a look.
                 "canvas_moves_in_saver",
                 // 1.8.8.5 (#484): whether the player keeps the screen on is about this phone's screen, not a look.
@@ -2859,10 +3014,22 @@ class SettingsRepository(
                 "canvas_immersive_source",
                 // 1.8.8.5 (#422): whether a sideways video fills the screen by itself is how the player behaves, not a look.
                 "sideways_video_full",
+                // 1.8.9.6 (#805): whether a full-screen video fits or fills is how the player behaves, not a look.
+                "video_fill_fullscreen",
+                // 1.9.0 (I302, #815): the blurred cover drawn sharp; kept out of Looks, which hold how soft it is.
+                "player_cover_sharp",
                 // 1.8.9.5: a device permission (L2) and its place, the car (L3), the equalizer's kind (I103), the screen's
                 // refresh (I139, like smooth_scrolling), Library's tabs and folders (I167, I168), Home's contents (I196).
-                "floating_lyrics", "floating_lyrics_place", "car_lyrics_translation", "eq_compatible", "screen_speed",
-                "library_hidden_tabs", "library_folders_last", "speed_dial_rows", "pause_on_duck",
+                "floating_lyrics", "floating_lyrics_place", "floating_lyrics_size", "car_lyrics_translation", "eq_compatible", "screen_speed",
+                "library_hidden_tabs", "library_hide_buttons", "library_folders_last", "speed_dial_rows", "pause_on_duck", "home_youtube_only",
+                // 1.8.9.6 (I297, #812): what the car's held buttons do is how you use Prism, not a look.
+                "car_hold_seeks",
+                // 1.8.9.6 (I318, #659, #750): how a playlist's total length is formatted is a display preference, not a look.
+                "playlist_length_format",
+                // Sync 1b (1.9.0): Prism's playlists kept in the YouTube account, and its one question, are about the account.
+                "playlist_mirror", "playlist_mirror_offered",
+                // 1.9.0 Karaoke: Sing's score uses the microphone, a device permission, not a look.
+                "lyrics_sing_score",
             )
         }
     }
@@ -2888,8 +3055,11 @@ class SettingsRepository(
     private fun lookOf(p: Preferences): Map<String, String> =
         K.lookSpec.mapNotNull { (k, _) -> p[k]?.let { v -> LookValue.tag(v)?.let { k.name to it } } }.toMap()
 
+    /** The look settings set in [p] (as [lookValues] reads them), from one snapshot. */
+    fun lookValuesOf(p: Preferences): Map<String, String> = lookOf(p)
+
     /** A new install's own defaults that are in a Look (1.8.7.6: Canvas full screen, the cover's flight both ways, the background's fade, the album pages' picture). */
-    val newInstallLookNames: Set<String> by lazy { (NewInstall.on + NewInstall.motion).filter { lookKinds[it] == 'b' }.toSet() }
+    val newInstallLookNames: Set<String> by lazy { (NewInstall.on + NewInstall.motion + NewInstall.platformOn).filter { lookKinds[it] == 'b' }.toSet() }
 
     /**
      * Of the look settings [names] just put back to how Prism comes, those that are a new install's own defaults go on
@@ -3138,6 +3308,10 @@ class SettingsRepository(
                 pageSlide = p[K.pageSlide] ?: d.behavior.pageSlide,
                 tabBarPosition = p.enum(K.tabBarPosition, d.behavior.tabBarPosition),
                 explicitContent = p.enum(K.explicitContent, d.behavior.explicitContent),
+                preferExplicit = p[K.preferExplicit] ?: d.behavior.preferExplicit,
+                videoAsSong = p[K.videoAsSong] ?: d.behavior.videoAsSong,
+                skipAiSongs = p[K.skipAiSongs] ?: d.behavior.skipAiSongs,
+                swipeFeed = p[K.swipeFeed] ?: d.behavior.swipeFeed,
                 historyPausedUntil = p[K.historyPausedUntil] ?: d.behavior.historyPausedUntil,
                 playCountSeconds = (p[K.playCountSeconds] ?: d.behavior.playCountSeconds).coerceIn(0, 600),
                 playCountOnAccount = p[K.playCountOnAccount] ?: d.behavior.playCountOnAccount,
@@ -3180,6 +3354,7 @@ class SettingsRepository(
                 carScreenOn = p[K.carScreenOn] ?: d.behavior.carScreenOn,
                 carDeviceKey = p[K.carDeviceKey] ?: d.behavior.carDeviceKey,
                 carDeviceName = p[K.carDeviceName] ?: d.behavior.carDeviceName,
+                carFolders = p[K.carFolders] ?: d.behavior.carFolders,
                 playerScreenOn = p[K.playerScreenOn] ?: d.behavior.playerScreenOn,
                 sidewaysVideoFull = p[K.sidewaysVideoFull] ?: d.behavior.sidewaysVideoFull,
                 locatePlaying = p[K.locatePlaying] ?: d.behavior.locatePlaying,
@@ -3187,7 +3362,10 @@ class SettingsRepository(
                 milestoneNotify = p[K.milestoneNotify] ?: d.behavior.milestoneNotify,
                 finishLyric = p[K.finishLyric] ?: d.behavior.finishLyric,
                 faceDownPause = p[K.faceDownPause] ?: d.behavior.faceDownPause,
+                faceDownStayPaused = p[K.faceDownStayPaused] ?: d.behavior.faceDownStayPaused,
+                faceDownSensitivity = (p[K.faceDownSensitivity] ?: d.behavior.faceDownSensitivity).coerceIn(0, 2),
                 pauseOnDuck = p[K.pauseOnDuck] ?: d.behavior.pauseOnDuck,
+                carHoldSeeks = p[K.carHoldSeeks] ?: d.behavior.carHoldSeeks,
                 lyricsCoverPlays = p[K.lyricsCoverPlays] ?: d.behavior.lyricsCoverPlays,
                 smoothScrolling = p[K.smoothScrolling] ?: d.behavior.smoothScrolling,
                 // Unset, it follows the old switch: on was the fastest mode.
@@ -3196,6 +3374,7 @@ class SettingsRepository(
                 performanceKeeps = p[K.performanceKeeps]?.let { v -> v.split(',').mapNotNull { n -> PerformancePart.entries.firstOrNull { it.name == n } }.toSet() }
                     ?: d.behavior.performanceKeeps,
                 spotifyMobileData = p[K.spotifyMobileData] ?: d.behavior.spotifyMobileData,
+                syncLookSettings = p[K.syncLookSettings] ?: d.behavior.syncLookSettings,
                 supported = p[K.supported] ?: d.behavior.supported,
                 canvas = CanvasPrefs(
                     covers = p[K.canvasCovers] ?: d.behavior.canvas.covers,
@@ -3204,6 +3383,7 @@ class SettingsRepository(
                     keepControls = p[K.canvasKeepControls] ?: d.behavior.canvas.keepControls,
                     lyrics = p[K.canvasLyrics] ?: d.behavior.canvas.lyrics,
                     lighter = p[K.canvasLighter] ?: d.behavior.canvas.lighter,
+                    edgeCover = p[K.canvasEdgeCover] ?: d.behavior.canvas.edgeCover,
                     videosOnCellular = p[K.canvasVideosCellular] ?: d.behavior.canvas.videosOnCellular,
                     enabled = p[K.canvasEnabled] ?: d.behavior.canvas.enabled,
                     fillsBackground = p[K.canvasFillsBackground] ?: d.behavior.canvas.fillsBackground,
@@ -3260,6 +3440,7 @@ class SettingsRepository(
                 continueLine = p[K.homeContinue] ?: d.home.continueLine,
                 customizeTopButton = p[K.homeCustomizeTopButton] ?: d.home.customizeTopButton,
                 podcastsButton = p[K.homePodcastsButton] ?: d.home.podcastsButton,
+                youtubeOnly = p[K.homeYoutubeOnly] ?: d.home.youtubeOnly,
                 speedDialRows = (p[K.speedDialRows] ?: d.home.speedDialRows).let { if (it in listOf(3, 5, 6)) it else d.home.speedDialRows },
             ),
             library = LibraryPrefs(
@@ -3272,6 +3453,11 @@ class SettingsRepository(
                 playlistsFirst = p[K.libraryPlaylistsFirst] ?: d.library.playlistsFirst,
                 hiddenTabs = p[K.libraryHiddenTabs]?.split(',')?.filter { it.isNotBlank() && it != "PLAYLISTS" }?.toSet() ?: d.library.hiddenTabs,
                 foldersLast = p[K.libraryFoldersLast] ?: d.library.foldersLast,
+                lastTab = p[K.libraryLastTab] ?: d.library.lastTab,
+                hideButtons = p[K.libraryHideButtons]?.split(',')?.filter { it.isNotBlank() }?.toSet() ?: d.library.hideButtons,
+                playlistLength = p.enum(K.playlistLengthFormat, d.library.playlistLength),
+                mirror = p[K.playlistMirror] ?: d.library.mirror,
+                mirrorOffered = p[K.playlistMirrorOffered] ?: d.library.mirrorOffered,
             ),
             lyrics = LyricsPrefs(
                 onPlayer = p[K.lyricsOnPlayer] ?: d.lyrics.onPlayer,
@@ -3303,6 +3489,8 @@ class SettingsRepository(
                 onVideos = p[K.lyricsOnVideos] ?: d.lyrics.onVideos,
                 floating = p[K.floatingLyrics] ?: d.lyrics.floating,
                 floatingPlace = p[K.floatingLyricsPlace] ?: d.lyrics.floatingPlace,
+                floatingSize = (p[K.floatingLyricsSize] ?: d.lyrics.floatingSize).coerceIn(0.8f, 1.6f),
+                singScore = p[K.lyricsSingScore] ?: d.lyrics.singScore,
             ),
             player = PlayerPrefs(
                 shuffleRepeat = p[K.playerShuffleRepeat] ?: d.player.shuffleRepeat,
@@ -3321,6 +3509,9 @@ class SettingsRepository(
                 handle = p[K.playerHandle] ?: d.player.handle,
                 navBand = p[K.playerNavBand] ?: d.player.navBand,
                 tonearm = p.enum(K.vinylTonearmStyle, d.player.tonearm),
+                videoFillFullscreen = p[K.videoFillFullscreen] ?: d.player.videoFillFullscreen,
+                showPlayingFromPlaylist = p[K.showPlayingFromPlaylist] ?: d.player.showPlayingFromPlaylist,
+                coverSharp = p[K.playerCoverSharp] ?: d.player.coverSharp,
             ),
             tv = TvPrefs(
                 ambientMinutes = (p[K.tvAmbientMinutes] ?: d.tv.ambientMinutes).coerceIn(com.prism.music.ui.tv.AMBIENT_KEEP_PLAYER, 60),
@@ -3330,6 +3521,7 @@ class SettingsRepository(
                 homeLayout = p[K.tvHomeLayout]?.let { runCatching { json.decodeFromString<List<HomeSectionConfig>>(it) }.getOrNull() } ?: d.tv.homeLayout,
                 backdropDim = (p[K.tvBackdropDim] ?: d.tv.backdropDim).coerceIn(TvPrefs.DIM_LIGHTER, TvPrefs.DIM_DARKEST),
                 ambientBlack = p[K.tvAmbientBlack] ?: d.tv.ambientBlack,
+                backdropStyle = p.enum(K.tvBackdropStyle, d.tv.backdropStyle),
             ),
             uiDensity = p.enum(K.uiDensity, d.uiDensity),
             titleSize = p.enum(K.titleSize, d.titleSize),
@@ -3425,7 +3617,7 @@ class SettingsRepository(
         scope, SharingStarted.Eagerly, read(raw).effective()
     )
 
-    val current: AppSettings get() = flow.value
+    override val current: AppSettings get() = flow.value
 
     /** The settings as the listener set them (Settings shows these: Performance mode doesn't change a switch). */
     val stored: StateFlow<AppSettings> = context.dataStore.data.map { read(it) }.stateIn(scope, SharingStarted.Eagerly, read(raw))
@@ -3581,6 +3773,10 @@ class SettingsRepository(
             if (if (name in accountKeys) !accounts else !settings) return@forEach
             BackupValue.put(p, name, tagged)
         }
+        // 1.8.9.6 (I274): a backup without Smart Downloads' answer must not turn it on at the next start. Only backups from
+        // before 1.8.1.1 lack it (newer ones carry the "decided" flag); Home asks about Smart Downloads instead.
+        // [keepSmartDownloads] is for installs that were using the old default, not for a restore.
+        if (settings && "smart_downloads" !in values) p[smartDownloadsKept] = true
     }
 
     /**
@@ -3600,7 +3796,7 @@ class SettingsRepository(
         val lookBefore = lookOf(it)
         if (it[K.canvasUseVideos] == null) it[K.canvasUseVideos] = true
         // The rest of a new install's own defaults (owner, 2026-11-13), each only where nothing was ever stored.
-        for (name in NewInstall.on + NewInstall.motion) booleanPreferencesKey(name).let { k -> if (it[k] == null) it[k] = true }
+        for (name in NewInstall.on + NewInstall.motion + NewInstall.platformOn) booleanPreferencesKey(name).let { k -> if (it[k] == null) it[k] = true }
         it[K.newInstallLook] = true
         val lookAfter = lookOf(it)
         if (lookAfter != lookBefore) onFirstRunLook?.let { tell -> runCatching { tell(lookAfter) } }
@@ -4032,6 +4228,7 @@ class SettingsRepository(
     fun setTvAmbientMinutes(v: Int) = edit { it[K.tvAmbientMinutes] = v.coerceIn(com.prism.music.ui.tv.AMBIENT_KEEP_PLAYER, 60) }
     fun setDeskMode(v: Boolean) = edit { it[K.deskMode] = v }
     fun setTvLyricsScale(v: Float) = edit { it[K.tvLyricsScale] = v.coerceIn(0.75f, 1.5f) }
+    fun setTvBackdropStyle(v: TvBackdropStyle) = edit { it[K.tvBackdropStyle] = v.name }
     fun setTvBackdropDim(v: Int) = edit { it[K.tvBackdropDim] = v.coerceIn(TvPrefs.DIM_LIGHTER, TvPrefs.DIM_DARKEST) }
     fun setTvAmbientBlack(v: Boolean) = edit { it[K.tvAmbientBlack] = v }
     fun setTvWelcomed() = edit { it[K.tvWelcomed] = true }
@@ -4060,6 +4257,12 @@ class SettingsRepository(
         val now = it[K.keptPlaylists]?.split('\n')?.filter { k -> k.isNotBlank() }?.toSet().orEmpty()
         it[K.keptPlaylists] = (if (keep) now + key else now - key).joinToString("\n")
     }
+
+    /** [setKeptPlaylist] for several at once, in the store when this returns (sync's incoming changes). */
+    suspend fun setKeptPlaylistsNow(keep: Map<String, Boolean>) = editNow {
+        val now = it[K.keptPlaylists]?.split('\n')?.filter { k -> k.isNotBlank() }?.toSet().orEmpty()
+        it[K.keptPlaylists] = (now + keep.filterValues { k -> k }.keys - keep.filterValues { k -> !k }.keys).joinToString("\n")
+    }
     fun setQueueLocked(v: Boolean) = edit { it[K.queueLocked] = v }
     fun setScrollShowsControls(v: Boolean) = edit { it[K.scrollShowsControls] = v }
     fun setPlaylistGenres(v: Boolean) = edit { it[K.playlistGenres] = v }
@@ -4076,6 +4279,10 @@ class SettingsRepository(
     fun setArtistLinks(v: Boolean) = edit { it[K.artistLinks] = v }
     fun setBackdropFade(v: Boolean) = edit { it[K.backdropFade] = v }
     fun setExplicitContent(v: ExplicitContent) = edit { it[K.explicitContent] = v.name }
+    fun setPreferExplicit(v: Boolean) = edit { it[K.preferExplicit] = v }
+    fun setVideoAsSong(v: Boolean) = edit { it[K.videoAsSong] = v }
+    fun setSkipAiSongs(v: Boolean) = edit { it[K.skipAiSongs] = v }
+    fun setSwipeFeed(v: Boolean) = edit { it[K.swipeFeed] = v }
     fun setReplayGraph(v: ReplayGraph) = edit { it[K.replayGraph] = v.name }
     fun setReplayStoryFont(v: Boolean) = edit { it[K.replayStoryFont] = v }
     fun setGlassBlur(v: Float) = edit { it[K.glassBlur] = v }
@@ -4103,7 +4310,10 @@ class SettingsRepository(
     fun setMilestoneNotify(v: Boolean) = edit { it[K.milestoneNotify] = v }
     fun setFinishLyric(v: Boolean) = edit { it[K.finishLyric] = v }
     fun setFaceDownPause(v: Boolean) = edit { it[K.faceDownPause] = v }
+    fun setFaceDownStayPaused(v: Boolean) = edit { it[K.faceDownStayPaused] = v }
+    fun setFaceDownSensitivity(v: Int) = edit { it[K.faceDownSensitivity] = v.coerceIn(0, 2) }
     fun setPauseOnDuck(v: Boolean) = edit { it[K.pauseOnDuck] = v }
+    fun setCarHoldSeeks(v: Boolean) = edit { it[K.carHoldSeeks] = v }
     fun setLyricsCoverPlays(v: Boolean) = edit { it[K.lyricsCoverPlays] = v }
     fun setSmoothScrolling(v: Boolean) = edit { it[K.smoothScrolling] = v }
     /** #614: whether Performance mode keeps [part] running ([BehaviorPrefs.performanceKeeps]). */
@@ -4114,6 +4324,8 @@ class SettingsRepository(
     }
     fun setSupported(v: Boolean) = edit { it[K.supported] = v }
     fun setSpotifyMobileData(v: Boolean) = edit { it[K.spotifyMobileData] = v }
+    /** Phone/desktop sync: "Keep look and settings the same" ([BehaviorPrefs.syncLookSettings]). */
+    fun setSyncLookSettings(v: Boolean) = edit { it[K.syncLookSettings] = v }
     // 1.8.6 Canvas ([CanvasPrefs]).
     fun setCanvasCovers(v: Boolean) = edit { it[K.canvasCovers] = v }
     fun setCanvasUseVideos(v: Boolean) = edit { it[K.canvasUseVideos] = v }
@@ -4139,6 +4351,7 @@ class SettingsRepository(
     fun setCanvasKeepControls(v: Boolean) = edit { it[K.canvasKeepControls] = v }
     fun setCanvasLyrics(v: Boolean) = edit { it[K.canvasLyrics] = v }
     fun setCanvasLighter(v: Boolean) = edit { it[K.canvasLighter] = v }
+    fun setCanvasEdgeCover(v: Boolean) = edit { it[K.canvasEdgeCover] = v }
     fun setCanvasMovesInSaver(v: Boolean) = edit { it[K.canvasMovesInSaver] = v }
     fun setCanvasImmersiveSource(v: ImmersiveCanvasSource) = edit { it[K.canvasImmersiveSource] = v.name }
     fun setCanvasVideosOnCellular(v: Boolean) = edit { it[K.canvasVideosCellular] = v }
@@ -4159,8 +4372,13 @@ class SettingsRepository(
     fun setQueueTapSkips(v: Boolean) = edit { it[K.queueTapSkips] = v }
     fun setCarLyricsLines(v: CarLyricsLines) = edit { it[K.carLyricsLines] = v.name }
     fun setCarScreenOn(v: Boolean) = edit { it[K.carScreenOn] = v }
+    /** I262: the car's root folders, a comma list of ids; blank puts the usual four back. */
+    fun setCarFolders(v: String) = edit { if (v.isBlank()) it.remove(K.carFolders) else it[K.carFolders] = v }
     fun setPlayerScreenOn(v: Boolean) = edit { it[K.playerScreenOn] = v }
     fun setSidewaysVideoFull(v: Boolean) = edit { it[K.sidewaysVideoFull] = v }
+    fun setVideoFillFullscreen(v: Boolean) = edit { it[K.videoFillFullscreen] = v }
+    fun setShowPlayingFromPlaylist(v: Boolean) = edit { it[K.showPlayingFromPlaylist] = v }
+    fun setPlayerCoverSharp(v: Boolean) = edit { it[K.playerCoverSharp] = v }
     /** #616: marks [key] (a Bluetooth output's) as the car, with its [name]; a blank key forgets the car. */
     fun setCarDevice(key: String, name: String) = edit {
         if (key.isBlank()) { it.remove(K.carDeviceKey); it.remove(K.carDeviceName) } else { it[K.carDeviceKey] = key; it[K.carDeviceName] = name }
@@ -4263,12 +4481,15 @@ class SettingsRepository(
     fun setLibraryColumns(v: LibraryColumns) = edit { it[K.libraryColumns] = v.name }
     fun setLibrarySubtitles(v: Boolean) = edit { it[K.librarySubtitles] = v }
     fun setLibraryStartTab(v: String) = edit { it[K.libraryStartTab] = v }
+    fun setLibraryLastTab(v: String) = edit { it[K.libraryLastTab] = v }
     fun setLibraryTiles(v: List<LibraryTile>) = edit { it[K.libraryTiles] = v.joinToString(",") { t -> t.name } }
     fun setLibraryPlaylistsFirst(v: Boolean) = edit { it[K.libraryPlaylistsFirst] = v }
     // 1.8.9.5 (plan §12.11): the new settings' setters; each one's row comes with its item.
     fun setLyricsOnVideos(v: Boolean) = edit { it[K.lyricsOnVideos] = v }
     fun setFloatingLyrics(v: Boolean) = edit { it[K.floatingLyrics] = v }
     fun setFloatingLyricsPlace(v: String) = edit { it[K.floatingLyricsPlace] = v }
+    fun setFloatingLyricsSize(v: Float) = edit { it[K.floatingLyricsSize] = v.coerceIn(0.8f, 1.6f) }
+    fun setLyricsSingScore(v: Boolean) = edit { it[K.lyricsSingScore] = v }
     fun setCarLyricsTranslation(v: Boolean) = edit { it[K.carLyricsTranslation] = v }
     fun setLyricsMotionSpeed(v: Float) = edit { it[K.lyricsMotionSpeed] = v.coerceIn(0.5f, 2f) }
     fun setEqCompatible(v: Boolean) = edit { it[K.eqCompatible] = v }
@@ -4276,7 +4497,17 @@ class SettingsRepository(
     fun setCanvasBrightness(v: Float) = edit { it[K.canvasBrightness] = v.coerceIn(0.5f, 1.5f) }
     fun setScreenSpeed(v: ScreenSpeed) = edit { it[K.screenSpeed] = v.name }
     fun setLibraryHiddenTabs(v: Set<String>) = edit { it[K.libraryHiddenTabs] = (v - "PLAYLISTS").sorted().joinToString(",") }
+    fun setLibraryHideButtons(v: Set<String>) = edit { it[K.libraryHideButtons] = v.sorted().joinToString(",") }
+    fun setPlaylistLengthFormat(v: PlaylistLengthFormat) = edit { it[K.playlistLengthFormat] = v.name }
+    /** Sync 1b: the switch, set by hand (the one question at pairing then isn't asked). */
+    fun setPlaylistMirror(v: Boolean) = edit { it[K.playlistMirror] = v; it[K.playlistMirrorOffered] = true }
+    /** Sync 1b (D2): the question at pairing answered: Yes turns the switch on; Not now (or a swipe away) leaves it off. */
+    fun answerPlaylistMirrorOffer(turnOn: Boolean) = edit {
+        if (turnOn) it[K.playlistMirror] = true
+        it[K.playlistMirrorOffered] = true
+    }
     fun setLibraryFoldersLast(v: Boolean) = edit { it[K.libraryFoldersLast] = v }
+    fun setHomeYouTubeOnly(v: Boolean) = edit { it[K.homeYoutubeOnly] = v }
     fun setSpeedDialRows(v: Int) = edit { it[K.speedDialRows] = if (v in listOf(3, 5, 6)) v else 3 }
     fun setPlaylistHeroCover(v: Boolean) = edit { it[K.playlistHeroCover] = v }
     fun setFrostedPages(v: Boolean) = edit { it[K.frostedPages] = v }
