@@ -97,4 +97,14 @@ class SavedWhilePlayingTest {
         val ids = SavedWhilePlaying.songIds(setOf("song", Song.LOCAL_PREFIX + "1", Song.RSS_PREFIX + "2"), emptyMap())
         assertEquals(setOf("song"), ids)
     }
+
+    /** #579 (I127): a cache with 2 full songs and 1 partial lists exactly the 2 full ones. */
+    @Test fun twoFullAndOnePartialListsExactlyTheTwo() {
+        save("full-1")
+        save("full-2")
+        save("partial-1", 0, 12_000)
+        val whole = SavedWhilePlaying.wholeKeys(cache)
+        assertEquals(setOf("full-1", "full-2"), whole)
+        assertEquals(setOf("full-1", "full-2"), SavedWhilePlaying.songIds(whole, emptyMap()))
+    }
 }

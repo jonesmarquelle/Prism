@@ -377,8 +377,9 @@ fun TvCollectionPage(item: BrowseItem, nav: TvNav) {
         }
     }
     val current by c.player.currentSong.collectAsState()
+    val disliked by c.library.dislikedIds.collectAsState()
     val p = page
-    val songs = p?.songs.orEmpty()
+    val songs = if (item is PlaylistItem) com.prism.music.data.foryou.MadeForYou.filterDisliked(item.id, p?.songs.orEmpty(), disliked) else p?.songs.orEmpty()
     val kind = if (item is AlbumItem) QueueKind.ALBUM else QueueKind.PLAYLIST
     val play: (Int, Boolean) -> Unit = { from, shuffle ->
         if (songs.isEmpty()) Toast.makeText(context, tr(R.string.couldn_t_start, item.title), Toast.LENGTH_SHORT).show()

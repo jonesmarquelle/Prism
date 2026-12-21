@@ -67,6 +67,7 @@ class RewindSlidesRenderTest {
 
     // Strings keeps the first test's resources (and so its language) for the JVM's life: each test reads its own.
     @org.junit.Before fun freshLanguage() { Strings.resources = null }
+    @org.junit.After fun forgetLanguage() { Strings.resources = null }
 
     private val kinds = listOf(StoryPart.MONTHS, StoryPart.CALENDAR, StoryPart.CLOCK, StoryPart.FOUND, StoryPart.MILESTONES)
     private val long = "An Extraordinarily Long Song Title (Extended Club Remix featuring Somebody Else)"

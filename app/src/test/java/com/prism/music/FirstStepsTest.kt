@@ -246,6 +246,8 @@ class FirstStepsTest {
 
     @Test fun skipEndsItForGoodWithoutTheClosingCard() {
         begin()
+        // #539: Skip waits out the coach's first moment (begin() settles 0.7 s).
+        compose.mainClock.advanceTimeBy(200)
         compose.onNodeWithTag(COACH_SKIP_TAG).performClick()
         settle()
         assertNull(Coach.run)

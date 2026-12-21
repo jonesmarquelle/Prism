@@ -465,6 +465,8 @@ class TourTest {
             com.prism.music.ui.Routes.SETTINGS, com.prism.music.ui.Routes.SEARCH, com.prism.music.ui.Routes.CATALOGUE,
             com.prism.music.ui.Routes.BRING_HISTORY, com.prism.music.ui.Routes.LIBRARY, com.prism.music.ui.Routes.librarySearch(),
             com.prism.music.ui.Routes.REPLAY,
+            // 1.8.9's headline: Home, then the coach opens the player on its Lyrics button.
+            com.prism.music.ui.Routes.HOME,
         )
         for (route in Tour.steps.mapNotNull { it.showMe }) {
             if (route.startsWith("settings/")) {
@@ -472,5 +474,23 @@ class TourTest {
                 assertNotNull("$route: no settings page \"$key\"", SettingsMap.resolve(key, find))
             } else assertTrue("$route isn't a page the tour knows", route in routes)
         }
+    }
+
+    /**
+     * 1.8.9.5 (build 72): its two cards — Lyrics, everywhere (Show me opens Lyrics & Sing at Sources and timing, coach
+     * on Where lyrics show), then Also new carrying support; four points each.
+     */
+    @Test
+    fun the1895Cards() {
+        val cards = Tour.allSteps.filter { it.since == Tour.V1_8_9_5 }
+        assertEquals(listOf(tr(R.string.tour_1895_lyrics_title), tr(R.string.also_new)), cards.map { it.title })
+        assertTrue(cards.all { it.points.size == 4 && it.points.all { p -> p.isNotBlank() } && "%" !in (it.points + it.body).joinToString() })
+        val head = cards.first()
+        assertEquals(com.prism.music.ui.tour.TourAnchor.WHERE_LYRICS_SHOW, head.coach!!.anchor)
+        val (key, find) = parse(head.showMe!!)
+        val page = SettingsPageId.LYRICS_SING
+        assertEquals(SettingsTarget(page, tr(R.string.ls_sources_and_timing)), SettingsMap.resolve(key, find))
+        assertTrue(page.index.any { it.group == tr(R.string.ls_sources_and_timing) && it.title == tr(R.string.ls_where_lyrics_show) })
+        assertEquals(listOf(false, true), cards.map { it.support })
     }
 }

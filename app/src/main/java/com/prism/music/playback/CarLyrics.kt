@@ -24,11 +24,14 @@ import android.text.TextPaint
 import android.text.TextUtils
 import android.text.style.ForegroundColorSpan
 import androidx.annotation.OptIn
+import androidx.media3.common.C
 import androidx.media3.common.ForwardingSimpleBasePlayer
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.Player
 import androidx.media3.common.Timeline
+import androidx.media3.common.Tracks
 import androidx.media3.common.util.UnstableApi
+import androidx.media3.exoplayer.source.ForwardingTimeline
 import coil3.imageLoader
 import coil3.request.ImageRequest
 import coil3.request.SuccessResult
@@ -37,10 +40,12 @@ import coil3.toBitmap
 import com.prism.music.AppContainer
 import com.prism.music.data.lyrics.LyricLine
 import com.prism.music.data.lyrics.Lyrics
+import com.prism.music.data.lyrics.LyricsTranslator
 import com.prism.music.data.model.Song
 import com.prism.music.data.model.hiRes
 import com.prism.music.data.prefs.CarLyricsLines
 import com.prism.music.data.prefs.CarLyricsStyle
+import com.prism.music.ui.player.defaultTranslateTarget
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -57,10 +62,11 @@ import java.util.Locale
  * What the media session (and so Android Auto, the notification, a watch) sees of the player: the real player,
  * except that
  * - while lyrics are showing, the current song's title and cover are swapped for the lyric;
+ * - during a skip-blend the chosen song is the current one from the press, as in Prism's own player ([follow], I92);
  * - while shuffle is on, the queue is listed in the order it will play ([PlayOrderTimeline]). The session's queue is
  *   the playlist in its stored order, so the car listed the songs unshuffled while the phone showed them shuffled, and
  *   a song picked there by its place landed on another. Seeks by place are turned back into the real ones.
- * The app itself talks to the real player and never sees either.
+ * The app itself talks to the real player and never sees any of these.
  */
 @OptIn(UnstableApi::class)
 class LyricsOverlayPlayer(player: Player) : ForwardingSimpleBasePlayer(player) {
@@ -121,9 +127,28 @@ class LyricsOverlayPlayer(player: Player) : ForwardingSimpleBasePlayer(player) {
     /** Fades a pause or play in (1.7.8, A5): true when it took the change over, false to make it at once. */
     var gentle: ((play: Boolean) -> Boolean)? = null
 
+    /**
+     * I41: told of every pause asked through the session (the app, the notification, media buttons, Android Auto), even
+     * one that changes nothing because the music is already paused (so no `onPlayWhenReadyChanged` would tell of it).
+     */
+    var pauseAsked: (() -> Unit)? = null
+
     override fun handleSetPlayWhenReady(playWhenReady: Boolean): com.google.common.util.concurrent.ListenableFuture<*> {
+        if (!playWhenReady) pauseAsked?.invoke()
         if (gentle?.invoke(playWhenReady) == true) return com.google.common.util.concurrent.Futures.immediateVoidFuture()
         return super.handleSetPlayWhenReady(playWhenReady)
+    }
+
+    private var skip: SkipFade? = null
+
+    /**
+     * I92: during [fade]'s blend the main player is still on the song left (silent by the end) and only moves at the
+     * blend's end, so the notification and lock screen showed the old song for about 6 s. The session is told the chosen
+     * one instead ([SkipFade.shown]); [onChange] after each re-read, for what else goes by the song shown.
+     */
+    fun follow(fade: SkipFade, onChange: () -> Unit = {}) {
+        skip = fade
+        fade.onShownChanged = { invalidateState(); onChange() }
     }
 
     override fun handleSeek(mediaItemIndex: Int, positionMs: Long, seekCommand: Int): com.google.common.util.concurrent.ListenableFuture<*> {
@@ -131,6 +156,11 @@ class LyricsOverlayPlayer(player: Player) : ForwardingSimpleBasePlayer(player) {
         val real = if (order != null && mediaItemIndex in order.indices) order[mediaItemIndex] else mediaItemIndex
         // 1.8.8 "Blend when I skip": Next, Previous and a jump in the queue may be taken over (the song heard carries on).
         if (skipHook?.invoke(real, seekCommand) == true) return com.google.common.util.concurrent.Futures.immediateVoidFuture()
+        // A seek within the song shown during a blend is in the chosen song, not the one the main player is still on.
+        val inSong = seekCommand == Player.COMMAND_SEEK_IN_CURRENT_MEDIA_ITEM || seekCommand == Player.COMMAND_SEEK_BACK || seekCommand == Player.COMMAND_SEEK_FORWARD
+        if (inSong && skip?.shown?.index == real && skip?.seekChosen { _, _ -> positionMs } == true) {
+            return com.google.common.util.concurrent.Futures.immediateVoidFuture()
+        }
         return super.handleSeek(real, positionMs, seekCommand)
     }
 
@@ -162,6 +192,7 @@ class LyricsOverlayPlayer(player: Player) : ForwardingSimpleBasePlayer(player) {
                     .build()
             }
         }
+        s = skipped(s)
         val o = overlay ?: return s
         val index = s.currentMediaItemIndex
         if (s.timeline.isEmpty || index !in 0 until s.timeline.windowCount) return s
@@ -174,6 +205,49 @@ class LyricsOverlayPlayer(player: Player) : ForwardingSimpleBasePlayer(player) {
             .apply { if (o.artwork != null) { setArtworkData(o.artwork, MediaMetadata.PICTURE_TYPE_FRONT_COVER); setArtworkUri(null) } }
             .build()
         return s.buildUpon().setPlaylist(s.timeline, s.currentTracks, meta).build()
+    }
+
+    /** [s] as a skip-blend has it: the chosen song current ([SkipFade.shown]), and no loading while the head plays on. */
+    private fun skipped(s: State): State {
+        val fade = skip ?: return s
+        val chosen = fade.shown
+        if (chosen == null) {
+            val index = s.currentMediaItemIndex
+            if (s.playbackState != Player.STATE_BUFFERING || !s.playWhenReady || index !in 0 until s.timeline.windowCount) return s
+            if (!fade.carries(s.timeline.getWindow(index, window).mediaItem.mediaId)) return s
+            return s.buildUpon().setPlaybackState(Player.STATE_READY).build()
+        }
+        val order = shown
+        val at = if (order != null) order.indexOf(chosen.index) else chosen.index
+        if (at !in 0 until s.timeline.windowCount) return s
+        val position = PositionSupplier { chosen.positionMs() }
+        return s.buildUpon()
+            .setPlaylist(ChosenTimeline(s.timeline, at, chosen.durationMs), Tracks.EMPTY, chosen.item.mediaMetadata)
+            .setCurrentMediaItemIndex(at)
+            .setContentPositionMs(position)
+            .setContentBufferedPositionMs(position)
+            .setTotalBufferedDurationMs(PositionSupplier.ZERO)
+            .build()
+    }
+
+    /** [timeline] with the length of the song at [at] filled in: the main player hasn't loaded it yet. */
+    private class ChosenTimeline(timeline: Timeline, private val at: Int, private val durationMs: Long) : ForwardingTimeline(timeline) {
+        override fun getWindow(windowIndex: Int, window: Timeline.Window, defaultPositionProjectionUs: Long): Timeline.Window {
+            super.getWindow(windowIndex, window, defaultPositionProjectionUs)
+            if (windowIndex == at && durationMs != C.TIME_UNSET) {
+                window.durationUs = durationMs * 1000
+                window.isSeekable = true
+                window.isDynamic = false
+                window.isPlaceholder = false
+            }
+            return window
+        }
+
+        override fun getPeriod(periodIndex: Int, period: Timeline.Period, setIds: Boolean): Timeline.Period {
+            super.getPeriod(periodIndex, period, setIds)
+            if (period.windowIndex == at && durationMs != C.TIME_UNSET) period.durationUs = durationMs * 1000
+            return period
+        }
     }
 
 }
@@ -238,16 +312,28 @@ internal data class CarLyricText(val title: String, val artist: String, val subt
 
 /**
  * The title and second line for the line being sung. [keepTitle] (lyrics on the cover only) leaves the song's own;
- * one line puts the lyric in the title over "Title · Artist"; wrap to two (PR #400) carries a long lyric on into the
- * second line in place of the song's name.
+ * a [translation] puts the original in the title and the translated line underneath; one line puts the lyric in the
+ * title over "Title · Artist"; wrap to two (PR #400) carries a long lyric on into the second line in place of the
+ * song's name.
  */
-internal fun carLyricText(line: String, songTitle: String, songArtist: String, keepTitle: Boolean, lines: CarLyricsLines): CarLyricText = when {
-    keepTitle -> CarLyricText(songTitle, songArtist, null)
-    lines == CarLyricsLines.WRAP_TWO -> {
-        val (first, second) = CarLyrics.splitLyric(line, "$songTitle · $songArtist")
-        CarLyricText(first, second, second)
+internal fun carLyricText(
+    line: String,
+    songTitle: String,
+    songArtist: String,
+    keepTitle: Boolean,
+    lines: CarLyricsLines,
+    translation: String? = null,
+): CarLyricText {
+    val translated = translation?.trim()?.takeIf { it.isNotEmpty() && !it.equals(line.trim(), ignoreCase = true) }
+    return when {
+        keepTitle -> CarLyricText(songTitle, songArtist, null)
+        translated != null -> CarLyricText(line, translated, translated)
+        lines == CarLyricsLines.WRAP_TWO -> {
+            val (first, second) = CarLyrics.splitLyric(line, "$songTitle · $songArtist")
+            CarLyricText(first, second, second)
+        }
+        else -> CarLyricText(line, "$songTitle · $songArtist", null)
     }
-    else -> CarLyricText(line, "$songTitle · $songArtist", null)
 }
 
 /**
@@ -295,11 +381,15 @@ class CarLyrics(
     private var songId: String? = null
     private var song: Song? = null
     private var lyrics: Lyrics? = null
+    private var translation: LyricsTranslator.Translation? = null
+    private var translationKey: Triple<String, Lyrics, String>? = null
     private var background: Bitmap? = null
     private var loadJob: Job? = null
+    private var translateJob: Job? = null
     private var tickJob: Job? = null
-    /** What the car was last sent: the line, words sung, style, and whether the song's own title was kept. */
-    private var shown: Pair<Triple<Int, Int, CarLyricsStyle>, Boolean>? = null
+    /** What the car was last sent: the line, words sung, style, whether the song's own title was kept, and the translated line. */
+    private data class ShownKey(val index: Int, val sung: Int, val style: CarLyricsStyle, val keepTitle: Boolean, val translation: String?)
+    private var shown: ShownKey? = null
     private var lastArtAt = 0L
 
     /** Call when the song, the settings, the car connection or play/pause changes. */
@@ -308,12 +398,13 @@ class CarLyrics(
         if (place != inACar) { val first = place == null; place = inACar; if (!first) onPlaceChange?.invoke() }
         if (!active) {
             tickJob?.cancel(); tickJob = null
+            translateJob?.cancel(); translateJob = null
             overlay.show(null); shown = null
             return
         }
         val current = player.currentMediaItem?.toSong()
         if (current == null) { overlay.show(null); shown = null; return }
-        if (current.id != songId) load(current)
+        if (current.id != songId) load(current) else translateIfNeeded()
         shown = null
         if (tickJob?.isActive != true) tickJob = scope.launch {
             while (isActive) {
@@ -324,19 +415,52 @@ class CarLyrics(
     }
 
     private fun load(s: Song) {
-        songId = s.id; song = s; lyrics = null; background = null; shown = null
+        songId = s.id; song = s; lyrics = null; translation = null; translationKey = null; background = null; shown = null
         overlay.show(null)
         loadJob?.cancel()
+        translateJob?.cancel(); translateJob = null
         loadJob = scope.launch {
             val first = withContext(Dispatchers.IO) { runCatching { c.lyrics.auto(s) }.getOrNull() }
             if (songId != s.id) return@launch
             lyrics = first?.takeIf { it.synced }
+            translateIfNeeded()
             background = withContext(Dispatchers.IO) { CarLyricsCard.background(context, s.thumbnail) }
             shown = null
             // Karaoke first: if this song's lyrics are only line by line, look for word-timed ones elsewhere.
             if (first?.wordSynced != true && c.settings.current.carLyricsStyle == CarLyricsStyle.KARAOKE) {
                 val better = withContext(Dispatchers.IO) { runCatching { c.lyrics.download(s) }.getOrNull() }
-                if (songId == s.id && better != null && (better.wordSynced || lyrics == null) && better.synced) { lyrics = better; shown = null }
+                if (songId == s.id && better != null && (better.wordSynced || lyrics == null) && better.synced) {
+                    lyrics = better; shown = null
+                    translateIfNeeded()
+                }
+            }
+        }
+    }
+
+    /** L3 (1.8.9.5, #700): translates the loaded lyrics when both lyric translation and the car's switch are on. */
+    private fun translateIfNeeded() {
+        val settings = c.settings.current
+        val want = settings.lyrics.translate && settings.behavior.carTranslation
+        val l = lyrics
+        val id = songId
+        if (!want || l == null || id == null) {
+            translateJob?.cancel(); translateJob = null
+            if (translation != null || translationKey != null) { translation = null; translationKey = null; shown = null }
+            return
+        }
+        val to = settings.lyrics.translateTo.ifBlank { defaultTranslateTarget() }
+        val target = Triple(id, l, to)
+        if (target == translationKey) return
+        translationKey = target
+        translation = null
+        shown = null
+        translateJob?.cancel()
+        translateJob = scope.launch {
+            val texts = l.lines.map { line -> if (line.isGap || (line.text.startsWith("[") && line.text.endsWith("]"))) "" else line.text }
+            val result = runCatching { c.translator.translate(texts, to) }.getOrNull()
+            if (translationKey == target) {
+                translation = result?.takeUnless { it.sameLanguage }
+                shown = null
             }
         }
     }
@@ -344,7 +468,8 @@ class CarLyrics(
     private suspend fun tick() {
         val s = song ?: return
         val l = lyrics
-        val style = c.settings.current.carLyricsStyle
+        val settings = c.settings.current
+        val style = settings.carLyricsStyle
         if (l == null || player.currentMediaItem?.mediaId != s.id) { clear(); return }
         val pos = c.player.lyricPosition
         val lines = l.lines
@@ -356,20 +481,23 @@ class CarLyrics(
         if (line.endMs > 0 && pos > line.endMs + 1_500 && (next == null || next.timeMs - pos > 2_500)) { clear(); return }
         val sung = if (style == CarLyricsStyle.KARAOKE && line.isWordSynced) line.words.count { it.startMs <= pos } else -1
         // Lyrics on the cover only: the title stays the song's (with "Title only" there'd be nothing to show).
-        val keepTitle = c.settings.current.carLyricsKeepTitle && style != CarLyricsStyle.TEXT
-        val key = Triple(idx, sung, style) to keepTitle
+        val keepTitle = settings.carLyricsKeepTitle && style != CarLyricsStyle.TEXT
+        val translatedLine = if (settings.lyrics.translate && settings.behavior.carTranslation) {
+            translation?.translations?.getOrNull(idx)?.trim()?.takeIf { it.isNotEmpty() && !it.equals(line.text.trim(), ignoreCase = true) }
+        } else null
+        val key = ShownKey(idx, sung, style, keepTitle, translatedLine)
         if (key == shown) return
         val now = System.currentTimeMillis()
-        val sameLine = shown?.first?.first == idx && shown?.first?.third == style && shown?.second == keepTitle
+        val sameLine = shown?.index == idx && shown?.style == style && shown?.keepTitle == keepTitle && shown?.translation == translatedLine
         // Word steps are spaced out a little: each one sends a new picture to the car.
         if (sameLine && now - lastArtAt < 280) return
         val art = if (style == CarLyricsStyle.TEXT) null else withContext(Dispatchers.Default) {
-            CarLyricsCard.jpeg(CarLyricsCard.render(background, lines, idx, sung))
+            CarLyricsCard.jpeg(CarLyricsCard.render(background, lines, idx, sung, translatedLine))
         }
         if (songId != s.id) return
         lastArtAt = now
         shown = key
-        val text = carLyricText(line.text, s.title, s.artistText, keepTitle, c.settings.current.behavior.carLyricsLines)
+        val text = carLyricText(line.text, s.title, s.artistText, keepTitle, settings.behavior.carLyricsLines, translatedLine)
         overlay.show(LyricsOverlayPlayer.Overlay(s.id, text.title, text.artist, art, text.subtitle))
     }
 
@@ -580,9 +708,9 @@ object CarLyricsCard {
 
     /**
      * The card: the previous line faint above, the current line large (sung words bright, the rest dim
-     * when [sung] ≥ 0), and the next line below.
+     * when [sung] ≥ 0), its [translation] right below it when given (L3, #700), and the next line below.
      */
-    fun render(background: Bitmap?, lines: List<LyricLine>, index: Int, sung: Int): Bitmap {
+    fun render(background: Bitmap?, lines: List<LyricLine>, index: Int, sung: Int, translation: String? = null): Bitmap {
         val out = Bitmap.createBitmap(SIZE, SIZE, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(out)
         if (background != null) canvas.drawBitmap(background, 0f, 0f, null)
@@ -595,8 +723,9 @@ object CarLyricsCard {
         val line = lines[index]
         val prev = lines.take(index).lastOrNull { !it.isGap && it.text.isNotBlank() }?.text
         val next = lines.drop(index + 1).firstOrNull { !it.isGap && it.text.isNotBlank() }?.text
+        val translated = translation?.trim()?.takeIf { it.isNotEmpty() && !it.equals(line.text.trim(), ignoreCase = true) }
 
-        // Current line, as large as fits in four lines.
+        // Current line, as large as fits in four lines (leaving a bit more room when a translated line sits under it).
         val text: CharSequence = if (sung >= 0 && line.words.isNotEmpty()) {
             val full = line.words.joinToString("") { it.text }.trimEnd()
             val sungLen = line.words.take(sung).joinToString("") { it.text }.length.coerceAtMost(full.length)
@@ -606,30 +735,38 @@ object CarLyricsCard {
             }
         } else line.text
         val main = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { typeface = bold; color = Color.WHITE }
+        val maxMainHeight = if (translated != null) SIZE * 0.4f else SIZE * 0.5f
         var size = 74f
         var current: StaticLayout
         while (true) {
             main.textSize = size
             current = layout(text, main, width, 4)
-            if ((current.lineCount <= 3 && current.height <= SIZE * 0.5f) || size <= 40f) break
+            if ((current.lineCount <= 3 && current.height <= maxMainHeight) || size <= 40f) break
             size -= 4f
         }
 
         val small = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { typeface = medium; textSize = 34f }
         val prevLayout = prev?.let { layout(it, small.apply { color = Color.argb(95, 255, 255, 255) }, width, 2) }
+        val transPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { typeface = medium; textSize = 36f; color = Color.argb(215, 255, 255, 255) }
+        val transLayout = translated?.let { layout(it, transPaint, width, 2) }
         val nextPaint = TextPaint(small).apply { color = Color.argb(150, 255, 255, 255); textSize = 38f; typeface = bold }
         val nextLayout = next?.let { layout(it, nextPaint, width, 2) }
 
         val gap = 30
-        val total = (prevLayout?.height?.plus(gap) ?: 0) + current.height + (nextLayout?.height?.plus(gap) ?: 0)
+        val transGap = 14
+        val total = (prevLayout?.height?.plus(gap) ?: 0) +
+            current.height +
+            (transLayout?.height?.plus(transGap) ?: 0) +
+            (nextLayout?.height?.plus(gap) ?: 0)
         var y = ((SIZE - total) / 2f).coerceAtLeast(40f)
-        fun draw(l: StaticLayout) {
+        fun draw(l: StaticLayout, after: Int = gap) {
             canvas.save(); canvas.translate(margin.toFloat(), y); l.draw(canvas); canvas.restore()
-            y += l.height + gap
+            y += l.height + after
         }
-        prevLayout?.let(::draw)
-        draw(current)
-        nextLayout?.let(::draw)
+        prevLayout?.let { draw(it) }
+        draw(current, if (transLayout != null) transGap else gap)
+        transLayout?.let { draw(it) }
+        nextLayout?.let { draw(it) }
         return out
     }
 

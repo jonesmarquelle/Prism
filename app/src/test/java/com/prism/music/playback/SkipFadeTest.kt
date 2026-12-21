@@ -220,8 +220,8 @@ class SkipFadeTest {
         assertEquals("b", heads.single().mediaId)
         runUntil("the fade under way") { heads.single().volume in 0.3f..0.7f }
         assertEquals("still on the old song mid-fade", "a", main.mediaId)
-        // Equal power: the old song still near full while the new one is at a third.
-        assertTrue("main at ${main.volume}", main.volume in 0.7f..0.97f)
+        // 1.8.8.5: the old song held full (or near) while the new one comes up to a third or two.
+        assertTrue("main at ${main.volume}", main.volume in 0.9f..1f)
         runUntil("over") { !skip.active }
         assertAllBack("b")
         // Moved once, by a seek into the chosen song (a skip: the old song counts as skipped), ahead of the start.
@@ -278,6 +278,39 @@ class SkipFadeTest {
         skip.discontinuity(Player.DISCONTINUITY_REASON_SEEK)
         assertAllBack("b")
         assertTrue(main.seeks.single().second > 0)
+    }
+
+    /** 1.8.8.5 check: a seek from Prism's bar in the blend is in the chosen song, which the bar shows. */
+    @Test fun aSeekFromTheBarInTheFadeLandsInTheChosenSongWhereAsked() {
+        assertTrue(skip.press(SkipKind.NEXT, 1))
+        runUntil("the fade under way") { heads.single().volume > 0.3f }
+        assertEquals("still on the old song", "a", main.mediaId)
+        assertTrue(skip.seekChosen { _, _ -> 90_000L })
+        assertAllBack("b")
+        assertEquals(listOf(1 to 90_000L), main.seeks)
+        // Its own seek, told back: nothing more happens.
+        skip.discontinuity(Player.DISCONTINUITY_REASON_SEEK)
+        run(500)
+        assertEquals(listOf(1 to 90_000L), main.seeks)
+        assertEquals(1, settled)
+    }
+
+    @Test fun aSeekByFromTheBarCountsFromTheChosenSongsPlace() {
+        assertTrue(skip.press(SkipKind.NEXT, 1))
+        runUntil("the head playing") { heads.single().isPlaying() }
+        run(300)
+        val headAt = heads.single().position()
+        assertTrue(skip.seekChosen { pos, _ -> pos + 10_000L })
+        assertAllBack("b")
+        assertTrue("moved to ${main.seeks.single().second}, head at $headAt", main.seeks.single().second in (headAt + 10_000L)..(headAt + 10_100L))
+    }
+
+    @Test fun aSeekWithNoBlendOrAfterTheMoveIsLeftToTheMainPlayer() {
+        assertFalse("none under way", skip.seekChosen { _, _ -> 90_000L })
+        assertTrue(skip.press(SkipKind.NEXT, 1))
+        runUntil("the move") { main.seeks.isNotEmpty() }
+        assertFalse("the main player is on the chosen song already", skip.seekChosen { _, _ -> 90_000L })
+        assertTrue(skip.active)
     }
 
     @Test fun aSongThatDoesntLoadIn4sIsAPlainSkip() {
@@ -344,7 +377,8 @@ class SkipFadeTest {
 
     @Test fun aSecondSkipInTheFadeMovesBeforeTheVolumeComesBack() {
         assertTrue(skip.press(SkipKind.NEXT, 1))
-        runUntil("the fade under way") { heads.single().volume in 0.3f..0.7f }
+        // Past the old song's hold (1.8.8.5), so it is on its way down.
+        runUntil("the fade under way") { heads.single().volume > 0.5f && main.volume < 0.9f }
         main.events.clear()
         assertTrue(skip.press(SkipKind.NEXT, 1))
         // Up to full only once on the newest choice: the song left is never heard at full again.

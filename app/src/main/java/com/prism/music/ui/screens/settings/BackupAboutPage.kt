@@ -219,7 +219,7 @@ internal fun BackupAboutContent(
                 tr(R.string.i_ve_supported_prism), s.behavior.supported, info = tr(R.string.i_ve_supported_prism_info),
                 icon = if (s.behavior.supported) com.prism.music.ui.theme.PrismIcons.Heart else null,
             ) { c.settings.setSupported(it) }
-            LinkRow(tr(R.string.supporters)) { nav.go(Routes.SUPPORTERS) }
+            LinkRow(tr(R.string.supporters), value = tr(R.string.supporters_line)) { nav.go(Routes.SUPPORTERS) }
             // The installed version is the Updates row's value line (and the root's); this one is where Prism comes from.
             LinkRow(tr(R.string.source_code), value = tr(R.string.open_on_github), external = true) { runCatching { uri.openUri(SOURCE_URL) } }
             // 1.8.8 (plan-tour.md D6): the Guide, every tour card by topic, in place of "Take the tour".

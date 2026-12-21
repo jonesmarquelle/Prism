@@ -6,6 +6,7 @@ import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.floor
 import kotlin.math.ln
+import kotlin.math.pow
 import kotlin.math.roundToLong
 import kotlin.math.sin
 
@@ -284,6 +285,41 @@ object MixMoves {
     }
 
     /**
+     * #610 (1.8.8.1, "audible clipping during the blend"): [move]'s volumes as the players get them. Android adds the two
+     * players' sound together with no limiter after it, so a move that holds both songs up (a bass swap's 0.9 + 1.0, a
+     * filter's 1 + 1, the next song at full under a whole caught beat) is brought down to within full scale together, in the
+     * same balance. [gains] stays the move's shape (the bar and the tests draw it). The listening round's clips had a
+     * limiter at -1 dBFS over both and songs brought to -14 LUFS, so they never clipped; loud songs (-9 LUFS, peaks at full
+     * scale) with Normalize off did on a phone. The echo counts what the ending song's player really puts out after the
+     * catch ([echoLevel]). A blend (the listener's own curve) and a cut are as they were.
+     */
+    fun fullScale(move: Move, p: Float, pivot: Float = 0.5f, curve: CrossfadeCurve = CrossfadeCurve.EQUAL_POWER): Pair<Float, Float> {
+        val (incoming, outgoing) = gains(move, p, pivot, curve)
+        if (move == Move.BLEND || move == Move.CUT) return incoming to outgoing
+        val heard = if (move == Move.ECHO_OUT) outgoing * echoLevel(p, pivot) else outgoing
+        val sum = incoming + heard
+        return if (sum <= 1f) incoming to outgoing else incoming / sum to outgoing / sum
+    }
+
+    /** How much of each repeat comes back again, at [strength] ([scripts]' echo). */
+    private fun echoFeedback(strength: Float): Float = 0.35f + 0.3f * strength.coerceIn(0f, 1f)
+
+    /**
+     * The loudest the echo's song can be [p] of the way through its move ([ECHO_BEATS] beats from the catch at [pivot]):
+     * the caught beat at full, then lower by the feedback each beat. Each step down is taken a quarter beat late and eased
+     * over a quarter beat, so it's never below what's heard (the volumes are set a step at a time, a little apart from the sound).
+     */
+    private fun echoLevel(p: Float, pivot: Float, strength: Float = DEFAULT_STRENGTH): Float {
+        val beats = (p - pivot) * ECHO_BEATS - 0.25f
+        if (beats < 1f) return 1f
+        val k = floor(beats).toInt()
+        val fb = echoFeedback(strength).toDouble()
+        val hi = fb.pow(k - 1).toFloat()
+        val lo = fb.pow(k).toFloat()
+        return hi + (lo - hi) * ((beats - k) / 0.25f).coerceIn(0f, 1f)
+    }
+
+    /**
      * Each song's effects for [place] at [strength] (0 … 1): (the ending song's, the next song's), each in its own time.
      * A blend and a cut have none.
      */
@@ -314,7 +350,7 @@ object MixMoves {
             Move.ECHO_OUT -> {
                 val beat = if (place.beatMs > 0) place.beatMs else 500.0
                 FxScript(listOf(
-                    FxRamp(FxParam.ECHO_FEEDBACK, pivot - beat - 20, 0.0, 0.35f + 0.3f * s),
+                    FxRamp(FxParam.ECHO_FEEDBACK, pivot - beat - 20, 0.0, echoFeedback(s)),
                     FxRamp(FxParam.ECHO_SEND, pivot - beat, 10.0, 1f),
                     FxRamp(FxParam.ECHO_SEND, pivot, 10.0, 0f),
                     FxRamp(FxParam.DRY, pivot, 10.0, 0f),

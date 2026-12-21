@@ -48,6 +48,8 @@ import com.prism.music.data.db.SongTraitsEntity
 import com.prism.music.tr
 import com.prism.music.ui.LocalNavigator
 import com.prism.music.ui.Routes
+import com.prism.music.ui.screens.InfoMark
+import com.prism.music.ui.screens.InfoText
 import com.prism.music.ui.theme.LocalContainer
 import com.prism.music.ui.theme.PrismIcons
 
@@ -95,6 +97,55 @@ fun smartFieldLabel(f: SmartField): String = when (f) {
     SmartField.LAST_PLAYED -> tr(R.string.rule_last_played)
     SmartField.ADDED -> tr(R.string.rule_added)
     SmartField.NEVER_PLAYED -> tr(R.string.rule_never_played)
+}
+
+/** What a rule on [f] matches, with an example: behind the ⓘ beside the rule's name (#570). */
+fun smartFieldInfo(f: SmartField): String = when (f) {
+    SmartField.BPM -> tr(R.string.smart_info_bpm)
+    SmartField.KEY -> tr(R.string.smart_info_key)
+    SmartField.GOES_WITH -> tr(R.string.smart_info_goes_with)
+    SmartField.ENERGY -> tr(R.string.smart_info_energy)
+    SmartField.LOUDNESS -> tr(R.string.smart_info_loudness)
+    SmartField.LIKED -> tr(R.string.smart_info_liked)
+    SmartField.DOWNLOADED -> tr(R.string.smart_info_downloaded)
+    SmartField.ON_PHONE -> tr(R.string.smart_info_on_phone)
+    SmartField.TAG -> tr(R.string.smart_info_tag)
+    SmartField.GENRE -> tr(R.string.smart_info_genre)
+    SmartField.ARTIST -> tr(R.string.smart_info_artist)
+    SmartField.ALBUM -> tr(R.string.smart_info_album)
+    SmartField.PLAYS -> tr(R.string.smart_info_plays)
+    SmartField.LAST_PLAYED -> tr(R.string.smart_info_last_played)
+    SmartField.ADDED -> tr(R.string.smart_info_added)
+    SmartField.NEVER_PLAYED -> tr(R.string.smart_info_never_played)
+}
+
+/** The editor's title with its ⓘ: what a smart playlist is and how its rules add up (#570). */
+@Composable
+internal fun SmartEditorTitle(title: String) {
+    var open by remember { mutableStateOf(false) }
+    Column {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f, fill = false))
+            InfoMark(open, title) { open = !open }
+        }
+        InfoText(open, tr(R.string.smart_info_editor), Modifier.padding(top = 4.dp))
+    }
+}
+
+/** A rule card's head: the field's name, its ⓘ (what it matches, an example; #570) and ✕. */
+@Composable
+internal fun RuleHeader(field: SmartField, onRemove: () -> Unit) {
+    var open by remember(field) { mutableStateOf(false) }
+    val label = smartFieldLabel(field)
+    Column {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(label, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f, fill = false))
+            InfoMark(open, label) { open = !open }
+            Spacer(Modifier.weight(1f))
+            IconButton(onClick = onRemove) { Icon(PrismIcons.Close, tr(R.string.remove), Modifier.size(18.dp)) }
+        }
+        InfoText(open, smartFieldInfo(field), Modifier.padding(end = 10.dp, bottom = 6.dp))
+    }
 }
 
 fun smartSortLabel(s: SmartSort): String = when (s) {
@@ -147,7 +198,7 @@ fun SmartEditorSheet(listId: String?, onDismiss: () -> Unit) {
     }
     PrismSheet(onDismiss = onDismiss) { close ->
         Column(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp).verticalScroll(rememberScrollState()).testTag("smartEditor")) {
-            Text(if (existing == null) tr(R.string.new_smart_playlist) else tr(R.string.edit_rules), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Medium)
+            SmartEditorTitle(if (existing == null) tr(R.string.new_smart_playlist) else tr(R.string.edit_rules))
             Spacer(Modifier.height(12.dp))
             PrismTextField(name, { name = it.take(150) }, Modifier.fillMaxWidth().testTag("smartName"), label = { Text(tr(R.string.name)) }, singleLine = true)
             if (existing == null) {
@@ -256,10 +307,7 @@ private fun RuleCard(r: SmartRule, index: Int, onChange: (SmartRule) -> Unit, on
         Modifier.fillMaxWidth().background(glassFill(1.2f), RoundedCornerShape(16.dp)).padding(start = 14.dp, end = 4.dp, top = 4.dp, bottom = 10.dp)
             .testTag("rule:$index"),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(smartFieldLabel(r.field), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
-            IconButton(onClick = onRemove) { Icon(PrismIcons.Close, tr(R.string.remove), Modifier.size(18.dp)) }
-        }
+        RuleHeader(r.field, onRemove)
         @Composable
         fun isOrNot() = Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             PrismChip(!r.not, { onChange(r.copy(not = false)) }, tr(R.string.rule_is))

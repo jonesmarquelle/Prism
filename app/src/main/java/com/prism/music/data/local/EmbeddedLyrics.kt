@@ -47,6 +47,8 @@ object EmbeddedLyrics {
     /** A tag or comment block read whole to get at its text (an Ogg comment packet holds its cover too). */
     private const val MAX_BLOCK = 16 shl 20
     private const val MAX_ID3 = 64 shl 20
+    /** How much of a Vorbis comment is read to find its key (the longest lyric key is 15 letters). */
+    private const val KEY_PEEK = 64
     private val LYRIC_KEYS = setOf("LYRICS", "UNSYNCEDLYRICS", "UNSYNCED LYRICS", "SYNCEDLYRICS", "SYNCED LYRICS")
 
     /** The lyrics in the file open on [file], or null. Timed ones win over plain ones when a file has both. */
@@ -83,22 +85,54 @@ object EmbeddedLyrics {
             val h = f.bytesAt(at, 4) ?: return emptyList()
             val type = h[0].toInt() and 0x7F
             val len = ((h[1].toInt() and 0xFF) shl 16) or ((h[2].toInt() and 0xFF) shl 8) or (h[3].toInt() and 0xFF)
-            if (type == 4) return comments(f.bytesAt(at + 4, len) ?: return emptyList(), 0)
+            // #621: the block is walked where it lies in the file, never read whole: a cover kept in the comments
+            // (METADATA_BLOCK_PICTURE) made it megabytes, read for every song at once.
+            if (type == 4) return if (at + 4 + len > f.size()) emptyList() else comments(Span(f, listOf(longArrayOf(at + 4, len.toLong()))), 0)
             if (h[0].toInt() and 0x80 != 0) return emptyList()
             at += 4L + len
         }
         return emptyList()
     }
 
+    /**
+     * A stretch of the file, read only where asked: one run (a FLAC block) or several (an Ogg packet across pages).
+     * Each run is its start in the file and its length.
+     */
+    private class Span(private val f: FileChannel, private val runs: List<LongArray>) {
+        val size: Long = runs.sumOf { it[1] }
+
+        /** [n] bytes at [at] in the stretch; null when they go past its end or the file's. */
+        fun bytes(at: Long, n: Int): ByteArray? {
+            if (at < 0 || n < 0 || at + n > size) return null
+            val out = ByteArray(n)
+            var filled = 0
+            var base = 0L
+            for (r in runs) {
+                if (filled == n) break
+                val len = r[1]
+                if (at + filled < base + len) {
+                    val off = at + filled - base
+                    val take = minOf(len - off, (n - filled).toLong()).toInt()
+                    val got = f.bytesAt(r[0] + off, take) ?: return null
+                    got.copyInto(out, filled)
+                    filled += take
+                }
+                base += len
+            }
+            return if (filled == n) out else null
+        }
+
+        fun ascii(at: Long, n: Int): String = bytes(at, n)?.let { String(it, Charsets.ISO_8859_1) } ?: ""
+    }
+
     /** The lyric comments in a Vorbis comment block starting at [from]; those read before any damage count. */
-    private fun comments(b: ByteArray, from: Int): List<String> {
+    private fun comments(b: Span, from: Long): List<String> {
         val out = ArrayList<String>()
         var p = from
         fun int(): Int? {
-            if (p + 4 > b.size) return null
-            val v = (b[p].toInt() and 0xFF) or ((b[p + 1].toInt() and 0xFF) shl 8) or ((b[p + 2].toInt() and 0xFF) shl 16) or ((b[p + 3].toInt() and 0xFF) shl 24)
+            val x = b.bytes(p, 4) ?: return null
             p += 4
-            return v
+            return (x[0].toInt() and 0xFF) or ((x[1].toInt() and 0xFF) shl 8) or ((x[2].toInt() and 0xFF) shl 16) or ((x[3].toInt() and 0xFF) shl 24)
         }
         val vendor = int() ?: return out
         if (vendor < 0 || vendor > b.size - p) return out
@@ -108,10 +142,13 @@ object EmbeddedLyrics {
         while (left-- > 0) {
             val n = int() ?: return out
             if (n < 0 || n > b.size - p) return out
-            // Only the key is looked at first: most comments are short, but a cover picture can be one of them.
-            val eq = (p until p + n).firstOrNull { b[it] == '='.code.toByte() }
-            if (eq != null && n <= MAX_TEXT && String(b, p, eq - p, Charsets.US_ASCII).uppercase() in LYRIC_KEYS) {
-                out += String(b, eq + 1, p + n - eq - 1, Charsets.UTF_8)
+            // Only the key is looked at first: most comments are short, but a cover picture can be one of them, and it
+            // stays in the file (no lyric key is anywhere near [KEY_PEEK] long).
+            val head = b.bytes(p, minOf(n, KEY_PEEK)) ?: return out
+            val eq = head.indexOf('='.code.toByte())
+            if (eq >= 0 && n <= MAX_TEXT && String(head, 0, eq, Charsets.US_ASCII).uppercase() in LYRIC_KEYS) {
+                val all = b.bytes(p, n) ?: return out
+                out += String(all, eq + 1, n - eq - 1, Charsets.UTF_8)
             }
             p += n
         }
@@ -125,8 +162,11 @@ object EmbeddedLyrics {
     private fun ogg(f: FileChannel): List<String> {
         var at = 0L
         var serial: Int? = null
-        val packets = ArrayList<ByteArray>()
-        var building = java.io.ByteArrayOutputStream()
+        val fileSize = f.size()
+        // Where each packet's pieces lie in the file (#621: not read into memory, a cover in the comments can be megabytes).
+        val packets = ArrayList<Span>()
+        var building = ArrayList<LongArray>()
+        var buildingSize = 0L
         while (packets.size < 2) {
             val h = f.bytesAt(at, 27) ?: return emptyList()
             if (h.ascii(0, 4) != "OggS") return emptyList()
@@ -142,10 +182,11 @@ object EmbeddedLyrics {
                     val n = s.toInt() and 0xFF
                     run += n
                     if (n < 255) {
-                        if (building.size().toLong() + run > MAX_BLOCK) return emptyList()
-                        building.write(f.bytesAt(runStart, run) ?: return emptyList())
-                        packets += building.toByteArray()
-                        building = java.io.ByteArrayOutputStream()
+                        if (buildingSize + run > MAX_BLOCK || runStart + run > fileSize) return emptyList()
+                        building += longArrayOf(runStart, run.toLong())
+                        packets += Span(f, building)
+                        building = ArrayList()
+                        buildingSize = 0L
                         runStart += run
                         run = 0
                         if (packets.size == 2) break
@@ -153,8 +194,9 @@ object EmbeddedLyrics {
                 }
                 // A packet that goes on in the next page.
                 if (run > 0 && packets.size < 2) {
-                    if (building.size().toLong() + run > MAX_BLOCK) return emptyList()
-                    building.write(f.bytesAt(runStart, run) ?: return emptyList())
+                    if (buildingSize + run > MAX_BLOCK || runStart + run > fileSize) return emptyList()
+                    building += longArrayOf(runStart, run.toLong())
+                    buildingSize += run
                 }
             }
             for (s in table) data += s.toInt() and 0xFF
@@ -162,10 +204,11 @@ object EmbeddedLyrics {
         }
         val first = packets[0]
         val second = packets[1]
+        val kind = second.bytes(0, 1)?.get(0)?.toInt()
         return when {
             first.ascii(0, 8) == "OpusHead" && second.ascii(0, 8) == "OpusTags" -> comments(second, 8)
-            first.ascii(1, 6) == "vorbis" && second.ascii(1, 6) == "vorbis" && second[0].toInt() == 3 -> comments(second, 7)
-            first.ascii(1, 4) == "FLAC" && second.isNotEmpty() && second[0].toInt() and 0x7F == 4 -> comments(second, 4)
+            first.ascii(1, 6) == "vorbis" && second.ascii(1, 6) == "vorbis" && kind == 3 -> comments(second, 7)
+            first.ascii(1, 4) == "FLAC" && kind != null && kind and 0x7F == 4 -> comments(second, 4)
             else -> emptyList()
         }
     }

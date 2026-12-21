@@ -40,7 +40,7 @@ class PlaybackModesTest {
     @Test fun swipingTheSongAwayKeepsRepeatInWhatsSaved() {
         Fixture.ready()
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
-        instrumentation.uiAutomation.grantRuntimePermission(Fixture.context.packageName, perm)
+        Fixture.grantPermission(perm)
         tone = Fixture.tone("Prism repeat tone", 60)
         Fixture.launch()
         val local = Fixture.container.localMusic
@@ -67,7 +67,7 @@ class PlaybackModesTest {
     @Test fun undoPutsASongBackInItsPlaceWhileShuffled() {
         Fixture.ready()
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
-        instrumentation.uiAutomation.grantRuntimePermission(Fixture.context.packageName, perm)
+        Fixture.grantPermission(perm)
         val titles = (1..6).map { "Prism undo tone $it" }
         val tones = titles.map { Fixture.tone(it, 40) }
         try {

@@ -80,7 +80,7 @@
     <string name="rename">Naam wijzigen</string>
     <string name="you_re_offline">Je bent offline</string>
     <string name="couldn_t_reach_github">Kan GitHub niet bereiken</string>
-    <string name="from_the_community">Uit de community</string>
+    <string name="from_the_community">Community</string>
     <string name="browse_community_looks">Community-Looks bekijken</string>
     <string name="looks_people_shared_on_github">Looks die mensen op GitHub deelden</string>
     <string name="the_list_is_downloaded_from_prism">De lijst wordt gedownload uit de GitHub-repository van Prism als je hem opent (GitHub ziet de download, verder wordt er niets verstuurd). Elke Look verschijnt eerst als voorbeeld en kan alleen veranderen hoe Prism eruitziet.</string>
@@ -123,7 +123,7 @@
     <string name="your_background_photos_go_in_the">Je achtergrondfoto\'s gaan mee in het bestand</string>
     <string name="include_its_font">Lettertype meesturen</string>
     <string name="only_if_the_font_s_license">Alleen als de licentie van het lettertype delen toestaat</string>
-    <string name="it_looks_just_like_yours_now">Het ziet er nu precies zo uit als bij jou. </string>
+    <string name="it_looks_just_like_yours_now">"Het ziet er nu precies zo uit als bij jou. "</string>
     <string name="a_look_only_changes_how_prism">Een Look verandert alleen hoe Prism eruitziet, niets anders, en Ongedaan maken zet de jouwe terug.</string>
     <string name="saved_to_your_looks">Opgeslagen in Jouw Looks</string>
     <string name="use_it">Gebruiken</string>
@@ -343,7 +343,7 @@
     <string name="gentle_motion">Zachte beweging</string>
     <string name="color_fields_drift_waves_roll_and">Kleurvlakken drijven, golven rollen en rimpelingen verspreiden zich, langzaam</string>
     <string name="reset_all_to_ambient">Alles terugzetten naar Sfeer</string>
-    <string name="prism_backup">Prism-back-up </string>
+    <string name="prism_backup">"Prism-back-up "</string>
     <string name="t_1f_gb" formatted="false">%.1f GB</string>
     <string name="t_0f_mb" formatted="false">%.0f MB</string>
     <string name="backup_failed">Back-up mislukt: %1$s</string>
@@ -351,7 +351,7 @@
     <string name="back_up_prism">Back-up van Prism maken</string>
     <string name="pick_what_goes_into_the_file">Kies wat er in het bestand gaat.</string>
     <string name="about_2">Ongeveer %1$s.</string>
-    <string name="keep_it_private_it_can_sign"> Houd het privé: hiermee kan iemand als jou inloggen.</string>
+    <string name="keep_it_private_it_can_sign">" Houd het privé: hiermee kan iemand als jou inloggen."</string>
     <string name="choose_where">Kies waar</string>
     <string name="backing_up">Back-up maken…</string>
     <string name="restore_this_backup">Deze back-up terugzetten?</string>
@@ -507,7 +507,7 @@
     <string name="couldn_t_move_it_here_open">Kan het niet hierheen verplaatsen. Open de playlist opnieuw en probeer het nog eens</string>
     <string name="couldn_t_move_it">Kan het niet verplaatsen: %1$s</string>
     <string name="mix_2">Mix</string>
-    <string name="as_it_was_when_you_last"> · zoals hij was toen je hem laatst opende</string>
+    <string name="as_it_was_when_you_last">" · zoals hij was toen je hem laatst opende"</string>
     <string name="search_in_album">Zoeken in album</string>
     <string name="search_in">Zoeken in %1$s</string>
     <string name="group_by_genre">Groeperen op genre</string>
@@ -516,7 +516,7 @@
     <string name="add_songs_from_any_song_s">Voeg nummers toe via het menu van een nummer (⋯ of lang indrukken) → Toevoegen aan playlist.</string>
     <string name="songs_you_add_will_show_up">Nummers die je toevoegt, verschijnen hier.</string>
     <string name="sorting">Sorteren…</string>
-    <string name="loading_more"> · meer laden…</string>
+    <string name="loading_more">" · meer laden…"</string>
     <string name="other_versions">Andere versies</string>
     <string name="its_plays_count_towards_your_recommendations">Hoe vaak je het afspeelt, telt weer mee voor je aanbevelingen</string>
     <string name="this_album">Dit album</string>
@@ -552,11 +552,11 @@
     <string name="recently_added">Onlangs toegevoegd</string>
     <string name="newest_first">Nieuwste eerst</string>
     <string name="reverse_order">Omgekeerde volgorde</string>
-    <string name="with_videos"> (%1$s met video\'s)</string>
-    <string name="downloading_3"> · %1$s worden gedownload</string>
+    <string name="with_videos">" (%1$s met video\'s)"</string>
+    <string name="downloading_3">" · %1$s worden gedownload"</string>
     <string name="lossless_from_your_phone_s_music">%1$s lossless uit de muziekbestanden op je telefoon</string>
     <string name="lyrics_for_karaoke">Songteksten voor %1$s · %2$s karaoke</string>
-    <string name="getting_more"> · meer ophalen…</string>
+    <string name="getting_more">" · meer ophalen…"</string>
     <string name="downloading_4">%1$s downloaden…</string>
     <string name="failed">Mislukt</string>
     <string name="waiting_for_wi_fi">Wachten op wifi</string>
@@ -575,7 +575,7 @@
     <string name="try_all_again">Alles opnieuw proberen</string>
     <string name="delete_the_smart_downloads_added_they">De %1$s toegevoegde slimme downloads verwijderen? Ze kunnen later terugkomen als Slimme downloads aan blijft.</string>
     <string name="delete_the_saved_music_videos_the">De %1$s opgeslagen muziekvideo\'s verwijderen? De nummers blijven gedownload.</string>
-    <string name="your_lossless_files_stay_on_the"> Je %1$s lossless bestanden blijven op de telefoon; ze verdwijnen alleen uit Downloads.</string>
+    <string name="your_lossless_files_stay_on_the">" Je %1$s lossless bestanden blijven op de telefoon; ze verdwijnen alleen uit Downloads."</string>
     <string name="light">Licht</string>
     <string name="progress_and_play_the_playing_song">Voortgang en Afspelen, het nummer dat speelt, schakelaars</string>
     <string name="accent">Accent</string>
@@ -597,7 +597,7 @@
     <string name="the_color_page">de kleurenpagina</string>
     <string name="each_group_s_says_everything_it">De ⓘ van elke groep vertelt alles wat die in de app verandert, en elke keuze laat zien hoe het eruitziet. Tik op een keuze en het voorbeeld hierboven verandert meteen. Kleuren herstellen, onderaan, zet alles terug.</string>
     <string name="spectrum">Spectrum</string>
-    <string name="the_light_the_colors_prism_lights">① Het licht: de kleuren waarmee Prism zijn accenten laat oplichten.</string>
+    <string name="the_light_the_colors_prism_lights">① Jouw licht: de kleuren waarmee Prism zijn accenten laat oplichten.</string>
     <string name="bands">Banden</string>
     <string name="smooth">Vloeiend</string>
     <string name="stripes_of_each_color_like_the">Strepen van elke kleur, zoals het logo</string>
@@ -757,6 +757,7 @@
     <string name="not_in_my_library">Niet in mijn bibliotheek</string>
     <string name="sort_by">Sorteren op</string>
     <string name="skip">Overslaan</string>
+    <string name="coach_exit">Overslaan</string>
     <string name="pick_artists_you_like">Kies artiesten die je leuk vindt</string>
     <string name="they_shape_your_daily_mixes_and">Zij bepalen je Daily Mixes en Release Radar. Ze krijgen een ster op deze telefoon; op YouTube volg je niets.</string>
     <string name="search_for_an_artist">Zoek een artiest</string>
@@ -874,7 +875,7 @@
     <string name="your_playlists_at_the_top_the">Je playlists bovenaan, de tegels erna</string>
     <string name="the_tiles_at_the_top_your">De tegels bovenaan, je playlists eronder</string>
     <string name="t_1f_mb_used" formatted="false">%.1f MB gebruikt</string>
-    <string name="in_progress"> · %1$s bezig</string>
+    <string name="in_progress">" · %1$s bezig"</string>
     <string name="open_downloads">Downloads openen →</string>
     <string name="open_a_playlist_link">Een playlistlink openen</string>
     <string name="youtube_com_playlist_list">youtube.com/playlist?list=…</string>
@@ -1019,7 +1020,7 @@
     <string name="every_color_finds_its_way">Every color finds its way</string>
     <string name="we_follow_the_line_of_the">We follow the line of the sound</string>
     <string name="into_the_bright_of_the_day">Into the bright of the day</string>
-    <string name="every">Every </string>
+    <string name="every">"Every "</string>
     <string name="paper_planes">Paper Planes</string>
     <string name="slow_tide">Slow Tide</string>
     <string name="made_for_you">Voor jou gemaakt</string>
@@ -1042,9 +1043,9 @@
     <string name="background_vocals">Achtergrondzang</string>
     <string name="of_the_line">%1$s%% van de regel</string>
     <string name="progress_line">Voortgangslijn</string>
-    <string name="split_light_under_the_line_being">Gebroken licht onder de regel die wordt gezongen</string>
+    <string name="split_light_under_the_line_being">Voortgangslijn: gebroken licht onder de regel die wordt gezongen.</string>
     <string name="shadow">Schaduw</string>
-    <string name="helps_the_words_read_over_photos">Maakt de woorden beter leesbaar over foto\'s en bewegende covers</string>
+    <string name="helps_the_words_read_over_photos">Schaduw: maakt de woorden beter leesbaar over foto\'s en bewegende covers.</string>
     <string name="capitals">Hoofdletters</string>
     <string name="every_line_in_capitals">ELKE REGEL IN HOOFDLETTERS</string>
     <string name="the_line_being_sung">De regel die wordt gezongen</string>
@@ -1084,8 +1085,8 @@
     <string name="on_the_line_above_the_progress">Aan: de regel boven de voortgangsbalk en de meeslepende modus tonen de songtekst in de stijl, kleuren, dikte en hoofdletters die je hier kiest. Uit: ze houden de eigen stijl van Prism.</string>
     <string name="moods_genres">Stemmingen &amp; genres</string>
     <string name="best_fits_for_you_first">Wat het best bij je past eerst</string>
-    <string name="minimal_swipe_the_cover_for_the">Minimaal: veeg over de cover voor het volgende of vorige nummer, en dubbeltik erop om vooruit of terug te spoelen (Gebaren, hieronder). </string>
-    <string name="cover_tap_the_cover_for_the">Cover: tik op de cover voor de bediening; die verdwijnt na een paar seconden weer. </string>
+    <string name="minimal_swipe_the_cover_for_the">"Minimaal: veeg over de cover voor het volgende of vorige nummer, en dubbeltik erop om vooruit of terug te spoelen (Gebaren, hieronder). "</string>
+    <string name="cover_tap_the_cover_for_the">"Cover: tik op de cover voor de bediening; die verdwijnt na een paar seconden weer. "</string>
     <string name="tablets_and_phones_turned_sideways_keep">Tablets en gedraaide telefoons houden hun speler naast elkaar.</string>
     <string name="layout">Indeling</string>
     <string name="tonearm">Toonarm</string>
@@ -1249,6 +1250,7 @@
     <string name="t_1_min">&lt;1 min</string>
     <string name="d_min" formatted="false">%,d min</string>
     <string name="dh_dm" formatted="false">%,du %dm</string>
+    <string name="d_h" formatted="false">%,du</string>
     <string name="show_minutes">Minuten tonen</string>
     <string name="show_hours">Uren tonen</string>
     <string name="prism_rewind">PRISM REWIND</string>
@@ -1258,8 +1260,8 @@
     <string name="the_30_days_before">de 30 dagen ervoor</string>
     <string name="this_time_yesterday">gisteren rond deze tijd</string>
     <string name="the_same_time_last_week">dezelfde periode vorige week</string>
-    <string name="rewind_2">Rewind · </string>
-    <string name="replay_4">Replay · </string>
+    <string name="rewind_2">"Rewind · "</string>
+    <string name="replay_4">"Replay · "</string>
     <string name="rewind_3">Rewind</string>
     <string name="my_prism">Mijn Prism %1$s · %2$s</string>
     <string name="share_this_slide">Deze dia delen</string>
@@ -1346,7 +1348,7 @@
     <string name="lossless_playback">Lossless afspelen</string>
     <string name="lossless_playback_always_plays_the_best">Lossless afspelen speelt altijd de beste audio; zet het uit om een kwaliteit te kiezen</string>
     <string name="lossless_playback_and_data_saver">Lossless afspelen en Databesparing</string>
-    <string name="normalize_volume_or_crossfade_songs">Volume normaliseren of Crossfade tussen nummers</string>
+    <string name="normalize_volume_or_crossfade_songs">Even luid voor elk nummer of Crossfade tussen nummers</string>
     <string name="translate_lyrics">Songteksten vertalen</string>
     <string name="pick_a_romanize_lyrics_option_first">Kies eerst een optie bij Songteksten romaniseren</string>
     <string name="lyrics_in_the_car">Songteksten in de auto</string>
@@ -1696,11 +1698,11 @@
     <string name="data_saver">Databesparing</string>
     <string name="cellular_low_data">mobiel weinig data</string>
     <string name="sound">Geluid</string>
-    <string name="normalize_volume">Volume normaliseren</string>
+    <string name="normalize_volume">Even luid voor elk nummer</string>
     <string name="loudness_lufs_level">luidheid lufs niveau</string>
     <string name="level">Niveau</string>
-    <string name="normalize_loudness_lufs_loud_quiet_broadcast">normaliseren luidheid lufs hard zacht omroep -14 -16 -23</string>
-    <string name="normalize_volume_level">Niveau van volumenormalisatie</string>
+    <string name="normalize_loudness_lufs_loud_quiet_broadcast">volume normaliseren even luid luidheid lufs hard zacht omroep -14 -16 -23</string>
+    <string name="normalize_volume_level">Luidheidsniveau</string>
     <string name="albums_as_they_are">Albums zoals ze zijn</string>
     <string name="album_mode_normalize_album_gain">albummodus normaliseren album gain</string>
     <string name="measure_songs_on_mobile_data">Nummers meten via mobiele data</string>
@@ -1885,7 +1887,7 @@
     <string name="backup_about">Back-up &amp; over</string>
     <string name="looks_colors_fonts_the_player_and">Looks, kleuren, lettertypen, de speler en songteksten, tabbladen, Home</string>
     <string name="lossless">Lossless</string>
-    <string name="normalized">Genormaliseerd</string>
+    <string name="normalized">Zelfde volume</string>
     <string name="translated">Vertaald</string>
     <string name="style_2">Stijl %1$s · %2$s</string>
     <string name="swipes_and_taps_on_the_player">Vegen en tikken in de speler, knoppen in de melding en de auto</string>
@@ -1920,7 +1922,7 @@
     <string name="a_minute_s_walk_through_prism">Een rondleiding van een minuut door Prism</string>
     <string name="gpl_3_0_or_later_and">GPL-3.0-or-later, en waarmee het is gebouwd</string>
     <string name="design_gallery">Ontwerpgalerij</string>
-    <string name="every_component_of_the_redesign_in">Elk onderdeel van het nieuwe ontwerp, in elke toestand</string>
+    <string name="every_component_of_the_redesign_in">Elk onderdeel van het ontwerp van Prism, in elke toestand</string>
     <string name="on_prism_is_drawn_lightly">Aan: Prism wordt licht getekend</string>
     <string name="for_slower_phones_lighter_fewer_effects">Voor tragere telefoons: lichter, minder effecten</string>
     <string name="pauses_every_feature_still_works_and">Pauzeert: %1$s. Elke functie werkt nog, en je eigen keuzes komen terug zoals ze waren als je het uitzet.</string>
@@ -2003,7 +2005,6 @@
     <string name="playback_stops_for_a_moment">Afspelen stopt even</string>
     <string name="your_launcher_may_take_a_moment">Je launcher heeft misschien even nodig om bij te werken.</string>
     <string name="your_font_3">Je lettertype…</string>
-    <string name="each_kind_of_picture_can_have">Elk soort afbeelding kan een eigen vorm hebben: nummers in lijsten, albums en playlists, artiesten, en de cover in de speler. Een muziekvideo houdt zijn afgeronde hoeken.</string>
     <string name="outlined">Omlijnd</string>
     <string name="filled">Gevuld</string>
     <string name="just_its_outline">Alleen de omlijning</string>
@@ -2015,7 +2016,7 @@
     <string name="font_text_size_corners_spacing_navigation">Lettertype, tekstgrootte, hoeken, afstand, navigatiebalk, tabbladen, minispeler en spelerstijl gaan terug naar hoe Prism standaard is. Je kleuren, achtergronden en al het andere blijven zoals ze zijn.</string>
     <string name="more_room_swipe_down_from_the">Meer ruimte; veeg van boven omlaag om hem te zien</string>
     <string name="the_clock_battery_and_notification_icons">De klok, batterij en meldingsiconen bovenaan blijven verborgen zolang Prism open is. Veeg omlaag vanaf de bovenrand en ze verschijnen even. Meeslepende modus en video op volledig scherm verbergen ook de andere balken, zoals voorheen.</string>
-    <string name="never_shows_only_the_icons_words">Nooit toont alleen de iconen; Alleen woorden toont alleen de namen.</string>
+    <string name="never_shows_only_the_icons_words">Altijd: iconen en namen. Geselecteerd: de naam alleen op het tabblad waar je bent. Nooit: alleen iconen. Alleen woorden: alleen namen.</string>
     <string name="see_through_lets_the_page_show">Doorzichtig laat de pagina door de balk heen zien; Massief verbergt hem. De vervaging zelf komt van Glas (Thema &amp; kleuren → Glas).</string>
     <string name="slims_down_as_you_scroll">Wordt smaller als je scrolt</string>
     <string name="swipe_sideways_on_a_tab_s">Veeg opzij op de pagina van een tabblad</string>
@@ -2034,7 +2035,7 @@
     <string name="from_prism_s_next_start">Vanaf de volgende start van Prism.</string>
     <string name="cast_mark">Cast-teken</string>
     <string name="they_come_back_with_a_tap">Ze komen terug als je op de video tikt</string>
-    <string name="while_a_music_video_plays_the">Terwijl een muziekvideo speelt, verdwijnt de bediening eronder na een paar seconden, zodat de video het scherm heeft. Gepauzeerd blijft hij staan.</string>
+    <string name="while_a_music_video_plays_the">Altijd getoond: de bediening onder een muziekvideo blijft staan. Bediening verbergen: terwijl een muziekvideo speelt, verdwijnt die na een paar seconden, zodat de video het scherm heeft; gepauzeerd blijft hij staan. Bediening en knoppen verbergen: ook de knoppen van de video wachten op een tik.</string>
     <string name="opening_the_player_the_mini_player">Bij het openen van de speler groeit de cover van de minispeler erin</string>
     <string name="instead_of_the_whole_player_sliding">In plaats van dat de hele speler omhoog schuift, vervaagt hij erin terwijl de cover van de minispeler naar zijn plek beweegt. Niet met Minder beweging, en niet bij de plaat- of cassette-indeling, artwork tot de rand of video\'s.</string>
     <string name="instead_of_the_time_left">In plaats van de resterende tijd</string>
@@ -2076,7 +2077,7 @@
     <string name="none_yet">Nog geen</string>
     <string name="tap_to_remove_all">%1$s · %2$s · tik om alles te verwijderen</string>
     <string name="save_one_from_the_player_s">Sla er een op via het ⋯-menu van de speler en hij hoeft nooit meer te laden.</string>
-    <string name="tap_to_clear">%1$s · tik om te wissen</string>
+    <string name="tap_to_clear">%1$s · Wissen</string>
     <string name="kept_up_to_400_mb_so">Bewaard (tot 400 MB) zodat ze de volgende keer meteen starten.</string>
     <string name="similar_music_when_the_queue_ends">Vergelijkbare muziek als de wachtrij op is</string>
     <string name="prism_s_own_radio_picked_on">De eigen radio van Prism, op je telefoon gekozen uit wat je afspeelt, liket en bewaart</string>
@@ -2162,7 +2163,7 @@
     <string name="korean_japanese_russian_and_greek_are">Koreaans, Japans, Russisch en Grieks worden op de telefoon uitgeschreven (woord voor woord bij karaoke); andere schriften door Google Translate, dat alleen de tekst van de songtekst krijgt. Zet het voor één nummer aan of uit via het ⋯-menu van de speler.</string>
     <string name="so_other_players_show_them_too">Zodat andere spelers ze ook tonen</string>
     <string name="synced_lyrics_go_into_your_flac">Gesynchroniseerde songteksten gaan in de tags van je FLAC-, MP3- en M4A-bestanden (AAC, ALAC) (als LRC): Lokale bestanden, en de lossless bestanden die voor nummers worden afgespeeld. Al opgeslagen songteksten worden gebruikt, andere worden opgezocht. Android vraagt één keer voordat er een bestand wordt gewijzigd. Gebruik voor één nummer het ⋯-menu ervan.</string>
-    <string name="tried_top_to_bottom_hold_one">Van boven naar beneden geprobeerd; houd er een ingedrukt om hem te verplaatsen. Wissel per nummer van bron via het ⋯-menu van de speler.</string>
+    <string name="tried_top_to_bottom_hold_one">Van boven naar beneden geprobeerd; houd er een ingedrukt om hem te verplaatsen. Wissel per nummer van bron via het ⋯-menu van de speler. Daar kun je ook zelf de songtekst van een nummer synchroniseren.</string>
     <string name="on_the_car_s_player">In de speler van de auto</string>
     <string name="in_place_of_the_song_title">In plaats van de titel en cover van het nummer. De knop Songtekst in de auto zet ze ook aan en uit.</string>
     <string name="lyrics_on_the_cover_only">Songtekst alleen op de cover</string>
@@ -2187,7 +2188,7 @@
     <string name="songs_you_ll_likely_play_ready">Nummers die je waarschijnlijk afspeelt, offline klaar</string>
     <string name="one_space_for_music_on_your">Eén ruimte voor muziek op je telefoon: nummers die je streamt, blijven bewaard, zodat ze bij opnieuw afspelen meteen starten en geen data gebruiken, en de nummers die je waarschijnlijk als volgende afspeelt, worden vooraf gedownload, steeds een beetje. Als hij vol is, maken de nummers waar je het minst waarschijnlijk naar terugkeert plaats. Op je telefoon geleerd uit wat je afspeelt, uitluistert, overslaat en liket. Uit: hij bewaart alleen nummers die je hebt afgespeeld.</string>
     <string name="space_to_use_2">Te gebruiken ruimte: %1$s</string>
-    <string name="it_stops_when_storage_runs_low"> (stopt als de opslag bijna vol is)</string>
+    <string name="it_stops_when_storage_runs_low">" (stopt als de opslag bijna vol is)"</string>
     <string name="your_own_downloads_stay">Je eigen downloads blijven</string>
     <string name="removes_the_songs_it_downloaded_ahead">Verwijdert de nummers die vooraf zijn gedownload en die bewaard zijn van het streamen.</string>
     <string name="downloaded_songs_keep_theirs">Gedownloade nummers houden die van hen</string>
@@ -2202,9 +2203,9 @@
     <string name="looked_up_as_each_song_starts">Opgezocht zodra elk nummer start</string>
     <string name="only_once_you_open_the_lyrics">Pas als je de songtekst opent</string>
     <string name="off_prism_doesn_t_look_up">Uit: Prism zoekt via mobiele data geen songteksten op tot je ze opent (de songtekst in de speler, Meeslepende modus of de bronnenlijst). Songteksten die al op de telefoon staan, verschijnen nog steeds, en via wifi verandert er niets.</string>
-    <string name="saved_covers_play_either_way">Opgeslagen covers spelen hoe dan ook</string>
-    <string name="otherwise_they_wait_for_wi_fi">Anders wachten ze op wifi</string>
-    <string name="for_normalize_volume_and_crossfade_1">Voor Volume normaliseren en Crossfade, 1–4 MB per nummer</string>
+    <string name="saved_covers_play_either_way">Opgeslagen covers spelen hoe dan ook.</string>
+    <string name="otherwise_they_wait_for_wi_fi">Uit: ze wachten op Wi-Fi.</string>
+    <string name="for_normalize_volume_and_crossfade_1">Voor Even luid voor elk nummer en Crossfade, 1–4 MB per nummer</string>
     <string name="normalize_volume_and_crossfade_measure_each">Even luid en Crossfade meten elk nummer één keer: de luidheid, hoe de muziek begint en eindigt, de beat. Nummers op je telefoon worden daar gemeten. Uit: de rest wacht op wifi.</string>
     <string name="a_few_mb_a_song">Een paar MB per nummer</string>
     <string name="sing_needs_each_song_whole_on">Meezingen heeft elk nummer volledig op de telefoon nodig. Uit: het wacht op wifi, tenzij het nummer gedownload is of al helemaal afgespeeld.</string>
@@ -2221,7 +2222,7 @@
     <string name="this_copy_of_prism_was_built">Deze versie van Prism is gebouwd zonder Last.fm.</string>
     <string name="opens_last_fm_to_let_prism">Opent Last.fm zodat Prism kan scrobbelen</string>
     <string name="connected_as">Verbonden als %1$s</string>
-    <string name="waiting_to_send"> · %1$s wachten op verzenden</string>
+    <string name="waiting_to_send">" · %1$s wachten op verzenden"</string>
     <string name="a_b_c_goes_to_last">\"A, B &amp; C\" gaat naar Last.fm als A</string>
     <string name="last_fm_matches_one_artist_per">Last.fm koppelt één artiest per nummer; een nummer met gasten wordt vaak pas herkend als het alleen onder de hoofdartiest wordt verstuurd.</string>
     <string name="liking_here_loves_it_on_last">Hier liken geeft het een love op Last.fm</string>
@@ -2250,7 +2251,7 @@
     <string name="software_spatial_audio_a_wider_stage">Ruimtelijke audio via software: een breder podium, geluid buiten je hoofd en een gevoel van ruimte. Ingebouwd in Prism, dus er is geen Dolby Atmos of hardware voor ruimtelijke audio nodig.</string>
     <string name="t_10_bands_your_presets_headphone_correction">10 banden, je presets, koptelefooncorrectie</string>
     <string name="how_the_ending_song_goes_down">Hoe het eindigende nummer zachter wordt en het volgende harder tijdens de crossfade. De stijgende lijn is het volgende nummer.</string>
-    <string name="how_loud_normalize_volume_makes_every">Hoe luid elk nummer wordt gemaakt. Luid past bij lawaaiige plekken en zachte oordopjes; Omroep laat de meeste ruimte voor grote momenten. Nummers worden maximaal 6 dB versterkt.</string>
+    <string name="how_loud_normalize_volume_makes_every">De keuze bepaalt hoe luid elk nummer wordt gemaakt. Luid past bij lawaaiige plekken en zachte oordopjes; Omroep laat de meeste ruimte voor grote momenten. Nummers worden maximaal 6 dB versterkt.</string>
     <string name="like_spotify_and_youtube">, zoals Spotify en YouTube</string>
     <string name="like_apple_music">, zoals Apple Music</string>
     <string name="like_tv_and_radio">, zoals tv en radio</string>
@@ -2278,7 +2279,7 @@
     <string name="join_2">Meedoen</string>
     <string name="joining">Meedoen met %1$s…</string>
     <string name="friends_open_listen_together_in_prism">Vrienden openen Samen luisteren in Prism op dezelfde wifi, tikken op je sessie en voeren deze code in.</string>
-    <string name="not_showing_up_for_them_they">Zien ze hem niet? Ze kunnen meedoen met </string>
+    <string name="not_showing_up_for_them_they">"Zien ze hem niet? Ze kunnen meedoen met "</string>
     <string name="play_something_and_everyone_hears_it">Speel iets af en iedereen hoort het</string>
     <string name="everyone_in_the_session_hears_this">Iedereen in de sessie hoort dit</string>
     <string name="listening_2">Luisteren (%1$s)</string>
@@ -2287,7 +2288,7 @@
     <string name="play_pause_and_skip_from_their">Afspelen, pauzeren en overslaan ook vanaf hun telefoon. Nummers toevoegen kunnen ze altijd.</string>
     <string name="end_session">Sessie beëindigen</string>
     <string name="s_session">Sessie van %1$s</string>
-    <string name="listening_3"> · %1$s luisteren mee</string>
+    <string name="listening_3">" · %1$s luisteren mee"</string>
     <string name="play_here_too">Ook hier afspelen</string>
     <string name="the_same_music_plays_on_this">Dezelfde muziek speelt op deze telefoon, gelijk met die van %1$s. Uit: alleen nummers aan hun wachtrij toevoegen.</string>
     <string name="out_of_step">Niet gelijk</string>
@@ -2353,10 +2354,10 @@
     <string name="phone_speaker">Telefoonspeaker</string>
     <string name="bluetooth">Bluetooth</string>
     <string name="wired">Bedraad</string>
-    <string name="playing"> · Speelt af</string>
+    <string name="playing">" · Speelt af"</string>
     <string name="prism_devices">Prism-apparaten</string>
     <string name="bring_here">Hierheen halen</string>
-    <string name="connecting"> · Verbinden…</string>
+    <string name="connecting">" · Verbinden…"</string>
     <string name="none_found_they_show_here_when">Niets gevonden. Apparaten verschijnen hier als ze op deze wifi zijn met Google Cast (Chromecast, Google TV) of DLNA / UPnP (vaak media delen genoemd).</string>
     <string name="translation_unavailable_right_now_prism_will">Vertaling is nu niet beschikbaar. Prism probeert het over een tijdje opnieuw.</string>
     <string name="open_lyrics">Songtekst openen</string>
@@ -2369,7 +2370,7 @@
     <string name="no_lyrics_for_this_track">Geen songtekst voor dit nummer</string>
     <string name="change_lyrics_source">Bron van songtekst wijzigen</string>
     <string name="lyrics_from">Songtekst van %1$s</string>
-    <string name="karaoke"> · Karaoke</string>
+    <string name="karaoke">" · Karaoke"</string>
     <string name="downloading_japanese_kanji_readings">Uitspraak van Japanse kanji downloaden… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">Kan de uitspraak van Japanse kanji niet downloaden. Tik om het opnieuw te proberen</string>
     <string name="better_romaji_for_japanese_tap_to">Betere romaji voor Japans: tik om de uitspraakgegevens te downloaden (13 MB)</string>
@@ -2383,7 +2384,7 @@
     <string name="time_synced_lines">Op tijd gesynchroniseerde regels</string>
     <string name="plain_text">Gewone tekst</string>
     <string name="not_available_for_this_song">Niet beschikbaar voor dit nummer</string>
-    <string name="censored"> · Gecensureerd</string>
+    <string name="censored">" · Gecensureerd"</string>
     <string name="search_with_another_title">Zoeken met een andere titel</string>
     <string name="looking_up">\"%1$s\" opzoeken</string>
     <string name="when_the_lyrics_are_listed_under">Als de songtekst onder een andere naam staat</string>
@@ -2416,17 +2417,17 @@
     <string name="source">Bron</string>
     <string name="video_id">Video-ID</string>
     <string name="stream">Stream</string>
-    <string name="t_2f_mb" formatted="false"> · %.2f MB</string>
+    <string name="t_2f_mb" formatted="false">" · %.2f MB"</string>
     <string name="format">Indeling</string>
     <string name="hz_ch">%1$s Hz · %2$s kan.</string>
     <string name="output">Uitvoer</string>
     <string name="hz">%1$s @ %2$s Hz</string>
-    <string name="offload"> · offload</string>
+    <string name="offload">" · offload"</string>
     <string name="device">Apparaat</string>
     <string name="spatializer">Spatializer</string>
     <string name="t_1f_lufs" formatted="false">%.1f LUFS</string>
     <string name="t_1f_db_youtube" formatted="false">%.1f dB (YouTube)</string>
-    <string name="gain_1f_db" formatted="false"> · versterking %.1f dB</string>
+    <string name="gain_1f_db" formatted="false">" · versterking %.1f dB"</string>
     <string name="effects">Effecten</string>
     <string name="buffer">Buffer</string>
     <string name="t_1f_s_d_kbps_est" formatted="false">%.1f s · ca. %d kbps</string>
@@ -2641,7 +2642,7 @@
     <string name="settings_playback_sound">Instellingen → Afspelen, en Instellingen → Geluid &amp; kwaliteit.</string>
     <string name="speed_pitch_slowed_sped_up_or">Snelheid &amp; toonhoogte: vertraagd, versneld of elke toonsoort, via ⋯ in de speler</string>
     <string name="how_songs_cross_in_a_crossfade">Hoe nummers overvloeien in een crossfade, een markering waar het volgende begint, en covers die in elkaar overvloeien</string>
-    <string name="normalize_volume_s_level_and_albums">Het niveau van Volume normaliseren, en albums die blijven zoals ze zijn</string>
+    <string name="normalize_volume_s_level_and_albums">Even luid: het niveau, en albums die blijven zoals ze zijn</string>
     <string name="your_own_equalizer_presets_shared_as">Je eigen equalizerpresets, gedeeld als code, één voor de auto en één voor je oordopjes</string>
     <string name="fades_for_the_sleep_timer_and">Fades voor de slaaptimer en voor pauzeren en afspelen</string>
     <string name="liked_how_prism_1_6_looked">Vond je Prism 1.6 mooi? Die stijl is terug, als keuze.</string>
@@ -2701,7 +2702,7 @@
     <string name="sort">Sorteren</string>
     <string name="no_matches">Geen resultaten</string>
     <string name="nothing_in_matches">Niets in %1$s komt overeen met \"%2$s\"</string>
-    <string name="yet_more_songs_are_still_loading"> — er worden nog meer nummers geladen.</string>
+    <string name="yet_more_songs_are_still_loading">" — er worden nog meer nummers geladen."</string>
     <string name="no_songs">Geen nummers in %1$s</string>
     <string name="nothing_here_yet">Hier staat nog niets</string>
     <string name="start_radio">Radio starten</string>
@@ -2827,7 +2828,7 @@
     <string name="ones_that_aren_t_connected_yet">Apparaten die nog niet verbonden zijn</string>
     <string name="one_moment">Even geduld…</string>
     <string name="move_the_music_there">De muziek daarheen verplaatsen</string>
-    <string name="pairs_the_first_time"> · koppelt de eerste keer</string>
+    <string name="pairs_the_first_time">" · koppelt de eerste keer"</string>
     <string name="stop_casting">Casten stoppen</string>
     <string name="the_music_pauses_pick_this_phone">De muziek pauzeert; kies deze telefoon om hier verder te gaan</string>
     <string name="looking_on_this_wi_fi">Zoeken op deze wifi…</string>
@@ -2897,10 +2898,10 @@
     <string name="couldn_t_start">Kan %1$s niet starten</string>
     <string name="point_at_a_prism_look_s">Richt op de code van een Prism-Look</string>
     <string name="hosting_code">Host · code %1$s</string>
-    <string name="t_1_listening"> · 1 luistert mee</string>
+    <string name="t_1_listening">" · 1 luistert mee"</string>
     <string name="with">Met %1$s</string>
-    <string name="adding_songs"> · nummers toevoegen</string>
-    <string name="out_of_step_2"> · niet gelijk</string>
+    <string name="adding_songs">" · nummers toevoegen"</string>
+    <string name="out_of_step_2">" · niet gelijk"</string>
     <string name="open_listen_together">Samen luisteren openen</string>
     <string name="connected_to_last_fm_as">Verbonden met Last.fm als %1$s</string>
     <string name="last_fm_didn_t_connect_try">Last.fm is niet verbonden. Probeer het opnieuw via Instellingen.</string>
@@ -2947,7 +2948,7 @@
     <string name="wouldn_t_play">wilde niet afspelen</string>
     <string name="min">%1$s min</string>
     <string name="downloaded_2">%1$s gedownload</string>
-    <string name="pages_2">%1$s pagina\'s: </string>
+    <string name="pages_2">"%1$s pagina\'s: "</string>
     <string name="offline">%1$s offline</string>
     <string name="copy_2">%1$s kopie</string>
     <string name="hr">%1$s u</string>
@@ -2958,7 +2959,7 @@
     <string name="light_2">%1$s licht</string>
     <string name="dp">%1$s dp</string>
     <string name="kbps">%1$s %2$s kbps</string>
-    <string name="by"> door %1$s</string>
+    <string name="by">" door %1$s"</string>
     <string name="kbps_2">%1$s kbps</string>
     <string name="itag">itag %1$s</string>
     <string name="client">client %1$s</string>
@@ -2980,11 +2981,11 @@
     <string name="normal">Normaal</string>
     <string name="low">Laag</string>
     <string name="karaoke_2">Karaoke</string>
-    <string name="the_line_on_the_cover_art">De regel op de cover, woord voor woord oplichtend, en als titel (tenzij de titel behouden blijft)</string>
+    <string name="the_line_on_the_cover_art">Woord voor woord, op de cover</string>
     <string name="line_by_line">Regel voor regel</string>
-    <string name="the_current_and_next_line_on">De huidige en volgende regel op de cover, en als titel (tenzij de titel behouden blijft)</string>
+    <string name="the_current_and_next_line_on">Deze en de volgende regel, op de cover</string>
     <string name="title_only">Alleen titel</string>
-    <string name="the_current_line_in_place_of">De huidige regel in plaats van de titel van het nummer; de cover blijft zoals hij is</string>
+    <string name="the_current_line_in_place_of">De regel in plaats van de titel van het nummer</string>
     <string name="better_lyrics">Better Lyrics</string>
     <string name="apple_music_s_lyrics_word_by">Songteksten van Apple Music · woord voor woord</string>
     <string name="lyricsplus">LyricsPlus</string>
@@ -3000,7 +3001,7 @@
     <string name="unison">Unison</string>
     <string name="lyrics_listeners_submit_few_songs_so">Songteksten die luisteraars insturen · nog weinig nummers</string>
     <string name="prism_music">Prism Music</string>
-    <string name="lyricfind_lines_or_plain">Songteksten van LyricFind, via YouTube Music · regels of gewone tekst</string>
+    <string name="lyricfind_lines_or_plain">Regels of gewone tekst</string>
     <string name="genius">Genius</string>
     <string name="plain_text_also_fills_in_starred">Gewone tekst · vult ook weggesterde woorden in</string>
     <string name="both">Allebei</string>
@@ -3038,7 +3039,7 @@
     <string name="bold">Vet</string>
     <string name="wide">Breed</string>
     <string name="ink">Eenvoudig</string>
-    <string name="the_light">Het licht</string>
+    <string name="the_light">Jouw licht</string>
     <string name="when_you_leave_prism">Als je Prism verlaat</string>
     <string name="only_with_its_button">Alleen met de knop</string>
     <string name="albums_playlists">Albums &amp; playlists</string>
@@ -3486,6 +3487,10 @@
         <item quantity="one">%d nummer gekozen</item>
         <item quantity="other">%d nummers gekozen</item>
     </plurals>
+    <plurals name="n_phone_songs_left_out">
+        <item quantity="one">%d nummer van je telefoon is weggelaten: YouTube Music kan het niet bewaren</item>
+        <item quantity="other">%d nummers van je telefoon zijn weggelaten: YouTube Music kan ze niet bewaren</item>
+    </plurals>
     <plurals name="n_downloads_failed">
         <item quantity="one">%d download mislukt</item>
         <item quantity="other">%d downloads mislukt</item>
@@ -3546,6 +3551,10 @@
         <item quantity="one">keer afgespeeld</item>
         <item quantity="other">keer afgespeeld</item>
     </plurals>
+    <plurals name="minutes_word">
+        <item quantity="one">minuut</item>
+        <item quantity="other">minuten</item>
+    </plurals>
     <plurals name="songs_word">
         <item quantity="one">nummer</item>
         <item quantity="other">nummers</item>
@@ -3575,8 +3584,8 @@
         <item quantity="other">Songteksten ophalen voor %s bestanden…</item>
     </plurals>
     <plurals name="n_playlists_couldn_t_be_read">
-        <item quantity="one"> (%s playlist kon niet worden gelezen)</item>
-        <item quantity="other"> (%s playlists konden niet worden gelezen)</item>
+        <item quantity="one">" (%s playlist kon niet worden gelezen)"</item>
+        <item quantity="other">" (%s playlists konden niet worden gelezen)"</item>
     </plurals>
     <plurals name="taste_match_n_songs">
         <item quantity="one">%1$s%% smaakmatch · %2$s nummer</item>
@@ -3785,6 +3794,10 @@
         <item quantity="one">Een nummer downloaden</item>
         <item quantity="other">%s nummers downloaden</item>
     </plurals>
+    <plurals name="removing_n_downloads">
+        <item quantity="one">Een download verwijderen</item>
+        <item quantity="other">%s downloads verwijderen</item>
+    </plurals>
     <string name="kind_song">Nummer</string>
     <string name="kind_video">Video</string>
     <string name="kind_album">Album</string>
@@ -3885,8 +3898,8 @@
     <string name="lyrics_earlier">%1$s · songtekst eerder</string>
     <string name="lyrics_later">%1$s · songtekst later</string>
     <plurals name="on_n_screens">
-        <item quantity="one"> op %s scherm</item>
-        <item quantity="other"> op %s schermen</item>
+        <item quantity="one">" op %s scherm"</item>
+        <item quantity="other">" op %s schermen"</item>
     </plurals>
     <string name="on_discord">Op Discord</string>
     <string name="it_didn_t_load">laden mislukt</string>
@@ -3912,7 +3925,7 @@
     <string name="off_a_page_changes_at_once">Uit: een pagina wisselt meteen, zodat een tik niet op de verdwijnende pagina terechtkomt.</string>
     <string name="fades_between_screens_keywords">animatie overgang vervagen scherm pagina tabblad</string>
     <string name="hide_status_bar_on_the_player">Alleen in de speler verbergen</string>
-    <string name="only_while_the_player_its_lyrics">Alleen terwijl de speler, de songtekst of de wachtrij open is</string>
+    <string name="only_while_the_player_its_lyrics">Verborgen op de speler: alleen terwijl de speler, de songtekst of de wachtrij open is.</string>
     <string name="volume_bar_like_the_progress_bar">Volumebalk zoals de voortgangsbalk</string>
     <string name="same_style_and_thickness">De stijl en dikte van de voortgangsbalk</string>
     <string name="handle_at_the_top">Greep bovenaan</string>
@@ -4000,7 +4013,7 @@
     <string name="trim_silence_info">Nummers: alleen de stilte voor het eerste geluid en na het laatste wordt weggelaten, nooit een pauze midden in een nummer. Podcasts: lange pauzes worden ook ingekort.</string>
     <string name="automatic_plain">Automatisch</string>
     <string name="fixed_length">Vaste lengte</string>
-    <string name="crossfade_choice_info">Uit: nummers spelen na elkaar. Automatisch: elke crossfade past bij hoe de nummers eindigen en beginnen. Vaste lengte: elke keer even lang.</string>
+    <string name="crossfade_choice_info">Uit: nummers spelen na elkaar, behalve de overgangen die je zelf hebt gemaakt. Automatisch: elke crossfade past bij hoe de nummers eindigen en beginnen. Vaste lengte: elke keer even lang.</string>
     <string name="stopping_and_pausing">Stoppen en pauzeren</string>
     <string name="same_loudness_for_every_song">Even luid voor elk nummer</string>
     <string name="as_each_song_was_mastered">Zoals elk nummer gemasterd is</string>
@@ -4029,7 +4042,7 @@
     <string name="lines_timed_as_a_whole_move_too">Ook regels die als geheel getimed zijn bewegen</string>
     <string name="word_by_word_on_every_line_info">Sommige songteksten zijn per regel getimed, niet per woord. Aan: hun woorden worden getimed op lengte, zoals een karaokescherm een regel vult; uit: zo\'n regel licht in één keer op.</string>
     <string name="with_color_fills_white_fills_with_your_light">Met Kleur vult vult Wit de woorden met jouw licht.</string>
-    <string name="glow_round_the_words">Een zacht licht rond de woorden die gezongen worden</string>
+    <string name="glow_round_the_words">Gloed: een zacht licht rond de woorden die gezongen worden.</string>
     <string name="glow_needs_android_12_or_later">Gloed vraagt Android 12 of later; op deze telefoon gloeien de woorden niet.</string>
     <string name="on_the_player">Op de speler</string>
     <string name="lyrics_animation_keywords">songtekst animatie beweging bewegen vegen vullen groeien vetter typemachine karaoke stil geen</string>
@@ -4243,7 +4256,7 @@
     <string name="own_files_keywords">mp3 aac m4a ogg opus lokaal eigen bestanden muziek in plaats van stream telefoon</string>
     <string name="x_from_your_file">%1$s, uit je bestand</string>
     <string name="n_from_your_own_song_files">%1$s uit je eigen muziekbestanden</string>
-    <string name="your_own_song_files_stay"> Je %1$s eigen muziekbestanden blijven ook op de telefoon.</string>
+    <string name="your_own_song_files_stay">" Je %1$s eigen muziekbestanden blijven ook op de telefoon."</string>
     <string name="mini_player_s_play_pause">Afspelen/pauzeren in de minispeler</string>
     <string name="play_pause_button">Knop Afspelen/pauzeren</string>
     <string name="the_player_and_your_phone_s_controls_still_have_it">De speler en de bediening van je telefoon hebben hem nog wel</string>
@@ -4254,7 +4267,7 @@
     <string name="crossfade_shape_info">Het einde van de balk krijgt de vorm van hoe het nummer uitfadet, en de balk van het volgende nummer groeit mee terwijl het infadet, volgens het type van je crossfade (Afspelen → Crossfade). Alleen als er een crossfade aankomt: niet tussen de nummers van een album, tijdens het casten, bij afleveringen of livestreams. Met een automatische lengte verschijnt het zodra de overgang gepland is. De golfvorm en Linten houden in plaats daarvan het streepje.</string>
     <string name="imp_title">Je geschiedenis meenemen</string>
     <string name="imp_subtitle">Van Spotify, YouTube Music en Last.fm, gelezen op deze telefoon</string>
-    <string name="imp_row_detail">Spotify, YouTube Music, Last.fm</string>
+    <string name="imp_row_detail">Van Spotify, YouTube Music of Last.fm</string>
     <string name="imp_group_info">Neem je afgespeelde nummers, Gelikete nummers en playlists mee uit de gegevensdownload van Spotify, je YouTube Music-geschiedenis uit Google Takeout, of je Last.fm-scrobbles. De bestanden worden op deze telefoon gelezen; om elk nummer te vinden, zoekt Prism ernaar, zoals zijn zoekfunctie dat doet.</string>
     <string name="imp_keywords">importeren spotify gegevens downloaden takeout google youtube music geschiedenis last.fm scrobbles gelikete nummers playlists overzetten verhuizen</string>
     <string name="imp_bring_from">Meenemen van</string>
@@ -4782,13 +4795,13 @@
     <string name="lock_screen_detail">De eigen speler van Prism op het vergrendelscherm terwijl er muziek speelt</string>
     <string name="lock_screen_info">Hij vervangt wat je ziet als je telefoon vergrendeld is, alleen terwijl er iets speelt, en kan alleen bedienen wat speelt: je kunt er geen bibliotheek, zoekfunctie of instellingen mee openen. Ontgrendelen sluit hem en brengt je terug waar je was. De eigen mediabediening van Android blijft zoals ze is. Gesprekken en wekkers blijven erboven.</string>
     <string name="lock_screen_keywords">vergrendelscherm speler vergrendeld keyguard cover songtekst klok vegen ontgrendelen over andere apps mediabediening beperkt geweigerd App-info</string>
-    <string name="lock_screen_needs_permission">Om vanzelf te verschijnen terwijl er muziek speelt, heeft dit \"Weergeven over andere apps\" nodig. Prism tekent daarmee nooit over andere apps.</string>
+    <string name="lock_screen_needs_permission">Om vanzelf te verschijnen terwijl er muziek speelt, heeft dit \"Weergeven over andere apps\" nodig. Het vergrendelscherm tekent daarmee nooit over andere apps.</string>
     <string name="lock_screen_allow">Toestaan</string>
     <string name="lock_screen_allow_step">2. Toestaan</string>
     <string name="lock_screen_allow_detail">Opent de lijst van Android: zoek Prism en zet het aan</string>
     <string name="lock_screen_allow_info">Android laat een scherm alleen op de achtergrond starten met deze toestemming. Zonder kunnen sommige telefoons de speler nog steeds een moment na het wakker worden tonen, en andere tonen hem helemaal niet.</string>
     <string name="lock_screen_app_info">1. Open App-info</string>
-    <string name="lock_screen_app_info_detail">⋮ rechtsboven → Beperkte instellingen toestaan. Niets te zien? Ga door naar 2</string>
+    <string name="lock_screen_app_info_detail">De drie puntjes rechtsboven → Beperkte instellingen toestaan. Niets te zien? Ga door naar 2</string>
     <string name="lock_screen_app_info_info">Android houdt deze toestemming tegen voor apps die niet uit een winkel zijn geïnstalleerd, en meldt dat de app toegang is geweigerd. Beperkte instellingen toestaan in App-info heft dat op, nadat je hebt bevestigd dat jij het bent.</string>
     <string name="lock_screen_layout_label">Indeling</string>
     <string name="lock_screen_layout_cover">Cover</string>
@@ -5075,7 +5088,7 @@
     <string name="dd_use_keywords">mobiel netwerk datalimiet databesparing alleen wifi vooraf laden meten volume tempo cellular metered data saver wifi only</string>
     <string name="gb_on_the_cover">Op de cover</string>
     <string name="gb_on_the_mini_player">Op de minispeler</string>
-    <string name="gb_swipes_and_touch">Vegen en aanraken</string>
+    <string name="gb_swipes_and_touch">Vegen</string>
     <string name="gb_double_tap_seeks">Dubbeltikken spoelt</string>
     <string name="gb_double_tap_seeks_needs">Zet eerst Dubbeltikken op Spoelen per kant</string>
     <string name="gb_gestures_work">Waar gebaren werken</string>
@@ -5091,7 +5104,7 @@
     <string name="gb_lyrics_in_notification_info">Toont de regel die gezongen wordt als titel op het vergrendelscherm, in de melding en op een horloge, met of zonder auto.</string>
     <string name="gb_lyrics_in_notification_keywords">vergrendelscherm melding notificatie horloge songtekst titel regel ook op deze telefoon lock screen notification watch lyrics</string>
     <string name="gb_value_double_tap">Dubbeltikken: %1$s</string>
-    <string name="car_style_info">Hoe de gezongen regel in de auto verschijnt. Dit bepaalt ook de songtekst in de melding.</string>
+    <string name="car_style_info">Hoe de gezongen regel in de auto verschijnt. Dit bepaalt ook de songtekst in de melding. Karaoke en Regel voor regel tonen de regel ook als titel van het nummer, tenzij Alleen titel is gekozen.</string>
     <string name="car_long_lines">Lange regels</string>
     <string name="car_long_lines_info">Een regel die te lang is voor de titel in de auto loopt door op de tweede regel, in plaats van de naam van het nummer.</string>
     <string name="car_long_lines_keywords">android auto auto songtekst lange regel afbreken twee regels titel ondertitel car lyrics long line wrap</string>
@@ -5112,7 +5125,7 @@
     <string name="hl_locate_button">Knop om het spelende nummer te vinden</string>
     <string name="hl_locate_button_info">In een lange lijst brengt een kleine knop boven de minispeler je naar het nummer dat speelt. Het menu van de lijst heeft altijd \'Naar het spelende nummer\'.</string>
     <string name="hl_locate_keywords">vinden springen scrollen naar huidig nu spelend nummer in lijst afspeellijst locate jump now playing</string>
-    <string name="hl_artist_show_info">Jij en deze artiest: je eerste keer afspelen, keren afgespeeld, tijd en topnummer, geteld op deze telefoon. Essentials voor jou: hun topnummers, geordend naar wat jij afspeelt. Bio van Wikipedia: een korte bio in jouw taal, als Prism zeker weet dat het om hen gaat.</string>
+    <string name="hl_artist_show_info">Jij en deze artiest: je eerste keer afspelen, keren afgespeeld, tijd en topnummer, geteld op deze telefoon. Essentials voor jou: hun topnummers, geordend naar wat jij afspeelt. Je gelikete nummers: hun nummers die je hebt geliket, als die er zijn. Bio van Wikipedia: een korte bio in jouw taal, als Prism zeker weet dat het om hen gaat.</string>
     <string name="hl_arrange_search_keywords">zoeken onderdelen chips volgorde recent jouw artiesten stemmingen verbergen search sections chips order moods hide</string>
     <string name="hl_as_prism_comes">Zoals Prism standaard is</string>
     <string name="hl_root_library">Bibliotheek: %1$s</string>
@@ -5370,7 +5383,10 @@
     <string name="ms_new">Nieuwe mijlpaal</string>
     <string name="ms_and_more">(+%1$d meer)</string>
     <string name="ms_song_plays">Je hebt %1$s %2$d keer afgespeeld</string>
-    <string name="ms_hours">%1$d uur muziek</string>
+    <plurals name="ms_hours">
+        <item quantity="one">%1$d uur muziek</item>
+        <item quantity="other">%1$d uur muziek</item>
+    </plurals>
     <string name="ms_songs">%1$d verschillende nummers</string>
     <string name="ms_streak">%1$d dagen op rij</string>
     <string name="ms_top_artist">%1$s is je topartiest van %2$d</string>
@@ -5423,7 +5439,7 @@
     <string name="canvas_lyrics_keywords">songtekst regel woorden volledig scherm bediening verborgen karaoke</string>
     <!-- 1.8.7 It just plays -->
     <string name="smooth_scrolling">Vloeiender scrollen</string>
-    <string name="smooth_scrolling_info">Vraagt het scherm om de hoogste verversingssnelheid zolang Prism open is. Scrollen ziet er vloeiender uit op schermen met 90 of 120 Hz en kost meer batterij. Op een scherm van 60 Hz verandert er niets.</string>
+    <string name="smooth_scrolling_info">Vraagt het scherm om de hoogste verversingssnelheid zolang Prism open is. Scrollen ziet er vloeiender uit op schermen met 90 of 120 Hz en kost meer batterij. Op een scherm van 60 Hz verandert er niets. Prestatiemodus en Batterijbesparing zetten het uit zolang ze aanstaan.</string>
     <string name="smooth_scrolling_keywords">120 hz 90 hz fps verversingssnelheid vloeiend scrollen scherm display snel haperen</string>
     <string name="saved_copy_plays_its_format">De kopie die op deze telefoon is opgeslagen, wordt afgespeeld in het formaat waarin ze is opgeslagen: %1$s</string>
     <string name="premium_held_back_by_mobile_quality">Het beste van Premium wordt tegengehouden door je kwaliteit via mobiele data (%1$s); via Wi-Fi wordt het afgespeeld</string>
@@ -5673,7 +5689,7 @@
     <string name="cover_and_title_blend_too">Cover en titel vloeien ook over</string>
     <string name="cover_and_title_blend_in_a_crossfade">Cover en titel vloeien over in een crossfade</string>
     <string name="skip_blend">Overvloeien als ik oversla</string>
-    <string name="skip_blend_info">Volgende, Vorige en een tik in de wachtrij vloeien in anderhalve seconde over naar het nummer dat je koos, in plaats van abrupt te wisselen: het huidige nummer speelt door tot het volgende klaar is. Een nieuwe lijst faadt kort uit. Werkt ook als Crossfade uit staat. Prestatiemodus en batterijbesparing gebruiken een korte fade; video\'s, podcasts, livestreams, casten en Samen luisteren wisselen altijd abrupt.</string>
+    <string name="skip_blend_info">Volgende, Vorige en een tik in de wachtrij vloeien in een paar seconden over naar het nummer dat je koos, in plaats van abrupt te wisselen, en starten op het volume van het nummer dat je verlaat: het huidige nummer speelt door tot het volgende klaar is. Een nieuwe lijst faadt kort uit. Werkt ook als Crossfade uit staat. Prestatiemodus en batterijbesparing gebruiken een korte fade; video\'s, podcasts, livestreams, casten en Samen luisteren wisselen altijd abrupt.</string>
     <string name="skip_blend_keywords">overslaan volgende vorige overvloeien fade wisselen</string>
     <string name="transition_to_the_next_song">Overgang naar het volgende nummer</string>
     <string name="transition_title">Overgang</string>
@@ -5721,4 +5737,388 @@
     <string name="crossfade_automix_detail">Moves zoals een DJ, op de beat</string>
     <string name="hear_it_on_the_next_song">Hoor het bij het volgende nummer</string>
     <string name="hear_it_on_the_next_song_none">Er komt nog geen nummer om in over te vloeien</string>
+    <!-- 1.8.8.5 Library and queue -->
+    <string name="choose_playlist">%1$s kiezen</string>
+    <string name="already_in_those_playlists">Staat al in die playlists</string>
+    <string name="hide_from_library">Verbergen in Bibliotheek</string>
+    <string name="show_in_library">Tonen in Bibliotheek</string>
+    <string name="hidden_n">Verborgen (%1$d)</string>
+    <string name="folders">Mappen</string>
+    <string name="video_controls_always_shown">Altijd getoond</string>
+    <string name="supporters_line">De mensen die Prism draaiende houden</string>
+    <string name="lyrics_source_ytm">YouTube Music (LyricFind)</string>
+    <string name="equalizer_info">Vorm het geluid met presets of je eigen banden. Het geldt voor alles wat Prism afspeelt.</string>
+    <string name="rewind_on_december_1">Rewind</string>
+    <plurals name="buttons_and_n_more">
+        <item quantity="one">%1$s en nog %2$d</item>
+        <item quantity="other">%1$s en nog %2$d</item>
+    </plurals>
+    <string name="tour_1885_queue_title">Jouw wachtrij, op jouw manier</string>
+    <string name="tour_1885_queue_about">Twee nieuwe keuzes voor de wachtrij, allebei uit totdat je ze kiest.</string>
+    <string name="tour_1885_queue_point_1">%1$s: hierna, in de volgorde waarin je ze toevoegt</string>
+    <string name="tour_1885_queue_point_2">%1$s: speelt het nu af en houdt wat eraan komt</string>
+    <string name="tour_1885_queue_point_3">De wachtrij laat zien hoeveel nummers er nog zijn en hoe lang ze duren</string>
+    <string name="tour_1885_queue_point_4">Veeg een nummer in Zoeken opzij om het hierna af te spelen</string>
+    <string name="tour_1885_queue_coach">Kies hier hoe Toevoegen aan wachtrij werkt. Tikken op een nummer staat er vlak onder.</string>
+    <string name="tour_1885_also_about">Een ordelijkere bibliotheek en fixes uit je meldingen.</string>
+    <string name="tour_1885_also_many">Toevoegen aan playlist: vink meerdere playlists aan en voeg aan allemaal tegelijk toe</string>
+    <string name="tour_1885_also_hide">%1$s in het menu van een playlist, zonder hem te verwijderen</string>
+    <string name="tour_1885_also_folders">Houd een map ingedrukt voor %1$s, of tik op Mappen om alleen mappen te zien</string>
+    <string name="tour_1885_also_likes">Nummers die je leuk vindt, blijven leuk gevonden terwijl YouTube Music bijwerkt</string>
+    <plurals name="likes_not_on_youtube">
+        <item quantity="one">YouTube Music heeft %d van je likes niet opgeslagen. Hij blijft zoals je hem in Prism hebt gezet.</item>
+        <item quantity="other">YouTube Music heeft %d van je likes niet opgeslagen. Ze blijven zoals je ze in Prism hebt gezet.</item>
+    </plurals>
+    <plurals name="add_to_n_playlists">
+        <item quantity="one">Toevoegen aan %d playlist</item>
+        <item quantity="other">Toevoegen aan %d playlists</item>
+    </plurals>
+    <plurals name="added_to_n_playlists">
+        <item quantity="one">Toegevoegd aan %d playlist</item>
+        <item quantity="other">Toegevoegd aan %d playlists</item>
+    </plurals>
+    <string name="add_to_queue_puts">Waar Toevoegen aan wachtrij nummers plaatst</string>
+    <string name="add_to_queue_at_the_end">Aan het einde</string>
+    <string name="add_to_queue_next_in_order">Hierna, in de volgorde van toevoegen</string>
+    <string name="add_to_queue_puts_info">Aan het einde: na alles wat al komt. Hierna, in de volgorde van toevoegen: het eerste nummer dat je toevoegt speelt hierna, het volgende daarna, en dan gaat door wat er al kwam. Ze blijven staan als je een andere afspeellijst start. Hierna afspelen gaat nog steeds voorop.</string>
+    <string name="add_to_queue_keywords">wachtrij volgorde spotify hierna daarna lijst playlist toevoegen</string>
+    <string name="playback_queue_and_shuffle">Wachtrij en shuffle</string>
+    <string name="tap_song_title">Tikken op een nummer in een lijst</string>
+    <string name="tap_song_plays_the_list">Speelt de lijst vanaf dat nummer</string>
+    <string name="tap_song_keeps_the_queue">Speelt het nu, houdt je wachtrij</string>
+    <string name="tap_song_info">Speelt de lijst vanaf dat nummer: de lijst vervangt je wachtrij. Speelt het nu, houdt je wachtrij: het nummer speelt meteen en alles wat je nog te wachten had, volgt erna.</string>
+    <string name="tap_song_keywords">tikken klikken nummer lijst album playlist vervangen wachtrij houden</string>
+    <!-- 1.8.8.5 what Performance mode pauses -->
+    <string name="performance_mode_pauses">Wat de prestatiemodus pauzeert</string>
+    <string name="performance_mode_pauses_info">Haal het vinkje bij een onderdeel weg om het te laten doorlopen terwijl de prestatiemodus aan staat. Animaties, het matglas achter pagina\'s en de afbeelding bovenaan Home worden altijd gepauzeerd.</string>
+    <string name="performance_mode_pauses_keywords">behouden vergrendelscherm speler canvas achtergronden vervaging glas visualizer pauzeren</string>
+    <string name="performance_part_lock_screen">Speler op het vergrendelscherm</string>
+    <string name="performance_part_backgrounds">Bewegende achtergronden</string>
+    <string name="performance_part_glass">Vervaging en glas</string>
+    <!-- 1.8.8.5 Reddit fixes -->
+    <string name="hide_the_tab_line">Verberg de lijn van het tabblad</string>
+    <string name="hide_the_tab_line_info">De korte lichtlijn op het tabblad waarop je bent. Verborgen is het tabblad alleen te herkennen aan het helderdere pictogram en de naam.</string>
+    <string name="hide_the_tab_line_keywords">tabbalk lijn onderstreping indicator licht markering huidig tabblad</string>
+    <string name="hide_the_tab_line_needs">Alleen met namen onder de tabbladen</string>
+    <string name="artist_liked_title">Je gelikete nummers</string>
+    <string name="artist_liked_keywords">gelikete nummers van deze artiest favorieten likes op de artiestpagina</string>
+    <string name="imp_live_plays_checked">%1$s keer afgespeeld · laatst gecontroleerd %2$s</string>
+    <string name="imp_live_none_checked">Nog geen afspelingen van elders · laatst gecontroleerd %1$s</string>
+    <string name="imp_live_count_info">Telt wat je buiten Prism op YouTube Music afspeelt (de app, de website, een speaker), vanaf het moment dat je het aanzet. Nummers die je in Prism afspeelt zitten er niet in: die telt Prism al. Om te halen wat je eerder afspeelde, gebruik je Google Takeout in Je geschiedenis meenemen.</string>
+    <plurals name="imp_no_music_plays">
+        <item quantity="one">Je geschiedenis is gelezen (%1$s item), maar het was geen afspeling van YouTube Music.</item>
+        <item quantity="other">Je geschiedenis is gelezen (%1$s items), maar geen ervan was een afspeling van YouTube Music.</item>
+    </plurals>
+    <plurals name="imp_all_prisms_own">
+        <item quantity="one">Niets nieuws: die afspeling was van Prism zelf en al geteld.</item>
+        <item quantity="other">Niets nieuws: die %1$s afspelingen waren van Prism zelf en al geteld.</item>
+    </plurals>
+    <!-- 1.8.8.5 car screen on -->
+    <string name="car_bluetooth_group">Auto met Bluetooth</string>
+    <string name="car_screen_on">Scherm aan houden in de auto</string>
+    <string name="car_screen_on_info">Houdt het scherm aan terwijl Prism via de Bluetooth van je auto speelt, voor auto\'s zonder Android Auto. Markeer je auto één keer terwijl je ermee verbonden bent.</string>
+    <string name="car_screen_on_keywords">scherm aan houden wakker bluetooth auto autoradio zonder android auto display slaapstand</string>
+    <string name="car_mark">Gebruik het apparaat dat nu speelt als mijn auto</string>
+    <string name="car_mark_none">Nog geen auto gemarkeerd</string>
+    <string name="car_marked">Jouw auto: %1$s</string>
+    <string name="car_mark_not_bluetooth">De muziek speelt nu niet via Bluetooth, dus er is niets gemarkeerd</string>
+    <string name="car_mark_keywords">markeer mijn auto bluetooth apparaat autoradio</string>
+    <string name="car_forget">Mijn auto vergeten</string>
+    <string name="car_forget_keywords">vergeten verwijderen auto bluetooth apparaat</string>
+    <string name="car_needs_screen_on">Zet eerst Scherm aan houden in de auto aan</string>
+    <string name="car_needs_marked">Markeer eerst je auto</string>
+    <!-- 1.8.8.5 car screen on -->
+    <string name="search_this_show_s_episodes">Zoek in de afleveringen van deze show</string>
+    <string name="no_episodes_of_this_show_for">Geen aflevering van deze show heeft \"%1$s\" in de titel of beschrijving.</string>
+    <string name="versions_filter">Versies filteren</string>
+    <string name="versions_search_youtube">Zoek “%1$s” op YouTube</string>
+    <string name="own_in_mix">Jouw muziek in de mix</string>
+    <string name="own_in_mix_some">Wat</string>
+    <string name="own_in_mix_little">Een beetje</string>
+    <string name="own_in_mix_info">Als de wachtrij eindigt met Jouw en nieuwe: hoeveel van de nummers erna van jezelf zijn. Wat: ongeveer twee op de vijf. Een beetje: ongeveer één op de vijf, de rest is nieuw voor je.</string>
+    <string name="own_in_mix_keywords">automatisch afspelen radio eigen nummers bibliotheek bekend aandeel minder vooral nieuw</string>
+    <string name="own_in_mix_needs">Alleen met Jouw en nieuwe</string>
+    <string name="rows_in_lists">Rijen in lijsten</string>
+    <string name="list_rows_plain">Gewoon</string>
+    <string name="list_rows_lines">Lijnen</string>
+    <string name="list_rows_alternating">Afwisselend</string>
+    <string name="rows_in_lists_info">Hoe de nummers in de wachtrij, afspeellijsten, albums en Bibliotheek van elkaar gescheiden worden: dunne lijnen ertussen, of elke tweede rij een tint lichter of donkerder.</string>
+    <string name="rows_in_lists_keywords">scheidingslijnen strepen zebra afwisselend rijen nummerlijst wachtrij</string>
+    <string name="discord_failed_network">Discord is niet bereikbaar. Het netwerk blokkeert het misschien.</string>
+    <string name="discord_failed_code">Discord is niet bereikbaar. Het sloot de verbinding (code %1$d).</string>
+    <string name="discord_failed_http">Discord is niet bereikbaar. Het weigerde de verbinding (HTTP %1$d).</string>
+    <string name="imp_take_best_for_all">Beste match voor alles nemen</string>
+    <string name="imp_take_best_for_all_title">Beste match voor alles nemen?</string>
+    <plurals name="imp_take_best_for_all_text">
+        <item quantity="one">%1$s nummer dat hier wacht krijgt de eerste match die ervoor staat. Dit kan niet ongedaan worden gemaakt.</item>
+        <item quantity="other">Elk van de %1$s nummers die hier wachten krijgt de eerste match die ervoor staat. Dit kan niet ongedaan worden gemaakt.</item>
+    </plurals>
+    <string name="imp_take_them">Nemen</string>
+    <plurals name="imp_took_best">
+        <item quantity="one">%1$s nummer gematcht</item>
+        <item quantity="other">%1$s nummers gematcht</item>
+    </plurals>
+    <string name="imp_which_playlists">Welke afspeellijsten</string>
+    <string name="imp_playlists_ticked">%1$s van %2$s</string>
+    <string name="remove_from_speed_dial">Verwijderen uit Snelkiezen</string>
+    <string name="smart_info_editor">Een slimme afspeellijst vult zichzelf met je nummers: die je hebt geliket, afgespeeld, getagd, gedownload of op deze telefoon bewaart. Elke regel kiest er een aantal uit. Bij \"Voldoet aan alle regels\" moet een nummer aan elke regel voldoen, bij \"Voldoet aan een regel\" aan één. Hij werkt zichzelf bij terwijl je luistert. Voorbeeld: BPM vanaf 120, en Geliket, gesorteerd op Meest gespeeld.</string>
+    <string name="smart_info_bpm">Het tempo van het nummer in slagen per minuut, zoals Prism het uit het geluid heeft gemeten. Nummers die nog niet gemeten zijn blijven erbuiten tot ze dat wel zijn. Laat een vak leeg voor geen limiet. Voorbeeld: van 120 tot 140 voor een hardloopronde.</string>
+    <string name="smart_info_key">De toonsoort van het nummer, zoals Prism die heeft gemeten, met de Camelot-code. Voorbeeld: 8A, a-mineur.</string>
+    <string name="smart_info_goes_with">Nummers in toonsoorten die vloeiend overgaan in de gekozen toonsoort: dezelfde, één stap naar beide kanten op het Camelot-wiel, of de parallelle majeur of mineur. Voorbeeld: 8A vindt ook 7A, 9A en 8B.</string>
+    <string name="smart_info_energy">Hoe levendig het nummer klinkt, van 0 (rustig) tot 100 (intens), zoals Prism het heeft gemeten. Voorbeeld: vanaf 70 voor een work-out.</string>
+    <string name="smart_info_loudness">Hoe hard het nummer is gemaakt, in LUFS, zoals Prism het heeft gemeten. De meeste nummers zitten tussen -14 en -6, en lager is zachter. Voorbeeld: van -20 tot -12 voor rustige nummers.</string>
+    <string name="smart_info_liked">Nummers die je hebt geliket. Niet: die je niet hebt geliket.</string>
+    <string name="smart_info_downloaded">Nummers die je in Prism hebt gedownload om offline af te spelen. Niet: die je niet hebt gedownload.</string>
+    <string name="smart_info_on_phone">Muziekbestanden die op deze telefoon staan, geen downloads. Voorbeeld: niet, voor alleen nummers die streamen.</string>
+    <string name="smart_info_tag">Nummers met een van je eigen tags. Kies de tag. Voorbeeld: Work-out.</string>
+    <string name="smart_info_genre">Nummers in een genre, zoals Prism dat voor elk nummer heeft opgeslagen (hiervoor wordt niets opgezocht). Typ de naam van het genre. Voorbeeld: Jazz.</string>
+    <string name="smart_info_artist">Nummers waarvan de artiesten de woorden die je typt ergens in hun naam hebben. Voorbeeld: \"taylor\" vindt Taylor Swift.</string>
+    <string name="smart_info_album">Nummers waarvan het album de woorden die je typt in de naam heeft. Voorbeeld: \"live\" vindt livealbums.</string>
+    <string name="smart_info_plays">Hoe vaak je het nummer in Prism hebt afgespeeld. Laat een vak leeg voor geen limiet. Voorbeeld: minstens 10.</string>
+    <string name="smart_info_last_played">Wanneer je het nummer voor het laatst in Prism hebt afgespeeld. In de laatste: afgespeeld in dat aantal dagen. Niet in de laatste: eerder afgespeeld, maar niet recent. Voorbeeld: niet in de laatste 90 dagen.</string>
+    <string name="smart_info_added">Wanneer het nummer in je bibliotheek kwam: toen je het likete, of anders toen je het voor het eerst afspeelde. Voorbeeld: in de laatste 30 dagen.</string>
+    <string name="smart_info_never_played">Nummers van jou die je nooit in Prism hebt afgespeeld, zoals nummers die je hebt geliket of gedownload en nog niet hebt gehoord. Niet: die je wel hebt afgespeeld.</string>
+    <string name="canvas_moves_in_saver">Bewegen in batterijbesparing</string>
+    <string name="canvas_moves_in_saver_info">Uit: Canvas en geanimeerde covers blijven stilstaan zolang batterijbesparing aan staat, om de batterij te sparen. Aan: ze blijven bewegen. Een warme telefoon en Minder beweging houden ze nog steeds stil.</string>
+    <string name="canvas_moves_in_saver_keywords">batterijbesparing energiebesparing stil bevroren beweegt niet vast geanimeerde cover</string>
+    <string name="canvas_still_in_saver">Stil door batterijbesparing</string>
+    <string name="immersive_canvas_source">Canvas-bron</string>
+    <string name="immersive_canvas_source_info">Welk bewegend beeld de Meeslepende modus toont. Een nummer zonder het gekozen soort toont dat van de speler. Elk soort heeft zijn eigen schakelaar nodig onder Canvas.</string>
+    <string name="immersive_canvas_source_keywords">canvas geanimeerde cover spotify muziekvideo lus meeslepend bewegend beeld</string>
+    <string name="immersive_canvas_same">Zoals de speler</string>
+    <string name="immersive_canvas_video">Lus van de muziekvideo</string>
+    <string name="player_screen_on">Scherm aan houden in de speler</string>
+    <string name="player_screen_on_info">Zolang de volledige speler open is en er muziek speelt, blijft het scherm aan. Bij pauze of gesloten gaat het zoals gewoonlijk uit. Songteksten en muziekvideo\'s houden het in beide gevallen aan.</string>
+    <string name="player_screen_on_keywords">scherm aan wakker slaapstand time-out display vergrendeling wekken</string>
+    <!-- 1.8.8.5 car screen on -->
+    <string name="tonearm_classic">Klassiek</string>
+    <string name="tonearm_turntable">Platenspeler</string>
+    <string name="tonearm_shape">Vorm van de toonarm</string>
+    <string name="tonearm_choice_info">Bij Platenspeler buigt de kop van de arm naar het midden van de plaat toe, zoals bij een echte platenspeler.</string>
+    <string name="mini_player_cover_color">Minispeler in de kleur van de cover</string>
+    <string name="tint_with_the_cover_color">Kleur met de kleur van de cover</string>
+    <string name="tint_with_the_cover_color_info">De hele minispeler neemt de kleur van de cover van het huidige nummer aan, met de Vulsterkte, wat Voortgang ook toont.</string>
+    <string name="tint_with_the_cover_color_keywords">minispeler cover kleur tint achtergrond accent albumhoes hoes</string>
+    <string name="mini_player_fill_needs_cover">Kies eerst Vullen voor Voortgang, of zet de kleur van de cover aan</string>
+    <string name="add_to_home_screen">Toevoegen aan startscherm</string>
+    <string name="widget_wallpaper_colors">Kleuren van de achtergrond</string>
+    <string name="sideways_video_full">Video\'s op volledig scherm als het toestel gedraaid is</string>
+    <string name="sideways_video_full_info">Als je je telefoon of tablet horizontaal houdt, vult een afspelende muziekvideo vanzelf het scherm. Uit blijft de video in de speler staan, en de knop voor volledig scherm vult het scherm nog steeds. Als je volledig scherm verlaat, blijven ook de volgende video\'s in de speler, tot je het toestel weer rechtop houdt. Veeg omlaag op een video op volledig scherm om ervan terug te gaan.</string>
+    <string name="sideways_video_full_keywords">liggend tablet draaien automatisch auto volledig scherm muziekvideo horizontaal</string>
+    <string name="screen_stays_on">Blijft aan</string>
+    <string name="screen_sideways_full">Video\'s in liggende stand vullen het</string>
+    <string name="screen_sideways_in_player">Video\'s in liggende stand blijven in de speler</string>
+    <!-- 1.8.9 -->
+    <string name="tour_189_lyrics_title">Songteksten, van iedereen</string>
+    <string name="tour_189_lyrics_about">Een nummer met alleen gewone songtekst, of een synchrone die niet klopt? Synchroniseer hem zelf.</string>
+    <string name="tour_189_lyrics_point_1">%1$s in het songtekstmenu: tik als elke regel begint</string>
+    <string name="tour_189_lyrics_point_2">Zet daarna alles eerder of later, of verbeter één regel</string>
+    <string name="tour_189_lyrics_point_3">%1$s, zodat de volgende ze ook krijgt. Er wordt altijd eerst gevraagd</string>
+    <string name="tour_189_lyrics_point_4">%1$s als de songtekst van een nummer niet gelijkloopt</string>
+    <string name="tour_189_lyrics_coach">Open de songtekst, dan ⋯ en %1$s.</string>
+    <string name="tour_189_also_about">Fixes uit je meldingen, en een paar dingen waar je om vroeg.</string>
+    <string name="tour_189_also_drag">Sleep nummers overal in de wachtrij; die scrolt als je ze aan de rand houdt</string>
+    <string name="tour_189_also_shuffle">%1$s: de geshuffelde volgorde houden of opnieuw shuffelen</string>
+    <string name="tour_189_also_episodes">Afleveringen voor later kun je herschikken en eruit halen</string>
+    <string name="tour_189_also_widget">Widgetknoppen worden groter als je de widget groter maakt</string>
+    <plurals name="your_n_artists">
+        <item quantity="one">Je %d artiest</item>
+        <item quantity="other">Je %d artiesten</item>
+    </plurals>
+    <string name="tv_ambient_style">Rustscherm</string>
+    <string name="tv_ambient_cover">Cover en songtekst</string>
+    <string name="tv_ambient_black">Zwart</string>
+    <string name="tv_ambient_black_info">Maakt het scherm helemaal zwart terwijl de muziek doorspeelt, voor OLED-tv\'s of een donkere kamer.</string>
+    <string name="spot_mobile_data">Ook via mobiele data</string>
+    <string name="spot_mobile_data_info">Lees je Spotify-playlists en Gelikete nummers eens per dag ook via mobiele data opnieuw in, in plaats van op Wi-Fi te wachten.</string>
+    <string name="played_tap_title">Op een gespeeld nummer tikken bij shuffle</string>
+    <string name="played_tap_new_shuffle">Opnieuw shuffelen vanaf daar</string>
+    <string name="played_tap_keep_order">Volgorde houden</string>
+    <string name="played_tap_info">Opnieuw shuffelen vanaf daar: het nummer speelt en alle andere nummers volgen in een nieuwe volgorde. Volgorde houden: het nummer speelt opnieuw en de geshuffelde volgorde gaat vanaf daar verder.</string>
+    <string name="played_tap_keywords">shuffle gespeeld opnieuw herschudden tikken volgorde vorige geschiedenis</string>
+    <string name="canvas_loops_from_videos">Loops uit muziekvideo\'s</string>
+    <string name="sync_these_lyrics">Deze songtekst synchroniseren</string>
+    <string name="synced_by_you">Door jou gesynchroniseerd</string>
+    <string name="lyrics_you_synced_on_this_phone">Songteksten die je op deze telefoon hebt gesynchroniseerd</string>
+    <string name="sync_lyrics_title">Songtekst synchroniseren</string>
+    <string name="sync_lyrics_tap_hint">Speel het nummer en tik als elke regel begint</string>
+    <string name="sync_lyrics_tap_line">Tik als deze regel begint</string>
+    <string name="sync_lyrics_tap_last">Tik laatste regel</string>
+    <string name="sync_lyrics_progress">%1$d van %2$d regels</string>
+    <string name="sync_lyrics_review">Controleren</string>
+    <string name="sync_lyrics_adjust_existing">Aanpassen</string>
+    <string name="sync_lyrics_re_tap">Opnieuw tikken</string>
+    <string name="sync_lyrics_nudge_all">Alle regels verschuiven</string>
+    <string name="sync_lyrics_nudge_by">%1$s verschoven</string>
+    <string name="sync_lyrics_tap_line_to_adjust">Tik op een regel om de timing aan te passen</string>
+    <string name="sync_lyrics_stamp_now">Op nu zetten</string>
+    <string name="sync_lyrics_play_line">Vanaf deze regel afspelen</string>
+    <string name="sync_lyrics_restart">Nummer opnieuw starten</string>
+    <string name="sync_lyrics_rewind">5 seconden terug</string>
+    <string name="sync_lyrics_forward">5 seconden vooruit</string>
+    <string name="sync_lyrics_saved">Gesynchroniseerde songtekst opgeslagen</string>
+    <string name="sync_lyrics_save_failed">Kon niet opslaan</string>
+    <plurals name="sync_lyrics_untimed_lines">
+        <item quantity="one">%1$d regel nog niet getimed</item>
+        <item quantity="other">%1$d regels nog niet getimed</item>
+    </plurals>
+    <string name="sync_lyrics_discard_title">Je timing weggooien?</string>
+    <string name="sync_lyrics_discard">Weggooien</string>
+    <string name="sync_lyrics_keep_timing">Doorgaan met timen</string>
+    <string name="share_to_lrclib">Delen met LRCLIB</string>
+    <string name="report_wrong_lyrics">Verkeerde songtekst melden</string>
+    <string name="lrclib_share_saved_note">Opgeslagen op deze telefoon. Deze gesynchroniseerde songtekst delen met LRCLIB, zodat anderen hem ook krijgen?</string>
+    <string name="lrclib_share_intro">Alleen de velden hieronder gaan naar LRCLIB. Geen account, niets over jou.</string>
+    <string name="lrclib_share_what_sent">Wat wordt verstuurd</string>
+    <string name="lrclib_field_title">Titel</string>
+    <string name="lrclib_field_artist">Artiest</string>
+    <string name="lrclib_field_album">Album</string>
+    <string name="lrclib_field_length">Lengte</string>
+    <string name="lrclib_field_length_sec">%1$d s</string>
+    <string name="lrclib_field_synced">Gesynchroniseerde songtekst</string>
+    <string name="lrclib_field_plain">Gewone songtekst</string>
+    <string name="lrclib_missing_info">Bij dit nummer ontbreekt een titel, artiest of lengte, dus het kan niet met LRCLIB worden gedeeld.</string>
+    <string name="lrclib_requesting">Versturen voorbereiden…</string>
+    <string name="lrclib_solving">Controle van LRCLIB oplossen…</string>
+    <string name="lrclib_solving_tries">Controle van LRCLIB oplossen… %1$s pogingen</string>
+    <string name="lrclib_publishing">Versturen naar LRCLIB…</string>
+    <string name="lrclib_shared">Gedeeld met LRCLIB</string>
+    <string name="lrclib_share_failed">Kan niet met LRCLIB delen</string>
+    <string name="lrclib_share_failed_kept">Je gesynchroniseerde songtekst staat nog op deze telefoon.</string>
+    <string name="turn_off_translation">Vertaling uitzetten</string>
+    <string name="clear_kept_copies">Bewaarde kopieën wissen</string>
+    <string name="clear_kept_copies_title">Bewaarde playlistkopieën wissen?</string>
+    <string name="clear_kept_copies_body">Verwijdert wat van YouTube Music naar Prism is gekopieerd: %1$s. Je playlists in YouTube Music blijven zoals ze zijn.</string>
+    <string name="cleared_kept_copies">%1$s verwijderd</string>
+    <string name="collection_older_copy">Kan de nieuwste versie niet laden. Dit is de kopie die %1$s is bewaard.</string>
+    <string name="songs_covers_shape_info">Nummers in lijsten en de wachtrij. Een muziekvideo houdt zijn afgeronde hoeken.</string>
+    <string name="albums_covers_shape_info">Albums en playlists, overal waar hun covers te zien zijn.</string>
+    <string name="artists_pictures_shape_info">Artiesten, overal waar hun foto\'s te zien zijn.</string>
+    <string name="show_only_the_translation">Alleen de vertaling tonen</string>
+    <string name="show_only_the_translation_info">Vervangt elke originele regel in de songtekst van de speler door de vertaling. Regels zonder vertaling blijven zoals ze zijn.</string>
+    <string name="sleep_timer_hours">Uren</string>
+    <string name="sleep_timer_minutes">Minuten</string>
+    <string name="sleep_timer_increase">Verhogen</string>
+    <string name="sleep_timer_decrease">Verlagen</string>
+    <string name="mini_player_large_cover">Grotere cover in de minispeler</string>
+    <string name="larger_cover">Grotere cover</string>
+    <string name="larger_cover_info">Een iets grotere albumcover in de minispeler met de stijl Kaart.</string>
+    <string name="larger_cover_keywords">minispeler mini player groter vergroten cover hoes albumhoes artwork kaart</string>
+    <string name="larger_cover_needs">Stijl Kaart</string>
+    <string name="look_tab_bar_color">Kleur van de tabbalk</string>
+    <string name="look_canvas_brightness">Helderheid van Canvas</string>
+    <string name="look_lyrics_on_videos">Songteksten op muziekvideo\'s</string>
+    <string name="look_lyrics_motion_speed">Snelheid van de songtekstanimatie</string>
+    <string name="community_looks">Looks van de community</string>
+    <string name="search_community_looks">Zoek op naam, maker of notitie</string>
+    <string name="java_apple_lossless_decoder">Java Apple Lossless Decoder (Apple Lossless-bestanden)</string>
+    <string name="peter_mcquillan_david_hammerton">Peter McQuillan, David Hammerton</string>
+    <string name="search_songs_hint">Nummers zoeken</string>
+    <string name="compatible_equalizer">Compatibele equalizer</string>
+    <string name="compatible_equalizer_info">Probeer dit als je geen geluid hoort terwijl de equalizer aanstaat. Het gebruikt de gewone equalizer van Android, die op meer telefoons werkt maar minder banden heeft (meestal 5), dus naast elkaar liggende schuifregelaars worden samengevoegd. Prism zet dit nooit zelf aan.</string>
+    <string name="compatible_equalizer_keywords">geen geluid stil equalizer compatibiliteit gewoon 5 banden no sound</string>
+    <string name="floating_lyrics">Zwevende songtekst</string>
+    <string name="floating_lyrics_detail">De gezongen regel in een kleine bubbel boven andere apps terwijl Prism speelt.</string>
+    <string name="floating_lyrics_info">Sleep hem waar je wilt en daar blijft hij. Dubbeltik om Prism te openen. Houd hem ingedrukt voor Sluiten, dan is hij verborgen tot je Prism weer opent. Hij verbergt zichzelf terwijl Prism op het scherm staat, als het scherm uit is en na 30 seconden pauze. Alleen nummers met getimede songtekst tonen een regel.</string>
+    <string name="floating_lyrics_keywords">bubbel overlay boven andere apps bovenop popup venster weergeven over andere apps songtekst zwevend</string>
+    <string name="floating_lyrics_ask">Prism toont de gezongen regel in een kleine bubbel boven de apps die je gebruikt, terwijl er muziek speelt. Daarvoor moet je van Android \"Weergeven over andere apps\" toestaan. Prism tekent verder niets over andere apps, en alleen terwijl dit aanstaat: zet het uit en de bubbel verdwijnt meteen.</string>
+    <string name="floating_lyrics_refused">\"Weergeven over andere apps\" is niet toegestaan, dus het blijft uit.</string>
+    <string name="floating_lyrics_needs_permission">Wacht op \"Weergeven over andere apps\": zet het uit en weer aan om het toe te staan.</string>
+    <string name="floating_lyrics_open">Prism openen</string>
+    <string name="dd_clear_smart_what">Dit verwijdert de nummers die Slimme downloads vooraf heeft opgeslagen en de nummers die van het streamen zijn bewaard.</string>
+    <string name="dd_clear_saved_covers_what">Dit verwijdert alle geanimeerde covers die je vanuit de speler hebt opgeslagen.</string>
+    <string name="dd_clear_recent_covers_what">Dit verwijdert de geanimeerde covers die zijn bewaard van nummers die je onlangs hebt afgespeeld.</string>
+    <string name="ls_source_order_keywords">songtekst zelf synchroniseren delen LRCLIB verkeerde songtekst melden sync lyrics</string>
+    <string name="queue_tap_skips_title">Vooruit tikken slaat de nummers erboven over</string>
+    <string name="queue_tap_skips_info">Bij shuffle: tik je verderop in Hierna uit op een nummer, dan speelt dat en gaat de lijst vanaf daar verder. De nummers erboven tellen als overgeslagen en gaan terug naar Afgespeeld, in plaats van erna te spelen.</string>
+    <string name="queue_tap_skips_keywords">wachtrij hierna tikken springen overslaan nummers erboven shuffle queue skip</string>
+    <string name="ls_where_lyrics_show">Waar songteksten verschijnen</string>
+    <string name="ls_where_lyrics_show_info">Plekken waar songteksten kunnen verschijnen naast de songtekstpagina en de regel in de speler. Elke plek staat uit tot je die aanzet.</string>
+    <string name="ls_where_lyrics_show_keywords">ondertiteling ondertitels muziekvideo clip karaoke op het scherm captions subtitles</string>
+    <string name="ls_where_value_videos">Muziekvideo\'s</string>
+    <string name="ls_where_value_none">Alleen in de speler</string>
+    <string name="lyrics_on_videos_info">De gezongen regel verschijnt onderaan een spelende muziekvideo, woord voor woord als het nummer dat heeft, met de vertaling eronder als vertalen aanstaat. Tik erop om de songtekst te openen.</string>
+    <plurals name="imp_lastfm_count">
+        <item quantity="one">%1$s scrobble</item>
+        <item quantity="other">%1$s scrobbles</item>
+    </plurals>
+    <string name="imp_lastfm_err_private">Last.fm verbergt wat je onlangs hebt geluisterd. Zet \"Hide recent listening information\" uit in je privacy-instellingen van Last.fm en probeer het opnieuw.</string>
+    <string name="imp_lastfm_err_user">Last.fm kon dat account niet vinden. Probeer Last.fm opnieuw te koppelen in Instellingen.</string>
+    <string name="imp_lastfm_err_busy">Last.fm is nu druk. Probeer het zo nog eens.</string>
+    <string name="imp_lastfm_err_api">Last.fm gaf een fout (%1$d): %2$s</string>
+    <string name="imp_lastfm_err_network">Kan Last.fm niet bereiken. Controleer je verbinding en probeer het opnieuw.</string>
+    <string name="imp_lastfm_err_unreadable">Last.fm stuurde een onverwacht antwoord. Probeer het zo nog eens.</string>
+    <string name="selftest_fix_solver_download">Kan het spelerscript van YouTube niet downloaden. Controleer je verbinding of probeer een ander netwerk en controleer dan opnieuw.</string>
+    <string name="selftest_fix_solver_sig">Het spelerscript van YouTube heeft de testlink niet ontgrendeld. Kijk of er een update van Prism is.</string>
+    <string name="lastfm_love_needs_pro">Last.fm staat dit alleen toe met een Pro-abonnement.</string>
+    <string name="lyrics_motion_speed">Animatiesnelheid</string>
+    <string name="lyrics_motion_speed_info">Hoe snel elk woord beweegt terwijl het wordt gezongen. 1× volgt de timing van het nummer.</string>
+    <string name="lyrics_motion_speed_keywords">animatie snelheid sneller langzamer veeg karaoke speed</string>
+    <string name="car_translated_line">Vertaalde regel</string>
+    <string name="car_translated_line_info">Toont de vertaalde songtekst onder de originele regel in Android Auto terwijl het vertalen van songteksten aanstaat.</string>
+    <string name="car_translated_line_keywords">android auto wagen vertaling vertaalde songtekst translation</string>
+    <string name="car_needs_translation">Zet eerst Songteksten in de auto en Vertalen naar aan</string>
+    <string name="crossfade_transition_editor_hint">Wil je een overgang zelf aanpassen, open dan een playlist, tik op ⋯ bij een nummer en kies Overgang naar het volgende nummer.</string>
+    <string name="canvas_brightness_info">Hoe fel een canvas op volledig scherm door de verdonkering heen schijnt. Lager maakt de bediening beter leesbaar; 100% is de gewone look.</string>
+    <string name="canvas_brightness_keywords">canvas helderheid donker licht dimmen verdonkering zichtbaarheid brightness</string>
+    <string name="canvas_held_battery_saver">Batterijbesparing</string>
+    <string name="canvas_held_hot">Telefoon heet</string>
+    <string name="nav_bar_tint_usual">Gewoon</string>
+    <string name="nav_bar_tint_accent">Zoals het accent</string>
+    <string name="nav_bar_tint_info">Geeft de vulling van de tabbalk de tint van je accentkleur.</string>
+    <string name="nav_bar_tint_keywords">tabbalk navigatie kleur accent tint vulling tab bar</string>
+    <string name="speed_dial_rows">Rijen in Snelkiezen</string>
+    <string name="speed_dial_rows_info">Hoeveel rijen tegels elke pagina van Snelkiezen op Home toont.</string>
+    <string name="speed_dial_rows_keywords">snelkiezen speed dial rijen tegels home raster 3 5 6</string>
+    <string name="screen_speed">Schermsnelheid</string>
+    <string name="screen_speed_phone">Telefoon beslist</string>
+    <string name="screen_speed_fastest">Snelst</string>
+    <string name="screen_speed_60">60 Hz</string>
+    <string name="screen_speed_info">Welke verversingssnelheid Prism van je scherm vraagt terwijl het open is. Prestatiemodus en batterijbesparing pauzeren Snelst; 60 Hz spaart de batterij.</string>
+    <string name="screen_speed_keywords">verversingssnelheid hz 60 90 120 soepel scrollen fps batterij refresh rate</string>
+    <string name="lyric_share_count">%1$d van %2$d regels</string>
+    <string name="lyric_share_max">Je kunt maximaal %1$d regels kiezen</string>
+    <string name="lyric_share_story">Story</string>
+    <string name="lyric_share_square">Vierkant</string>
+    <string name="lyric_share_colors">Coverkleuren</string>
+    <string name="lyric_share_blur">Vervaagde cover</string>
+    <string name="lyric_share_button">Delen</string>
+    <string name="lyric_share_cancel">Annuleren</string>
+    <string name="lyric_share_chooser">Songtekstregels delen</string>
+    <string name="lyric_share_pick">Kies om te delen</string>
+    <string name="lyric_share_failed">Kon de afbeelding niet maken</string>
+    <string name="spot_session_followed_artists_sub">Met je eigen ontwikkelaarsapp of een gegevensdownload</string>
+    <string name="spot_session_followed_artists_info">Inloggen op de pagina van Spotify leest alleen je gelikete nummers en playlists. Haal de artiesten die je volgt uit een gegevensdownload van Spotify via Je geschiedenis meenemen, of koppel met je eigen ontwikkelaarsapp.</string>
+    <string name="spot_session_followed_artists_data">Gegevensdownload van Spotify</string>
+    <string name="spot_session_followed_artists_data_sub">Open Je geschiedenis meenemen om uit je Spotify-export te importeren</string>
+    <string name="spot_session_followed_artists_own_app_sub">Koppel met de officiële API van Spotify (Spotify Premium nodig)</string>
+    <string name="dd_saved_while_playing_keywords">gecachte nummers cache offline opgeslagen tijdens afspelen</string>
+    <string name="hl_library_tabs">Tabbladen in Bibliotheek</string>
+    <string name="hl_library_tabs_info">Kies welke tabbladen bovenaan Bibliotheek staan. Playlists staat er altijd.</string>
+    <string name="hl_library_tabs_keywords">verbergen tonen bibliotheek tabbladen nummers albums artiesten geschiedenis downloads library</string>
+    <string name="folders_first">Mappen: Eerst</string>
+    <string name="folders_last">Mappen: Laatst</string>
+    <string name="add_folder_to_queue">Map toevoegen aan wachtrij</string>
+    <string name="select_all">Alles selecteren</string>
+    <string name="select_none">Niets selecteren</string>
+    <string name="playback_pause_on_duck">Pauzeren bij navigatiestem</string>
+    <string name="playback_pause_on_duck_info">Als een andere app vraagt om de muziek zachter te zetten, zoals navigatiestemmen, spraakassistenten en sommige meldingsgeluiden doen, pauzeert Prism de muziek in plaats daarvan en gaat daarna verder. Geldt in Android Auto en op de telefoon.</string>
+    <string name="playback_pause_on_duck_keywords">navigatie maps waze android auto stem ducking zachter volume pauzeren hervatten</string>
+    <string name="gb_cover_tap">Tik</string>
+    <string name="gb_cover_tap_info">Wat één tik op de cover in de speler doet. In de indeling Cover of over een video op volledig scherm toont of verbergt een tik nog steeds de bediening.</string>
+    <string name="gb_cover_tap_keywords">tikken cover enkele tik artwork actie afspelen pauzeren songtekst wachtrij liken randvullend meeslepend full bleed</string>
+    <string name="tour_1895_lyrics_title">Songteksten, overal</string>
+    <string name="tour_1895_lyrics_about">Songteksten kunnen nu op meer plekken verschijnen dan alleen de songtekstpagina.</string>
+    <string name="tour_1895_lyrics_point_1">%1$s: de gezongen regel onderaan een muziekvideo</string>
+    <string name="tour_1895_lyrics_point_2">%1$s: de regel in een kleine bubbel boven je andere apps</string>
+    <string name="tour_1895_lyrics_point_3">De vertaalde regel onder het origineel in Android Auto</string>
+    <string name="tour_1895_lyrics_point_4">Houd een songtekstregel ingedrukt, kies er een paar en deel ze als afbeelding</string>
+    <string name="tour_1895_lyrics_coach">Tik op %1$s om ze aan te zetten.</string>
+    <string name="tour_1895_also_speed">%1$s: woorden in songteksten bewegen langzamer of sneller</string>
+    <string name="tour_1895_also_offline">Zonder internet kiezen afspelen en shuffle alleen nummers die offline spelen</string>
+    <string name="tour_1895_also_duck">%1$s: de muziek pauzeert in plaats van zachter te worden</string>
+    <string name="tour_1895_also_cover">Kies wat een tik op de cover in de speler doet</string>
+    <string name="tv_ambient_keep_player">Speler in beeld houden</string>
+    <string name="tv_ambient_keep_info">Speler in beeld houden: de speler blijft op het scherm terwijl er muziek speelt, in plaats van het sfeerscherm of de screensaver van de tv.</string>
+    <string name="moved">“%1$s” verplaatst</string>
 </resources>

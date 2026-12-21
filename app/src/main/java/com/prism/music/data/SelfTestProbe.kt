@@ -16,6 +16,7 @@ import com.prism.music.data.model.ArtistRef
 import com.prism.music.data.model.Song
 import com.prism.music.data.prefs.LyricsSource
 import com.prism.music.data.stream.PlayerJsSolver
+import com.prism.music.data.stream.StreamException
 import com.prism.music.data.stream.StreamResolver
 import com.prism.music.playback.AudioDiagnostics
 import kotlinx.coroutines.Dispatchers
@@ -80,10 +81,22 @@ class LiveProbe(private val c: AppContainer, private val context: Context = c.ap
         // A solver of its own, let go at once: the player's is left as it is.
         val solver = PlayerJsSolver(context, c.http)
         try {
-            val (id, _) = solver.currentPlayer()
+            val (id, _) = try {
+                solver.currentPlayer()
+            } catch (e: Exception) {
+                throw solverFailure(e, downloading = true)
+            }
             val sig = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz".repeat(2)
-            val (solved, _) = solver.solve(id, sig, "AbCdEfGhIjKlMnOp")
-            if (solved.isNullOrEmpty() || solved == sig) throw IOException("player $id gave no signature")
+            val (solved, _) = try {
+                solver.solve(id, sig, "AbCdEfGhIjKlMnOp")
+            } catch (e: Exception) {
+                throw solverFailure(e, downloading = false)
+            }
+            if (solved.isNullOrEmpty() || solved == sig) {
+                val msg = "player $id gave no signature"
+                AudioDiagnostics.log("selftest", "solver failed (NO_SIGNATURE): $msg")
+                throw SelfTestChecks.SolverException(SelfTestChecks.SolverFailure.NO_SIGNATURE, msg)
+            }
         } finally {
             solver.close()
         }
@@ -129,6 +142,31 @@ class LiveProbe(private val c: AppContainer, private val context: Context = c.ap
     override fun notificationsAllowed() = Notifications.allowed(context)
 
     companion object {
+        /** Classifies a [PlayerJsSolver] error into one of the three diagnostic causes (no sandbox, download, no signature). */
+        internal fun classifySolverError(e: Throwable, downloading: Boolean): SelfTestChecks.SolverFailure {
+            if (downloading) return SelfTestChecks.SolverFailure.DOWNLOAD
+            val msg = e.message.orEmpty()
+            return when {
+                e is java.util.concurrent.TimeoutException -> SelfTestChecks.SolverFailure.NO_SANDBOX
+                e is java.net.SocketTimeoutException || e is java.net.UnknownHostException || e is java.net.ConnectException ||
+                    e is javax.net.ssl.SSLException -> SelfTestChecks.SolverFailure.DOWNLOAD
+                e is StreamException ||
+                    msg.contains("sandbox", ignoreCase = true) ||
+                    msg.contains("WebView", ignoreCase = true) -> SelfTestChecks.SolverFailure.NO_SANDBOX
+                msg.startsWith("HTTP ", ignoreCase = true) ||
+                    msg.startsWith("No player", ignoreCase = true) ||
+                    msg.startsWith("No signature timestamp", ignoreCase = true) -> SelfTestChecks.SolverFailure.DOWNLOAD
+                else -> SelfTestChecks.SolverFailure.NO_SIGNATURE
+            }
+        }
+
+        internal fun solverFailure(e: Throwable, downloading: Boolean): SelfTestChecks.SolverException {
+            val kind = classifySolverError(e, downloading)
+            val detail = e.message ?: e.javaClass.simpleName
+            AudioDiagnostics.log("selftest", "solver failed ($kind): $e")
+            return SelfTestChecks.SolverException(kind, detail, e)
+        }
+
         /**
          * Android's page for battery restrictions: its list of apps (asking for Prism alone needs a permission Prism
          * doesn't have), else Prism's own app info.

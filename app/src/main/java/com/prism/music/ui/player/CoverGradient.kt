@@ -44,7 +44,10 @@ import kotlin.math.sqrt
  * it, on pale and on very saturated covers).
  */
 @Immutable
-data class CoverGradient(val lead: Int, val second: Int)
+data class CoverGradient(val lead: Int, val second: Int) {
+    /** I125 (#682, 1.8.9.5): only the cover's main color in lighter and darker shades. */
+    fun oneColor(): CoverGradient = copy(second = lead)
+}
 
 /** The three colors drawn for [CoverGradient] at a depth. */
 @Immutable

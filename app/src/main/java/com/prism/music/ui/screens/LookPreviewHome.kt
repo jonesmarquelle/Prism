@@ -109,7 +109,7 @@ private fun MiniBar(c: ThemeColors, song: Song?) {
     Box(Modifier.fillMaxWidth().height(height).clip(shape).background(frostFill(2.6f)).border(1.dp, c.line, shape)) {
         if (s.miniProgress == MiniProgress.FILL) Box(Modifier.fillMaxHeight().fillMaxWidth(0.42f).background(scheme.onBackground.copy(alpha = 0.08f)))
         Row(Modifier.fillMaxSize().padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-            StandIn(song, Modifier.size(height - 20.dp), if (s.miniPlayerStyle == MiniPlayerStyle.PILL) CircleShape else ui.smallArt, standIns[0])
+            StandIn(song, Modifier.size(if (s.miniPlayerStyle == MiniPlayerStyle.CARD && s.view.miniLargeCover) 52.dp else height - 20.dp), if (s.miniPlayerStyle == MiniPlayerStyle.PILL) CircleShape else ui.smallArt, standIns[0])
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
                 Text(song?.title ?: tr(R.string.northern_lights), style = MaterialTheme.typography.bodyMedium, color = scheme.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)

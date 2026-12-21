@@ -102,6 +102,9 @@ class InnerTube(
     /** Signed in with a brand channel in use (for the diagnostics). */
     val brandChannel: Boolean get() = current.isLoggedIn && onBehalfOfUser() != null
 
+    /** Requests go without the brand delegation and visitor id since one was refused (for the diagnostics). */
+    val plainNow: Boolean get() = plainContext
+
     private fun cookieMap(): Map<String, String> = current.cookie.split(";")
         .mapNotNull { part ->
             val i = part.indexOf('=')

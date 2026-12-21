@@ -544,18 +544,40 @@ class MixTempo(
                 }
                 android.net.Uri.fromFile(file)
             }
-            return analyse({ decodeAll(uri) ?: throw java.io.IOException("couldn't decode its audio") }, onSamples = { pcm, count, rate ->
-                // The waveform progress bar's outline, from the same audio (1.7.4).
-                waves?.let { w -> runCatching { w.put(id, com.prism.music.data.SongWaves.outline(pcm, count)) } }
-                // Debug builds keep the decoded audio when asked (adb shell touch …/files/mix_dump), for tuning [Tempo.analyze].
-                if (com.prism.music.BuildConfig.DEBUG) context.getExternalFilesDir(null)?.let { dir ->
-                    if (File(dir, "mix_dump").exists()) runCatching {
-                        val bb = java.nio.ByteBuffer.allocate(count * 4).order(ByteOrder.LITTLE_ENDIAN)
-                        for (i in 0 until count) bb.putFloat(pcm[i])
-                        File(dir, "mix_${id}_$rate.f32").writeBytes(bb.array())
-                    }
-                }
-            }).also { s ->
+            var dumpOut: java.io.BufferedOutputStream? = null
+            var dumpFile: File? = null
+            var scanned = false
+            val dumpBuf = if (com.prism.music.BuildConfig.DEBUG && context.getExternalFilesDir(null)?.let { File(it, "mix_dump").exists() } == true) {
+                java.nio.ByteBuffer.allocate(STREAM_CHUNK * 4).order(ByteOrder.LITTLE_ENDIAN)
+            } else null
+            return try {
+                analyseStream(
+                    feed = { onChunk ->
+                        decodeStream(uri) { samples, len, rate ->
+                            // Debug builds keep the decoded audio when asked (adb shell touch …/files/mix_dump), for tuning [Tempo.analyze].
+                            if (dumpBuf != null) runCatching {
+                                val out = dumpOut ?: context.getExternalFilesDir(null)?.let { dir ->
+                                    File(dir, "mix_${id}_$rate.f32").also { dumpFile = it }.outputStream().buffered().also { dumpOut = it }
+                                }
+                                if (out != null) {
+                                    dumpBuf.clear()
+                                    for (i in 0 until len) dumpBuf.putFloat(samples[i])
+                                    out.write(dumpBuf.array(), 0, len * 4)
+                                }
+                            }
+                            onChunk(samples, len, rate)
+                        }
+                    },
+                    onWave = { wave ->
+                        // The waveform progress bar's outline, from the same audio (1.7.4).
+                        waves?.let { w -> runCatching { w.put(id, wave) } }
+                    },
+                )?.also { scanned = true } ?: throw java.io.IOException("couldn't decode its audio")
+            } finally {
+                runCatching { dumpOut?.close() }
+                // A scan that failed or came back empty (under 20 s) leaves no dump behind.
+                if (!scanned) runCatching { dumpFile?.delete() }
+            }.also { s ->
                 // Automix's shape of the song (energy and bass a second at a time), beside its outline (1.8.8).
                 s.shape?.let { shape -> waves?.let { w -> runCatching { w.putShape(id, shape) } } }
             }
@@ -564,20 +586,18 @@ class MixTempo(
         }
     }
 
-    /** A song as mono PCM: the first [count] samples of [pcm], at [rate], and its loudest sample before (0 … 1). */
-    internal class Decoded(val pcm: FloatArray, val count: Int, val rate: Int, val peak: Float)
-
     /**
-     * The whole file as mono PCM, decimated to roughly 11 kHz. One array, sized from the song's length (it used to grow
-     * by doubling, 4 + 8 + 16 MB for a song of 12, and be copied once more at the end).
+     * Decodes [uri] to mono PCM (~11–12 kHz) in pieces, handing each chunk (at most [STREAM_CHUNK] samples, in one
+     * reused array) to [onChunk] instead of holding the whole song in memory. Returns the loudest sample seen (0 … 1),
+     * or negative if the audio had no audio track or was shorter than 20 seconds.
      */
-    private fun decodeAll(uri: android.net.Uri): Decoded? {
+    private fun decodeStream(uri: android.net.Uri, onChunk: (samples: FloatArray, length: Int, rate: Int) -> Unit): Float {
         val ex = MediaExtractor()
         var codec: MediaCodec? = null
         try {
             ex.setDataSource(context, uri, null)
             val track = (0 until ex.trackCount).firstOrNull { ex.getTrackFormat(it).getString(MediaFormat.KEY_MIME)?.startsWith("audio/") == true }
-                ?: return null
+                ?: return -1f
             ex.selectTrack(track)
             val fmt = ex.getTrackFormat(track)
             val dec = MediaCodec.createDecoderByType(fmt.getString(MediaFormat.KEY_MIME)!!).also { codec = it }
@@ -587,7 +607,8 @@ class MixTempo(
             var channels = fmt.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
             var isFloat = false
             var factor = max(1, rate / 11025)
-            var out = FloatArray(decodedSize(if (fmt.containsKey(MediaFormat.KEY_DURATION)) fmt.getLong(MediaFormat.KEY_DURATION) / 1000 else 0, rate / factor))
+            val chunk = FloatArray(STREAM_CHUNK)
+            var chunkLen = 0
             var count = 0
             val mono = Downmix()
             val info = MediaCodec.BufferInfo()
@@ -619,20 +640,26 @@ class MixTempo(
                     buf.position(info.offset)
                     buf.limit(info.offset + info.size)
                     val frames = info.size / (channels * (if (isFloat) 4 else 2))
+                    val sr = rate / factor
                     mono.add(buf, frames, channels, isFloat, factor) { v ->
-                        if (count == out.size) out = out.copyOf(out.size + out.size / 2)
-                        out[count++] = v
+                        chunk[chunkLen++] = v
+                        count++
+                        if (chunkLen == chunk.size) {
+                            onChunk(chunk, chunkLen, sr)
+                            chunkLen = 0
+                        }
                     }
                     dec.releaseOutputBuffer(o, false)
                     if (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) break
-                    if (count > MAX_SECONDS * (rate / factor)) break
+                    if (count > MAX_SECONDS * sr) break
                 } else if (inputDone && o == MediaCodec.INFO_TRY_AGAIN_LATER && count > 0) {
                     break
                 }
             }
             val sr = rate / factor
-            if (count < sr * 20) return null
-            return Decoded(out, count, sr, mono.peak)
+            if (chunkLen > 0) onChunk(chunk, chunkLen, sr)
+            if (count < sr * 20) return -1f
+            return mono.peak
         } finally {
             runCatching { codec?.stop() }
             runCatching { codec?.release() }
@@ -644,51 +671,65 @@ class MixTempo(
         private const val TAG = "PrismMix"
         /** DJ mode's quick scans running at once. */
         private const val QUICK_AT_ONCE = 3
-
-        /** Room for a song of [lengthMs] at [rate], with a little over; a song whose length isn't known starts at 3 minutes. */
-        internal fun decodedSize(lengthMs: Long, rate: Int): Int {
-            val seconds = (if (lengthMs > 0) lengthMs / 1000 else 180L).coerceAtMost(MAX_SECONDS.toLong()) + 2
-            return (seconds * rate).toInt().coerceAtLeast(1024)
-        }
+        /** Samples per streaming decode chunk (~16 KB of floats). */
+        internal const val STREAM_CHUNK = 4096
 
         /**
-         * A song's scan from its decoded samples ([decode]; [onSamples] sees them too: the waveform's outline). The
-         * samples (a song's are about 11 MB) are read in [hear] and let go when it returns: the steps after it (a wait of
-         * its turn, Energy's brightness, the tempo) and the result hold only what was read from them (A16 heap dump,
-         * 1.8.7.5). [step] is each analysis step waiting its turn ([ease]).
+         * Streaming scan: [feed] decodes the song in pieces and passes each chunk to its callback, returning the
+         * loudest sample seen (0 … 1) or negative if decoding failed / was too short. Loudness, bands, key, waveform
+         * outline, and song shape all update incrementally so no full-song PCM buffer is ever allocated.
          */
-        internal fun analyse(
-            decode: () -> Decoded,
-            onSamples: (pcm: FloatArray, count: Int, rate: Int) -> Unit = { _, _, _ -> },
+        internal fun analyseStream(
+            feed: (onChunk: (samples: FloatArray, length: Int, rate: Int) -> Unit) -> Float,
+            onWave: (FloatArray) -> Unit = {},
             step: () -> Unit = ::ease,
-        ): Scan {
-            val heard = hear(decode, onSamples, step)
+        ): Scan? {
+            val heard = hearStream(feed, onWave) ?: return null
             step()
-            // Energy's brightness from the same bands as the tempo (1.8.3; no extra pass).
             val brightness = runCatching { Energy.brightness(heard.bands) }.getOrNull()
             return Scan(Tempo.analyze(heard.bands, heard.frameMs, offsetMs = heard.offsetMs), heard.lufs, heard.key, heard.peakDb, brightness, heard.shape)
         }
 
+        /** Runs all sample-level streaming accumulators in one pass and drops them before tempo analysis. */
+        private fun hearStream(
+            feed: (onChunk: (samples: FloatArray, length: Int, rate: Int) -> Unit) -> Float,
+            onWave: (FloatArray) -> Unit,
+        ): Heard? {
+            var sr = 0
+            var loudness: LoudnessStream? = null
+            var bandStream: VideoSync.BandStream? = null
+            var keyStream: KeyDetector.Stream? = null
+            var shapeStream: SongShape.Stream? = null
+            var waveStream: com.prism.music.data.SongWaves.OutlineStream? = null
+            val peak = feed { samples, length, rate ->
+                if (length <= 0) return@feed
+                if (sr == 0) {
+                    sr = rate
+                    loudness = LoudnessStream(rate)
+                    bandStream = VideoSync.BandStream(rate)
+                    keyStream = KeyDetector.Stream(rate)
+                    shapeStream = SongShape.Stream(rate)
+                    waveStream = com.prism.music.data.SongWaves.OutlineStream(rate)
+                }
+                loudness!!.add(samples, length)
+                bandStream!!.add(samples, length)
+                keyStream!!.add(samples, length)
+                shapeStream!!.add(samples, length)
+                waveStream!!.add(samples, length)
+            }
+            if (peak < 0f || sr <= 0) return null
+            val lufs = loudness!!.finish()?.let { it + MONO_TO_STEREO_DB }
+            onWave(waveStream!!.finish())
+            val key = runCatching { keyStream!!.finish() }.getOrNull()
+            val shape = runCatching { shapeStream!!.finish() }.getOrNull()
+            val bands = bandStream!!.finish()
+            val frameMs = (sr / 100) * 1000.0 / sr
+            val peakDb = peak.takeIf { it > 0f }?.let { (20 * kotlin.math.log10(it.toDouble())).toFloat() }
+            return Heard(lufs, bands, frameMs, VideoSync.WINDOW / 2 * 1000.0 / sr, key, peakDb, shape)
+        }
+
         /** What a scan reads straight from the samples, and none of the samples themselves. */
         private class Heard(val lufs: Float?, val bands: Array<FloatArray>, val frameMs: Double, val offsetMs: Double, val key: MusicKey?, val peakDb: Float?, val shape: SongShape?)
-
-        /** The only frame that holds the decoded samples: they go when it returns. */
-        private fun hear(decode: () -> Decoded, onSamples: (pcm: FloatArray, count: Int, rate: Int) -> Unit, step: () -> Unit): Heard {
-            val decoded = decode()
-            val pcm = decoded.pcm; val rate = decoded.rate; val count = decoded.count
-            val lufs = integratedLoudness(pcm, rate, count)?.let { it + MONO_TO_STEREO_DB }
-            onSamples(pcm, count, rate)
-            // The analysis steps are seconds of work each on a slow phone: each waits its turn too ([ease]).
-            step()
-            val bands = VideoSync.bandFeatures(pcm, rate, count)
-            val frameMs = (rate / 100) * 1000.0 / rate
-            step()
-            val key = runCatching { KeyDetector.detect(pcm, rate, count) }.getOrNull()
-            val peakDb = decoded.peak.takeIf { it > 0f }?.let { (20 * kotlin.math.log10(it.toDouble())).toFloat() }
-            // Automix's shape: one pass of two low-passes over the samples, about half a kilobyte kept (1.8.8).
-            val shape = runCatching { SongShape.of(pcm, count, rate) }.getOrNull()
-            return Heard(lufs, bands, frameMs, VideoSync.WINDOW / 2 * 1000.0 / rate, key, peakDb, shape)
-        }
 
         /** When the sound last ran dry (SystemClock.elapsedRealtime; set by the playback service). */
         @Volatile var lastUnderrunAt = 0L
@@ -818,6 +859,55 @@ class MixTempo(
             var gatedSum = 0.0; var gatedCount = 0
             for (b in 0 until blocks) if (powers[b] > 0 && lufs(powers[b]) > -70 && lufs(powers[b]) > relative) { gatedSum += powers[b]; gatedCount++ }
             return lufs(if (gatedCount > 0) gatedSum / gatedCount else loudSum / loudCount).toFloat()
+        }
+
+        /** Streaming equivalent of [integratedLoudness]: reads mono PCM in pieces without holding the whole song. */
+        internal class LoudnessStream(private val rate: Int) {
+            private val block = (0.4 * rate).toInt()
+            private val hop = (0.1 * rate).toInt().coerceAtLeast(1)
+            private val shelf = if (rate > 0) biquadHighShelf(rate, 1681.974450955533, 3.999843853973347, 0.7071752369554196) else DoubleArray(5)
+            private val pass = if (rate > 0) biquadHighPass(rate, 38.13547087602444, 0.5003270373238773) else DoubleArray(5)
+            private val sums = DoubleArray(max(1, block + 1))
+            private var powers = DoubleArray(1024)
+            private var blocks = 0
+            private var nextEnd = block
+            private var done = 0
+            private var sum = 0.0
+            private var s1 = 0.0; private var s2 = 0.0; private var p1 = 0.0; private var p2 = 0.0
+
+            fun add(pcm: FloatArray, length: Int = pcm.size) {
+                if (rate <= 0 || block <= 0) return
+                val ring = block + 1
+                for (i in 0 until length) {
+                    val x = pcm[i].toDouble()
+                    val y1 = shelf[0] * x + s1
+                    s1 = shelf[1] * x - shelf[3] * y1 + s2
+                    s2 = shelf[2] * x - shelf[4] * y1
+                    val y2 = pass[0] * y1 + p1
+                    p1 = pass[1] * y1 - pass[3] * y2 + p2
+                    p2 = pass[2] * y1 - pass[4] * y2
+                    sum += y2 * y2
+                    done++
+                    sums[done % ring] = sum
+                    if (done == nextEnd) {
+                        if (blocks == powers.size) powers = powers.copyOf(powers.size * 2)
+                        powers[blocks++] = (sum - sums[(done - block) % ring]) / block
+                        nextEnd += hop
+                    }
+                }
+            }
+
+            fun finish(): Float? {
+                if (rate <= 0 || done < block + hop) return null
+                fun lufs(power: Double) = -0.691 + 10 * kotlin.math.log10(power)
+                var loudSum = 0.0; var loudCount = 0
+                for (b in 0 until blocks) if (powers[b] > 0 && lufs(powers[b]) > -70) { loudSum += powers[b]; loudCount++ }
+                if (loudCount == 0) return null
+                val relative = lufs(loudSum / loudCount) - 10
+                var gatedSum = 0.0; var gatedCount = 0
+                for (b in 0 until blocks) if (powers[b] > 0 && lufs(powers[b]) > -70 && lufs(powers[b]) > relative) { gatedSum += powers[b]; gatedCount++ }
+                return lufs(if (gatedCount > 0) gatedSum / gatedCount else loudSum / loudCount).toFloat()
+            }
         }
 
         /** [b0, b1, b2, a1, a2] (a0 = 1) for a high shelf (RBJ's cookbook, as BS.1770's stage 1 at any sample rate). */

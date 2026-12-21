@@ -79,6 +79,30 @@ class HistoryShuffleOrder(private val order: IntArray, private val current: () -
     }
 
     /**
+     * I231 (#767): the order with [target] straight after [from] as in [playingNext], and the songs that were between
+     * them (still to come, now passed over) moved to just before [from], so they sit in the history and the order
+     * carries on after [target] with what came after it. Previous from [target] still comes back to [from]. Nothing
+     * changes when [target] isn't ahead of [from]. Those [carried] says to keep (the listener's own queued songs, with
+     * "Next, in the order added") aren't passed over: they follow [target], in their order.
+     */
+    fun skippingTo(from: Int, target: Int, carried: (Int) -> Boolean = { false }): HistoryShuffleOrder {
+        if (from !in order.indices || target !in order.indices || from == target) return this
+        val list = order.toMutableList()
+        val a = list.indexOf(from)
+        val b = list.indexOf(target)
+        if (b <= a) return this
+        val between = list.subList(a + 1, b).toList()
+        val (kept, passed) = between.partition(carried)
+        val result = list.subList(0, a).toMutableList()
+        result.addAll(passed)
+        result.add(from)
+        result.add(target)
+        result.addAll(kept)
+        result.addAll(list.subList(b + 1, list.size))
+        return HistoryShuffleOrder(result.toIntArray(), current)
+    }
+
+    /**
      * The order with [index] moved to just after (or before) [beside]: a song dragged in the shuffled queue moves in the
      * play order, which is what the queue shows while shuffled. Nothing moves when either isn't in the order.
      */
@@ -87,6 +111,20 @@ class HistoryShuffleOrder(private val order: IntArray, private val current: () -
         val list = order.toMutableList()
         list.remove(index)
         list.add(list.indexOf(beside) + if (after) 1 else 0, index)
+        return HistoryShuffleOrder(list.toIntArray(), current)
+    }
+
+    /**
+     * 1.8.8.5 check: the order with [indices] (in their order) straight after [beside]: songs added with "Next, in the
+     * order added" play after the listener's songs queued before them, wherever their queue index puts them
+     * ([cloneAndInsert] goes by the index, which shuffled says little about where they play). Nothing moves when any
+     * isn't in the order.
+     */
+    fun following(beside: Int, indices: List<Int>): HistoryShuffleOrder {
+        if (beside !in order.indices || beside in indices || indices.any { it !in order.indices } || indices.toSet().size != indices.size) return this
+        val moving = indices.toHashSet()
+        val list = order.filterNot { it in moving }.toMutableList()
+        list.addAll(list.indexOf(beside) + 1, indices)
         return HistoryShuffleOrder(list.toIntArray(), current)
     }
 
@@ -124,7 +162,9 @@ class HistoryShuffleOrder(private val order: IntArray, private val current: () -
 @OptIn(UnstableApi::class)
 fun ExoPlayer.replaceKeepingOrder(index: Int, item: MediaItem) {
     val before = shuffleOrder as? HistoryShuffleOrder
-    replaceMediaItem(index, item)
+    // I111: another form of a song the listener queued is still the one they queued.
+    val keep = getMediaItemAt(index).queuedMark && item.mediaMetadata.extras?.containsKey(EXTRA_QUEUED) != true
+    replaceMediaItem(index, if (keep) item.withQueuedMark(true) else item)
     val after = shuffleOrder as? HistoryShuffleOrder ?: return
     if (before != null && before.length == mediaItemCount && !after.sameOrderAs(before)) setShuffleOrder(before)
 }

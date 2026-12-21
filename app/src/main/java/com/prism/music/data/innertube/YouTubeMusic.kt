@@ -55,6 +55,61 @@ class YouTubeMusic(
     private val onPairs: (List<Pair<Song, String>>) -> Unit = {},
 ) {
     companion object {
+        private val headerSep = Regex("\\s*[•·]\\s*")
+
+        /**
+         * Reads a playlist page's header from a YouTube Music `browse` response.
+         * Keeps the full `secondSubtitle` length (including days, e.g. "3 days, 57 minutes") and strips the duplicate
+         * privacy label from `subtitle` when `privacy` is already shown on the details line (#659).
+         */
+        internal fun parsePlaylistHeader(res: JsonObject, playlistId: String, signedIn: Boolean = false): CollectionPage {
+            // The account's own playlists come with an edit header (and their visibility in it).
+            val editable = res.findFirst("musicEditablePlaylistDetailHeaderRenderer")
+            val header = res.findFirst("musicResponsiveHeaderRenderer")
+                ?: editable.findFirst("musicResponsiveHeaderRenderer")
+                ?: res.findFirst("musicDetailHeaderRenderer")
+            val owned = editable != null && signedIn
+            val privacy = if (owned) editable.findFirst("musicPlaylistEditHeaderRenderer").str("privacy") else null
+            val strapline = header.obj("straplineTextOne").text()
+            val rawSubtitle = strapline ?: header.obj("subtitle").text() ?: ""
+            val subtitle = if (strapline != null) rawSubtitle else cleanPlaylistSubtitle(rawSubtitle, privacy)
+            return CollectionPage(
+                id = playlistId.removePrefix("VL"),
+                kind = CollectionKind.PLAYLIST,
+                title = header.obj("title").text() ?: "Playlist",
+                subtitle = subtitle,
+                secondSubtitle = header.obj("secondSubtitle").text() ?: "",
+                description = header.obj("description").findFirst("description").text(),
+                thumbnail = header.obj("thumbnail").bestThumbnail(),
+                songs = emptyList(),
+                playlistId = playlistId.removePrefix("VL"),
+                owned = owned,
+                privacy = privacy,
+            )
+        }
+
+        internal fun cleanPlaylistSubtitle(subtitle: String, privacy: String?): String {
+            if (subtitle.isBlank() || privacy == null) return subtitle
+            val drop = when (privacy.uppercase()) {
+                "PRIVATE" -> "private"
+                "UNLISTED" -> "unlisted"
+                "PUBLIC" -> "public"
+                else -> return subtitle
+            }
+            return subtitle.split(headerSep)
+                .map { it.trim() }
+                .filter { it.isNotEmpty() && !it.equals("playlist", ignoreCase = true) && !it.equals(drop, ignoreCase = true) }
+                .joinToString(" • ")
+        }
+
+        /**
+         * L2 (1.8.8.5, #605): what of [ids] can go in a YouTube playlist: video ids (11 letters, digits, - and _), once
+         * each, in order. A local file's, a feed episode's or any other id stays out of the request.
+         */
+        fun videoIdsFor(ids: List<String>): List<String> = ids.filter { VIDEO_ID.matches(it) }.distinct()
+
+        private val VIDEO_ID = Regex("[A-Za-z0-9_-]{11}")
+
         /** An artist page "id" that's looked up by name ([artistIdByName]). */
         const val ARTIST_BY_NAME = "name:"
 
@@ -68,6 +123,12 @@ class YouTubeMusic(
          * 1.7.9 (#202: "Punk Rocky"'s video runs 62 s past the song).
          */
         internal const val LONGER_VIDEO_SEC = 90
+        /**
+         * #588/#670: a video uploaded on the credited artist's own channel may have a longer intro/outro (e.g. Drake's
+         * "God's Plan", 357 s for a 199 s song): allow up to 240 s longer when `officialChannel` matches a credited artist.
+         * 240 since 1.8.9.5 (I219: Ella Langley's own "Choosin' Texas" runs 422 s for a 232 s song, 190 s over).
+         */
+        internal const val OWN_CHANNEL_LONGER_SEC = 240
         /**
          * How much shorter than its song an artist's own video may run (#383, 1.8.5): a film song's video is the scene's
          * cut of it, often 10 to 35 s short of the soundtrack's song ("Peniviti" 289 s for 310, "Kaun Tujhe" 216 for 242,
@@ -83,9 +144,14 @@ class YouTubeMusic(
 
         /** The account's "New episodes" list (podcasts it follows), which YouTube makes itself; "SE" is "Episodes for later". */
         const val NEW_EPISODES = "RDPN"
+        /** The account's "Episodes for later" list (#646, #672). */
+        const val EPISODES_FOR_LATER = "SE"
+
+        /** Whether [id] is the account's "Episodes for later" list ("SE" / "VLSE"). */
+        fun isEpisodesForLater(id: String) = id.removePrefix("VL") == EPISODES_FOR_LATER
 
         /** One of the account's own lists of podcast episodes, which open as a page of episodes (not a radio). */
-        fun isEpisodeList(id: String) = id.removePrefix("VL").let { it == NEW_EPISODES || it == "SE" }
+        fun isEpisodeList(id: String) = id.removePrefix("VL").let { it == NEW_EPISODES || it == EPISODES_FOR_LATER }
 
         /**
          * A playlist page's rows as songs: song rows, and episode rows (`musicMultiRowListItemRenderer`), which is how
@@ -115,15 +181,47 @@ class YouTubeMusic(
             "telugu", "tamil", "hindi", "malayalam", "kannada", "bengali", "marathi", "punjabi", "gujarati", "odia", "bhojpuri",
         )
         private val VARIOUS = setOf("variousartist", "variousartists")
+        /**
+         * I219 (1.8.9.5): what a bracket may say about a release's wording without naming another recording: "Gin and Juice
+         * (Explicit)", "(Clean)". Only inside brackets (a song can be named "Clean"), and only these words alone.
+         */
+        private val EDITION_WORDS = setOf("explicit", "clean", "uncensored", "censored", "dirty", "edited")
+        /** What a video's own label may add in its bracket: "(Official HD Video - Edited)", "(Official Video - Extended Version)". */
+        private val VIDEO_CUT_WORDS = setOf("version", "extended", "original", "full")
+        /** Whole brackets that describe a music video's staging: "NKEMAKONAM (THE MOVIE)". */
+        private val FILM_PHRASES = setOf("the movie", "short film", "the short film")
+        /**
+         * I219: the cut a release is sold as, not another recording: YouTube Music has Stromae's "Alors on danse" only as
+         * "(Radio Edit)". Taken only when no song of the plain title fits.
+         */
+        private val RELEASE_TAG = Regex("""\s*[(\[]\s*(?:radio edit|radio version|single version|single edit|album version)\s*[)\]]""", RegexOption.IGNORE_CASE)
+        /** "… ft. Joeboy & Kuami Eugene" outside brackets (up to the next bracket). */
+        private val OPEN_FEAT = Regex("""\s(?:ft\.|feat\.|featuring\s)[^(\[|]*""", RegexOption.IGNORE_CASE)
+        /** A take word an unbracketed "ft. …" may run into ("Water ft. Travis Scott Remix"): then it isn't dropped (second read). */
+        private val TAKE_TAIL = Regex("""\b(?:remix|mix|live|acoustic|version|edit|slowed|sped|reverb|instrumental|cover|karaoke|extended|demo|session|unplugged|rework|vip|bootleg|flip|refix)\b""", RegexOption.IGNORE_CASE)
+        /** A title that calls itself the official video: "(Official Music Video)", "Official HD Video". */
+        private val OFFICIAL_VIDEO = Regex("""\bofficial\b[\p{L}\s]{0,12}\bvideo\b""", RegexOption.IGNORE_CASE)
+
+        /** Whether a bracket's text ([inside], lowercase) says nothing about which recording it is. */
+        private fun saysNothingOfTheTake(inside: String): Boolean {
+            val words = inside.split(Regex("[^\\p{L}\\p{N}]+")).filter { it.isNotEmpty() }
+            if (words.isEmpty()) return false
+            // "(Official Video)" is the video's.
+            if (words.all { it in VIDEO_WORDS }) return true
+            // "(Explicit)", "(Dirty Version)"; with "video" in it, the video's own cut too.
+            if (words.all { it in VIDEO_WORDS || it in EDITION_WORDS || it == "version" } && words.any { it in EDITION_WORDS }) return true
+            if ("video" in words && words.all { it in VIDEO_WORDS || it in EDITION_WORDS || it in VIDEO_CUT_WORDS }) return true
+            if (words.joinToString(" ") in FILM_PHRASES) return true
+            // A sung hook as a subtitle: CKay's "love nwantiti (ah ah ah)".
+            if (words.size >= 2 && words[0].length <= 3 && words[0].all { it.isLetter() } && words.all { it == words[0] }) return true
+            // "(Telugu)" / "(Telugu Version)" is the dub's language, checked apart.
+            return words.any { it in LANGUAGES } && words.all { it in LANGUAGES || it == "version" }
+        }
 
         private fun matchNorm(s: String) = s.lowercase()
             .replace(FROM_TAG, " ")
             .replace(FEAT_TAG, " ")
-            .replace(SONG_FOR_VIDEO_BRACKETS) { m ->
-                val words = m.value.trim('(', ')', '[', ']', ' ').split(Regex("\\s+"))
-                // "(Official Video)" is the video's; "(Telugu)" / "(Telugu Version)" the dub's language, checked apart.
-                if (words.all { it in VIDEO_WORDS } || (words.any { it in LANGUAGES } && words.all { it in LANGUAGES || it == "version" })) " " else m.value
-            }
+            .replace(SONG_FOR_VIDEO_BRACKETS) { m -> if (saysNothingOfTheTake(m.value.trim('(', ')', '[', ']', ' '))) " " else m.value }
             .replace(Regex("\\b(${VIDEO_WORDS.joinToString("|")})\\b"), " ")
             .replace(Regex("[^\\p{L}\\p{N}]"), "")
 
@@ -174,7 +272,20 @@ class YouTubeMusic(
         internal fun songForVideoQuery(video: Song): String? {
             val (rawTitle, artistName) = videoParts(video)
             if (matchNorm(rawTitle).isBlank()) return null
-            return "${rawTitle.replace(FROM_TAG, " ").replace(Regex("\\(.*?\\)|\\[.*?]"), " ").trim()} $artistName".trim()
+            return "${rawTitle.replace(FROM_TAG, " ").replace(SONG_FOR_VIDEO_BRACKETS, " ").trim()} $artistName".trim()
+        }
+
+        /**
+         * I219: [songForVideoQuery] with the brackets that name a recording kept ("Water (Remix) Tyla"): without them the
+         * search gives the plain song, which the matcher then refuses. Null when the title has none.
+         */
+        internal fun songForVideoTakeQuery(video: Song): String? {
+            val (rawTitle, artistName) = videoParts(video)
+            val kept = rawTitle.replace(FROM_TAG, " ").replace(FEAT_TAG, " ")
+                .replace(SONG_FOR_VIDEO_BRACKETS) { m -> if (matchNorm(m.value).isBlank()) " " else m.value }
+                .replace(Regex("\\s+"), " ").trim()
+            if (matchNorm(rawTitle).isBlank()) return null
+            return "$kept $artistName".trim().takeIf { SONG_FOR_VIDEO_BRACKETS.containsMatchIn(kept) }
         }
 
         /**
@@ -232,19 +343,33 @@ class YouTubeMusic(
             val title = matchNorm(rawTitle)
             if (title.isBlank()) return null
             // A label's title whose last "Song" was kept as the name's ([withoutLabelTail]) may still mean the song without it.
-            val titles = setOfNotNull(title, matchNorm(rawTitle.replace(LABEL_TAIL, "")).takeIf { "| " in video.title && it.isNotBlank() })
+            // I219: "ft. …" written outside brackets names who else is on it, as "(feat. …)" does.
+            val titles = setOfNotNull(
+                title,
+                matchNorm(rawTitle.replace(LABEL_TAIL, "")).takeIf { "| " in video.title && it.isNotBlank() },
+                OPEN_FEAT.find(rawTitle)?.takeIf { !TAKE_TAIL.containsMatchIn(it.value) }?.let { matchNorm(rawTitle.replace(OPEN_FEAT, " ")) }?.takeIf { it.isNotBlank() },
+            )
             val artist = matchNorm(artistName)
             val videoLanguages = languages(video.title)
             // An artist's own music video often runs longer than the song (an intro, a scene after it: "bad guy", 206 s for a
             // 194 s song), so it may be up to a minute and a half longer, never much shorter. A live or acoustic take is told apart by
             // its title, so the lengths only matter beyond that.
             val ownTake = !MusicVideoMatch.otherTake(video.title)
+            fun isOwnChannel(s: Song): Boolean {
+                val songArtists = s.artists.map { MusicVideoMatch.norm(it.name) }.filter { it.isNotBlank() }.toSet()
+                if (songArtists.isEmpty()) return false
+                return video.artists.any { a ->
+                    val ch = MusicVideoMatch.officialChannel(MusicVideoMatch.norm(a.name))
+                    ch.isNotBlank() && ch in songArtists
+                }
+            }
             fun lengthFits(s: Song): Boolean {
                 // [anyLength]: only its cover is wanted (Reddit 1.7.9: "Carl Sagan"'s video is a 3:29 edit of the 3:53 song),
                 // never its sound, so another length of the same title by the same artist is the same release.
                 if (anyLength || video.durationSec <= 0 || s.durationSec <= 0) return true
                 val longer = video.durationSec - s.durationSec
-                return if (ownTake) longer in -SHORTER_VIDEO_SEC..LONGER_VIDEO_SEC else kotlin.math.abs(longer) <= SONG_FOR_VIDEO_SLACK_SEC
+                val maxLonger = if (isOwnChannel(s)) OWN_CHANNEL_LONGER_SEC else LONGER_VIDEO_SEC
+                return if (ownTake) longer in -SHORTER_VIDEO_SEC..maxLonger else kotlin.math.abs(longer) <= SONG_FOR_VIDEO_SLACK_SEC
             }
             fun byArtist(s: Song, a: String) = s.artists.any { x -> sameArtistName(matchNorm(x.name), a) }
             // Any of the video's artists will do (#383, 1.8.5): YouTube lists a film video's singers in another order than
@@ -252,14 +377,26 @@ class YouTubeMusic(
             val credited = video.artists.map { matchNorm(it.name) }.filter { it.isNotBlank() }
             fun byAnyArtist(s: Song) = byArtist(s, artist) || credited.any { byArtist(s, it) }
             // Only an exact title counts; a near miss would put the wrong song's lyrics on the video. A Telugu dub isn't the Tamil song.
-            val titled = results.filter { s ->
-                !s.isVideo && matchNorm(s.title) in titles && languages(s.title).let { l -> l.isEmpty() || videoLanguages.isEmpty() || l.any { it in videoLanguages } }
-            }
+            fun sameLanguage(s: Song) = languages(s.title).let { l -> l.isEmpty() || videoLanguages.isEmpty() || l.any { it in videoLanguages } }
+            val titled = results.filter { s -> !s.isVideo && matchNorm(s.title) in titles && sameLanguage(s) }
             val fits = titled.filter { s -> (artist.isBlank() || byAnyArtist(s)) && lengthFits(s) }
             // #383: a label's upload ("Junglee Music Telugu") of a soundtrack YouTube credits to "Various Artists" names no
             // singer to compare: it counts only as the one song of that title the search gives, and of a fitting length.
-            val chosen = fits.ifEmpty {
+            val various = fits.ifEmpty {
                 titled.singleOrNull()?.takeIf { s -> s.artists.isNotEmpty() && s.artists.all { matchNorm(it.name) in VARIOUS } && lengthFits(s) }?.let(::listOf).orEmpty()
+            }
+            // I219: no song of the plain title: the same title sold as its radio edit or single version.
+            val released = various.ifEmpty {
+                results.filter { s ->
+                    !s.isVideo && RELEASE_TAG.containsMatchIn(s.title) && matchNorm(s.title.replace(RELEASE_TAG, " ")) in titles &&
+                        sameLanguage(s) && (artist.isBlank() || byAnyArtist(s)) && lengthFits(s)
+                }
+            }
+            // I219: an official video may be a cut-down edit of a long song (Eminem's "Beautiful": 255 s of 393). Only the
+            // artist's own upload that calls itself the official video, and never under three fifths of the song.
+            val chosen = released.ifEmpty {
+                if (!ownTake || video.durationSec <= 0 || !OFFICIAL_VIDEO.containsMatchIn(video.title)) emptyList()
+                else titled.filter { s -> isOwnChannel(s) && s.durationSec > video.durationSec && video.durationSec * 5 >= s.durationSec * 3 }
             }
             // #383 (1.8.7): a label's upload credits whom it likes ("Dandiya India": Mukesh, the song Suchitra): the same title
             // and a fitting length, but nobody shared. Only kept for a confirmation that doesn't rest on names.
@@ -583,6 +720,7 @@ class YouTubeMusic(
                 album = s.album ?: albumRef,
                 thumbnail = s.thumbnail ?: thumb,
                 explicit = s.explicit || song?.explicit == true,
+                unavailable = s.unavailable,
             )
         }
         // Each song as the page shows it (its album and cover filled in), with the video it was listed as.
@@ -648,39 +786,54 @@ class YouTubeMusic(
         }
     }
 
-    /** A playlist's songs' setVideoIds (what removing one from an owned playlist needs), by video id. */
-    private fun setVideoIdsIn(node: JsonElement?): Map<String, String> =
-        node.findAll("musicResponsiveListItemRenderer").mapNotNull { r ->
-            val id = r.str("playlistItemData", "videoId") ?: return@mapNotNull null
-            r.str("playlistItemData", "playlistSetVideoId")?.let { id to it }
-        }.toMap()
+    /**
+     * A playlist's songs' or episodes' setVideoIds (what removing or moving one needs), by video id.
+     * Song rows carry `playlistItemData.playlistSetVideoId`; episode rows (`musicMultiRowListItemRenderer`, e.g.
+     * "Episodes for later" #646/#672) may carry it there or inside their menu's `ACTION_REMOVE_VIDEO` endpoint.
+     */
+    internal fun setVideoIdsIn(node: JsonElement?): Map<String, String> {
+        val out = LinkedHashMap<String, String>()
+        fun readRow(r: JsonObject, fallbackVideoId: String?) {
+            val directId = r.str("playlistItemData", "videoId") ?: fallbackVideoId
+            val directSlot = r.str("playlistItemData", "playlistSetVideoId")
+            if (directId != null && !directSlot.isNullOrBlank()) {
+                out.putIfAbsent(directId, directSlot)
+                return
+            }
+            for (ep in r.findAll("playlistEditEndpoint")) {
+                for (action in ep.arr("actions") ?: continue) {
+                    val slot = action.str("setVideoId")?.takeIf { it.isNotBlank() } ?: continue
+                    val vid = action.str("removedVideoId") ?: directId ?: continue
+                    out.putIfAbsent(vid, slot)
+                }
+            }
+        }
+        node.findAll("musicResponsiveListItemRenderer").forEach { r -> readRow(r, null) }
+        node.findAll("musicMultiRowListItemRenderer").forEach { r ->
+            val vid = r.str("onTap", "watchEndpoint", "videoId")
+                ?: r.str("overlay", "musicItemThumbnailOverlayRenderer", "content", "musicPlayButtonRenderer", "playNavigationEndpoint", "watchEndpoint", "videoId")
+            readRow(r, vid)
+        }
+        return out
+    }
 
     suspend fun playlist(playlistId: String): CollectionPage {
         val browseId = if (playlistId.startsWith("VL")) playlistId else "VL$playlistId"
         val res = browse(browseId)
-        // The account's own playlists come with an edit header (and their visibility in it).
         val editable = res.findFirst("musicEditablePlaylistDetailHeaderRenderer")
         val header = res.findFirst("musicResponsiveHeaderRenderer")
             ?: editable.findFirst("musicResponsiveHeaderRenderer")
             ?: res.findFirst("musicDetailHeaderRenderer")
         val shelf = res.findFirst("musicPlaylistShelfRenderer") ?: res.findFirst("musicShelfRenderer")
         val songs = playlistRows(shelf)
-        val owned = editable != null && api.signedIn
-        return CollectionPage(
-            id = playlistId.removePrefix("VL"),
-            kind = CollectionKind.PLAYLIST,
-            title = header.obj("title").text() ?: "Playlist",
-            subtitle = header.obj("straplineTextOne").text() ?: header.obj("subtitle").text() ?: "",
-            secondSubtitle = header.obj("secondSubtitle").text() ?: "",
-            description = header.obj("description").findFirst("description").text(),
-            thumbnail = header.obj("thumbnail").bestThumbnail(),
+        val base = parsePlaylistHeader(res, playlistId, signedIn = api.signedIn)
+        val canEditSlots = base.owned || (isEpisodesForLater(playlistId) && api.signedIn)
+        return base.copy(
             songs = songs,
-            continuation = Parser.continuation(shelf),
-            playlistId = playlistId.removePrefix("VL"),
-            owned = owned,
-            privacy = if (owned) editable.findFirst("musicPlaylistEditHeaderRenderer").str("privacy") else null,
-            savedToLibrary = if (owned) null else libraryToggle(header),
-            setVideoIds = if (owned) setVideoIdsIn(shelf) else emptyMap(),
+            continuation = Parser.continuation(shelf)
+                ?: res.findAll("continuationItemRenderer").firstOrNull()?.findFirst("continuationCommand").str("token"),
+            savedToLibrary = if (base.owned || isEpisodesForLater(playlistId)) null else libraryToggle(header),
+            setVideoIds = if (canEditSlots) setVideoIdsIn(shelf) else emptyMap(),
         )
     }
 
@@ -688,11 +841,13 @@ class YouTubeMusic(
     class PlaylistChunk(val songs: List<Song>, val next: String?, val setVideoIds: Map<String, String>)
 
     suspend fun playlistPage(token: String): PlaylistChunk {
-        val res = api.post("browse", buildJsonObject { put("continuation", token) })
+        val res = continueBrowse(token)
         val items = res.findAll("musicResponsiveListItemRenderer").mapNotNull { (Parser.responsive(it) as? SongItem)?.song } +
             res.findAll("musicMultiRowListItemRenderer").mapNotNull { Parser.episode(it)?.song }
         val next = res.findAll("continuationItemRenderer").firstOrNull()?.findFirst("continuationCommand").str("token")
-            ?: res.findFirst("musicPlaylistShelfContinuation").let { Parser.continuation(it) }
+            ?: res.findFirst("musicPlaylistShelfContinuation")?.let { Parser.continuation(it) }
+            ?: res.findFirst("musicShelfContinuation")?.let { Parser.continuation(it) }
+            ?: Parser.continuation(res.obj("continuationContents"))
         return PlaylistChunk(items, next, setVideoIdsIn(res))
     }
 
@@ -729,10 +884,15 @@ class YouTubeMusic(
         val first = playlist(playlistId)
         val songs = first.songs.toMutableList()
         var token = first.continuation
-        while (token != null && songs.size < limit) {
+        // I79/I108 (1.8.9): a token seen before, or a page with nothing new, ends it (it went on to [limit] songs).
+        val seenTokens = HashSet<String>()
+        val ids = songs.mapTo(HashSet()) { it.id }
+        while (token != null && songs.size < limit && seenTokens.add(token)) {
             val (more, next) = runCatching { playlistContinuation(token!!) }.getOrNull() ?: break
             if (more.isEmpty()) break
-            songs += more
+            val fresh = more.filter { ids.add(it.id) }
+            if (fresh.isEmpty()) break
+            songs += fresh
             token = next
         }
         if (token != null) notAll()
@@ -891,6 +1051,11 @@ class YouTubeMusic(
         val query = songForVideoQuery(video) ?: return null
         val results = search(query, SearchFilter.SONGS).items.filterIsInstance<SongItem>().map { it.song }
         pickSongForVideo(video, results, anyLength)?.let { return it }
+        // I219: a remix's video: asked again with the bracket that names it (one request, only when nothing fit).
+        songForVideoTakeQuery(video)?.let { take ->
+            runCatching { search(take, SearchFilter.SONGS).items.filterIsInstance<SongItem>().map { it.song } }.getOrNull()
+                ?.let { pickSongForVideo(video, it, anyLength) }?.let { return it }
+        }
         // #383 (1.8.7): the title matches but nobody is shared. The video's title may name the song's film or album; a
         // playlist row's title is often cut to the song's name, so its watch page's full title is asked for then.
         if (!waitsOnConfirmation(video, results, anyLength)) return null
@@ -974,7 +1139,8 @@ class YouTubeMusic(
         for (l in lines) {
             val ms = l.str("cueRange", "startTimeMilliseconds")?.toLongOrNull() ?: continue
             val text = l.str("lyricLine") ?: continue
-            out.append("[%02d:%02d.%02d]%s\n".format(ms / 60_000, ms / 1000 % 60, ms % 1000 / 10, text.trim()))
+            // Locale.ROOT: in Arabic or Persian the phone's digits (٠٥) made the times unreadable to the LRC reader (C46).
+            out.append("[%02d:%02d.%02d]%s\n".format(java.util.Locale.ROOT, ms / 60_000, ms / 1000 % 60, ms % 1000 / 10, text.trim()))
         }
         return out.toString().takeIf { it.isNotBlank() }
     }
@@ -1070,7 +1236,17 @@ class YouTubeMusic(
         return out.distinctBy { it.authUser to it.dataSyncId }
     }
 
-    suspend fun likedSongs(limit: Int = 5000): List<Song> = playlistAll("LM", limit).songs
+    /**
+     * The account's liked songs. [LikedRead.complete] is false when a page of them couldn't be read (or [limit] stopped
+     * the read): the list is then only the start of them, and mustn't be taken as everything that's liked.
+     */
+    suspend fun likedSongs(limit: Int = 5000): LikedRead {
+        var all = true
+        val songs = playlistAll("LM", limit) { all = false }.songs
+        return LikedRead(songs, all)
+    }
+
+    class LikedRead(val songs: List<Song>, val complete: Boolean)
 
     /** Every playlist in the library, following its continuations (YouTube sends the first ~25, Reddit R5). */
     suspend fun libraryPlaylists(): List<BrowseItem> = libraryItems("FEmusic_liked_playlists")
@@ -1278,9 +1454,22 @@ class YouTubeMusic(
         node.findAll("musicMultiRowListItemRenderer").mapNotNull { Parser.episode(it, show) }.distinctBy { it.song.id }
 
     suspend fun like(videoId: String, liked: Boolean) {
-        api.post(if (liked) "like/like" else "like/removelike", buildJsonObject {
-            putJsonObject("target") { put("videoId", videoId) }
-        })
+        val what = if (liked) "like" else "unlike"
+        // L1 (1.8.8.5, #609): every like's answer goes in Share diagnostics (no song ids): likes made in Prism never
+        // reached one listener's account, with nothing logged to say why.
+        val who = buildString {
+            append(if (api.brandChannel) "for the brand channel" else "for the account")
+            if (api.plainNow) append(", plain context (after a refused request)")
+        }
+        val res = try {
+            api.post(if (liked) "like/like" else "like/removelike", buildJsonObject {
+                putJsonObject("target") { put("videoId", videoId) }
+            })
+        } catch (e: Exception) {
+            com.prism.music.playback.AudioDiagnostics.log("likes", "$what sent $who: failed, ${e.javaClass.simpleName} ${e.message.orEmpty().take(120)}")
+            throw e
+        }
+        com.prism.music.playback.AudioDiagnostics.log("likes", "$what sent $who: answered with ${res.keys.sorted().joinToString().ifBlank { "nothing" }}")
     }
 
     suspend fun dislike(videoId: String, disliked: Boolean) {
@@ -1378,10 +1567,10 @@ class YouTubeMusic(
         }
     }
 
-    /** Everything in an owned playlist, video id -> setVideoId (its slot, for taking it out). */
+    /** Everything in an owned playlist (or Episodes for later), video id -> setVideoId (its slot, for taking it out). */
     suspend fun playlistSlots(playlistId: String, limit: Int = 10_000): Map<String, String> {
         val first = playlist(playlistId)
-        if (!first.owned) throw java.io.IOException("Not your playlist")
+        if (!first.owned && !isEpisodesForLater(playlistId)) throw java.io.IOException("Not your playlist")
         val slots = LinkedHashMap(first.setVideoIds)
         var token = first.continuation
         while (token != null && slots.size < limit) {
@@ -1394,13 +1583,22 @@ class YouTubeMusic(
     }
 
     suspend fun createPlaylist(title: String, videoIds: List<String>, description: String = "", privacy: String = "PRIVATE"): String? {
+        // L2 (1.8.8.5, #605): only YouTube video ids, once each (a playlist made from Liked songs then 404'd on YouTube
+        // Music itself), and what YouTube answered goes in Share diagnostics (no ids, no title).
+        val ids = videoIdsFor(videoIds)
         val res = api.post("playlist/create", buildJsonObject {
             put("title", title)
             put("description", description)
             put("privacyStatus", privacy)
-            putJsonArray("videoIds") { videoIds.forEach { add(it) } }
+            putJsonArray("videoIds") { ids.forEach { add(it) } }
         })
-        return res.str("playlistId")
+        val id = res.str("playlistId")
+        com.prism.music.playback.AudioDiagnostics.log(
+            "playlists",
+            "made with ${ids.size} songs${if (ids.size < videoIds.size) " (${videoIds.size - ids.size} left out: not YouTube videos, or twice)" else ""}, " +
+                "${if (api.brandChannel) "for the brand channel" else "for the account"}: ${if (id != null) "YouTube gave it an id" else "no id in the answer (${res.keys.sorted().joinToString()})"}",
+        )
+        return id
     }
 
     /** Renames an owned playlist, rewrites its description and/or changes who can open it ("PRIVATE", "UNLISTED", "PUBLIC"). */
@@ -1422,7 +1620,11 @@ class YouTubeMusic(
      * page was loaded, elsewhere or on another device): then the playlist's current slots are read and it's asked
      * again with the song's slot now, or it's done if the song isn't in the playlist any more.
      */
-    suspend fun removeFromPlaylist(playlistId: String, videoId: String, setVideoId: String) {
+    suspend fun removeFromPlaylist(playlistId: String, videoId: String, setVideoId: String?) {
+        if (setVideoId.isNullOrBlank()) {
+            removeByVideoId(playlistId, videoId)
+            return
+        }
         try {
             removeSlot(playlistId, videoId, setVideoId)
         } catch (e: InnerTubeException) {
@@ -1431,6 +1633,18 @@ class YouTubeMusic(
             if (fresh == setVideoId) throw e
             removeSlot(playlistId, videoId, fresh)
         }
+    }
+
+    private suspend fun removeByVideoId(playlistId: String, videoId: String) {
+        api.post("browse/edit_playlist", buildJsonObject {
+            put("playlistId", playlistId.removePrefix("VL"))
+            putJsonArray("actions") {
+                addJsonObject {
+                    put("action", "ACTION_REMOVE_VIDEO_BY_VIDEO_ID")
+                    put("removedVideoId", videoId)
+                }
+            }
+        })
     }
 
     private suspend fun removeSlot(playlistId: String, videoId: String, setVideoId: String) {

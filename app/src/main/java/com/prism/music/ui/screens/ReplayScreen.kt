@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -78,11 +79,13 @@ import com.prism.music.ui.components.Artwork
 import com.prism.music.ui.components.EmptyState
 import com.prism.music.ui.components.LoadingState
 import com.prism.music.ui.components.SectionHeader
+import com.prism.music.ui.components.SwipeToQueue
 import com.prism.music.ui.theme.LocalAppSettings
 import com.prism.music.ui.theme.LocalContainer
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.foundation.layout.heightIn
 import kotlinx.coroutines.launch
+import androidx.compose.ui.platform.testTag
 import java.util.Calendar
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -353,7 +356,7 @@ internal fun ReplayContent(
         val dao = c.imports.replay()
         // The top 250 are kept for Play / Shuffle; the screen itself shows the top 100 at most.
         val top = dao.topSongs(from, to, 300).mergeUploads().take(250)
-        val songs = top.take(100)
+        val songs = top.take(REPLAY_SONGS_SHOWN)
         val genreMap = c.meta.cachedGenres(songs.map { it.toSong() })
         val genres = songs.filter { genreMap[it.songId] != null }.groupBy { genreMap.getValue(it.songId) }
             .mapValues { (_, v) -> v.sumOf { it.ms } }
@@ -368,10 +371,18 @@ internal fun ReplayContent(
     }
     var story by remember { mutableStateOf<ReplayStory?>(null) }
     var storyLoading by remember { mutableStateOf(false) }
+    // #495: every song of the period, once "Show all" is tapped (another period or history starts from the top 100 again).
+    var allSongs by remember(period, counted) { mutableStateOf<List<com.prism.music.data.db.SongPlays>?>(null) }
+    var loadingAll by remember(period, counted) { mutableStateOf(false) }
     val open: (Period) -> Unit = { p ->
         if (!storyLoading) scope.launch {
             storyLoading = true
+            val t0 = android.os.SystemClock.elapsedRealtime()
             story = runCatching { loadReplayStory(c, p) }.onFailure { android.util.Log.w("PrismRewind", "story failed", it) }.getOrNull()
+            // I83: how long a story takes to open (the A16 timings in the release check read this line).
+            android.util.Log.i("PrismRewind", "story ${p.key} ready in ${android.os.SystemClock.elapsedRealtime() - t0} ms")
+            // I83: what a year's story takes after it opened (the #1 song's line, a slow top artist's photo).
+            story?.let { opened -> launch { fillRewindLater(c, opened) } }
             if (story == null) Toast.makeText(context, if (p.isYear) tr(R.string.couldn_t_build_your_rewind) else tr(R.string.couldn_t_build_your_replay), Toast.LENGTH_SHORT).show()
             storyLoading = false
         }
@@ -541,9 +552,28 @@ internal fun ReplayContent(
         // "Finish the lyric" (1.8.5): draws nothing unless its setting is on and enough songs have saved lyrics.
         item(key = "finish_lyric") { FinishLyricCard() }
         item { SectionHeader(tr(R.string.top_songs_3)) }
-        itemsIndexed(d.songs, key = { _, s -> s.songId }) { i, s ->
-            val songs = remember(d) { d.songs.map { it.toSong() } }
-            ReplaySongRow(i, s) { c.player.playQueue(songs, i, QueueSource(QueueKind.REPLAY, tr(R.string.replay_2))) }
+        // #495 (L13): the top 100, then "Show all" for every song of the period, read only when asked for.
+        val listed = allSongs ?: d.songs
+        itemsIndexed(listed, key = { _, s -> s.songId }) { i, s ->
+            val songs = remember(listed) { listed.map { it.toSong() } }
+            SwipeToQueue(s.toSong()) {
+                ReplaySongRow(i, s) { c.player.playTapped(songs, i, QueueSource(QueueKind.REPLAY, tr(R.string.replay_2))) }
+            }
+        }
+        if (listed === d.songs && ReplaySections.hasMoreSongs(d.songs.size, d.songCount)) item(key = "show_all_songs") {
+            Box(Modifier.fillMaxWidth().padding(8.dp), contentAlignment = Alignment.Center) {
+                com.prism.music.ui.components.PrismTextButton(
+                    onClick = {
+                        if (!loadingAll) scope.launch {
+                            loadingAll = true
+                            val (from, to) = range(period)
+                            runCatching { replayEverySong(c.imports.replay(), from, to) }.getOrNull()?.let { allSongs = it }
+                            loadingAll = false
+                        }
+                    },
+                    modifier = Modifier.testTag(ReplayTags.SHOW_ALL_SONGS),
+                ) { Text(tr(R.string.show_all)) }
+            }
         }
     }
     com.prism.music.ui.components.TopScrollEdge({ edge })
@@ -597,7 +627,7 @@ private fun HeroCard(d: ReplayData, period: Period, notYet: Boolean, loading: Bo
                     Artwork(top.thumbnail, Modifier.size(52.dp), RoundedCornerShape(10.dp), size = 226)
                     Spacer(Modifier.width(12.dp))
                     Column {
-                        Text(tr(R.string.your_1_song), color = Color.White.copy(alpha = 0.75f), style = MaterialTheme.typography.labelMedium)
+                        Text(com.prism.music.localDigits(tr(R.string.your_1_song)), color = Color.White.copy(alpha = 0.75f), style = MaterialTheme.typography.labelMedium)
                         Text(top.title, color = Color.White, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Text("${minutes(top.ms)} · ${top.artistName}", color = Color.White.copy(alpha = 0.75f), style = MaterialTheme.typography.bodySmall, maxLines = 1)
                     }
@@ -638,9 +668,9 @@ fun listenTime(ms: Long, hours: Boolean): String {
     }
 }
 
-/** "8h 20m", or "8h" on the hour. */
+/** "8h 20m", or "8h" on the hour, each in the listener's language (1.8.9.5 check: Arabic showed a Latin "h" on the hour). */
 fun hoursAndMinutes(totalMinutes: Long): String =
-    if (totalMinutes % 60 == 0L) "%,dh".format(totalMinutes / 60) else tr(R.string.dh_dm).format(totalMinutes / 60, totalMinutes % 60)
+    if (totalMinutes % 60 == 0L) tr(R.string.d_h).format(totalMinutes / 60) else tr(R.string.dh_dm).format(totalMinutes / 60, totalMinutes % 60)
 
 @Composable
 @ReadOnlyComposable
@@ -662,7 +692,7 @@ fun Modifier.toggleListenUnit(): Modifier {
  */
 class ListenTotal(val value: Long, val unit: String, val text: (Long) -> String) {
     /** The whole thing on one line: "1,204 minutes" / "20h 4m". */
-    val full: String get() = (text(value) + " " + if (value == 1L && unit == "minutes") "minute" else unit).trim()
+    val full: String get() = (text(value) + " " + unit).trim()
 }
 
 @Composable
@@ -670,7 +700,11 @@ class ListenTotal(val value: Long, val unit: String, val text: (Long) -> String)
 fun listenTotal(ms: Long): ListenTotal =
     // Under an hour stays in minutes, so the hours view never shows "0h".
     if (LocalAppSettings.current.replayHours && ms >= 3_600_000) ListenTotal(ms / 60_000, "", ::hoursAndMinutes)
-    else ListenTotal(ms / 60_000, "minutes") { "%,d".format(it) }
+    else minutesTotal(ms)
+
+/** The total in minutes, the word in the listener's language (1.8.9: "minutes" was English in every language). */
+internal fun minutesTotal(ms: Long): ListenTotal =
+    (ms / 60_000).let { m -> ListenTotal(m, trp(R.plurals.minutes_word, m.coerceAtMost(Int.MAX_VALUE.toLong()).toInt())) { "%,d".format(it) } }
 
 /** Replay's own colors, or the theme's when "Use theme colors" is on — always dark enough for white text. */
 @Composable
@@ -707,14 +741,16 @@ private fun Stat(value: String, label: String) {
 
 /** A song in one of Replay's lists: its place, cover, title, artist, time and plays. */
 @Composable
-private fun ReplaySongRow(i: Int, s: SongPlays, modifier: Modifier = Modifier, onClick: () -> Unit) {
+internal fun ReplaySongRow(i: Int, s: SongPlays, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val ui = com.prism.music.ui.theme.LocalUi.current
     Row(
         modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = ui.gap(6.dp)),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            "${i + 1}", Modifier.width(36.dp), style = MaterialTheme.typography.titleLarge,
+            // I136 (#692): room for two digits, wider for more; never a second line.
+            "${i + 1}", Modifier.widthIn(min = 36.dp).padding(end = 6.dp), style = MaterialTheme.typography.titleLarge,
+            maxLines = 1, softWrap = false,
             color = if (i < 3) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Medium,
         )
         Artwork(s.thumbnail, Modifier.size(52.dp), ui.smallArt, size = 226)
@@ -735,6 +771,7 @@ private fun ReplaySongRow(i: Int, s: SongPlays, modifier: Modifier = Modifier, o
 /** Test tags of Replay's 1.8.5 sections. */
 internal object ReplayTags {
     const val HERO_LABEL = "replay.hero.label"
+    const val SHOW_ALL_SONGS = "replay.songs.showAll"
     const val CLOCK = "replay.clock"
     const val CLOCK_GRID = "replay.clock.grid"
     const val CLOCK_DAY = "replay.clock.day"
@@ -751,8 +788,20 @@ internal object ReplayTags {
     const val MILESTONES_MORE = "replay.milestones.more"
 }
 
+/**
+ * #495 (1.8.8.5 L13): every song played in [from]..[to], most listened first, as the top 100 are (uploads merged with
+ * their songs). Asked for the period's whole count, so none is cut.
+ */
+internal const val REPLAY_SONGS_SHOWN = 100
+
+internal suspend fun replayEverySong(stats: com.prism.music.data.imports.PlayStats, from: Long, to: Long): List<com.prism.music.data.db.SongPlays> =
+    stats.topSongs(from, to, stats.songCount(from, to).coerceAtLeast(1) + 50).mergeUploads()
+
 /** Which periods get the clock and the calendar, and how much listening they need first. */
 internal object ReplaySections {
+    /** #495: the list shows the top [REPLAY_SONGS_SHOWN]; "Show all" follows when the period had more songs than that. */
+    fun hasMoreSongs(shown: Int, songCount: Int): Boolean = shown >= REPLAY_SONGS_SHOWN && songCount > shown
+
     /** Fewer plays than this make a clock of a few dots: it isn't shown. */
     const val CLOCK_MIN_PLAYS = 10
     /** A calendar needs at least this many days with music. */
@@ -817,7 +866,7 @@ internal object ClockGrid {
     fun hourLabel(hour: Int, is24: Boolean, locale: Locale = Locale.getDefault()): String {
         val pattern = runCatching { android.text.format.DateFormat.getBestDateTimePattern(locale, if (is24) "mH" else "ha") }.getOrNull()
             ?.takeIf { it.isNotBlank() } ?: if (is24) return "%02d:00".format(locale, hour) else "h a"
-        return java.time.LocalTime.of(hour, 0).format(java.time.format.DateTimeFormatter.ofPattern(pattern, locale))
+        return java.time.LocalTime.of(hour, 0).format(java.time.format.DateTimeFormatter.ofPattern(pattern, locale).withDecimalStyle(java.time.format.DecimalStyle.of(locale)))
     }
 
     /** A weekday's name ("Wednesday", or "Wed" with [style] SHORT). */
@@ -1118,7 +1167,11 @@ private fun HourSongs(period: Period, d: ClockData, hour: Int, is24: Boolean, lo
             else -> {
                 val queue = remember(list) { list.map { it.toSong() } }
                 val source = QueueSource(QueueKind.REPLAY, tr(R.string.replay_2))
-                list.forEachIndexed { i, s -> ReplaySongRow(i, s, Modifier.testTag(ReplayTags.CLOCK_SONG)) { c.player.playQueue(queue, i, source) } }
+                list.forEachIndexed { i, s ->
+                    SwipeToQueue(s.toSong()) {
+                        ReplaySongRow(i, s, Modifier.testTag(ReplayTags.CLOCK_SONG)) { c.player.playTapped(queue, i, source) }
+                    }
+                }
             }
         }
     }
@@ -1277,7 +1330,7 @@ internal fun monthBarLabel(ms: Long, hours: Boolean): String {
     if (ms <= 0) return ""
     val m = ms / 60_000
     // Whole hours, never rounded up: a bar must not say more than the "Busiest month" line under it (19h 36m is "19h").
-    if (hours) return if (m < 60) "<1h" else "%,dh".format(m / 60)
+    if (hours) return if (m < 60) "<" + tr(R.string.d_h).format(1) else tr(R.string.d_h).format(m / 60)
     return when {
         m < 1 -> "<1"
         m < 1_000 -> m.toString()

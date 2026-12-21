@@ -2,4 +2,7 @@
 <resources>
     <!-- The app icon shortcuts' tile (AppShortcuts): Prism's dark ink. -->
     <color name="shortcut_background">#FF17171C</color>
+    <!-- A widget's "Wallpaper colors" (#262): Android 12+ only (values-v31 names the wallpaper's own); these never show. -->
+    <color name="widget_wallpaper_panel">#FF1B1B22</color>
+    <color name="widget_wallpaper_button">#FFFFFFFF</color>
 </resources>

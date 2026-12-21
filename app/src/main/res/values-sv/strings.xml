@@ -80,7 +80,7 @@
     <string name="rename">Byt namn</string>
     <string name="you_re_offline">Du är offline</string>
     <string name="couldn_t_reach_github">Det gick inte att nå GitHub</string>
-    <string name="from_the_community">Från communityn</string>
+    <string name="from_the_community">Community</string>
     <string name="browse_community_looks">Bläddra bland communityns Looks</string>
     <string name="looks_people_shared_on_github">Looks som andra har delat på GitHub</string>
     <string name="the_list_is_downloaded_from_prism">Listan laddas ned från Prisms GitHub-repo när du öppnar den (GitHub ser nedladdningen, inget annat skickas). Varje Look visas först som en förhandsvisning och kan bara ändra hur Prism ser ut.</string>
@@ -123,7 +123,7 @@
     <string name="your_background_photos_go_in_the">Dina bakgrundsfoton läggs i filen</string>
     <string name="include_its_font">Ta med dess typsnitt</string>
     <string name="only_if_the_font_s_license">Bara om typsnittets licens tillåter att du delar det</string>
-    <string name="it_looks_just_like_yours_now">Den ser ut precis som din nu. </string>
+    <string name="it_looks_just_like_yours_now">"Den ser ut precis som din nu. "</string>
     <string name="a_look_only_changes_how_prism">En Look ändrar bara hur Prism ser ut, inget annat, och Ångra återställer din.</string>
     <string name="saved_to_your_looks">Sparad i Dina Looks</string>
     <string name="use_it">Använd den</string>
@@ -343,7 +343,7 @@
     <string name="gentle_motion">Lugn rörelse</string>
     <string name="color_fields_drift_waves_roll_and">Färgfält glider, vågor rullar och krusningar sprider sig, långsamt</string>
     <string name="reset_all_to_ambient">Återställ alla till Ambient</string>
-    <string name="prism_backup">Prism-säkerhetskopia </string>
+    <string name="prism_backup">"Prism-säkerhetskopia "</string>
     <string name="t_1f_gb" formatted="false">%.1f GB</string>
     <string name="t_0f_mb" formatted="false">%.0f MB</string>
     <string name="backup_failed">Säkerhetskopieringen misslyckades: %1$s</string>
@@ -351,7 +351,7 @@
     <string name="back_up_prism">Säkerhetskopiera Prism</string>
     <string name="pick_what_goes_into_the_file">Välj vad som ska med i filen.</string>
     <string name="about_2">Ungefär %1$s.</string>
-    <string name="keep_it_private_it_can_sign"> Håll den privat: den kan logga in som du.</string>
+    <string name="keep_it_private_it_can_sign">" Håll den privat: den kan logga in som du."</string>
     <string name="choose_where">Välj var</string>
     <string name="backing_up">Säkerhetskopierar…</string>
     <string name="restore_this_backup">Återställa den här säkerhetskopian?</string>
@@ -507,7 +507,7 @@
     <string name="couldn_t_move_it_here_open">Det gick inte att flytta den hit. Öppna spellistan igen och försök på nytt</string>
     <string name="couldn_t_move_it">Det gick inte att flytta den: %1$s</string>
     <string name="mix_2">Mix</string>
-    <string name="as_it_was_when_you_last"> · som den var när du senast öppnade den</string>
+    <string name="as_it_was_when_you_last">" · som den var när du senast öppnade den"</string>
     <string name="search_in_album">Sök i albumet</string>
     <string name="search_in">Sök i %1$s</string>
     <string name="group_by_genre">Gruppera efter genre</string>
@@ -516,7 +516,7 @@
     <string name="add_songs_from_any_song_s">Lägg till låtar från valfri låts meny (⋯ eller ett långt tryck) → Lägg till i spellista.</string>
     <string name="songs_you_add_will_show_up">Låtar du lägger till visas här.</string>
     <string name="sorting">Sorterar…</string>
-    <string name="loading_more"> · läser in fler…</string>
+    <string name="loading_more">" · läser in fler…"</string>
     <string name="other_versions">Andra versioner</string>
     <string name="its_plays_count_towards_your_recommendations">Dess spelningar räknas in i dina rekommendationer igen</string>
     <string name="this_album">Det här albumet</string>
@@ -552,11 +552,11 @@
     <string name="recently_added">Nyligen tillagda</string>
     <string name="newest_first">Nyast först</string>
     <string name="reverse_order">Omvänd ordning</string>
-    <string name="with_videos"> (%1$s med videor)</string>
-    <string name="downloading_3"> · %1$s laddas ned</string>
+    <string name="with_videos">" (%1$s med videor)"</string>
+    <string name="downloading_3">" · %1$s laddas ned"</string>
     <string name="lossless_from_your_phone_s_music">%1$s förlustfria från telefonens musikfiler</string>
     <string name="lyrics_for_karaoke">Låttexter för %1$s · %2$s karaoke</string>
-    <string name="getting_more"> · hämtar fler…</string>
+    <string name="getting_more">" · hämtar fler…"</string>
     <string name="downloading_4">Laddar ned %1$s…</string>
     <string name="failed">Misslyckades</string>
     <string name="waiting_for_wi_fi">Väntar på Wi-Fi</string>
@@ -575,7 +575,7 @@
     <string name="try_all_again">Försök med alla igen</string>
     <string name="delete_the_smart_downloads_added_they">Radera de %1$s smarta nedladdningarna som lagts till? De kan komma tillbaka senare om Smarta nedladdningar är på.</string>
     <string name="delete_the_saved_music_videos_the">Radera de %1$s sparade musikvideorna? Låtarna förblir nedladdade.</string>
-    <string name="your_lossless_files_stay_on_the"> Dina %1$s förlustfria filer blir kvar på telefonen; de försvinner bara från Nedladdningar.</string>
+    <string name="your_lossless_files_stay_on_the">" Dina %1$s förlustfria filer blir kvar på telefonen; de försvinner bara från Nedladdningar."</string>
     <string name="light">Ljus</string>
     <string name="progress_and_play_the_playing_song">Förlopp och Spela, låten som spelas, reglage</string>
     <string name="accent">Accent</string>
@@ -597,7 +597,7 @@
     <string name="the_color_page">färgsidan</string>
     <string name="each_group_s_says_everything_it">Varje grupps ⓘ berättar allt den ändrar i appen, och varje val visar hur det ser ut. Tryck på ett så ändras förhandsvisningen ovan direkt. Återställ färger, längst ned, återställer allt.</string>
     <string name="spectrum">Spektrum</string>
-    <string name="the_light_the_colors_prism_lights">① Ljuset: färgerna som Prism lyser upp sina markeringar med.</string>
+    <string name="the_light_the_colors_prism_lights">① Ditt ljus: färgerna som Prism lyser upp sina markeringar med.</string>
     <string name="bands">Band</string>
     <string name="smooth">Mjuk</string>
     <string name="stripes_of_each_color_like_the">Ränder i varje färg, som logotypen</string>
@@ -757,6 +757,7 @@
     <string name="not_in_my_library">Inte i mitt bibliotek</string>
     <string name="sort_by">Sortera efter</string>
     <string name="skip">Hoppa över</string>
+    <string name="coach_exit">Hoppa över</string>
     <string name="pick_artists_you_like">Välj artister du gillar</string>
     <string name="they_shape_your_daily_mixes_and">De formar dina Daily Mix och Release Radar. De stjärnmärks på den här telefonen; inget följs på YouTube.</string>
     <string name="search_for_an_artist">Sök efter en artist</string>
@@ -874,7 +875,7 @@
     <string name="your_playlists_at_the_top_the">Dina spellistor överst, rutorna efter dem</string>
     <string name="the_tiles_at_the_top_your">Rutorna överst, dina spellistor nedanför</string>
     <string name="t_1f_mb_used" formatted="false">%.1f MB används</string>
-    <string name="in_progress"> · %1$s pågår</string>
+    <string name="in_progress">" · %1$s pågår"</string>
     <string name="open_downloads">Öppna nedladdningar →</string>
     <string name="open_a_playlist_link">Öppna en spellistlänk</string>
     <string name="youtube_com_playlist_list">youtube.com/playlist?list=…</string>
@@ -1019,7 +1020,7 @@
     <string name="every_color_finds_its_way">Varje färg hittar sin väg</string>
     <string name="we_follow_the_line_of_the">Vi följer ljudets linje</string>
     <string name="into_the_bright_of_the_day">In i dagens ljus</string>
-    <string name="every">Varje </string>
+    <string name="every">"Varje "</string>
     <string name="paper_planes">Paper Planes</string>
     <string name="slow_tide">Slow Tide</string>
     <string name="made_for_you">Skapat för dig</string>
@@ -1042,9 +1043,9 @@
     <string name="background_vocals">Bakgrundssång</string>
     <string name="of_the_line">%1$s%% av raden</string>
     <string name="progress_line">Förloppslinje</string>
-    <string name="split_light_under_the_line_being">Spektrumljus under raden som sjungs</string>
+    <string name="split_light_under_the_line_being">Förloppslinje: ett spektrumljus under raden som sjungs.</string>
     <string name="shadow">Skugga</string>
-    <string name="helps_the_words_read_over_photos">Gör orden lättare att läsa över foton och rörliga omslag</string>
+    <string name="helps_the_words_read_over_photos">Skugga: gör orden lättare att läsa över foton och rörliga omslag.</string>
     <string name="capitals">Versaler</string>
     <string name="every_line_in_capitals">VARJE RAD MED VERSALER</string>
     <string name="the_line_being_sung">Raden som sjungs</string>
@@ -1084,8 +1085,8 @@
     <string name="on_the_line_above_the_progress">På: raden ovanför förloppsfältet och uppslukande läge visar låttexten i stilen, färgerna, vikten och versalerna som valts här. Av: de behåller Prisms eget utseende.</string>
     <string name="moods_genres">Stämningar &amp; genrer</string>
     <string name="best_fits_for_you_first">Bäst för dig först</string>
-    <string name="minimal_swipe_the_cover_for_the">Minimal: svep på omslaget för nästa eller föregående låt, och dubbeltryck för att hoppa framåt eller bakåt (Gester, nedan). </string>
-    <string name="cover_tap_the_cover_for_the">Omslag: tryck på omslaget för att visa kontrollerna; de döljs igen efter några sekunder. </string>
+    <string name="minimal_swipe_the_cover_for_the">"Minimal: svep på omslaget för nästa eller föregående låt, och dubbeltryck för att hoppa framåt eller bakåt (Gester, nedan). "</string>
+    <string name="cover_tap_the_cover_for_the">"Omslag: tryck på omslaget för att visa kontrollerna; de döljs igen efter några sekunder. "</string>
     <string name="tablets_and_phones_turned_sideways_keep">Surfplattor och telefoner som vänds på sidan behåller sin spelare sida vid sida.</string>
     <string name="layout">Layout</string>
     <string name="tonearm">Tonarm</string>
@@ -1249,6 +1250,7 @@
     <string name="t_1_min">&lt;1 min</string>
     <string name="d_min" formatted="false">%,d min</string>
     <string name="dh_dm" formatted="false">%,d h %d min</string>
+    <string name="d_h" formatted="false">%,d h</string>
     <string name="show_minutes">Visa minuter</string>
     <string name="show_hours">Visa timmar</string>
     <string name="prism_rewind">PRISM REWIND</string>
@@ -1258,8 +1260,8 @@
     <string name="the_30_days_before">de 30 dagarna innan</string>
     <string name="this_time_yesterday">den här tiden i går</string>
     <string name="the_same_time_last_week">samma tid förra veckan</string>
-    <string name="rewind_2">Rewind · </string>
-    <string name="replay_4">Replay · </string>
+    <string name="rewind_2">"Rewind · "</string>
+    <string name="replay_4">"Replay · "</string>
     <string name="rewind_3">Rewind</string>
     <string name="my_prism">Mitt Prism %1$s · %2$s</string>
     <string name="share_this_slide">Dela den här bilden</string>
@@ -1346,7 +1348,7 @@
     <string name="lossless_playback">Förlustfri uppspelning</string>
     <string name="lossless_playback_always_plays_the_best">Förlustfri uppspelning spelar alltid det bästa ljudet; stäng av den för att välja kvalitet</string>
     <string name="lossless_playback_and_data_saver">Förlustfri uppspelning och Datasparläge</string>
-    <string name="normalize_volume_or_crossfade_songs">Normalisera volym eller Övertoning mellan låtar</string>
+    <string name="normalize_volume_or_crossfade_songs">Samma ljudstyrka för varje låt eller Övertoning mellan låtar</string>
     <string name="translate_lyrics">Översätt låttexter</string>
     <string name="pick_a_romanize_lyrics_option_first">Välj ett alternativ för Romanisera låttexter först</string>
     <string name="lyrics_in_the_car">Låttexter i bilen</string>
@@ -1696,11 +1698,11 @@
     <string name="data_saver">Datasparläge</string>
     <string name="cellular_low_data">mobildata lite data</string>
     <string name="sound">Ljud</string>
-    <string name="normalize_volume">Normalisera volym</string>
+    <string name="normalize_volume">Samma ljudstyrka för varje låt</string>
     <string name="loudness_lufs_level">ljudstyrka lufs nivå loudness</string>
     <string name="level">Nivå</string>
-    <string name="normalize_loudness_lufs_loud_quiet_broadcast">normalisera ljudstyrka lufs högt tyst broadcast -14 -16 -23</string>
-    <string name="normalize_volume_level">Nivå för normaliserad volym</string>
+    <string name="normalize_loudness_lufs_loud_quiet_broadcast">normalisera volym ljudstyrka lufs högt tyst broadcast -14 -16 -23</string>
+    <string name="normalize_volume_level">Ljudstyrkenivå</string>
     <string name="albums_as_they_are">Album som de är</string>
     <string name="album_mode_normalize_album_gain">albumläge normalisera album gain</string>
     <string name="measure_songs_on_mobile_data">Mät låtar på mobildata</string>
@@ -1885,7 +1887,7 @@
     <string name="backup_about">Säkerhetskopia &amp; om</string>
     <string name="looks_colors_fonts_the_player_and">Looks, färger, typsnitt, spelaren och låttexter, flikar, Hem</string>
     <string name="lossless">Förlustfri</string>
-    <string name="normalized">Normaliserad</string>
+    <string name="normalized">Samma volym</string>
     <string name="translated">Översatt</string>
     <string name="style_2">Stil %1$s · %2$s</string>
     <string name="swipes_and_taps_on_the_player">Svep och tryck i spelaren, knappar i aviseringen och bilen</string>
@@ -1920,7 +1922,7 @@
     <string name="a_minute_s_walk_through_prism">En minuts rundtur i Prism</string>
     <string name="gpl_3_0_or_later_and">GPL-3.0-or-later, och vad det är byggt med</string>
     <string name="design_gallery">Designgalleri</string>
-    <string name="every_component_of_the_redesign_in">Varje komponent i den nya designen, i varje tillstånd</string>
+    <string name="every_component_of_the_redesign_in">Varje del av Prisms design, i varje tillstånd</string>
     <string name="on_prism_is_drawn_lightly">På: Prism ritas lätt</string>
     <string name="for_slower_phones_lighter_fewer_effects">För långsammare telefoner: lättare, färre effekter</string>
     <string name="pauses_every_feature_still_works_and">Pausar: %1$s. Alla funktioner fungerar ändå, och dina egna val kommer tillbaka som de var när du stänger av det.</string>
@@ -2003,7 +2005,6 @@
     <string name="playback_stops_for_a_moment">Uppspelningen stoppas en kort stund</string>
     <string name="your_launcher_may_take_a_moment">Det kan ta en stund innan startskärmen uppdateras.</string>
     <string name="your_font_3">Ditt typsnitt…</string>
-    <string name="each_kind_of_picture_can_have">Varje typ av bild kan ha sin egen form: låtar i listor, album och spellistor, artister och omslaget i spelaren. En musikvideo behåller sina rundade hörn.</string>
     <string name="outlined">Kontur</string>
     <string name="filled">Fylld</string>
     <string name="just_its_outline">Bara konturen</string>
@@ -2015,7 +2016,7 @@
     <string name="font_text_size_corners_spacing_navigation">Typsnitt, textstorlek, hörn, avstånd, navigeringsfält, flikar, minispelare och spelarstil återgår till hur Prism levereras. Dina färger, bakgrunder och allt annat förblir som de är.</string>
     <string name="more_room_swipe_down_from_the">Mer utrymme; svep nedåt från överkanten för att se det</string>
     <string name="the_clock_battery_and_notification_icons">Klockan, batteriet och aviseringsikonerna högst upp förblir dolda medan Prism är öppet. Svep nedåt från överkanten så visas de en stund. Uppslukande läge och video i helskärm döljer de andra fälten också, som förut.</string>
-    <string name="never_shows_only_the_icons_words">Aldrig visar bara ikonerna; Bara ord visar bara namnen.</string>
+    <string name="never_shows_only_the_icons_words">Alltid: ikoner och namn. Vald: namnet bara på fliken du är på. Aldrig: bara ikoner. Bara ord: bara namn.</string>
     <string name="see_through_lets_the_page_show">Genomskinligt låter sidan synas genom fältet; Heltäckande döljer den. Själva oskärpan kommer från Glas (Tema &amp; färger → Glas).</string>
     <string name="slims_down_as_you_scroll">Blir smalare när du skrollar</string>
     <string name="swipe_sideways_on_a_tab_s">Svep i sidled på en fliks sida</string>
@@ -2034,7 +2035,7 @@
     <string name="from_prism_s_next_start">Från nästa gång Prism startar.</string>
     <string name="cast_mark">Cast-markering</string>
     <string name="they_come_back_with_a_tap">De kommer tillbaka med ett tryck på videon</string>
-    <string name="while_a_music_video_plays_the">Medan en musikvideo spelas försvinner kontrollerna under den efter några sekunder, så att videon får skärmen. När den är pausad stannar de kvar.</string>
+    <string name="while_a_music_video_plays_the">Alltid synliga: kontrollerna under en musikvideo ligger kvar. Dölj kontroller: medan en musikvideo spelas försvinner de efter några sekunder, så att videon får skärmen; när den är pausad stannar de kvar. Dölj kontroller och knappar: videons egna knappar väntar också på ett tryck.</string>
     <string name="opening_the_player_the_mini_player">När spelaren öppnas växer minispelarens omslag in i den</string>
     <string name="instead_of_the_whole_player_sliding">I stället för att hela spelaren glider upp tonar den in medan omslaget flyttar från minispelaren till sin plats. Inte med Minska rörelse, och inte för skiv- eller kassettlayouterna, utfallande omslag eller videor.</string>
     <string name="instead_of_the_time_left">I stället för återstående tid</string>
@@ -2076,7 +2077,7 @@
     <string name="none_yet">Inga än</string>
     <string name="tap_to_remove_all">%1$s · %2$s · tryck för att ta bort alla</string>
     <string name="save_one_from_the_player_s">Spara ett från spelarens ⋯-meny så behöver det aldrig läsas in igen.</string>
-    <string name="tap_to_clear">%1$s · tryck för att rensa</string>
+    <string name="tap_to_clear">%1$s · Rensa</string>
     <string name="kept_up_to_400_mb_so">Sparas (upp till 400 MB) så att de startar direkt nästa gång.</string>
     <string name="similar_music_when_the_queue_ends">Liknande musik när kön tar slut</string>
     <string name="prism_s_own_radio_picked_on">Prisms egen radio, utvald på din telefon utifrån vad du spelar, gillar och sparar</string>
@@ -2162,7 +2163,7 @@
     <string name="korean_japanese_russian_and_greek_are">Koreanska, japanska, ryska och grekiska skrivs ut på telefonen (ord för ord med karaoke); andra skriftsystem av Google Översätt, som bara får låttextens text. Slå på eller av det för en låt i spelarens ⋯-meny.</string>
     <string name="so_other_players_show_them_too">Så att andra spelare också visar dem</string>
     <string name="synced_lyrics_go_into_your_flac">Synkade låttexter läggs in i taggarna i dina FLAC-, MP3- och M4A-filer (AAC, ALAC) (som LRC): Lokala filer och de förlustfria filer som spelas för låtar. Låttexter som redan sparats används, andra slås upp. Android frågar en gång innan någon fil ändras. För en enskild låt använder du dess ⋯-meny.</string>
-    <string name="tried_top_to_bottom_hold_one">Provas uppifrån och ned; håll ned en för att flytta den. Byt källa per låt i spelarens ⋯.</string>
+    <string name="tried_top_to_bottom_hold_one">Provas uppifrån och ned; håll ned en för att flytta den. Byt källa per låt i spelarens ⋯. Där kan du också synka en låts text själv.</string>
     <string name="on_the_car_s_player">I bilens spelare</string>
     <string name="in_place_of_the_song_title">I stället för låttiteln och omslaget. Bilens Låttext-knapp slår också på och av dem.</string>
     <string name="lyrics_on_the_cover_only">Låttext bara på omslaget</string>
@@ -2187,7 +2188,7 @@
     <string name="songs_you_ll_likely_play_ready">Låtar du troligen spelar, redo offline</string>
     <string name="one_space_for_music_on_your">Ett utrymme för musik på telefonen: låtar du strömmar sparas, så att omspelningar startar direkt och inte drar data, och de låtar du troligast spelar härnäst laddas ned i förväg, lite i taget. När det är fullt får de låtar du minst troligt återvänder till ge plats. Det lär sig på telefonen av vad du spelar, spelar klart, hoppar över och gillar. Av: det sparar bara låtar du har spelat.</string>
     <string name="space_to_use_2">Utrymme att använda: %1$s</string>
-    <string name="it_stops_when_storage_runs_low"> (det slutar när lagringen börjar ta slut)</string>
+    <string name="it_stops_when_storage_runs_low">" (det slutar när lagringen börjar ta slut)"</string>
     <string name="your_own_downloads_stay">Dina egna nedladdningar finns kvar</string>
     <string name="removes_the_songs_it_downloaded_ahead">Tar bort låtarna som laddats ned i förväg och de som sparats från strömning.</string>
     <string name="downloaded_songs_keep_theirs">Nedladdade låtar behåller sina</string>
@@ -2202,9 +2203,9 @@
     <string name="looked_up_as_each_song_starts">Slås upp när varje låt startar</string>
     <string name="only_once_you_open_the_lyrics">Först när du öppnar låttexten</string>
     <string name="off_prism_doesn_t_look_up">Av: Prism slår inte upp låttexter på mobildata förrän du öppnar dem (spelarens låttext, Uppslukande läge eller källistan). Låttexter som redan sparats på telefonen visas ändå, och på Wi-Fi ändras inget.</string>
-    <string name="saved_covers_play_either_way">Sparade omslag spelas i vilket fall</string>
-    <string name="otherwise_they_wait_for_wi_fi">Annars väntar de på Wi-Fi</string>
-    <string name="for_normalize_volume_and_crossfade_1">För Normalisera volym och Övertoning, 1–4 MB per låt</string>
+    <string name="saved_covers_play_either_way">Sparade omslag spelas i vilket fall.</string>
+    <string name="otherwise_they_wait_for_wi_fi">Av: de väntar på Wi-Fi.</string>
+    <string name="for_normalize_volume_and_crossfade_1">För Samma ljudstyrka för varje låt och Övertoning, 1–4 MB per låt</string>
     <string name="normalize_volume_and_crossfade_measure_each">Samma ljudstyrka och Övertoning mäter varje låt en gång: dess ljudstyrka, hur musiken börjar och slutar, dess takt. Låtar på telefonen mäts därifrån. Av: resten väntar på Wi-Fi.</string>
     <string name="a_few_mb_a_song">Några MB per låt</string>
     <string name="sing_needs_each_song_whole_on">Sjung behöver varje låt i sin helhet på telefonen. Av: det väntar på Wi-Fi om inte låten är nedladdad eller redan har spelats igenom.</string>
@@ -2221,7 +2222,7 @@
     <string name="this_copy_of_prism_was_built">Den här versionen av Prism byggdes utan Last.fm.</string>
     <string name="opens_last_fm_to_let_prism">Öppnar Last.fm så att Prism får scrobbla</string>
     <string name="connected_as">Ansluten som %1$s</string>
-    <string name="waiting_to_send"> · %1$s väntar på att skickas</string>
+    <string name="waiting_to_send">" · %1$s väntar på att skickas"</string>
     <string name="a_b_c_goes_to_last">\"A, B &amp; C\" skickas till Last.fm som A</string>
     <string name="last_fm_matches_one_artist_per">Last.fm matchar en artist per låt; en låt med gäster matchar ofta inte förrän den skickas med bara huvudartisten.</string>
     <string name="liking_here_loves_it_on_last">Att gilla här ger en Love på Last.fm</string>
@@ -2250,7 +2251,7 @@
     <string name="software_spatial_audio_a_wider_stage">Rumsligt ljud i mjukvara: en bredare ljudbild, ljud som placeras utanför huvudet och en känsla av rum. Inbyggt i Prism, så det kräver ingen Dolby Atmos eller hårdvara för rumsligt ljud.</string>
     <string name="t_10_bands_your_presets_headphone_correction">10 band, dina förinställningar, hörlurskorrigering</string>
     <string name="how_the_ending_song_goes_down">Hur den avslutande låten sänks och nästa höjs under övertoningen. Linjen som stiger är nästa låt.</string>
-    <string name="how_loud_normalize_volume_makes_every">Hur högt varje låt görs. Högt passar bullriga platser och tysta hörlurar; Broadcast lämnar mest utrymme för stora ögonblick. Låtar höjs bara med upp till 6 dB.</string>
+    <string name="how_loud_normalize_volume_makes_every">Valet bestämmer hur högt varje låt görs. Högt passar bullriga platser och tysta hörlurar; Broadcast lämnar mest utrymme för stora ögonblick. Låtar höjs bara med upp till 6 dB.</string>
     <string name="like_spotify_and_youtube">, som Spotify och YouTube</string>
     <string name="like_apple_music">, som Apple Music</string>
     <string name="like_tv_and_radio">, som tv och radio</string>
@@ -2278,7 +2279,7 @@
     <string name="join_2">Gå med</string>
     <string name="joining">Går med i %1$s…</string>
     <string name="friends_open_listen_together_in_prism">Vänner öppnar Lyssna tillsammans i Prism på samma Wi-Fi, trycker på din session och anger den här koden.</string>
-    <string name="not_showing_up_for_them_they">Syns den inte för dem? De kan gå med via </string>
+    <string name="not_showing_up_for_them_they">"Syns den inte för dem? De kan gå med via "</string>
     <string name="play_something_and_everyone_hears_it">Spela något så hör alla det</string>
     <string name="everyone_in_the_session_hears_this">Alla i sessionen hör det här</string>
     <string name="listening_2">Lyssnar (%1$s)</string>
@@ -2287,7 +2288,7 @@
     <string name="play_pause_and_skip_from_their">Spela, pausa och hoppa över från sina telefoner också. De kan alltid lägga till låtar.</string>
     <string name="end_session">Avsluta session</string>
     <string name="s_session">Session med %1$s</string>
-    <string name="listening_3"> · %1$s lyssnar</string>
+    <string name="listening_3">" · %1$s lyssnar"</string>
     <string name="play_here_too">Spela här också</string>
     <string name="the_same_music_plays_on_this">Samma musik spelas på den här telefonen, i takt med telefonen hos %1$s. Av: lägg bara till låtar i deras kö.</string>
     <string name="out_of_step">Ur takt</string>
@@ -2353,10 +2354,10 @@
     <string name="phone_speaker">Telefonens högtalare</string>
     <string name="bluetooth">Bluetooth</string>
     <string name="wired">Trådbunden</string>
-    <string name="playing"> · Spelar</string>
+    <string name="playing">" · Spelar"</string>
     <string name="prism_devices">Prism-enheter</string>
     <string name="bring_here">Ta hit</string>
-    <string name="connecting"> · Ansluter…</string>
+    <string name="connecting">" · Ansluter…"</string>
     <string name="none_found_they_show_here_when">Inga hittades. De visas här när de är på det här Wi-Fi-nätet med Google Cast (Chromecast, Google TV) eller DLNA / UPnP (kallas ofta mediedelning).</string>
     <string name="translation_unavailable_right_now_prism_will">Översättningen är inte tillgänglig just nu. Prism försöker igen om en stund.</string>
     <string name="open_lyrics">Öppna låttext</string>
@@ -2369,7 +2370,7 @@
     <string name="no_lyrics_for_this_track">Ingen låttext för det här spåret</string>
     <string name="change_lyrics_source">Byt källa för låttext</string>
     <string name="lyrics_from">Låttext från %1$s</string>
-    <string name="karaoke"> · Karaoke</string>
+    <string name="karaoke">" · Karaoke"</string>
     <string name="downloading_japanese_kanji_readings">Laddar ned läsningar av japanska kanji… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">Det gick inte att ladda ned läsningarna av japanska kanji. Tryck för att försöka igen</string>
     <string name="better_romaji_for_japanese_tap_to">Bättre romaji för japanska: tryck för att ladda ned läsdata (13 MB)</string>
@@ -2383,7 +2384,7 @@
     <string name="time_synced_lines">Tidssynkade rader</string>
     <string name="plain_text">Vanlig text</string>
     <string name="not_available_for_this_song">Inte tillgänglig för den här låten</string>
-    <string name="censored"> · Censurerad</string>
+    <string name="censored">" · Censurerad"</string>
     <string name="search_with_another_title">Sök med en annan titel</string>
     <string name="looking_up">Slår upp \"%1$s\"</string>
     <string name="when_the_lyrics_are_listed_under">När låttexten finns under ett annat namn</string>
@@ -2416,17 +2417,17 @@
     <string name="source">Källa</string>
     <string name="video_id">Video-ID</string>
     <string name="stream">Ström</string>
-    <string name="t_2f_mb" formatted="false"> · %.2f MB</string>
+    <string name="t_2f_mb" formatted="false">" · %.2f MB"</string>
     <string name="format">Format</string>
     <string name="hz_ch">%1$s Hz · %2$s kan</string>
     <string name="output">Utgång</string>
     <string name="hz">%1$s @ %2$s Hz</string>
-    <string name="offload"> · offload</string>
+    <string name="offload">" · offload"</string>
     <string name="device">Enhet</string>
     <string name="spatializer">Spatializer</string>
     <string name="t_1f_lufs" formatted="false">%.1f LUFS</string>
     <string name="t_1f_db_youtube" formatted="false">%.1f dB (YouTube)</string>
-    <string name="gain_1f_db" formatted="false"> · förstärkning %.1f dB</string>
+    <string name="gain_1f_db" formatted="false">" · förstärkning %.1f dB"</string>
     <string name="effects">Effekter</string>
     <string name="buffer">Buffert</string>
     <string name="t_1f_s_d_kbps_est" formatted="false">%.1f s · cirka %d kbps</string>
@@ -2641,7 +2642,7 @@
     <string name="settings_playback_sound">Inställningar → Uppspelning, och Inställningar → Ljud &amp; kvalitet.</string>
     <string name="speed_pitch_slowed_sped_up_or">Hastighet &amp; tonhöjd: slowed, sped up eller valfri tonart, från spelarens ⋯</string>
     <string name="how_songs_cross_in_a_crossfade">Hur låtar möts i en övertoning, en markering där nästa kommer in och omslag som tonar över</string>
-    <string name="normalize_volume_s_level_and_albums">Nivå för Normalisera volym, och album som behålls som de är</string>
+    <string name="normalize_volume_s_level_and_albums">Samma ljudstyrka: nivån, och album som behålls som de är</string>
     <string name="your_own_equalizer_presets_shared_as">Egna förinställningar för equalizern, delade som koder, en för bilen och en för dina hörlurar</string>
     <string name="fades_for_the_sleep_timer_and">Toningar för insomningstimern och för paus och uppspelning</string>
     <string name="liked_how_prism_1_6_looked">Gillade du hur Prism 1.6 såg ut? Det är tillbaka, som ett val.</string>
@@ -2701,7 +2702,7 @@
     <string name="sort">Sortera</string>
     <string name="no_matches">Inga träffar</string>
     <string name="nothing_in_matches">Inget i %1$s matchar \"%2$s\"</string>
-    <string name="yet_more_songs_are_still_loading"> än — fler låtar läses fortfarande in.</string>
+    <string name="yet_more_songs_are_still_loading">" än — fler låtar läses fortfarande in."</string>
     <string name="no_songs">Inga %1$s-låtar</string>
     <string name="nothing_here_yet">Inget här än</string>
     <string name="start_radio">Starta radio</string>
@@ -2827,7 +2828,7 @@
     <string name="ones_that_aren_t_connected_yet">De som inte är anslutna än</string>
     <string name="one_moment">Ett ögonblick…</string>
     <string name="move_the_music_there">Flytta musiken dit</string>
-    <string name="pairs_the_first_time"> · parkopplas första gången</string>
+    <string name="pairs_the_first_time">" · parkopplas första gången"</string>
     <string name="stop_casting">Sluta casta</string>
     <string name="the_music_pauses_pick_this_phone">Musiken pausas; välj den här telefonen för att fortsätta här</string>
     <string name="looking_on_this_wi_fi">Letar på det här Wi-Fi-nätet…</string>
@@ -2897,10 +2898,10 @@
     <string name="couldn_t_start">Det gick inte att starta %1$s</string>
     <string name="point_at_a_prism_look_s">Rikta mot en Prism-Looks kod</string>
     <string name="hosting_code">Värd · kod %1$s</string>
-    <string name="t_1_listening"> · 1 lyssnar</string>
+    <string name="t_1_listening">" · 1 lyssnar"</string>
     <string name="with">Med %1$s</string>
-    <string name="adding_songs"> · lägger till låtar</string>
-    <string name="out_of_step_2"> · ur takt</string>
+    <string name="adding_songs">" · lägger till låtar"</string>
+    <string name="out_of_step_2">" · ur takt"</string>
     <string name="open_listen_together">Öppna Lyssna tillsammans</string>
     <string name="connected_to_last_fm_as">Ansluten till Last.fm som %1$s</string>
     <string name="last_fm_didn_t_connect_try">Last.fm anslöts inte. Försök igen från Inställningar.</string>
@@ -2947,7 +2948,7 @@
     <string name="wouldn_t_play">gick inte att spela</string>
     <string name="min">%1$s min</string>
     <string name="downloaded_2">%1$s nedladdade</string>
-    <string name="pages_2">%1$s sidor: </string>
+    <string name="pages_2">"%1$s sidor: "</string>
     <string name="offline">%1$s offline</string>
     <string name="copy_2">%1$s kopia</string>
     <string name="hr">%1$s tim</string>
@@ -2958,7 +2959,7 @@
     <string name="light_2">%1$s-ljus</string>
     <string name="dp">%1$s dp</string>
     <string name="kbps">%1$s %2$s kbps</string>
-    <string name="by"> av %1$s</string>
+    <string name="by">" av %1$s"</string>
     <string name="kbps_2">%1$s kbps</string>
     <string name="itag">itag %1$s</string>
     <string name="client">klient %1$s</string>
@@ -2980,11 +2981,11 @@
     <string name="normal">Normal</string>
     <string name="low">Låg</string>
     <string name="karaoke_2">Karaoke</string>
-    <string name="the_line_on_the_cover_art">Raden på omslaget, som tänds ord för ord, och som titel (om inte titeln behålls)</string>
+    <string name="the_line_on_the_cover_art">Ord för ord, på omslaget</string>
     <string name="line_by_line">Rad för rad</string>
-    <string name="the_current_and_next_line_on">Aktuell och nästa rad på omslaget, och som titel (om inte titeln behålls)</string>
+    <string name="the_current_and_next_line_on">Den här raden och nästa, på omslaget</string>
     <string name="title_only">Bara titel</string>
-    <string name="the_current_line_in_place_of">Aktuell rad i stället för låttiteln; omslaget förblir som det är</string>
+    <string name="the_current_line_in_place_of">Raden i stället för låtens titel</string>
     <string name="better_lyrics">Better Lyrics</string>
     <string name="apple_music_s_lyrics_word_by">Apple Musics låttexter · ord för ord</string>
     <string name="lyricsplus">LyricsPlus</string>
@@ -3000,7 +3001,7 @@
     <string name="unison">Unison</string>
     <string name="lyrics_listeners_submit_few_songs_so">Låttexter som lyssnare skickar in · få låtar än så länge</string>
     <string name="prism_music">Prism Music</string>
-    <string name="lyricfind_lines_or_plain">LyricFinds låttexter, via YouTube Music · rader eller vanlig text</string>
+    <string name="lyricfind_lines_or_plain">Rader eller vanlig text</string>
     <string name="genius">Genius</string>
     <string name="plain_text_also_fills_in_starred">Vanlig text · fyller också i ord som stjärnats</string>
     <string name="both">Båda</string>
@@ -3038,7 +3039,7 @@
     <string name="bold">Fet</string>
     <string name="wide">Bred</string>
     <string name="ink">Enkel</string>
-    <string name="the_light">Ljuset</string>
+    <string name="the_light">Ditt ljus</string>
     <string name="when_you_leave_prism">När du lämnar Prism</string>
     <string name="only_with_its_button">Bara med sin knapp</string>
     <string name="albums_playlists">Album &amp; spellistor</string>
@@ -3486,6 +3487,10 @@
         <item quantity="one">%d låt vald</item>
         <item quantity="other">%d låtar valda</item>
     </plurals>
+    <plurals name="n_phone_songs_left_out">
+        <item quantity="one">%d låt från telefonen lämnades utanför: YouTube Music kan inte spara den</item>
+        <item quantity="other">%d låtar från telefonen lämnades utanför: YouTube Music kan inte spara dem</item>
+    </plurals>
     <plurals name="n_downloads_failed">
         <item quantity="one">%d nedladdning misslyckades</item>
         <item quantity="other">%d nedladdningar misslyckades</item>
@@ -3546,6 +3551,10 @@
         <item quantity="one">spelning</item>
         <item quantity="other">spelningar</item>
     </plurals>
+    <plurals name="minutes_word">
+        <item quantity="one">minut</item>
+        <item quantity="other">minuter</item>
+    </plurals>
     <plurals name="songs_word">
         <item quantity="one">låt</item>
         <item quantity="other">låtar</item>
@@ -3575,8 +3584,8 @@
         <item quantity="other">Hämtar låttexter för %s filer…</item>
     </plurals>
     <plurals name="n_playlists_couldn_t_be_read">
-        <item quantity="one"> (%s spellista gick inte att läsa)</item>
-        <item quantity="other"> (%s spellistor gick inte att läsa)</item>
+        <item quantity="one">" (%s spellista gick inte att läsa)"</item>
+        <item quantity="other">" (%s spellistor gick inte att läsa)"</item>
     </plurals>
     <plurals name="taste_match_n_songs">
         <item quantity="one">%1$s%% smakmatchning · %2$s låt</item>
@@ -3785,6 +3794,10 @@
         <item quantity="one">Laddar ned en låt</item>
         <item quantity="other">Laddar ned %s låtar</item>
     </plurals>
+    <plurals name="removing_n_downloads">
+        <item quantity="one">Tar bort en nedladdning</item>
+        <item quantity="other">Tar bort %s nedladdningar</item>
+    </plurals>
     <string name="kind_song">Låt</string>
     <string name="kind_video">Video</string>
     <string name="kind_album">Album</string>
@@ -3885,8 +3898,8 @@
     <string name="lyrics_earlier">%1$s · låttext tidigare</string>
     <string name="lyrics_later">%1$s · låttext senare</string>
     <plurals name="on_n_screens">
-        <item quantity="one"> på %s skärm</item>
-        <item quantity="other"> på %s skärmar</item>
+        <item quantity="one">" på %s skärm"</item>
+        <item quantity="other">" på %s skärmar"</item>
     </plurals>
     <string name="on_discord">På Discord</string>
     <string name="it_didn_t_load">inläsningen misslyckades</string>
@@ -3912,7 +3925,7 @@
     <string name="off_a_page_changes_at_once">Av: sidan byts direkt, så ett tryck kan inte hamna på den som tonar bort.</string>
     <string name="fades_between_screens_keywords">animation övergång toning skärm sida flik</string>
     <string name="hide_status_bar_on_the_player">Dölj den bara i spelaren</string>
-    <string name="only_while_the_player_its_lyrics">Bara medan spelaren, låttexten eller kön är öppen</string>
+    <string name="only_while_the_player_its_lyrics">Dolt i spelaren: bara medan spelaren, låttexten eller kön är öppen.</string>
     <string name="volume_bar_like_the_progress_bar">Volymreglage som förloppsindikatorn</string>
     <string name="same_style_and_thickness">Förloppsindikatorns stil och tjocklek</string>
     <string name="handle_at_the_top">Handtag överst</string>
@@ -4000,7 +4013,7 @@
     <string name="trim_silence_info">Låtar: bara tystnaden före det första ljudet och efter det sista utelämnas, aldrig en paus mitt i en låt. Poddar: långa pauser kortas också.</string>
     <string name="automatic_plain">Automatisk</string>
     <string name="fixed_length">Fast längd</string>
-    <string name="crossfade_choice_info">Av: låtarna spelas efter varandra. Automatisk: varje övertoning anpassas efter hur låtarna slutar och börjar. Fast längd: samma längd varje gång.</string>
+    <string name="crossfade_choice_info">Av: låtarna spelas efter varandra, utom de övergångar du gjort själv. Automatisk: varje övertoning anpassas efter hur låtarna slutar och börjar. Fast längd: samma längd varje gång.</string>
     <string name="stopping_and_pausing">Stoppa och pausa</string>
     <string name="same_loudness_for_every_song">Samma ljudstyrka för varje låt</string>
     <string name="as_each_song_was_mastered">Som varje låt mastrades</string>
@@ -4029,7 +4042,7 @@
     <string name="lines_timed_as_a_whole_move_too">Rader som är tajmade som helhet rör sig också</string>
     <string name="word_by_word_on_every_line_info">Vissa låttexter är tajmade per rad, inte per ord. På: deras ord tajmas efter sin längd, så som en karaokeskärm fyller en rad; av: en sådan rad lyser upp på en gång.</string>
     <string name="with_color_fills_white_fills_with_your_light">Med Färg fyller fyller Vit orden med ditt ljus.</string>
-    <string name="glow_round_the_words">Ett mjukt ljus runt orden som sjungs</string>
+    <string name="glow_round_the_words">Glöd: ett mjukt ljus runt orden som sjungs.</string>
     <string name="glow_needs_android_12_or_later">Glöd kräver Android 12 eller senare; på den här telefonen glöder inte orden.</string>
     <string name="on_the_player">På spelaren</string>
     <string name="lyrics_animation_keywords">låttext animation rörelse svep fyllning fyll växa fetare skrivmaskin karaoke stilla ingen</string>
@@ -4243,7 +4256,7 @@
     <string name="own_files_keywords">mp3 aac m4a ogg opus lokala mina egna filer musik i stället för strömning</string>
     <string name="x_from_your_file">%1$s, från din fil</string>
     <string name="n_from_your_own_song_files">%1$s från dina egna låtfiler</string>
-    <string name="your_own_song_files_stay"> Dina %1$s egna låtfiler stannar också på telefonen.</string>
+    <string name="your_own_song_files_stay">" Dina %1$s egna låtfiler stannar också på telefonen."</string>
     <string name="mini_player_s_play_pause">Minispelarens Spela/pausa</string>
     <string name="play_pause_button">Spela/pausa-knapp</string>
     <string name="the_player_and_your_phone_s_controls_still_have_it">Spelaren och telefonens kontroller har den kvar</string>
@@ -4254,7 +4267,7 @@
     <string name="crossfade_shape_info">Slutet av fältet får formen av hur låten tonas ut, och nästa låts fält växer fram när den tonas in, efter din övertonings typ (Uppspelning → Övertoning). Bara när en övertoning är på väg: inte mellan ett albums spår, när du castar, för avsnitt eller livesändningar. Med automatisk längd visas den när övergången är planerad. Vågform och Band behåller markeringen i stället.</string>
     <string name="imp_title">Ta med din historik</string>
     <string name="imp_subtitle">Från Spotify, YouTube Music och Last.fm, läst på den här telefonen</string>
-    <string name="imp_row_detail">Spotify, YouTube Music, Last.fm</string>
+    <string name="imp_row_detail">Från Spotify, YouTube Music eller Last.fm</string>
     <string name="imp_group_info">Ta med dina spelningar, gillade låtar och spellistor från Spotifys datanedladdning, din YouTube Music-historik från Google Takeout eller dina scrobblingar på Last.fm. Filerna läses på den här telefonen; för att hitta varje låt söker Prism efter den, som dess sökning gör.</string>
     <string name="imp_keywords">importera spotify datanedladdning takeout google youtube music historik last.fm scrobblingar gillade låtar spellistor överföra flytta</string>
     <string name="imp_bring_from">Ta med från</string>
@@ -4782,13 +4795,13 @@
     <string name="lock_screen_detail">Prisms egen spelare på låsskärmen medan musik spelas</string>
     <string name="lock_screen_info">Den ersätter det du ser när telefonen är låst, bara medan något spelas, och kan bara styra det som spelas: inget bibliotek, ingen sökning och inga inställningar kan öppnas från den. Att låsa upp stänger den och lämnar dig där du var. Androids egna mediekontroller förblir som de är. Samtal och alarm ligger ovanför den.</string>
     <string name="lock_screen_keywords">låsskärm spelare låst keyguard omslag låttext klocka svepa låsa upp över andra appar mediekontroller begränsade nekad Appinfo</string>
-    <string name="lock_screen_needs_permission">För att komma upp av sig själv medan musik spelas behövs \"Visa över andra appar\". Prism ritar aldrig över andra appar med det.</string>
+    <string name="lock_screen_needs_permission">För att komma upp av sig själv medan musik spelas behövs \"Visa över andra appar\". Låsskärmen ritar aldrig över andra appar med det.</string>
     <string name="lock_screen_allow">Tillåt</string>
     <string name="lock_screen_allow_step">2. Tillåt</string>
     <string name="lock_screen_allow_detail">Öppnar Androids lista: hitta Prism och slå på det</string>
     <string name="lock_screen_allow_info">Android låter bara en skärm starta i bakgrunden med den här behörigheten. Utan den kan vissa telefoner ändå visa spelaren en stund efter att de vaknat, och andra visar den inte alls.</string>
     <string name="lock_screen_app_info">1. Öppna Appinfo</string>
-    <string name="lock_screen_app_info_detail">⋮ uppe till höger → Tillåt begränsade inställningar. Finns det inte? Gå vidare till 2</string>
+    <string name="lock_screen_app_info_detail">De tre prickarna uppe till höger → Tillåt begränsade inställningar. Finns det inte? Gå vidare till 2</string>
     <string name="lock_screen_app_info_info">Android håller tillbaka den här behörigheten för appar som inte installerats från en butik, och säger att appen nekats åtkomst. Om du tillåter begränsade inställningar i Appinfo hävs det, efter att du bekräftat att det är du.</string>
     <string name="lock_screen_layout_label">Layout</string>
     <string name="lock_screen_layout_cover">Omslag</string>
@@ -5075,7 +5088,7 @@
     <string name="dd_use_keywords">mobildata mobilnät begränsad datasparläge endast wifi ladda i förväg mäta ljudstyrka tempo</string>
     <string name="gb_on_the_cover">På omslaget</string>
     <string name="gb_on_the_mini_player">På minispelaren</string>
-    <string name="gb_swipes_and_touch">Svep och tryck</string>
+    <string name="gb_swipes_and_touch">Svep</string>
     <string name="gb_double_tap_seeks">Dubbeltryck spolar</string>
     <string name="gb_double_tap_seeks_needs">Ställ först in Dubbeltryck på Spola efter sida</string>
     <string name="gb_gestures_work">Var gester fungerar</string>
@@ -5091,7 +5104,7 @@
     <string name="gb_lyrics_in_notification_info">Visar raden som sjungs som titel på låsskärmen, i aviseringen och på en klocka, med eller utan bil.</string>
     <string name="gb_lyrics_in_notification_keywords">låsskärm avisering klocka låttext titel rad på den här telefonen också</string>
     <string name="gb_value_double_tap">Dubbeltryck: %1$s</string>
-    <string name="car_style_info">Hur raden som sjungs visas i bilen. Den formar också låttexten i aviseringen.</string>
+    <string name="car_style_info">Hur raden som sjungs visas i bilen. Den formar också låttexten i aviseringen. Karaoke och Rad för rad visar också raden som låtens titel, om inte Bara titel är valt.</string>
     <string name="car_long_lines">Långa rader</string>
     <string name="car_long_lines_info">En textrad som är för lång för bilens titel fortsätter på andra raden, i stället för låtens namn.</string>
     <string name="car_long_lines_keywords">android auto bil låttext lång rad radbrytning två rader titel undertitel</string>
@@ -5112,7 +5125,7 @@
     <string name="hl_locate_button">Knapp till låten som spelas</string>
     <string name="hl_locate_button_info">I en lång lista tar en liten knapp ovanför minispelaren dig till låten som spelas. Listans meny har alltid ”Gå till låten som spelas”.</string>
     <string name="hl_locate_keywords">hitta hoppa skrolla till aktuell spelas nu låt i lista spellista</string>
-    <string name="hl_artist_show_info">Du och den här artisten: din första lyssning, lyssningar, tid och topplåt, räknat på den här telefonen. Essentials för dig: artistens topplåtar, anpassade efter vad du lyssnar på. Biografi från Wikipedia: en kort biografi på ditt språk, när Prism är säker på att det är rätt artist.</string>
+    <string name="hl_artist_show_info">Du och den här artisten: din första lyssning, lyssningar, tid och topplåt, räknat på den här telefonen. Essentials för dig: artistens topplåtar, anpassade efter vad du lyssnar på. Dina gillade låtar: de av artistens låtar du har gillat, när det finns några. Biografi från Wikipedia: en kort biografi på ditt språk, när Prism är säker på att det är rätt artist.</string>
     <string name="hl_arrange_search_keywords">sök avsnitt chips ordning senaste dina artister stämningar dölj</string>
     <string name="hl_as_prism_comes">Som Prism kommer</string>
     <string name="hl_root_library">Bibliotek: %1$s</string>
@@ -5370,7 +5383,10 @@
     <string name="ms_new">Ny milstolpe</string>
     <string name="ms_and_more">(+%1$d till)</string>
     <string name="ms_song_plays">Du har spelat %1$s %2$d gånger</string>
-    <string name="ms_hours">%1$d timmar musik</string>
+    <plurals name="ms_hours">
+        <item quantity="one">%1$d timmar musik</item>
+        <item quantity="other">%1$d timmar musik</item>
+    </plurals>
     <string name="ms_songs">%1$d olika låtar</string>
     <string name="ms_streak">%1$d dagar i rad</string>
     <string name="ms_top_artist">%1$s är din toppartist %2$d</string>
@@ -5423,7 +5439,7 @@
     <string name="canvas_lyrics_keywords">låttext rad ord helskärm kontroller dolda karaoke</string>
     <!-- 1.8.7 It just plays -->
     <string name="smooth_scrolling">Mjukare rullning</string>
-    <string name="smooth_scrolling_info">Ber skärmen om dess högsta uppdateringsfrekvens medan Prism är öppet. Rullningen ser mjukare ut på skärmar som klarar 90 eller 120 Hz, och drar mer batteri. På en 60 Hz-skärm ändras ingenting.</string>
+    <string name="smooth_scrolling_info">Ber skärmen om dess högsta uppdateringsfrekvens medan Prism är öppet. Rullningen ser mjukare ut på skärmar som klarar 90 eller 120 Hz, och drar mer batteri. På en 60 Hz-skärm ändras ingenting. Prestandaläge och batterisparläge stänger av det medan de är på.</string>
     <string name="smooth_scrolling_keywords">120 hz 90 hz fps uppdateringsfrekvens mjuk rullning scrolla skärm display snabb hackig</string>
     <string name="saved_copy_plays_its_format">Kopian som sparats på den här telefonen spelas i det format den sparades i: %1$s</string>
     <string name="premium_held_back_by_mobile_quality">Premiums bästa kvalitet hålls tillbaka av din kvalitet på mobildata (%1$s); på Wi-Fi spelas den</string>
@@ -5673,7 +5689,7 @@
     <string name="cover_and_title_blend_too">Omslag och titel tonar också över</string>
     <string name="cover_and_title_blend_in_a_crossfade">Omslag och titel tonar över i en övertoning</string>
     <string name="skip_blend">Tona över när jag hoppar</string>
-    <string name="skip_blend_info">Nästa, Föregående och ett tryck i kön tonar över till låten du valde på en och en halv sekund i stället för att klippa: låten som spelas fortsätter tills nästa är klar. En ny lista tonas ut kort. Fungerar även med Övertoning avstängd. Prestandaläge och batterisparläge använder en kort uttoning; videor, poddar, livesändningar, casting och Lyssna tillsammans klipper alltid.</string>
+    <string name="skip_blend_info">Nästa, Föregående och ett tryck i kön tonar över till låten du valde på några sekunder i stället för att klippa och kommer in på volymen från låten du lämnar: låten som spelas fortsätter tills nästa är klar. En ny lista tonas ut kort. Fungerar även med Övertoning avstängd. Prestandaläge och batterisparläge använder en kort uttoning; videor, poddar, livesändningar, casting och Lyssna tillsammans klipper alltid.</string>
     <string name="skip_blend_keywords">hoppa nästa föregående tona över övertoning klipp</string>
     <string name="transition_to_the_next_song">Övergång till nästa låt</string>
     <string name="transition_title">Övergång</string>
@@ -5721,4 +5737,388 @@
     <string name="crossfade_automix_detail">DJ-drag, på taktslaget</string>
     <string name="hear_it_on_the_next_song">Lyssna på nästa låt</string>
     <string name="hear_it_on_the_next_song_none">Det kommer ingen låt att tona över till än</string>
+    <!-- 1.8.8.5 Library and queue -->
+    <string name="choose_playlist">Välj %1$s</string>
+    <string name="already_in_those_playlists">Finns redan i de spellistorna</string>
+    <string name="hide_from_library">Dölj från Bibliotek</string>
+    <string name="show_in_library">Visa i Bibliotek</string>
+    <string name="hidden_n">Dolda (%1$d)</string>
+    <string name="folders">Mappar</string>
+    <string name="video_controls_always_shown">Alltid synliga</string>
+    <string name="supporters_line">Människorna som hjälper Prism att leva vidare</string>
+    <string name="lyrics_source_ytm">YouTube Music (LyricFind)</string>
+    <string name="equalizer_info">Forma ljudet med förinställningar eller egna band. Det gäller allt som Prism spelar.</string>
+    <string name="rewind_on_december_1">Rewind</string>
+    <plurals name="buttons_and_n_more">
+        <item quantity="one">%1$s och %2$d till</item>
+        <item quantity="other">%1$s och %2$d till</item>
+    </plurals>
+    <string name="tour_1885_queue_title">Din kö, på ditt sätt</string>
+    <string name="tour_1885_queue_about">Två nya val för kön, båda avstängda tills du väljer dem.</string>
+    <string name="tour_1885_queue_point_1">%1$s: härnäst, i den ordning du lägger till dem</string>
+    <string name="tour_1885_queue_point_2">%1$s: spelas direkt och behåller det som väntar</string>
+    <string name="tour_1885_queue_point_3">Kön visar hur många låtar som återstår och hur länge de varar</string>
+    <string name="tour_1885_queue_point_4">Svep på en låt i Sök för att spela den härnäst</string>
+    <string name="tour_1885_queue_coach">Välj här hur Lägg till i kön fungerar. Tryck på en låt finns precis under.</string>
+    <string name="tour_1885_also_about">Ett snyggare bibliotek och rättningar från dina rapporter.</string>
+    <string name="tour_1885_also_many">Lägg till i spellista: bocka för flera spellistor och lägg till i alla på en gång</string>
+    <string name="tour_1885_also_hide">%1$s i en spellistas meny, utan att ta bort den</string>
+    <string name="tour_1885_also_folders">Håll in en mapp för %1$s, eller tryck på Mappar för att bara se mappar</string>
+    <string name="tour_1885_also_likes">Låtar du gillar förblir gillade medan YouTube Music hinner ikapp</string>
+    <plurals name="likes_not_on_youtube">
+        <item quantity="one">YouTube Music sparade inte %d av dina gillningar. Den förblir som du ställde in den i Prism.</item>
+        <item quantity="other">YouTube Music sparade inte %d av dina gillningar. De förblir som du ställde in dem i Prism.</item>
+    </plurals>
+    <plurals name="add_to_n_playlists">
+        <item quantity="one">Lägg till i %d spellista</item>
+        <item quantity="other">Lägg till i %d spellistor</item>
+    </plurals>
+    <plurals name="added_to_n_playlists">
+        <item quantity="one">Lades till i %d spellista</item>
+        <item quantity="other">Lades till i %d spellistor</item>
+    </plurals>
+    <string name="add_to_queue_puts">Var Lägg till i kön placerar låtar</string>
+    <string name="add_to_queue_at_the_end">Sist</string>
+    <string name="add_to_queue_next_in_order">Härnäst, i den ordning de lades till</string>
+    <string name="add_to_queue_puts_info">Sist: efter allt som redan väntar. Härnäst, i den ordning de lades till: den första låten du lägger till spelas härnäst, nästa efter den, och sedan fortsätter det som väntade. De ligger kvar när du startar en annan spellista. Spela härnäst hamnar fortfarande först.</string>
+    <string name="add_to_queue_keywords">kö ordning spotify härnäst efter lista spellista lägg till</string>
+    <string name="playback_queue_and_shuffle">Kö och blandning</string>
+    <string name="tap_song_title">Tryck på en låt i en lista</string>
+    <string name="tap_song_plays_the_list">Spelar listan från den låten</string>
+    <string name="tap_song_keeps_the_queue">Spelar den direkt, behåller din kö</string>
+    <string name="tap_song_info">Spelar listan från den låten: listan ersätter din kö. Spelar den direkt, behåller din kö: låten spelas på en gång och allt som väntade följer efter den.</string>
+    <string name="tap_song_keywords">tryck klick låt lista album spellista ersätt kö behåll</string>
+    <!-- 1.8.8.5 what Performance mode pauses -->
+    <string name="performance_mode_pauses">Vad prestandaläget pausar</string>
+    <string name="performance_mode_pauses_info">Ta bort bocken vid en del för att den ska fortsätta köra medan prestandaläget är på. Animationer, frosten bakom sidor och bilden högst upp på Hem pausas alltid.</string>
+    <string name="performance_mode_pauses_keywords">behålla låsskärm spelare canvas bakgrunder oskärpa glas visualiserare pausa</string>
+    <string name="performance_part_lock_screen">Spelare på låsskärmen</string>
+    <string name="performance_part_backgrounds">Rörliga bakgrunder</string>
+    <string name="performance_part_glass">Oskärpa och glas</string>
+    <!-- 1.8.8.5 Reddit fixes -->
+    <string name="hide_the_tab_line">Dölj flikens linje</string>
+    <string name="hide_the_tab_line_info">Den korta ljuslinjen på fliken du är på. När den är dold syns fliken bara på sin ljusare ikon och sitt namn.</string>
+    <string name="hide_the_tab_line_keywords">flikfält linje understrykning indikator ljus markering aktuell flik</string>
+    <string name="hide_the_tab_line_needs">Bara med namn under flikarna</string>
+    <string name="artist_liked_title">Dina gillade låtar</string>
+    <string name="artist_liked_keywords">gillade låtar av den här artisten favoriter gillningar på artistsidan</string>
+    <string name="imp_live_plays_checked">%1$s spelningar · senast kontrollerad %2$s</string>
+    <string name="imp_live_none_checked">Inga spelningar från andra ställen än · senast kontrollerad %1$s</string>
+    <string name="imp_live_count_info">Räknar det du spelar i YouTube Music utanför Prism (dess app, webbplatsen, en högtalare), från och med att du slog på det. Låtar du spelar i Prism ingår inte: Prism räknar redan dem. Använd Google Takeout i Ta med din historik för att ta med det du spelade tidigare.</string>
+    <plurals name="imp_no_music_plays">
+        <item quantity="one">Din historik lästes (%1$s post), men det var ingen spelning i YouTube Music.</item>
+        <item quantity="other">Din historik lästes (%1$s poster), men ingen av dem var spelningar i YouTube Music.</item>
+    </plurals>
+    <plurals name="imp_all_prisms_own">
+        <item quantity="one">Inget nytt: den spelningen kom från Prism själv och är redan räknad.</item>
+        <item quantity="other">Inget nytt: de %1$s spelningarna kom från Prism själv och är redan räknade.</item>
+    </plurals>
+    <!-- 1.8.8.5 car screen on -->
+    <string name="car_bluetooth_group">Bil med Bluetooth</string>
+    <string name="car_screen_on">Behåll skärmen på i bilen</string>
+    <string name="car_screen_on_info">Håller skärmen på medan Prism spelar via bilens Bluetooth, för bilar utan Android Auto. Markera din bil en gång medan du är ansluten till den.</string>
+    <string name="car_screen_on_keywords">behåll skärmen på vaken bluetooth bil bilstereo utan android auto display viloläge</string>
+    <string name="car_mark">Använd enheten som spelar nu som min bil</string>
+    <string name="car_mark_none">Ingen bil markerad ännu</string>
+    <string name="car_marked">Din bil: %1$s</string>
+    <string name="car_mark_not_bluetooth">Musiken spelas inte via Bluetooth just nu, så inget markerades</string>
+    <string name="car_mark_keywords">markera min bil bluetooth enhet bilstereo</string>
+    <string name="car_forget">Glöm min bil</string>
+    <string name="car_forget_keywords">glöm ta bort bil bluetooth enhet</string>
+    <string name="car_needs_screen_on">Slå först på Behåll skärmen på i bilen</string>
+    <string name="car_needs_marked">Markera först din bil</string>
+    <!-- 1.8.8.5 car screen on -->
+    <string name="search_this_show_s_episodes">Sök i det här programmets avsnitt</string>
+    <string name="no_episodes_of_this_show_for">Inget avsnitt av det här programmet har \"%1$s\" i titeln eller beskrivningen.</string>
+    <string name="versions_filter">Filtrera versionerna</string>
+    <string name="versions_search_youtube">Sök efter ”%1$s” på YouTube</string>
+    <string name="own_in_mix">Din musik i mixen</string>
+    <string name="own_in_mix_some">Lite</string>
+    <string name="own_in_mix_little">Lite grann</string>
+    <string name="own_in_mix_info">När kön slutar med Dina och nya: hur många av låtarna som följer som är dina egna. Lite: ungefär två av fem. Lite grann: ungefär en av fem, resten nya för dig.</string>
+    <string name="own_in_mix_keywords">autouppspelning radio egna låtar bibliotek bekanta andel färre mest nya</string>
+    <string name="own_in_mix_needs">Bara med Dina och nya</string>
+    <string name="rows_in_lists">Rader i listor</string>
+    <string name="list_rows_plain">Vanliga</string>
+    <string name="list_rows_lines">Linjer</string>
+    <string name="list_rows_alternating">Växlande</string>
+    <string name="rows_in_lists_info">Hur låtarna i kön, spellistor, album och Bibliotek skiljs åt: tunna linjer mellan dem, eller varannan rad en nyans ljusare eller mörkare.</string>
+    <string name="rows_in_lists_keywords">avdelare linjer streck ränder zebra växlande rader låtlista kö</string>
+    <string name="discord_failed_network">Det går inte att nå Discord. Nätverket kanske blockerar det.</string>
+    <string name="discord_failed_code">Det går inte att nå Discord. Det avslutade anslutningen (kod %1$d).</string>
+    <string name="discord_failed_http">Det går inte att nå Discord. Det avvisade anslutningen (HTTP %1$d).</string>
+    <string name="imp_take_best_for_all">Ta bästa träffen för alla</string>
+    <string name="imp_take_best_for_all_title">Ta bästa träffen för alla?</string>
+    <plurals name="imp_take_best_for_all_text">
+        <item quantity="one">%1$s väntande låt får den första träffen som listas för den. Det går inte att ångra.</item>
+        <item quantity="other">Var och en av de %1$s väntande låtarna får den första träffen som listas för den. Det går inte att ångra.</item>
+    </plurals>
+    <string name="imp_take_them">Ta dem</string>
+    <plurals name="imp_took_best">
+        <item quantity="one">%1$s låt matchad</item>
+        <item quantity="other">%1$s låtar matchade</item>
+    </plurals>
+    <string name="imp_which_playlists">Vilka spellistor</string>
+    <string name="imp_playlists_ticked">%1$s av %2$s</string>
+    <string name="remove_from_speed_dial">Ta bort från Kortnummer</string>
+    <string name="smart_info_editor">En smart spellista fyller sig själv från dina låtar: de du har gillat, spelat, taggat, laddat ner eller har på den här telefonen. Varje regel väljer ut några av dem. Med \"Uppfyller alla regler\" måste en låt uppfylla varje regel, med \"Uppfyller någon regel\" räcker en. Den håller sig uppdaterad medan du lyssnar. Exempel: BPM från 120 och Gillade, sorterade efter Mest spelade.</string>
+    <string name="smart_info_bpm">Låtens tempo i slag per minut, så som Prism mätte det från ljudet. Låtar som inte mätts ännu utelämnas tills de har mätts. Lämna en ruta tom för ingen gräns. Exempel: från 120 till 140 för löpning.</string>
+    <string name="smart_info_key">Låtens tonart, så som Prism mätte den, med dess Camelot-kod. Exempel: 8A, a-moll.</string>
+    <string name="smart_info_goes_with">Låtar i tonarter som går bra ihop med den du väljer: samma tonart, ett steg åt något håll på Camelot-hjulet eller dess parallelltonart i dur eller moll. Exempel: 8A hittar också 7A, 9A och 8B.</string>
+    <string name="smart_info_energy">Hur livlig låten låter, från 0 (lugn) till 100 (intensiv), så som Prism mätte den. Exempel: från 70 för träning.</string>
+    <string name="smart_info_loudness">Hur högt låten är mastrad, i LUFS, så som Prism mätte den. De flesta låtar ligger mellan -14 och -6, och lägre är tystare. Exempel: från -20 till -12 för lugna låtar.</string>
+    <string name="smart_info_liked">Låtar du har gillat. Är inte: de du inte har gillat.</string>
+    <string name="smart_info_downloaded">Låtar du har laddat ner i Prism för att spela offline. Är inte: de du inte har laddat ner.</string>
+    <string name="smart_info_on_phone">Musikfiler som finns på den här telefonen, inte nedladdningar. Exempel: är inte, för bara låtar som strömmas.</string>
+    <string name="smart_info_tag">Låtar med en av dina egna taggar. Välj taggen. Exempel: Träning.</string>
+    <string name="smart_info_genre">Låtar i en genre, så som Prism har den sparad för varje låt (inget slås upp för detta). Skriv genrens namn. Exempel: Jazz.</string>
+    <string name="smart_info_artist">Låtar vars artister har orden du skriver någonstans i namnet. Exempel: \"taylor\" hittar Taylor Swift.</string>
+    <string name="smart_info_album">Låtar vars album har orden du skriver i namnet. Exempel: \"live\" hittar livealbum.</string>
+    <string name="smart_info_plays">Hur många gånger du har spelat låten i Prism. Lämna en ruta tom för ingen gräns. Exempel: minst 10.</string>
+    <string name="smart_info_last_played">När du senast spelade låten i Prism. Under de senaste: spelad inom så många dagar. Inte under de senaste: spelad tidigare, men inte nyligen. Exempel: inte under de senaste 90 dagarna.</string>
+    <string name="smart_info_added">När låten kom in i ditt bibliotek: när du gillade den, annars när du först spelade den. Exempel: under de senaste 30 dagarna.</string>
+    <string name="smart_info_never_played">Dina låtar som du aldrig har spelat i Prism, som sådana du har gillat eller laddat ner men inte kommit till. Är inte: de du har spelat.</string>
+    <string name="canvas_moves_in_saver">Rörelse i batterisparläge</string>
+    <string name="canvas_moves_in_saver_info">Av: Canvas och animerade omslag står stilla medan batterisparläget är på, för att spara batteri. På: de fortsätter röra sig. En varm telefon och Minska rörelse håller dem ändå stilla.</string>
+    <string name="canvas_moves_in_saver_keywords">batterisparläge strömsparläge stilla fryst ingen rörelse fastnat animerat omslag</string>
+    <string name="canvas_still_in_saver">Stilla i batterisparläge</string>
+    <string name="immersive_canvas_source">Källa för Canvas</string>
+    <string name="immersive_canvas_source_info">Vilken rörlig bild uppslukande läge visar. En låt utan den sort du väljer visar spelarens bild i stället. Varje sort behöver sin egen strömbrytare påslagen under Canvas.</string>
+    <string name="immersive_canvas_source_keywords">canvas animerat omslag spotify musikvideo slinga uppslukande rörlig bild</string>
+    <string name="immersive_canvas_same">Samma som spelaren</string>
+    <string name="immersive_canvas_video">Musikvideoslinga</string>
+    <string name="player_screen_on">Håll skärmen på i spelaren</string>
+    <string name="player_screen_on_info">Medan hela spelaren är öppen och musik spelas förblir skärmen på. Pausad eller stängd släcks den som vanligt. Låttexter och musikvideor håller den på i vilket fall.</string>
+    <string name="player_screen_on_keywords">skärm på vaken stanna tidsgräns viloläge display lås väck</string>
+    <!-- 1.8.8.5 car screen on -->
+    <string name="tonearm_classic">Klassisk</string>
+    <string name="tonearm_turntable">Skivspelare</string>
+    <string name="tonearm_shape">Tonarmens form</string>
+    <string name="tonearm_choice_info">Skivspelare böjer armens huvud in mot mitten av skivan, som på en riktig skivspelare.</string>
+    <string name="mini_player_cover_color">Minispelare i omslagets färg</string>
+    <string name="tint_with_the_cover_color">Färga med omslagets färg</string>
+    <string name="tint_with_the_cover_color_info">Hela minispelaren tar den spelande låtens omslagsfärg, med Fyllningens styrka, vad Förlopp än visar.</string>
+    <string name="tint_with_the_cover_color_keywords">minispelare omslag färg nyans bakgrund accent album</string>
+    <string name="mini_player_fill_needs_cover">Välj Fyll för Förlopp först, eller slå på omslagets färg</string>
+    <string name="add_to_home_screen">Lägg till på startskärmen</string>
+    <string name="widget_wallpaper_colors">Bakgrundsbildens färger</string>
+    <string name="sideways_video_full">Videor i helskärm när enheten hålls i sidled</string>
+    <string name="sideways_video_full_info">När mobilen eller surfplattan hålls i sidled fyller en musikvideo som spelas skärmen av sig själv. Avstängt blir den kvar i spelaren, och dess helskärmsknapp fyller fortfarande skärmen. När du lämnar helskärm blir också nästa videor kvar i spelaren, tills du håller mobilen upprätt igen. Svep nedåt på en video i helskärm för att lämna den.</string>
+    <string name="sideways_video_full_keywords">liggande landskap surfplatta rotera vrid automatisk auto helskärm musikvideo</string>
+    <string name="screen_stays_on">Förblir på</string>
+    <string name="screen_sideways_full">Videor i sidled fyller den</string>
+    <string name="screen_sideways_in_player">Videor i sidled blir kvar i spelaren</string>
+    <!-- 1.8.9 -->
+    <string name="tour_189_lyrics_title">Låttexter, från alla</string>
+    <string name="tour_189_lyrics_about">En låt med bara vanlig text, eller synkad text som går fel? Synka den själv.</string>
+    <string name="tour_189_lyrics_point_1">%1$s i låttextmenyn: tryck när varje rad börjar</string>
+    <string name="tour_189_lyrics_point_2">Flytta sedan alla tidigare eller senare, eller rätta en rad</string>
+    <string name="tour_189_lyrics_point_3">%1$s, så får nästa person dem också. Du får alltid frågan först</string>
+    <string name="tour_189_lyrics_point_4">%1$s när en låts text går i otakt</string>
+    <string name="tour_189_lyrics_coach">Öppna låttexten, sedan ⋯ och %1$s.</string>
+    <string name="tour_189_also_about">Rättningar från era rapporter och några saker ni bett om.</string>
+    <string name="tour_189_also_drag">Dra låtar var som helst i kön; den rullar när du håller dem vid kanten</string>
+    <string name="tour_189_also_shuffle">%1$s: behåll den blandade ordningen eller blanda om</string>
+    <string name="tour_189_also_episodes">Avsnitt till senare kan ordnas om och avsnitt tas bort</string>
+    <string name="tour_189_also_widget">Widgetknapparna växer när du gör widgeten större</string>
+    <plurals name="your_n_artists">
+        <item quantity="one">Din %d artist</item>
+        <item quantity="other">Dina %d artister</item>
+    </plurals>
+    <string name="tv_ambient_style">Viloskärm</string>
+    <string name="tv_ambient_cover">Omslag och låttext</string>
+    <string name="tv_ambient_black">Svart</string>
+    <string name="tv_ambient_black_info">Gör skärmen helt svart medan musiken fortsätter spelas, för OLED-tv eller ett mörkt rum.</string>
+    <string name="spot_mobile_data">Även via mobildata</string>
+    <string name="spot_mobile_data_info">Läs in dina Spotify-spellistor och Gillade låtar på nytt en gång om dagen även via mobildata, i stället för att vänta på Wi-Fi.</string>
+    <string name="played_tap_title">Trycka på en spelad låt vid blandning</string>
+    <string name="played_tap_new_shuffle">Blanda om därifrån</string>
+    <string name="played_tap_keep_order">Behåll ordningen</string>
+    <string name="played_tap_info">Blanda om därifrån: låten spelas och alla andra låtar följer i en ny ordning. Behåll ordningen: låten spelas igen och den blandade ordningen fortsätter därifrån.</string>
+    <string name="played_tap_keywords">blanda shuffle spelad igen blanda om tryck ordning föregående historik</string>
+    <string name="canvas_loops_from_videos">Loopar från musikvideor</string>
+    <string name="sync_these_lyrics">Synka den här låttexten</string>
+    <string name="synced_by_you">Synkad av dig</string>
+    <string name="lyrics_you_synced_on_this_phone">Låttexter du synkat på den här telefonen</string>
+    <string name="sync_lyrics_title">Synka låttext</string>
+    <string name="sync_lyrics_tap_hint">Spela låten och tryck när varje rad börjar</string>
+    <string name="sync_lyrics_tap_line">Tryck när den här raden börjar</string>
+    <string name="sync_lyrics_tap_last">Tryck sista raden</string>
+    <string name="sync_lyrics_progress">%1$d av %2$d rader</string>
+    <string name="sync_lyrics_review">Granska</string>
+    <string name="sync_lyrics_adjust_existing">Justera</string>
+    <string name="sync_lyrics_re_tap">Tryck igen</string>
+    <string name="sync_lyrics_nudge_all">Förskjut alla rader</string>
+    <string name="sync_lyrics_nudge_by">Förskjutet %1$s</string>
+    <string name="sync_lyrics_tap_line_to_adjust">Tryck på en rad för att justera tidpunkten</string>
+    <string name="sync_lyrics_stamp_now">Sätt till nu</string>
+    <string name="sync_lyrics_play_line">Spela från den här raden</string>
+    <string name="sync_lyrics_restart">Starta om låten</string>
+    <string name="sync_lyrics_rewind">5 sekunder bakåt</string>
+    <string name="sync_lyrics_forward">5 sekunder framåt</string>
+    <string name="sync_lyrics_saved">Synkad låttext sparad</string>
+    <string name="sync_lyrics_save_failed">Kunde inte spara</string>
+    <plurals name="sync_lyrics_untimed_lines">
+        <item quantity="one">%1$d rad är inte tidsatt ännu</item>
+        <item quantity="other">%1$d rader är inte tidsatta ännu</item>
+    </plurals>
+    <string name="sync_lyrics_discard_title">Kasta dina tidpunkter?</string>
+    <string name="sync_lyrics_discard">Kasta</string>
+    <string name="sync_lyrics_keep_timing">Fortsätt tidsätta</string>
+    <string name="share_to_lrclib">Dela till LRCLIB</string>
+    <string name="report_wrong_lyrics">Rapportera fel låttext</string>
+    <string name="lrclib_share_saved_note">Sparad på den här telefonen. Dela den synkade låttexten till LRCLIB så att andra också får den?</string>
+    <string name="lrclib_share_intro">Bara fälten nedan skickas till LRCLIB. Inget konto, inget om dig.</string>
+    <string name="lrclib_share_what_sent">Det här skickas</string>
+    <string name="lrclib_field_title">Titel</string>
+    <string name="lrclib_field_artist">Artist</string>
+    <string name="lrclib_field_album">Album</string>
+    <string name="lrclib_field_length">Längd</string>
+    <string name="lrclib_field_length_sec">%1$d s</string>
+    <string name="lrclib_field_synced">Synkad låttext</string>
+    <string name="lrclib_field_plain">Vanlig låttext</string>
+    <string name="lrclib_missing_info">Låten saknar titel, artist eller längd och kan därför inte delas till LRCLIB.</string>
+    <string name="lrclib_requesting">Förbereder att skicka…</string>
+    <string name="lrclib_solving">Löser LRCLIB:s kontroll…</string>
+    <string name="lrclib_solving_tries">Löser LRCLIB:s kontroll… %1$s försök</string>
+    <string name="lrclib_publishing">Skickar till LRCLIB…</string>
+    <string name="lrclib_shared">Delad till LRCLIB</string>
+    <string name="lrclib_share_failed">Det gick inte att dela till LRCLIB</string>
+    <string name="lrclib_share_failed_kept">Din synkade låttext finns kvar på den här telefonen.</string>
+    <string name="turn_off_translation">Stäng av översättning</string>
+    <string name="clear_kept_copies">Rensa sparade kopior</string>
+    <string name="clear_kept_copies_title">Rensa sparade spellistekopior?</string>
+    <string name="clear_kept_copies_body">Tar bort det som kopierats från YouTube Music till Prism: %1$s. Dina spellistor i YouTube Music påverkas inte.</string>
+    <string name="cleared_kept_copies">Tog bort %1$s</string>
+    <string name="collection_older_copy">Det gick inte att läsa in det senaste. Det här är kopian som sparades %1$s.</string>
+    <string name="songs_covers_shape_info">Låtar i listor och kön. En musikvideo behåller sina rundade hörn.</string>
+    <string name="albums_covers_shape_info">Album och spellistor, överallt där deras omslag visas.</string>
+    <string name="artists_pictures_shape_info">Artister, överallt där deras bilder visas.</string>
+    <string name="show_only_the_translation">Visa bara översättningen</string>
+    <string name="show_only_the_translation_info">Ersätter varje originalrad i spelarens låttext med dess översättning. Rader utan översättning visas som vanligt.</string>
+    <string name="sleep_timer_hours">Timmar</string>
+    <string name="sleep_timer_minutes">Minuter</string>
+    <string name="sleep_timer_increase">Öka</string>
+    <string name="sleep_timer_decrease">Minska</string>
+    <string name="mini_player_large_cover">Större omslag i minispelaren</string>
+    <string name="larger_cover">Större omslag</string>
+    <string name="larger_cover_info">Ett lite större albumomslag i minispelaren med stilen Kort.</string>
+    <string name="larger_cover_keywords">minispelare mini player större förstora omslag bild albumomslag kort cover</string>
+    <string name="larger_cover_needs">Stilen Kort</string>
+    <string name="look_tab_bar_color">Flikfältets färg</string>
+    <string name="look_canvas_brightness">Canvas ljusstyrka</string>
+    <string name="look_lyrics_on_videos">Låttext på musikvideor</string>
+    <string name="look_lyrics_motion_speed">Hastighet för låttextens animation</string>
+    <string name="community_looks">Looks från communityn</string>
+    <string name="search_community_looks">Sök på namn, skapare eller anteckning</string>
+    <string name="java_apple_lossless_decoder">Java Apple Lossless Decoder (Apple Lossless-filer)</string>
+    <string name="peter_mcquillan_david_hammerton">Peter McQuillan, David Hammerton</string>
+    <string name="search_songs_hint">Sök låtar</string>
+    <string name="compatible_equalizer">Kompatibel equalizer</string>
+    <string name="compatible_equalizer_info">Prova detta om det inte hörs något ljud när equalizern är på. Då används Androids enkla equalizer, som fungerar på fler telefoner men har färre band (oftast 5), så intilliggande reglage slås ihop. Prism slår aldrig på detta av sig själv.</string>
+    <string name="compatible_equalizer_keywords">inget ljud tyst equalizer kompatibilitet enkel 5 band no sound</string>
+    <string name="floating_lyrics">Flytande låttext</string>
+    <string name="floating_lyrics_detail">Raden som sjungs, i en liten bubbla ovanpå andra appar medan Prism spelar.</string>
+    <string name="floating_lyrics_info">Dra den vart du vill så stannar den där. Dubbeltryck öppnar Prism. Håll ned den för Stäng, då är den dold tills du öppnar Prism nästa gång. Den döljs av sig själv medan Prism visas på skärmen, när skärmen är av och efter 30 sekunders paus. Bara låtar med tidsatt text visar en rad.</string>
+    <string name="floating_lyrics_keywords">bubbla overlay över andra appar ovanpå popup fönster visa över andra appar låttext flytande</string>
+    <string name="floating_lyrics_ask">Prism visar raden som sjungs i en liten bubbla ovanpå apparna du använder, medan musik spelas. Då behöver Android att du tillåter \"Visa över andra appar\". Prism ritar inget annat över andra appar, och bara medan detta är på: stäng av det så försvinner bubblan direkt.</string>
+    <string name="floating_lyrics_refused">\"Visa över andra appar\" tilläts inte, så det förblir av.</string>
+    <string name="floating_lyrics_needs_permission">Väntar på \"Visa över andra appar\": stäng av och slå på igen för att tillåta det.</string>
+    <string name="floating_lyrics_open">Öppna Prism</string>
+    <string name="dd_clear_smart_what">Detta tar bort låtarna som Smarta nedladdningar sparat i förväg och de som behållits från strömning.</string>
+    <string name="dd_clear_saved_covers_what">Detta tar bort alla animerade omslag du sparat från spelaren.</string>
+    <string name="dd_clear_recent_covers_what">Detta tar bort animerade omslag som behållits från låtar du spelat nyligen.</string>
+    <string name="ls_source_order_keywords">synka låttext själv dela LRCLIB rapportera fel låttext sync lyrics</string>
+    <string name="queue_tap_skips_title">Tryck längre ned hoppar över låtarna ovanför</string>
+    <string name="queue_tap_skips_info">Vid blandad uppspelning: trycker du på en låt längre ned i Nästa från spelas den och listan fortsätter därifrån. Låtarna ovanför räknas som överhoppade och går tillbaka till Spelade, i stället för att spelas efter den.</string>
+    <string name="queue_tap_skips_keywords">kö nästa från tryck hoppa över låtar ovanför blanda queue shuffle skip</string>
+    <string name="ls_where_lyrics_show">Var låttexter visas</string>
+    <string name="ls_where_lyrics_show_info">Platser där låttexter kan visas utöver textsidan och raden i spelaren. Alla är av tills du slår på dem.</string>
+    <string name="ls_where_lyrics_show_keywords">undertexter textning musikvideo klipp karaoke på skärmen captions subtitles</string>
+    <string name="ls_where_value_videos">Musikvideor</string>
+    <string name="ls_where_value_none">Bara i spelaren</string>
+    <string name="lyrics_on_videos_info">Raden som sjungs visas längst ned i en spelande musikvideo, ord för ord om låten har det, med översättningen under när översättning är på. Tryck på den för att öppna låttexten.</string>
+    <plurals name="imp_lastfm_count">
+        <item quantity="one">%1$s scrobbling</item>
+        <item quantity="other">%1$s scrobblingar</item>
+    </plurals>
+    <string name="imp_lastfm_err_private">Last.fm döljer det du lyssnat på nyligen. Stäng av \"Dölj information om senaste lyssningar\" i sekretessinställningarna på Last.fm och försök igen.</string>
+    <string name="imp_lastfm_err_user">Last.fm hittade inte det kontot. Prova att ansluta Last.fm på nytt i Inställningar.</string>
+    <string name="imp_lastfm_err_busy">Last.fm är upptaget just nu. Försök igen om en stund.</string>
+    <string name="imp_lastfm_err_api">Last.fm svarade med ett fel (%1$d): %2$s</string>
+    <string name="imp_lastfm_err_network">Kunde inte nå Last.fm. Kontrollera din anslutning och försök igen.</string>
+    <string name="imp_lastfm_err_unreadable">Last.fm skickade ett oväntat svar. Försök igen om en stund.</string>
+    <string name="selftest_fix_solver_download">Kunde inte ladda ned YouTubes spelarskript. Kontrollera anslutningen eller prova ett annat nätverk och kontrollera sedan igen.</string>
+    <string name="selftest_fix_solver_sig">YouTubes spelarskript låste inte upp testlänken. Se om det finns en uppdatering av Prism.</string>
+    <string name="lastfm_love_needs_pro">Last.fm tillåter bara detta med en Pro-prenumeration.</string>
+    <string name="lyrics_motion_speed">Animationshastighet</string>
+    <string name="lyrics_motion_speed_info">Hur snabbt varje ord animeras när det sjungs. 1× följer låtens tajming.</string>
+    <string name="lyrics_motion_speed_keywords">animation hastighet snabbare långsammare svep karaoke speed</string>
+    <string name="car_translated_line">Översatt rad</string>
+    <string name="car_translated_line_info">Visar den översatta raden under originalraden i Android Auto när översättning av låttexter är på.</string>
+    <string name="car_translated_line_keywords">android auto bil översättning översatt låttext translation</string>
+    <string name="car_needs_translation">Slå först på Låttexter i bilen och Översätt till</string>
+    <string name="crossfade_transition_editor_hint">Vill du redigera en övergång för hand öppnar du en spellista, trycker på ⋯ vid en låt och väljer Övergång till nästa låt.</string>
+    <string name="canvas_brightness_info">Hur ljust en canvas i helskärm lyser genom sin mörkläggning. Lägre gör kontrollerna lättare att läsa; 100 % är det vanliga utseendet.</string>
+    <string name="canvas_brightness_keywords">canvas ljusstyrka mörk ljus dämpa mörkläggning synlighet brightness</string>
+    <string name="canvas_held_battery_saver">Batterisparläge</string>
+    <string name="canvas_held_hot">Varm telefon</string>
+    <string name="nav_bar_tint_usual">Vanlig</string>
+    <string name="nav_bar_tint_accent">Matcha accenten</string>
+    <string name="nav_bar_tint_info">Tonar flikfältets fyllning i din accentfärg.</string>
+    <string name="nav_bar_tint_keywords">flikfält navigering färg accent ton fyllning tab bar</string>
+    <string name="speed_dial_rows">Rader i Kortnummer</string>
+    <string name="speed_dial_rows_info">Hur många rader med rutor varje sida i Kortnummer visar på Hem.</string>
+    <string name="speed_dial_rows_keywords">kortnummer speed dial rader rutor hem rutnät 3 5 6</string>
+    <string name="screen_speed">Skärmhastighet</string>
+    <string name="screen_speed_phone">Telefonen väljer</string>
+    <string name="screen_speed_fastest">Snabbast</string>
+    <string name="screen_speed_60">60 Hz</string>
+    <string name="screen_speed_info">Vilken uppdateringsfrekvens Prism ber skärmen om medan appen är öppen. Prestandaläge och batterisparläge pausar Snabbast; 60 Hz sparar batteri.</string>
+    <string name="screen_speed_keywords">uppdateringsfrekvens hz 60 90 120 mjuk rullning fps batteri refresh rate</string>
+    <string name="lyric_share_count">%1$d av %2$d rader</string>
+    <string name="lyric_share_max">Du kan välja upp till %1$d rader</string>
+    <string name="lyric_share_story">Story</string>
+    <string name="lyric_share_square">Kvadrat</string>
+    <string name="lyric_share_colors">Omslagets färger</string>
+    <string name="lyric_share_blur">Suddigt omslag</string>
+    <string name="lyric_share_button">Dela</string>
+    <string name="lyric_share_cancel">Avbryt</string>
+    <string name="lyric_share_chooser">Dela textrader</string>
+    <string name="lyric_share_pick">Välj att dela</string>
+    <string name="lyric_share_failed">Kunde inte skapa bilden</string>
+    <string name="spot_session_followed_artists_sub">Med din egen utvecklarapp eller en datanedladdning</string>
+    <string name="spot_session_followed_artists_info">Inloggningen på Spotifys sida läser bara dina gillade låtar och spellistor. Hämta artisterna du följer från en datanedladdning från Spotify i Ta med din historik, eller anslut med din egen utvecklarapp.</string>
+    <string name="spot_session_followed_artists_data">Spotifys datanedladdning</string>
+    <string name="spot_session_followed_artists_data_sub">Öppna Ta med din historik för att importera från din Spotify-export</string>
+    <string name="spot_session_followed_artists_own_app_sub">Anslut med Spotifys officiella API (kräver Spotify Premium)</string>
+    <string name="dd_saved_while_playing_keywords">cachade låtar cache offline sparat under uppspelning</string>
+    <string name="hl_library_tabs">Flikar i Bibliotek</string>
+    <string name="hl_library_tabs_info">Välj vilka flikar som visas överst i Bibliotek. Spellistor visas alltid.</string>
+    <string name="hl_library_tabs_keywords">dölj visa bibliotek flikar låtar album artister historik nedladdningar library</string>
+    <string name="folders_first">Mappar: Först</string>
+    <string name="folders_last">Mappar: Sist</string>
+    <string name="add_folder_to_queue">Lägg till mappen i kön</string>
+    <string name="select_all">Markera alla</string>
+    <string name="select_none">Avmarkera alla</string>
+    <string name="playback_pause_on_duck">Pausa för navigeringsröst</string>
+    <string name="playback_pause_on_duck_info">När en annan app ber om att musiken ska bli tystare, som navigeringsröster, röstassistenter och en del aviseringsljud gör, pausar Prism den i stället och fortsätter efteråt. Gäller i Android Auto och på telefonen.</string>
+    <string name="playback_pause_on_duck_keywords">navigering maps waze android auto röst ducking sänk volym pausa återuppta</string>
+    <string name="gb_cover_tap">Tryck</string>
+    <string name="gb_cover_tap_info">Vad ett enkelt tryck på omslaget i spelaren gör. I layouten Omslag eller över en video i helskärm visar eller döljer ett tryck fortfarande kontrollerna.</string>
+    <string name="gb_cover_tap_keywords">tryck omslag enkeltryck artwork åtgärd spela pausa låttext kö gilla utfallande uppslukande full bleed</string>
+    <string name="tour_1895_lyrics_title">Låttexter, överallt</string>
+    <string name="tour_1895_lyrics_about">Låttexter kan nu visas på fler ställen än textsidan.</string>
+    <string name="tour_1895_lyrics_point_1">%1$s: raden som sjungs längst ned i en musikvideo</string>
+    <string name="tour_1895_lyrics_point_2">%1$s: raden i en liten bubbla ovanpå dina andra appar</string>
+    <string name="tour_1895_lyrics_point_3">Den översatta raden under originalet i Android Auto</string>
+    <string name="tour_1895_lyrics_point_4">Håll ned en textrad för att välja några och dela dem som en bild</string>
+    <string name="tour_1895_lyrics_coach">Tryck på %1$s för att slå på dem.</string>
+    <string name="tour_1895_also_speed">%1$s: orden i låttexten animeras långsammare eller snabbare</string>
+    <string name="tour_1895_also_offline">Utan internet väljer uppspelning och blandning bara låtar som går att spela offline</string>
+    <string name="tour_1895_also_duck">%1$s: musiken pausas i stället för att sänkas</string>
+    <string name="tour_1895_also_cover">Välj vad ett tryck på omslaget i spelaren gör</string>
+    <string name="tv_ambient_keep_player">Behåll spelaren på skärmen</string>
+    <string name="tv_ambient_keep_info">Behåll spelaren på skärmen: spelaren ligger kvar medan musik spelas, i stället för vilskärmen eller tv:ns skärmsläckare.</string>
+    <string name="moved">Flyttade “%1$s”</string>
 </resources>

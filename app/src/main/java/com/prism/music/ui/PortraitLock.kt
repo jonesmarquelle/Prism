@@ -41,7 +41,7 @@ internal fun portraitLockOrientation(lockPortrait: Boolean, tablet: Boolean, inC
 
 /** The phone is in a car ([CarState]); only watched while [watch] (the switch is on), so nothing runs otherwise. */
 @Composable
-private fun rememberInCar(watch: Boolean): Boolean {
+internal fun rememberInCar(watch: Boolean): Boolean {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var driving by remember { mutableStateOf(false) }

@@ -10,6 +10,7 @@ import com.prism.music.playback.MixTempo
 import com.prism.music.playback.Move
 import com.prism.music.playback.MovePlace
 import com.prism.music.playback.NormalizerProcessor
+import com.prism.music.playback.ScanReference
 import com.prism.music.playback.TransitionFx
 import org.junit.Assume.assumeTrue
 import org.junit.Test
@@ -30,7 +31,7 @@ import kotlin.math.pow
  * in the folder `PRISM_LISTENING_PCM` names (default build/mix-listening/pcm). The clips go to `PRISM_LISTENING_OUT`
  * (default build/mix-listening/out) with `clips.tsv` and `scans.tsv`, and each song's shape and tempo (for saved-scan tests).
  *
- * Each song is scanned as Prism scans it (mono at a quarter of 48 kHz, [MixTempo.analyse]) and brought to -14 LUFS as
+ * Each song is scanned as Prism scans it (mono at a quarter of 48 kHz, [MixTempo.analyseStream]) and brought to -14 LUFS as
  * Normalize's Standard does. The next song plays at the move's tempo ratio throughout the clip (Prism eases it back to
  * normal over 4 s after the move; left out here).
  */
@@ -105,7 +106,7 @@ class MixListeningRender {
             down.add(chunk, frames, 2, false, factor) { v -> if (n < mono.size) mono[n++] = v }
             at += frames * 2
         }
-        val scan = MixTempo.analyse({ MixTempo.Decoded(mono, n, rate / factor, down.peak) }, step = {})
+        val scan = ScanReference.streamScan(mono, n, rate / factor, down.peak)
         val durationMs = pcm.size / 2 * 1000L / rate
         val side = MixSide(scan.tempo, scan.key, scan.shape, durationMs)
         val gainDb = scan.lufs?.let { NormalizerProcessor.gainFor(-14f, it, scan.peakDb) } ?: 0f

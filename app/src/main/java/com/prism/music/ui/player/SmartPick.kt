@@ -62,7 +62,11 @@ fun SmartPickButton(song: Song) {
                         val (message, kept) = smartPickAdded(result, source.title.ifBlank { tr(R.string.this_playlist_2) })
                         // Kept: it's the playlist's own song now, not a pick.
                         if (kept) c.queue.smartPicks.value = c.queue.smartPicks.value - song.id
-                        if ((result?.added ?: 0) > 0) c.library.playlistChanged(playlist)
+                        if ((result?.added ?: 0) > 0) {
+                            c.library.playlistChanged(playlist)
+                            // L3 (#608): kept downloaded, it comes down now.
+                            c.scope.launch(Dispatchers.IO) { c.keptPlaylists.added(playlist, listOf(song)) }
+                        }
                         Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
                     }
                 },

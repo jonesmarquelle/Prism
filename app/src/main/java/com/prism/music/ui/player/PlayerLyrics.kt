@@ -21,6 +21,7 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.indication
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.gestures.scrollBy
@@ -32,6 +33,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -100,6 +102,7 @@ import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.graphics.SolidColor
@@ -109,6 +112,7 @@ import com.prism.music.ui.components.pane
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.prism.music.data.lyrics.LyricLine
@@ -225,6 +229,16 @@ class LyricsState(
     /** A look-up has finished (the whole one, or the saved-only one while [waiting]). */
     var settled = false
         private set
+    /** Whether translating these lyrics failed or came back empty (#632): lets the menu offer a retry. */
+    var translateFailed by mutableStateOf(false)
+    /** Bumped when the listener asks to translate again (#632), bypassing failed/refused cache and endpoint rest. */
+    var translateRetry by mutableStateOf(0)
+        private set
+
+    fun retryTranslation() {
+        translateFailed = false
+        translateRetry++
+    }
 
     val lines: List<LyricLine> get() = lyrics?.lines.orEmpty()
     val unavailable: Boolean get() = !loading && lyrics == null && !waiting
@@ -343,8 +357,30 @@ class LyricsState(
         }
     }
 
+    /** Saves [lrc] as the listener's own synced lyrics for this song and shows them at once (1.8.9, S1). */
+    suspend fun saveUserSynced(lrc: String): Boolean {
+        val l = repo.saveUserLyrics(song, lrc) ?: return false
+        selectJob?.cancel()
+        found[LyricsSource.USER] = l
+        providers[LyricsSource.USER] = l.state()
+        lyrics = l
+        source = LyricsSource.USER
+        waiting = false
+        loading = false
+        settled = true
+        return true
+    }
+
     /** Checks every source in the background to show which ones have lyrics. */
     fun probeAll(sources: List<LyricsSource>) {
+        // Also check whether this song has user-synced lyrics on the phone so the source sheet lists them.
+        if (providers[LyricsSource.USER].let { it == null || it == ProviderState.UNKNOWN }) {
+            scope.launch {
+                providers[LyricsSource.USER] = try { lookup(LyricsSource.USER).state() } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) { ProviderState.NONE }
+            }
+        }
         sources.forEach { src ->
             if (providers[src].let { it != null && it != ProviderState.UNKNOWN }) return@forEach
             providers[src] = ProviderState.LOADING
@@ -422,7 +458,7 @@ fun rememberLyricClock(active: Boolean = true, everyMs: Long = 0): State<Long> {
             // Paused or buffering, the playhead stands still: so do the lyrics (they used to creep up to 250 ms ahead
             // of the audio and then jump back). It's then looked at a few times a second (a seek still moves them),
             // rather than on every frame of the screen.
-            if (pc.player?.isPlaying != true) {
+            if (!pc.lyricMoving) {
                 withFrameNanos { }
                 last = -1L
                 shown = pc.lyricPosition.toDouble()
@@ -435,17 +471,17 @@ fun rememberLyricClock(active: Boolean = true, everyMs: Long = 0): State<Long> {
             // progress bar kept the player at 87 frames a second and a full core for the whole song.
             if (everyMs > 0) {
                 delay(everyMs)
-                if (pc.player?.isPlaying != true) continue
+                if (!pc.lyricMoving) continue
                 val now = System.nanoTime()
-                shown = calmClock(shown, pc.lyricPosition, if (last < 0) -1.0 else (now - last) / 1_000_000.0, pc.player?.playbackParameters?.speed ?: 1f)
+                shown = calmClock(shown, pc.lyricPosition, if (last < 0) -1.0 else (now - last) / 1_000_000.0, pc.lyricSpeed)
                 last = now
                 clock.longValue = shown.toLong()
                 continue
             }
             withFrameNanos { now ->
             val actual = pc.lyricPosition
-            if (last < 0 || pc.player?.isPlaying != true) shown = actual.toDouble() else {
-                val speed = pc.player?.playbackParameters?.speed ?: 1f
+            if (last < 0 || !pc.lyricMoving) shown = actual.toDouble() else {
+                val speed = pc.lyricSpeed
                 shown += (now - last) / 1_000_000.0 * speed
                 val err = actual - shown
                 shown = if (abs(err) > 250) actual.toDouble() else shown + err * 0.06
@@ -500,9 +536,35 @@ internal fun List<LyricLine>.activeAt(ms: Long): List<Int> {
     return out
 }
 
+/** Vertical padding inside the player's current-lyric row (#651: trimmed and even top/bottom). */
+internal val STRIP_ROW_PAD = 2.dp
+
 /**
- * Current lyric, one line, directly above the scrubber. [overScrubber] false: the listener moved it elsewhere in the
- * deck, so it sits in the middle of its room rather than down against what follows it (#361).
+ * The current-lyric strip's container on the player (#651): centres its text vertically in its box (for both 1-line
+ * and 2-line modes) with even, trimmed top/bottom padding and no downward offset.
+ */
+@Composable
+internal fun CurrentLyricStripBox(
+    centered: Boolean,
+    twoLines: Boolean,
+    baseStyle: TextStyle,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    val room = if (twoLines) {
+        val density = androidx.compose.ui.platform.LocalDensity.current
+        val line = baseStyle.lineHeight.takeIf { it.isSp } ?: (baseStyle.fontSize * 1.35f)
+        Modifier.heightIn(min = with(density) { line.toDp() } * 2 + STRIP_ROW_PAD * 2)
+    } else Modifier
+    val place = if (centered) Alignment.Center else Alignment.CenterStart
+    Box(modifier.fillMaxWidth().then(room).testTag("currentLyricStrip"), contentAlignment = place) {
+        content()
+    }
+}
+
+/**
+ * Current lyric, one line, directly above the scrubber. [overScrubber] kept for caller compatibility;
+ * the line is centred vertically in its box with balanced padding (#651).
  */
 @Composable
 fun CurrentLyricStrip(state: LyricsState, isPlaying: Boolean, overScrubber: Boolean = true, onClick: () -> Unit) {
@@ -517,24 +579,14 @@ fun CurrentLyricStrip(state: LyricsState, isPlaying: Boolean, overScrubber: Bool
     }
     val synced = lines.any { it.timeMs >= 0 }
     // Centered and up to two lines (#121), as the listener picks. Two lines keep their room all the time, so the
-    // player doesn't move up and down as lines change length; the line sits at the bottom of it, over the scrubber.
+    // player doesn't move up and down as lines change length; the line sits centred vertically in its box (#651).
     val centered = settings.lyrics.stripAlign == com.prism.music.data.prefs.LyricsAlign.CENTER
     val rows = if (settings.lyrics.stripTwoLines) 2 else 1
     val baseStyle = MaterialTheme.typography.titleMedium.let { if (centered) it.copy(textAlign = TextAlign.Center) else it }
-    val room = if (rows > 1) {
-        val density = androidx.compose.ui.platform.LocalDensity.current
-        val line = baseStyle.lineHeight.takeIf { it.isSp } ?: (baseStyle.fontSize * 1.35f)
-        Modifier.heightIn(min = with(density) { line.toDp() } * rows + 8.dp)
-    } else Modifier
-    val place = when {
-        !overScrubber -> if (centered) Alignment.Center else Alignment.CenterStart
-        centered -> Alignment.BottomCenter
-        else -> Alignment.BottomStart
-    }
-    Box(Modifier.fillMaxWidth().then(room).offset(y = if (overScrubber) 6.dp else 0.dp), contentAlignment = place) {
+    CurrentLyricStripBox(centered = centered, twoLines = rows > 1, baseStyle = baseStyle) {
         when {
             // A podcast episode has no lyrics to look for: the line keeps its room, empty.
-            state.song.isEpisode -> Text(" ", style = baseStyle, modifier = Modifier.padding(vertical = 4.dp))
+            state.song.isEpisode -> Text(" ", style = baseStyle, modifier = Modifier.padding(vertical = STRIP_ROW_PAD))
             lines.isNotEmpty() && !synced -> StripRow(onClick, note = true, centered = centered) {
                 Text(tr(R.string.open_lyrics), style = baseStyle, color = Color.White, maxLines = 1)
             }
@@ -582,11 +634,11 @@ fun CurrentLyricStrip(state: LyricsState, isPlaying: Boolean, overScrubber: Bool
                 LaunchedEffect(state.song.id) { delay(4000); visible = false }
                 val a by animateFloatAsState(if (visible) 0.55f else 0f, tween(900), label = "na")
                 Text(tr(R.string.lyrics_not_available), style = baseStyle, color = Color.White, maxLines = 1, textAlign = if (centered) TextAlign.Center else null,
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp).graphicsLayer { alpha = a })
+                    modifier = Modifier.fillMaxWidth().padding(vertical = STRIP_ROW_PAD).graphicsLayer { alpha = a })
             }
             else -> Text(
                 tr(R.string.looking_for_lyrics), style = baseStyle, color = Color.White.copy(alpha = 0.55f), maxLines = 1, textAlign = if (centered) TextAlign.Center else null,
-                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                modifier = Modifier.fillMaxWidth().padding(vertical = STRIP_ROW_PAD),
             )
         }
     }
@@ -642,12 +694,12 @@ fun CanvasLyricLine(state: LyricsState, isPlaying: Boolean, modifier: Modifier =
 private const val CANVAS_LYRIC_ROWS = 3
 
 @Composable
-private fun StripRow(onClick: () -> Unit, note: Boolean, rtl: Boolean = false, centered: Boolean = false, content: @Composable () -> Unit) {
+internal fun StripRow(onClick: () -> Unit, note: Boolean, rtl: Boolean = false, centered: Boolean = false, content: @Composable () -> Unit) {
     // The strip follows the line's own direction, not the phone's: a right-to-left line starts at the right and
     // its arrow (mirrored) follows it on the left.
     CompositionLocalProvider(LocalLayoutDirection provides if (rtl) LayoutDirection.Rtl else LayoutDirection.Ltr) {
         Row(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable(onClick = onClick).padding(vertical = 4.dp),
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable(onClick = onClick).padding(vertical = STRIP_ROW_PAD).testTag("currentLyricRow"),
             horizontalArrangement = if (centered) Arrangement.Center else Arrangement.Start,
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -696,6 +748,8 @@ fun SweptLine(
     litBrush: Brush? = null,
     dimColor: Color? = null,
     glow: androidx.compose.ui.graphics.Shadow? = null,
+    /** L5 (1.8.9.5, I174): how fast each word's sweep runs (0.5× … 2×; 1 = as timed). */
+    motionSpeed: Float = 1f,
 ) {
     var layout by remember(line) { mutableStateOf<TextLayoutResult?>(null) }
     val offsets = remember(line) {
@@ -707,7 +761,7 @@ fun SweptLine(
     // 1.8.7: the line is drawn again only when its singing point has moved, not on every frame of the clock. A line
     // sung through, one still to come and the rests between words stand still (the strip on the player drew ~87
     // frames a second for a whole song on the A16).
-    val sungNow = remember(line, clock) { derivedStateOf { sweepStep(sungChars(line, offsets, clock.value)) } }
+    val sungNow = remember(line, clock, motionSpeed) { derivedStateOf { sweepStep(sungChars(line, offsets, clock.value, motionSpeed)) } }
     // In a right-to-left layout a right-to-left line already starts at the right, so it can keep its own width.
     val ltrLayout = LocalLayoutDirection.current == LayoutDirection.Ltr
     // Full width, so centred and right-aligned lines (and right-to-left ones) sit where their plain copies do.
@@ -799,14 +853,24 @@ fun SweptLine(
     }
 }
 
+/**
+ * How far through a word ([startMs]..[endMs]) the animation is at [now], scaled by [speed] (0.5× … 2×; 1 = as timed).
+ * At 2× a word reaches 1 in half its time; once [now] reaches [endMs] the word is complete so the next word stays on time.
+ */
+internal fun wordProgress(now: Long, startMs: Long, endMs: Long, speed: Float = 1f): Float = when {
+    now >= endMs -> 1f
+    now < startMs -> 0f
+    else -> ((now - startMs).toFloat() * speed.coerceIn(0.5f, 2f) / (endMs - startMs).coerceAtLeast(1)).coerceIn(0f, 1f)
+}
+
 /** Characters of [line] sung by [now], with a fractional part inside the word being sung ([offsets]: each word's span). */
-internal fun sungChars(line: LyricLine, offsets: List<Pair<Int, Int>>, now: Long): Float {
+internal fun sungChars(line: LyricLine, offsets: List<Pair<Int, Int>>, now: Long, speed: Float = 1f): Float {
     var sung = 0f
     for ((i, w) in line.words.withIndex()) {
         val (s, e) = offsets[i]
         if (now >= w.endMs) sung = e.toFloat()
         else if (now >= w.startMs) {
-            val f = ((now - w.startMs).toFloat() / (w.endMs - w.startMs).coerceAtLeast(1)).coerceIn(0f, 1f)
+            val f = wordProgress(now, w.startMs, w.endMs, speed)
             return s + (w.text.trimEnd().length) * f
         } else break
     }
@@ -994,6 +1058,16 @@ internal fun LyricLineWords(
     }
 }
 
+/**
+ * Where a line of [words] (each with its trailing space) wraps in [maxPx] with every word at [style]'s own (light) weight:
+ * the index of each space the line breaks at. [WeightSweptLine] turns those into newlines so growing words can't move them.
+ */
+internal fun restBreaks(measurer: androidx.compose.ui.text.TextMeasurer, words: List<String>, style: TextStyle, maxPx: Int): Set<Int> {
+    val rest = words.joinToString("")
+    val r = measurer.measure(rest, style, constraints = Constraints(maxWidth = maxPx))
+    return (1 until r.lineCount).map { r.getLineStart(it) - 1 }.filter { it >= 0 && rest[it].isWhitespace() }.toSet()
+}
+
 /** Weights of [WeightSweptLine]: words still to come, and sung ones; the word being sung moves between them. */
 private const val LIGHT_WEIGHT = 300
 private const val SUNG_WEIGHT = 500
@@ -1009,9 +1083,11 @@ internal fun weightSpacing(
     light: Int = LIGHT_WEIGHT, steps: Int = WEIGHT_STEPS,
 ): FloatArray {
     if (word.isEmpty()) return FloatArray(steps + 1)
-    fun width(weight: Int) = measurer.measure(word, style.copy(fontWeight = FontWeight(weight), letterSpacing = 0.em)).size.width
+    // The exact width, not the pixel-rounded size: a rounding error per word added up across a line, enough to wrap a
+    // line that had just fitted once its words were bolder.
+    fun width(weight: Int): Float = measurer.measure(word, style.copy(fontWeight = FontWeight(weight), letterSpacing = 0.em)).let { it.getLineRight(0) - it.getLineLeft(0) }
     val base = width(light)
-    return FloatArray(steps + 1) { k -> if (k == 0) 0f else (base - width(light + k * WEIGHT_STEP)).toFloat() / word.length / fontPx }
+    return FloatArray(steps + 1) { k -> if (k == 0) 0f else (base - width(light + k * WEIGHT_STEP)) / word.length / fontPx }
 }
 
 /**
@@ -1028,6 +1104,8 @@ fun WeightSweptLine(
     /** The sung words' fill (null: white). */
     litBrush: Brush? = null,
     dimAlpha: Float = UNSUNG_ALPHA,
+    /** L5 (1.8.9.5, I174): how fast each word grows (0.5× … 2×; 1 = as timed). */
+    motionSpeed: Float = 1f,
 ) {
     val measurer = androidx.compose.ui.text.rememberTextMeasurer()
     val steps = ((sungWeight - lightWeight) / WEIGHT_STEP).coerceAtLeast(0)
@@ -1036,37 +1114,43 @@ fun WeightSweptLine(
     // For each word, at each weight step: the letter spacing (em) that brings it back to its light width.
     val spacing = remember(line, axisStyle, fontPx, steps) { line.words.map { w -> weightSpacing(measurer, w.text.trimEnd(), axisStyle, fontPx, lightWeight, steps) } }
     // Each word's weight step and brightness (0–10), recomposing only when one of them changes.
-    val marks by remember(line, steps) {
+    val marks by remember(line, steps, motionSpeed) {
         derivedStateOf {
             val now = clock.value
             line.words.map { w ->
-                val f = when {
-                    now >= w.endMs -> 1f
-                    now < w.startMs -> 0f
-                    else -> ((now - w.startMs).toFloat() / (w.endMs - w.startMs).coerceAtLeast(1)).coerceIn(0f, 1f)
-                }
+                val f = wordProgress(now, w.startMs, w.endMs, motionSpeed)
                 (f * steps).roundToInt() to (f * 10).roundToInt()
             }
         }
     }
-    val text = androidx.compose.ui.text.buildAnnotatedString {
-        line.words.forEachIndexed { i, w ->
-            val (step, lit) = marks[i]
-            val a = dimAlpha + (1f - dimAlpha) * lit / 10f
-            val core = w.text.trimEnd()
-            val weight = FontWeight(lightWeight + step * WEIGHT_STEP)
-            val ls = (spacing[i].getOrElse(step) { 0f }).em
-            // A colored fill comes in as the word is sung; until then the word is dim white.
-            pushStyle(
-                if (litBrush != null && lit > 0) androidx.compose.ui.text.SpanStyle(brush = litBrush, alpha = a, fontWeight = weight, letterSpacing = ls)
-                else androidx.compose.ui.text.SpanStyle(color = Color.White.copy(alpha = a), fontWeight = weight, letterSpacing = ls),
-            )
-            append(core)
-            pop()
-            append(w.text.substring(core.length))
+    // Bold words never change where the line wraps: it breaks where it does at rest (every word at its light weight),
+    // each break fixed as a newline in the place of the space there. Otherwise a line that only just fitted wrapped
+    // differently once its words grew, and the words jumped to the next row mid-song.
+    BoxWithConstraints(modifier, propagateMinConstraints = true) {
+        val maxPx = constraints.maxWidth
+        val breaks = remember(line, axisStyle, maxPx) {
+            if (maxPx == Constraints.Infinity) emptySet() else restBreaks(measurer, line.words.map { it.text }, axisStyle, maxPx)
         }
+        val text = androidx.compose.ui.text.buildAnnotatedString {
+            line.words.forEachIndexed { i, w ->
+                val (step, lit) = marks[i]
+                val a = dimAlpha + (1f - dimAlpha) * lit / 10f
+                val core = w.text.trimEnd()
+                val weight = FontWeight(lightWeight + step * WEIGHT_STEP)
+                val ls = (spacing[i].getOrElse(step) { 0f }).em
+                // A colored fill comes in as the word is sung; until then the word is dim white.
+                val at = length
+                pushStyle(
+                    if (litBrush != null && lit > 0) androidx.compose.ui.text.SpanStyle(brush = litBrush, alpha = a, fontWeight = weight, letterSpacing = ls)
+                    else androidx.compose.ui.text.SpanStyle(color = Color.White.copy(alpha = a), fontWeight = weight, letterSpacing = ls),
+                )
+                append(core)
+                pop()
+                w.text.substring(core.length).forEachIndexed { j, c -> append(if (at + core.length + j in breaks) '\n' else c) }
+            }
+        }
+        Text(text, style = axisStyle)
     }
-    Text(text, modifier, style = axisStyle)
 }
 
 /**
@@ -1141,18 +1225,23 @@ internal fun rememberLyricTranslation(state: LyricsState): com.prism.music.data.
     val settings by c.settings.flow.collectAsState()
     val lines = state.lines
     val translateTo = settings.lyrics.translateTo.ifBlank { defaultTranslateTarget() }
+    val retry = state.translateRetry
     var translation by remember(lines, settings.lyrics.translate, translateTo) { mutableStateOf<com.prism.music.data.lyrics.LyricsTranslator.Translation?>(null) }
     val translateContext = androidx.compose.ui.platform.LocalContext.current
-    LaunchedEffect(lines, settings.lyrics.translate, translateTo) {
-        if (!settings.lyrics.translate || lines.isEmpty()) return@LaunchedEffect
+    LaunchedEffect(lines, settings.lyrics.translate, translateTo, retry) {
+        if (!settings.lyrics.translate || lines.isEmpty()) {
+            state.translateFailed = false
+            return@LaunchedEffect
+        }
         val texts = lines.map { l -> if (l.isGap || (l.text.startsWith("[") && l.text.endsWith("]"))) "" else l.text }
         // Asked again while the lyrics stay open when Google isn't answering (#198), instead of showing nothing for good.
         for (attempt in 0 until TRANSLATE_TRIES) {
             val result = try {
-                c.translator.translate(texts, translateTo)
+                c.translator.translate(texts, translateTo, force = retry > 0 && attempt == 0)
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
             } catch (e: Exception) {
+                state.translateFailed = true
                 android.util.Log.w("PrismLyrics", "Couldn't translate the lyrics: $e")
                 com.prism.music.playback.AudioDiagnostics.log("translate", "couldn't translate ${state.song.id}: $e")
                 if (e is com.prism.music.data.lyrics.LyricsTranslator.Unavailable) TranslateNotice.show(translateContext)
@@ -1160,6 +1249,9 @@ internal fun rememberLyricTranslation(state: LyricsState): com.prism.music.data.
                 kotlinx.coroutines.delay((wait ?: (20_000L shl attempt)).coerceIn(15_000L, 10 * 60_000L))
                 continue
             }
+            val wanted = texts.count { it.isNotBlank() }
+            val got = result.translations.count { !it.isNullOrBlank() }
+            state.translateFailed = wanted > 0 && got == 0
             translation = result
             break
         }
@@ -1174,11 +1266,34 @@ internal fun translateTargetName(settings: com.prism.music.data.prefs.AppSetting
     }
 
 /**
- * What [translation] has to show under the line at [index] reading [text]: nothing for a song already in that language,
+ * What [translation] has to show for the line at [index] reading [text]: nothing for a song already in that language,
  * a line with no translation, or one that comes back the same.
  */
 internal fun translatedLine(translation: com.prism.music.data.lyrics.LyricsTranslator.Translation?, index: Int, text: String): String? =
-    translation?.takeUnless { it.sameLanguage }?.translations?.getOrNull(index)?.takeUnless { it.equals(text.trim(), ignoreCase = true) }
+    translation?.takeUnless { it.sameLanguage }?.translations?.getOrNull(index)?.takeUnless { it.isBlank() || it.equals(text.trim(), ignoreCase = true) }
+
+/**
+ * What a line in [LyricsPanel] shows as its main text and whether it is showing a translation in place of the
+ * original (#552). When [translateOnly] is on and [translated] is present, the translation replaces the original
+ * line (keeping its timings, clearing word timings and background vocals so it highlights as a whole line and no
+ * original text shows). Without a translation, or with [translateOnly] off, the line stays as it was (or its
+ * romanized copy when [romanInstead] is on).
+ */
+internal data class DisplayedLyricLine(val line: LyricLine, val showsTranslationOnly: Boolean)
+
+internal fun displayedLyricLine(
+    line: LyricLine,
+    romanLine: LyricLine?,
+    romanInstead: Boolean,
+    translated: String?,
+    translateOnly: Boolean,
+): DisplayedLyricLine {
+    if (translateOnly && !translated.isNullOrBlank()) {
+        return DisplayedLyricLine(line.copy(text = translated, words = emptyList(), background = emptyList()), showsTranslationOnly = true)
+    }
+    val base = if (romanInstead && romanLine != null) romanLine else line
+    return DisplayedLyricLine(base, showsTranslationOnly = false)
+}
 
 /** Full lyrics inside the player: big tight type, the sung line crisp, the rest falling out of focus. */
 @Composable
@@ -1269,6 +1384,25 @@ fun LyricsPanel(
     // Lyrics in a script the listener can't read, in Latin letters: under each line, or in its place.
     val roman = rememberRomanized(state)
     val romanInstead = romanizeMode(state.song.id) == com.prism.music.data.prefs.RomanizeMode.INSTEAD
+    val translateOnly = settings.lyrics.translate && settings.lyrics.translateOnly
+
+    // L4: hold a line to pick up to five, then share them as a picture (nothing is made until Share is tapped).
+    var picked by remember(state.song.id, lines) { mutableStateOf(emptyList<Int>()) }
+    var shareShape by remember { mutableStateOf(LyricCardShape.STORY) }
+    var shareGround by remember { mutableStateOf(LyricCardGround.COLORS) }
+    // One picture at a time: a second tap on Share while one is being made does nothing.
+    var sharing by remember { mutableStateOf(false) }
+    val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
+    val pickLine: (Int) -> Unit = { i ->
+        if (lines.getOrNull(i)?.let { LyricShare.canPick(it, synced) } == true) {
+            val next = LyricShare.toggle(picked, i)
+            if (next == null) android.widget.Toast.makeText(context, tr(R.string.lyric_share_max, LyricShare.MAX_LINES), android.widget.Toast.LENGTH_SHORT).show()
+            else {
+                if (picked.isEmpty()) haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                picked = next
+            }
+        }
+    }
 
     if (lines.isEmpty()) {
         Box(modifier.pointerInput(Unit) { detectTapGestures { onRevealControls() } }, contentAlignment = Alignment.Center) {
@@ -1350,8 +1484,14 @@ fun LyricsPanel(
             }
             val centred = settings.lyrics.align == com.prism.music.data.prefs.LyricsAlign.CENTER
             val romanLine = roman?.getOrNull(index)
-            // "Instead": the line is sung in Latin letters (the original's timings kept); in capitals when that's picked.
-            val shown = remember(line, romanLine, romanInstead, look.uppercase) { look.shown(if (romanInstead && romanLine != null) romanLine else line) }
+            val translated = translatedLine(translation, index, line.text)
+            // "Show only the translation" (#552): replace the original line with its translation (whole-line highlight).
+            // Otherwise, "Instead" sings the romanized line (original timings kept); in capitals when that's picked.
+            val displayed = remember(line, romanLine, romanInstead, translated, translateOnly) {
+                displayedLyricLine(line, romanLine, romanInstead, translated, translateOnly)
+            }
+            val shown = remember(displayed.line, look.uppercase) { look.shown(displayed.line) }
+            val lineLook = if (displayed.showsTranslationOnly) look.copy(wordByWord = false) else look
             // Arabic, Hebrew and the like read right to left: such a line starts at the right (its direction comes from
             // its words; left unset, Compose laid every line out left to right, so Arabic sat on the left).
             val rtl = remember(shown) { isRtl(shown.text) }
@@ -1383,7 +1523,18 @@ fun LyricsPanel(
                     .blur(blur, BlurredEdgeTreatment.Unbounded)
                     // The line being sung reads as selected (TalkBack, and the tests: #308).
                     .semantics { selected = isActive }
-                    .clickable(press, indication = null, enabled = synced && !hidden) { c.player.seekToLyric(line.timeMs); browsing = false },
+                    .then(
+                        if (synced) Modifier.combinedClickable(press, indication = null, enabled = !hidden, onLongClickLabel = tr(R.string.lyric_share_pick), onLongClick = { pickLine(index) }) {
+                            if (picked.isNotEmpty()) pickLine(index) else { c.player.seekToLyric(line.timeMs); browsing = false }
+                        }
+                        // Plain lyrics don't seek; a tap there still brings the controls back, as before. A clickable
+                        // (not a bare gesture) so TalkBack can pick a line too.
+                        else Modifier.combinedClickable(press, indication = null, onLongClickLabel = tr(R.string.lyric_share_pick), onLongClick = { pickLine(index) }) {
+                            if (picked.isNotEmpty()) pickLine(index) else onRevealControls()
+                        },
+                    )
+                    // A picked line is marked by a soft light behind it.
+                    .then(if (index in picked) Modifier.background(Color.White.copy(alpha = 0.16f), RoundedCornerShape(10.dp)) else Modifier),
             ) {
                 // #399: the tap's ripple keeps its rounded box, behind the words: clipped to it, the words lost a glow
                 // and the edges of wide sung letters.
@@ -1392,10 +1543,9 @@ fun LyricsPanel(
                 val lineAlpha = if (synced && !isActive) alpha * look.othersAlpha else alpha
                 val extraAlpha = if (isActive) 0.8f else lineAlpha * 0.8f
                 val textAlign = if (rtl && !centred) TextAlign.End else style.textAlign
-                // A translation, as the look sets it.
-                val translated = translatedLine(translation, index, line.text)
+                // A translation, as the look sets it (omitted when the translation already replaced the main line).
                 val translationLine = @Composable { padTop: Boolean ->
-                    translated?.let { t ->
+                    if (!displayed.showsTranslationOnly) translated?.let { t ->
                         Text(
                             t, style = look.extraStyle(style, 0.52f, 0.56f),
                             color = (if (onCard) Color.Black else look.extraColor).copy(alpha = if (onCard) 0.7f else extraAlpha.coerceAtMost(0.75f)),
@@ -1405,28 +1555,28 @@ fun LyricsPanel(
                 }
                 // "Under each line": the line in Latin letters, smaller, lit word by word with it (or over it, as picked).
                 val romanised = @Composable { padTop: Boolean ->
-                    if (!romanInstead && romanLine != null) {
+                    if (!displayed.showsTranslationOnly && !romanInstead && romanLine != null) {
                         val romanStyle = look.extraStyle(style, 0.56f, 0.62f).copy(
                             // Under a right-to-left line it keeps to that line's side.
                             textAlign = textAlign, textDirection = androidx.compose.ui.text.style.TextDirection.Ltr,
                         )
                         val pad = Modifier.fillMaxWidth().padding(top = if (padTop) 4.dp else 0.dp, bottom = if (padTop) 0.dp else 4.dp)
                         val r = look.shown(romanLine)
-                        if (isActive && r.isWordSynced) SweptLine(r, clock, romanStyle, pad, dimAlpha = UNSUNG_ALPHA * 0.9f, litBrush = look.sung)
+                        if (isActive && r.isWordSynced) SweptLine(r, clock, romanStyle, pad, dimAlpha = UNSUNG_ALPHA * 0.9f, litBrush = look.sung, motionSpeed = look.motionSpeed)
                         else Text(r.text, style = romanStyle, color = (if (onCard) Color.Black else look.extraColor).copy(alpha = if (isActive) 0.85f else lineAlpha * 0.8f), modifier = pad)
                     }
                 }
                 Column(Modifier.fillMaxWidth().padding(vertical = 9.dp * look.spacing, horizontal = 2.dp)) {
                     if (look.extraAbove) { romanised(false); translationLine(false) }
                     LyricLineWords(
-                        shown, line.timeMs, line.endMs, isActive, synced, progress = !browsing, clock, style, look, axisFamily, onCard, lineAlpha,
+                        shown, line.timeMs, line.endMs, isActive, synced, progress = !browsing, clock, style, lineLook, axisFamily, onCard, lineAlpha,
                         origin = when { centred && !line.alignEnd -> 0.5f; line.alignEnd != rtl -> 1f; else -> 0f },
                     )
                     if (!look.extraAbove) romanised(true)
                     // Background vocals, smaller under the line, lighting up word by word in their own time (#66).
                     shown.backgroundLine?.let { bg ->
                         val bgStyle = style.copy(fontSize = style.fontSize * look.backingSize, lineHeight = style.lineHeight * look.backingSize * 1.07f, fontWeight = FontWeight.Normal, shadow = look.shadow)
-                        if (isActive) SweptLine(bg, clock, bgStyle, Modifier.fillMaxWidth().padding(top = 3.dp), dimAlpha = UNSUNG_ALPHA * 0.8f, litBrush = look.sung)
+                        if (isActive) SweptLine(bg, clock, bgStyle, Modifier.fillMaxWidth().padding(top = 3.dp), dimAlpha = UNSUNG_ALPHA * 0.8f, litBrush = look.sung, motionSpeed = look.motionSpeed)
                         else Text(bg.text, style = bgStyle, color = look.others.copy(alpha = lineAlpha * 0.75f), modifier = Modifier.fillMaxWidth().padding(top = 3.dp))
                     }
                     if (!look.extraAbove) translationLine(true)
@@ -1470,7 +1620,28 @@ fun LyricsPanel(
         }
     }
     // Full-screen lyrics: the bottom of the screen brings the controls back (tap or swipe up).
-    if (!controlsOpen) ControlsReveal(Modifier.align(Alignment.BottomCenter), onRevealControls)
+    if (!controlsOpen && picked.isEmpty()) ControlsReveal(Modifier.align(Alignment.BottomCenter), onRevealControls)
+    if (picked.isNotEmpty()) LyricShareBar(
+        count = picked.size, shape = shareShape, onShape = { shareShape = it }, ground = shareGround, onGround = { shareGround = it },
+        onShare = share@{
+            if (sharing) return@share
+            // What the page shows: the translation with "Show only the translation", the romanized line with "Instead".
+            val texts = picked.sorted().mapNotNull { i ->
+                lines.getOrNull(i)?.let { l ->
+                    displayedLyricLine(l, roman?.getOrNull(i), romanInstead, translatedLine(translation, i, l.text), translateOnly).line.text.trim().takeIf { it.isNotEmpty() }
+                }
+            }
+            val song = state.song
+            val art = com.prism.music.data.PlaylistCovers.artOf(song)
+            sharing = true
+            scope.launch {
+                val ok = try { LyricShare.share(context, texts, song.title, song.artistText, art, shareShape, shareGround, tr(R.string.lyric_share_chooser)) } finally { sharing = false }
+                if (ok) picked = emptyList() else android.widget.Toast.makeText(context, tr(R.string.lyric_share_failed), android.widget.Toast.LENGTH_SHORT).show()
+            }
+        },
+        onCancel = { picked = emptyList() },
+        modifier = Modifier.align(Alignment.BottomCenter),
+    )
     }
 }
 
@@ -1539,24 +1710,37 @@ private fun GapDots(
 
 /** A beamed pair of eighth notes, drawn to fill the area (also the Lyrics settings' example). */
 internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawNote(color: Color) {
-    val w = size.width
-    val h = size.height
-    val head = w * 0.17f
-    val stem = w * 0.075f
-    val left = Offset(w * 0.24f, h * 0.80f)
-    val right = Offset(w * 0.78f, h * 0.70f)
-    drawOval(color, Offset(left.x - head * 1.15f, left.y - head * 0.85f), androidx.compose.ui.geometry.Size(head * 2.3f, head * 1.7f))
-    drawOval(color, Offset(right.x - head * 1.15f, right.y - head * 0.85f), androidx.compose.ui.geometry.Size(head * 2.3f, head * 1.7f))
-    drawRect(color, Offset(left.x + head * 0.95f, h * 0.18f), androidx.compose.ui.geometry.Size(stem, left.y - h * 0.18f))
-    drawRect(color, Offset(right.x + head * 0.95f, h * 0.08f), androidx.compose.ui.geometry.Size(stem, right.y - h * 0.08f))
-    val beam = androidx.compose.ui.graphics.Path().apply {
-        moveTo(left.x + head * 0.95f, h * 0.18f)
-        lineTo(right.x + head * 0.95f + stem, h * 0.08f)
-        lineTo(right.x + head * 0.95f + stem, h * 0.08f + h * 0.16f)
-        lineTo(left.x + head * 0.95f, h * 0.18f + h * 0.16f)
-        close()
+    val drawParts: (Color) -> Unit = { c ->
+        val w = size.width
+        val h = size.height
+        val head = w * 0.17f
+        val stem = w * 0.075f
+        val left = Offset(w * 0.24f, h * 0.80f)
+        val right = Offset(w * 0.78f, h * 0.70f)
+        drawOval(c, Offset(left.x - head * 1.15f, left.y - head * 0.85f), androidx.compose.ui.geometry.Size(head * 2.3f, head * 1.7f))
+        drawOval(c, Offset(right.x - head * 1.15f, right.y - head * 0.85f), androidx.compose.ui.geometry.Size(head * 2.3f, head * 1.7f))
+        drawRect(c, Offset(left.x + head * 0.95f, h * 0.18f), androidx.compose.ui.geometry.Size(stem, left.y - h * 0.18f))
+        drawRect(c, Offset(right.x + head * 0.95f, h * 0.08f), androidx.compose.ui.geometry.Size(stem, right.y - h * 0.08f))
+        val beam = androidx.compose.ui.graphics.Path().apply {
+            moveTo(left.x + head * 0.95f, h * 0.18f)
+            lineTo(right.x + head * 0.95f + stem, h * 0.08f)
+            lineTo(right.x + head * 0.95f + stem, h * 0.08f + h * 0.16f)
+            lineTo(left.x + head * 0.95f, h * 0.18f + h * 0.16f)
+            close()
+        }
+        drawPath(beam, c)
     }
-    drawPath(beam, color)
+    // #642 (1.8.9): draw semi-transparent notes into one offscreen layer so overlapping heads, stems and beam share
+    // one alpha instead of compounding where shapes meet.
+    if (color.alpha < 1f) {
+        val paint = androidx.compose.ui.graphics.Paint().apply { alpha = color.alpha }
+        val canvas = drawContext.canvas
+        canvas.saveLayer(androidx.compose.ui.geometry.Rect(Offset.Zero, size), paint)
+        drawParts(color.copy(alpha = 1f))
+        canvas.restore()
+    } else {
+        drawParts(color)
+    }
 }
 
 /** "Lyrics from X  Change" — shown above the scrubber while lyrics are open. */
@@ -1591,20 +1775,24 @@ fun LyricsProviderSheet(state: LyricsState, onDismiss: () -> Unit) {
     com.prism.music.ui.components.ActionSheet(state.song.thumbnail, onDismiss) { close ->
         Row(Modifier.fillMaxWidth().padding(start = 24.dp, end = 16.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(tr(R.string.lyrics_source), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
-            // Up top, where it can't scroll out of reach.
-            state.source?.let {
+            // Up top, where it can't scroll out of reach (hidden for user-synced lyrics, which live on this phone).
+            state.source?.takeIf { it != LyricsSource.USER }?.let {
                 com.prism.music.ui.components.PrismChip(false, { state.redownload(); close {} }, tr(R.string.re_download), icon = PrismIcons.Refresh)
             }
         }
-        state.source?.let { src ->
+        state.source?.takeIf { it != LyricsSource.USER }?.let { src ->
             Text(
                 tr(R.string.re_download_fetches_s_lyrics_again, src.label),
                 style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 24.dp),
             )
         }
+        val hasUser = state.source == LyricsSource.USER || state.providers[LyricsSource.USER].let {
+            it == ProviderState.FOUND_SYNCED || it == ProviderState.FOUND_PLAIN || it == ProviderState.FOUND_KARAOKE
+        }
+        val listed = if (hasUser) listOf(LyricsSource.USER) + settings.lyricsSources else settings.lyricsSources
         Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp).fillMaxWidth().pane(ui.card, scheme.surfaceContainerHigh)) {
-            settings.lyricsSources.forEachIndexed { i, src ->
+            listed.forEachIndexed { i, src ->
                 val st = state.providers[src] ?: ProviderState.UNKNOWN
                 val starred = state.censoredSources[src] == true
                 val chosen = state.source == src && state.lyrics != null

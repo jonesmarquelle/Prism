@@ -94,6 +94,7 @@ class SelfTestTest {
         var link: SelfTestChecks.StreamLink? = SelfTestChecks.StreamLink("https://example.invalid/a", 251, 130, "IOS")
         var read = SelfTestChecks.Read(206, 16_384)
         var solver = true
+        var solverError: Throwable? = null
         var bot = false
         var premium = Premium.GETTING
         var lyrics = true
@@ -109,7 +110,11 @@ class SelfTestTest {
         override suspend fun accountSeen(): YouTubeSeen { asked += "account"; return seen }
         override suspend fun streamLink() = link?.also { asked += "stream" } ?: throw IOException("no playable audio")
         override suspend fun readStart(link: SelfTestChecks.StreamLink) = read.also { asked += "read" }
-        override suspend fun solver() { asked += "solver"; if (!solver) throw IOException("Player JS failed") }
+        override suspend fun solver() {
+            asked += "solver"
+            solverError?.let { throw it }
+            if (!solver) throw IOException("Player JS failed")
+        }
         override suspend fun botAsked() = bot.also { asked += "bot" }
         override fun premium() = premium
         override suspend fun lyrics() = lyrics.also { asked += "lyrics" }
@@ -193,6 +198,60 @@ class SelfTestTest {
     @Test fun solverAndBotCheck() {
         problem(SelfTestChecks.SOLVER, R.string.selftest_fix_solver) { solver = false }
         problem(SelfTestChecks.BOT, R.string.selftest_fix_bot) { bot = true }
+    }
+
+    @Test fun solverFailureGivesCauseSpecificFixLine() {
+        val noSandbox = problem(SelfTestChecks.SOLVER, R.string.selftest_fix_solver) {
+            solverError = SelfTestChecks.SolverException(SelfTestChecks.SolverFailure.NO_SANDBOX, "Update Android System WebView to play this song")
+        }
+        assertEquals("Update Android System WebView to play this song", noSandbox.of(SelfTestChecks.SOLVER).detail)
+
+        val download = problem(SelfTestChecks.SOLVER, R.string.selftest_fix_solver_download) {
+            solverError = SelfTestChecks.SolverException(SelfTestChecks.SolverFailure.DOWNLOAD, "HTTP 503 for https://www.youtube.com/iframe_api")
+        }
+        assertEquals("HTTP 503 for https://www.youtube.com/iframe_api", download.of(SelfTestChecks.SOLVER).detail)
+
+        val noSig = problem(SelfTestChecks.SOLVER, R.string.selftest_fix_solver_sig) {
+            solverError = SelfTestChecks.SolverException(SelfTestChecks.SolverFailure.NO_SIGNATURE, "player abc12345 gave no signature")
+        }
+        assertEquals("player abc12345 gave no signature", noSig.of(SelfTestChecks.SOLVER).detail)
+
+        // All three fix lines are distinct.
+        assertEquals(
+            3,
+            setOf(
+                noSandbox.of(SelfTestChecks.SOLVER).fix,
+                download.of(SelfTestChecks.SOLVER).fix,
+                noSig.of(SelfTestChecks.SOLVER).fix,
+            ).size,
+        )
+
+        // LiveProbe classifies each failure kind accurately.
+        assertEquals(
+            SelfTestChecks.SolverFailure.NO_SANDBOX,
+            LiveProbe.classifySolverError(com.prism.music.data.stream.StreamException("Update Android System WebView to play this song"), downloading = false),
+        )
+        assertEquals(
+            SelfTestChecks.SolverFailure.NO_SANDBOX,
+            LiveProbe.classifySolverError(IOException("Couldn't start the JavaScript sandbox"), downloading = false),
+        )
+        assertEquals(
+            SelfTestChecks.SolverFailure.DOWNLOAD,
+            LiveProbe.classifySolverError(IOException("HTTP 502 for https://www.youtube.com/iframe_api"), downloading = true),
+        )
+        assertEquals(
+            SelfTestChecks.SolverFailure.NO_SIGNATURE,
+            LiveProbe.classifySolverError(IOException("Player JS failed: syntax error"), downloading = false),
+        )
+        // Second read (1.8.9.5): a sandbox that never connects, and a network failure while solving fetches a variant.
+        assertEquals(
+            SelfTestChecks.SolverFailure.NO_SANDBOX,
+            LiveProbe.classifySolverError(java.util.concurrent.TimeoutException(), downloading = false),
+        )
+        assertEquals(
+            SelfTestChecks.SolverFailure.DOWNLOAD,
+            LiveProbe.classifySolverError(java.net.SocketTimeoutException("timeout"), downloading = false),
+        )
     }
 
     @Test fun premium() {

@@ -118,4 +118,16 @@ class BlendTest {
         assertNotNull(BlendCode.findIn("Blend with me on Prism! $code"))
         assertEquals(code, BlendCode.findIn("$code\n"))
     }
+
+    /** I215: Reddit's Markdown puts a backslash before each "_" and "-" of a pasted code. */
+    @Test
+    fun findsACodeCopiedFromReddit() {
+        val code = BlendCode.encode(bigCode("q", "Q"))
+        val body = code.removePrefix(BlendCode.PREFIX)
+        assertTrue("the fixture has to hold a _ or -", body.any { it == '_' || it == '-' })
+        val bs = 92.toChar()
+        val reddit = BlendCode.PREFIX + body.map { if (it == '_' || it == '-') "$bs$it" else "$it" }.joinToString("")
+        assertEquals(code, BlendCode.findIn("Blend with me: $reddit thanks"))
+        assertEquals(BlendCode.decode(code)!!.who, BlendCode.decode(reddit)!!.who)
+    }
 }

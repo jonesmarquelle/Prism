@@ -69,18 +69,25 @@ class PinnedTileTest {
         assertNull(OwnSections.kindOf(mix))
     }
 
-    @Test fun theTileOpensAndPlays() {
+    @Test fun theTileOpensPlaysAndShuffles() {
         var opened = 0
         var played = 0
+        var shuffled = 0
         compose.setContent {
             PrismTheme(AppSettings(themeMode = ThemeMode.DARK), artworkColor = null) {
-                Column(Modifier.width(400.dp)) { PinnedTile("An Album", "Album", null, onOpen = { opened++ }, onPlay = { played++ }) }
+                Column(Modifier.width(400.dp)) {
+                    PinnedTile("My Mix", "Playlist", null, onOpen = { opened++ }, onPlay = { played++ }, onShuffle = { shuffled++ })
+                }
             }
         }
+        compose.onNodeWithTag("pinTileShuffle").performClick()
+        assertEquals(1, shuffled)
+        assertEquals("Shuffle doesn't call Play", 0, played)
+        assertEquals("Shuffle doesn't open the page", 0, opened)
         compose.onNodeWithTag("pinTilePlay").performClick()
         assertEquals(1, played)
         assertEquals("Play doesn't open the page", 0, opened)
-        compose.onNodeWithText("An Album").performClick()
+        compose.onNodeWithText("My Mix").performClick()
         assertEquals(1, opened)
     }
 
@@ -88,8 +95,8 @@ class PinnedTileTest {
         compose.setContent {
             PrismTheme(settings, artworkColor = null) {
                 Column(Modifier.width(400.dp).background(MaterialTheme.colorScheme.background)) {
-                    PinnedTile("Random Access Memories", "Album", null, onOpen = {}, onPlay = {})
-                    PinnedTile("A very long playlist name that has to wrap onto a second line somewhere", "Playlist", null, onOpen = {}, onPlay = {})
+                    PinnedTile("Random Access Memories", "Album", null, onOpen = {}, onPlay = {}, onShuffle = {})
+                    PinnedTile("A very long playlist name that has to wrap onto a second line somewhere", "Playlist", null, onOpen = {}, onPlay = {}, onShuffle = {})
                 }
             }
         }

@@ -1,5 +1,6 @@
 package com.prism.music.data.blend
 
+import com.prism.music.data.looks.codeBody
 import com.prism.music.R
 import com.prism.music.tr
 import java.io.ByteArrayOutputStream
@@ -69,7 +70,7 @@ object BlendCode {
         val t = text ?: return null
         val at = t.indexOf(PREFIX)
         if (at < 0) return null
-        val body = t.substring(at + PREFIX.length).takeWhile { it.isLetterOrDigit() || it == '-' || it == '_' }
+        val body = codeBody(t.substring(at + PREFIX.length))
         return if (body.isEmpty()) null else PREFIX + body
     }
 

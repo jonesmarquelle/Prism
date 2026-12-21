@@ -76,7 +76,7 @@ class SettingsReachTest {
     /** Setters that take the setting's name: the key they write is the one whose [String] the calling file names. */
     private val byName = mapOf(
         "setGesture" to listOf(
-            "cover_swipe_left", "cover_swipe_right", "cover_swipe_up", "cover_double_tap", "cover_long_press",
+            "cover_tap", "cover_swipe_left", "cover_swipe_right", "cover_swipe_up", "cover_double_tap", "cover_long_press",
             "mini_swipe_left", "mini_swipe_right", "mini_swipe_up", "mini_swipe_down",
         ).associateWith { it },
         "setCoverShape" to mapOf("songs" to "cover_shape_songs", "albums" to "cover_shape_albums", "artists" to "cover_shape_artists", "player" to "cover_shape_player"),
@@ -102,7 +102,7 @@ class SettingsReachTest {
 
     // ------------------------------------------------------------------ The allow-list (plan §2.11, the ledger)
 
-    private enum class Why { ELSEWHERE, TV, DEAD, LEGACY, ACCOUNT, FLAG, WRITTEN_WITH }
+    private enum class Why { ELSEWHERE, TV, DEAD, LEGACY, ACCOUNT, FLAG, WRITTEN_WITH, PENDING }
 
     /**
      * A key with no row in Settings, and why. [where]: for [Why.ELSEWHERE] and [Why.TV] the file with its control and
@@ -116,8 +116,11 @@ class SettingsReachTest {
         Allowed("app_volume", Why.ELSEWHERE, "a level, not a setting: the player's volume slider (its choice, volume_control, has a row on Player)", "PlayerControls.kt" to "setAppVolume"),
         Allowed("queue_locked", Why.ELSEWHERE, "the queue's state: the lock button in the queue's header", "PlayerQueue.kt" to "setQueueLocked"),
         Allowed("dj_flow", Why.ELSEWHERE, "picked where DJ mode is switched on: the DJ chips in the queue", "PlayerQueue.kt" to "setDjFlow"),
+        Allowed("library_folders_last", Why.ELSEWHERE, "folders first or last: Library's Playlists sort menu", "LibraryScreen.kt" to "setLibraryFoldersLast"),
+        Allowed("floating_lyrics_place", Why.ELSEWHERE, "where the floating lyrics bubble was left: set by dragging the bubble (1.8.9.5, L2)", "FloatingLyrics.kt" to "setFloatingLyricsPlace"),
         // Prism TV's own settings pages (the phone's map leaves the TV's screens alone, plan §2.2).
         Allowed("tv_ambient_minutes", Why.TV, "TV pages: Settings on the TV", "TvSettingsPages.kt" to "setTvAmbientMinutes"),
+        Allowed("tv_ambient_black", Why.TV, "TV pages: Settings on the TV", "TvSettingsPages.kt" to "setTvAmbientBlack"),
         Allowed("tv_lyrics_scale", Why.TV, "TV pages: Settings on the TV", "TvSettingsPages.kt" to "setTvLyricsScale"),
         Allowed("tv_backdrop_dim", Why.TV, "TV pages: Settings on the TV", "TvSettingsPages.kt" to "setTvBackdropDim"),
         Allowed("tv_home_layout", Why.TV, "TV pages: the TV Home's editor", "TvHomeEditor.kt" to "setTvHomeLayout"),
@@ -128,6 +131,7 @@ class SettingsReachTest {
         // Seeds of the 1.6.3 migration to offline_gb: read once, never written.
         Allowed("cache_size_mb", Why.LEGACY, "the song cache's size before 1.6.3, read once to seed offline_gb"),
         Allowed("smart_download_gb", Why.LEGACY, "Smart Downloads' space before 1.6.3, read once to seed offline_gb"),
+        Allowed("smooth_scrolling", Why.LEGACY, "replaced by screen_speed in 1.8.9.5 (read once until screen_speed is set)"),
         // The sign-in: set by signing in and out (the account card on the root and on Accounts & sharing), never as a row.
         Allowed("cookie", Why.ACCOUNT, "the YouTube Music sign-in"),
         Allowed("visitor_data", Why.ACCOUNT, "YouTube's visitor id (a token)"),
@@ -146,6 +150,8 @@ class SettingsReachTest {
         Allowed("font_stamp", Why.WRITTEN_WITH, "when a font was last imported, so the app reloads it", with = "font_choice"),
         Allowed("app_font_name", Why.WRITTEN_WITH, "the imported app font's name: part of the Font pick", with = "font_choice"),
         Allowed("lyrics_font_name", Why.WRITTEN_WITH, "the imported lyrics font's name: part of the Lyrics font pick", with = "lyrics_font"),
+        // 1.8.9.5 build week only (plan §12.11): keys made first in one commit, each row added by its item, which takes its
+        // line out (a key with a row and a line here fails). None may be left at the freeze: see theBuildWeeksKeysAreHomed.
     )
 
     /**
@@ -299,6 +305,16 @@ class SettingsReachTest {
         for ((name, path) in helpers) assertTrue("$name is in $path", Regex("""\bobject $name\b""").containsMatchIn(code(path)))
     }
 
+    /**
+     * 1.8.9.5's build week made every new key first (plan §12.11) and listed them as [Why.PENDING]. From the freeze
+     * (Tue 8 Dec 2026, 18:00) none may be left; the test holds from the check week (Wed 9 Dec): each has its row, or its item moved out and the key went with it.
+     */
+    @Test fun theBuildWeeksKeysAreHomed() {
+        val pending = allowed.filter { it.why == Why.PENDING }.map { it.key }
+        if (java.time.LocalDate.now() >= java.time.LocalDate.of(2026, 12, 9))
+            assertTrue("1.8.9.5 keys still without a row at the freeze: $pending", pending.isEmpty())
+    }
+
     @Test fun everyStoredSettingHasExactlyOneHome() {
         val claimed = claims(stored, homeTexts)
         val wrong = problems(prefs.allKeyNames, owners(claimed))
@@ -355,7 +371,7 @@ class SettingsReachTest {
                     assertTrue("$with is a stored setting", with in prefs.allKeyNames)
                     assertTrue("${a.key}: a setter writes it", writersOf(a.key).isNotEmpty())
                 }
-                Why.ACCOUNT, Why.FLAG -> Unit
+                Why.ACCOUNT, Why.FLAG, Why.PENDING -> Unit
             }
         }
         for (i in indirect) {
@@ -366,7 +382,7 @@ class SettingsReachTest {
         // What the plan allow-lists by name (§2.11) is here, so that nobody "fixes" one of them by deleting its line.
         val keys = allowed.map { it.key }.toSet()
         assertTrue(keys.containsAll(listOf("local_sort", "app_volume", "queue_locked", "dj_flow", "nerd_stats", "cast_mark", "lyrics_everywhere", "cache_size_mb", "smart_download_gb")))
-        assertEquals(setOf("tv_ambient_minutes", "tv_lyrics_scale", "tv_backdrop_dim", "tv_home_layout"), allowed.filter { it.why == Why.TV }.map { it.key }.toSet())
+        assertEquals(setOf("tv_ambient_minutes", "tv_ambient_black", "tv_lyrics_scale", "tv_backdrop_dim", "tv_home_layout"), allowed.filter { it.why == Why.TV }.map { it.key }.toSet())
     }
 
     /** Player keeps a list of its settings in the code ([playerSettings]): the reading of its files agrees with it. */
@@ -384,9 +400,11 @@ class SettingsReachTest {
         val look = prefs.lookKinds.keys
         val claimed = claims(stored, homeTexts)
         val dead = allowed.filter { it.why == Why.DEAD }.map { it.key }.toSet()
+        // 1.8.9.5's build week: a PENDING key goes into its page's LookKeys with its row (theBuildWeeksKeysAreHomed).
+        val pending = allowed.filter { it.why == Why.PENDING }.map { it.key }.toSet()
         val wrong = ArrayList<String>()
         val inPages = SettingsPageId.entries.flatMap { p -> p.lookKeys.map { it to p } }.groupBy({ it.first }, { it.second })
-        for (k in look.sorted()) {
+        for (k in look.sorted() - pending) {
             val pages = inPages[k].orEmpty()
             val bySetter = lookResetBySetter[k]
             when {

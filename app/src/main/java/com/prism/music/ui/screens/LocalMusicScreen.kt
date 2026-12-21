@@ -506,7 +506,7 @@ private fun TrackList(songs: List<Song>, title: String, bottomPadding: Dp, locat
         LazyColumn(Modifier.fillMaxSize(), list, contentPadding = PaddingValues(top = 4.dp, bottom = bottomPadding + 16.dp)) {
             itemsIndexed(songs, key = { i, s -> "t" + s.id + ":" + i }) { i, s ->
                 SwipeToQueue(s, Modifier.locatePulse(locate, s.id)) {
-                    SongRow(s, index = if (numbered) i + 1 else null, playing = current?.id == s.id) { c.player.playQueue(songs, i, source(title)) }
+                    SongRow(s, index = if (numbered) i + 1 else null, playing = current?.id == s.id) { c.player.playTapped(songs, i, source(title)) }
                 }
             }
         }
@@ -529,7 +529,7 @@ private fun SongsPage(songs: List<Song>, sort: Order<SongKey>, onSort: (Order<So
             }
             itemsIndexed(songs, key = { _, s -> "l" + s.id }) { i, s ->
                 SwipeToQueue(s, Modifier.locatePulse(locate, s.id)) {
-                    SongRow(s, playing = current?.id == s.id) { c.player.playQueue(songs, i, source(title)) }
+                    SongRow(s, playing = current?.id == s.id) { c.player.playTapped(songs, i, source(title)) }
                 }
             }
         }
@@ -694,7 +694,7 @@ private fun ArtistPage(artist: LocalArtist, bottomPadding: Dp, onOpenAlbum: (Loc
             }
             itemsIndexed(songs, key = { i, s -> "s" + album.id + ":" + s.id + ":" + i }) { _, s ->
                 SwipeToQueue(s) {
-                    SongRow(s, playing = current?.id == s.id) { c.player.playQueue(all, all.indexOf(s), source(artist.name)) }
+                    SongRow(s, playing = current?.id == s.id) { c.player.playTapped(all, all.indexOf(s), source(artist.name)) }
                 }
             }
         }

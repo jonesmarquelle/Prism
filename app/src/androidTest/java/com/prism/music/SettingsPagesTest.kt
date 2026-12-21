@@ -38,6 +38,7 @@ class SettingsPagesTest {
     @Test fun everySettingsPageOpensAndScrolls() {
         Fixture.ready()
         Fixture.launch()
+        compose.enablePrismAccessibilityChecks()
         compose.openSettings()
         assertEquals("the map's 17 pages", 17, everyPage().size)
         walk(everyPage())
@@ -101,8 +102,10 @@ class SettingsPagesTest {
                 scrollToEnd()
                 back()
             }
-            // Back on the root (kept where it was scrolled; the next page's row is scrolled to when opened).
-            back()
+            // Back on the root (kept where it was scrolled; the next page's row is scrolled to when opened). On a wide
+            // window (an unfolded Fold, a tablet) the page opens beside the root, which stays on screen, and Back would
+            // leave Settings: the next row is tapped from there instead (1.8.9, Test Lab's Pixel Fold ran unfolded).
+            if (compose.onAllNodes(settingsRootRow(page)).fetchSemanticsNodes().isEmpty()) back()
             compose.waitUntil(10_000) { compose.onAllNodes(settingsRootRow(page)).fetchSemanticsNodes().isNotEmpty() }
         }
     }
@@ -114,7 +117,11 @@ class SettingsPagesTest {
             // A settings page's own list; a screen that isn't one (the licenses), its first list.
             val list = if (compose.onAllNodes(hasTestTag(SettingsTags.PAGE_LIST)).fetchSemanticsNodes().isNotEmpty()) hasTestTag(SettingsTags.PAGE_LIST) else hasScrollToNodeAction()
             if (compose.onAllNodes(list).fetchSemanticsNodes().isEmpty()) return
-            compose.onAllNodes(list)[0].performTouchInput { swipeUp() }
+            // The rightmost one: on a wide window the root's own list is beside the page (to its left), and swiping that
+            // one scrolls the root away and breaks the walk (an unfolded Fold). On a narrow window there is only one.
+            val lists = compose.onAllNodes(list).fetchSemanticsNodes()
+            val page = lists.indices.maxByOrNull { lists[it].boundsInRoot.left } ?: return
+            compose.onAllNodes(list)[page].performTouchInput { swipeUp() }
             compose.waitForIdle()
             val now = compose.onAllNodes(hasText("", substring = true)).fetchSemanticsNodes()
                 .joinToString("|") { n -> n.config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsProperties.Text) { null }?.joinToString() ?: "" }

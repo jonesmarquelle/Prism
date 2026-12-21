@@ -680,6 +680,13 @@ object TvLyricTiming {
 /** After this long with no key, a picked line lets go and the lyrics follow the song again. */
 const val TV_PICK_RETURN_MS = 4_000L
 
+/** Active line index in [lines] for [clock], keyed on both so a fresh clock after seeking keeps following (I72). */
+@Composable
+internal fun tvCurrentLine(lines: List<LyricLine>, clock: State<Long>): Int {
+    val current by remember(lines, clock) { androidx.compose.runtime.derivedStateOf { com.prism.music.playback.CarLyricsCard.lineAt(lines, clock.value).coerceAtLeast(0) } }
+    return current
+}
+
 /**
  * The playing song's lyrics from the shared lyrics engine, in the listener's lyrics style, with the romanized line and
  * the translation as Settings → Lyrics has them: the lyrics page's, and over a music video ([overVideo]). With nothing
@@ -699,7 +706,7 @@ fun TvSongLyrics(onGone: () -> Unit, overVideo: Boolean = false) {
     val clock = androidx.compose.runtime.key(jumps) { com.prism.music.ui.player.rememberLyricClock(now.playing) }
     val accent = rememberTvAccent(now.art)
     val lines = state.lines
-    val current by remember(lines) { androidx.compose.runtime.derivedStateOf { com.prism.music.playback.CarLyricsCard.lineAt(lines, clock.value).coerceAtLeast(0) } }
+    val current = tvCurrentLine(lines, clock)
     val roman = com.prism.music.ui.player.rememberRomanized(state)
     val romanInstead = com.prism.music.ui.player.romanizeMode(s.id) == com.prism.music.data.prefs.RomanizeMode.INSTEAD
     val translations = rememberTvTranslations(lines)

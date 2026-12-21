@@ -60,6 +60,7 @@ class DownloadsDataPageTest : ListeningPageHarness(SettingsPageId.DOWNLOADS_DATA
     private fun t(id: Int, vararg args: Any?) = if (args.isEmpty()) tr(id) else tr(id, *args)
 
     private val manage = t(R.string.manage_downloads)
+    private val savedWhilePlaying = t(R.string.saved_while_playing)
     private val wifiOnly = t(R.string.download_on_wi_fi_only)
     private val likes = t(R.string.download_liked_songs_automatically)
     private val keep = t(R.string.keep_playlists_downloaded)
@@ -125,12 +126,12 @@ class DownloadsDataPageTest : ListeningPageHarness(SettingsPageId.DOWNLOADS_DATA
         assertBudgets("defaults")
         // The ledger's layout with a fresh install's settings (Load ahead joined Mobile data: its group was named as its row).
         assertEquals(listOf(gDownloads, gFiles, gSmart, gCovers, gData), groupTitles())
-        assertEquals(listOf(4, 3, 3, 3, 3), groupSizes())
+        assertEquals(listOf(5, 3, 3, 3, 3), groupSizes())
         assertEquals("nothing differs from how Prism comes", 0, changedRows())
         // No group is named as the page, and none as one of its own rows (§2.7: "Smart Downloads" and "Load ahead" were both).
         assertTrue(groupTitles().none { it == SettingsPageId.DOWNLOADS_DATA.title })
         // ("Animated covers" is also a chip of "Use mobile data for": a chip, not a row.)
-        val rowTitles = listOf(manage, wifiOnly, likes, keep, ownFiles, folders, sections, smart, space, clearSmart, saveCovers, savedCovers, recentCovers, loadAhead, dataSaver, useFor)
+        val rowTitles = listOf(manage, savedWhilePlaying, wifiOnly, likes, keep, ownFiles, folders, sections, smart, space, clearSmart, saveCovers, savedCovers, recentCovers, loadAhead, dataSaver, useFor)
         for (title in rowTitles) assertTrue("the row \"$title\" is drawn", hasRow(title))
         for (g in groupTitles()) assertFalse("a group and a row are both \"$g\"", g in rowTitles)
         // Four or more groups: the jump chips are there.
@@ -138,6 +139,8 @@ class DownloadsDataPageTest : ListeningPageHarness(SettingsPageId.DOWNLOADS_DATA
         // Each row is the type the ledger gives it, and says its state.
         assertEquals(SettingsTags.ROW_LINK, typeOf(manage))
         assertEquals(t(R.string.no_downloads_yet), valueOf(manage))
+        assertEquals(SettingsTags.ROW_LINK, typeOf(savedWhilePlaying))
+        assertEquals(t(R.string.saved_while_playing_tile), valueOf(savedWhilePlaying))
         assertEquals(SettingsTags.ROW_SWITCH, typeOf(wifiOnly))
         assertEquals(SettingsTags.ROW_SWITCH, typeOf(likes))
         assertEquals(SettingsTags.ROW_LINK, typeOf(keep))
@@ -254,7 +257,7 @@ class DownloadsDataPageTest : ListeningPageHarness(SettingsPageId.DOWNLOADS_DATA
 
         // Every row with a setting now differs from how Prism comes, says so, and the page still fits.
         assertBudgets("everything changed")
-        assertEquals(listOf(4, 4, 3, 3, 3), groupSizes())
+        assertEquals(listOf(5, 4, 3, 3, 3), groupSizes())
         assertEquals(11, changedRows())
         // The root's line is live.
         val line = downloadsLine()
@@ -273,7 +276,7 @@ class DownloadsDataPageTest : ListeningPageHarness(SettingsPageId.DOWNLOADS_DATA
         }
         assertEquals(setOf("PLkept"), stored.behavior.keptPlaylists)
         assertEquals(0, changedRows())
-        assertEquals(listOf(4, 3, 3, 3, 3), groupSizes())
+        assertEquals(listOf(5, 3, 3, 3, 3), groupSizes())
     }
 
     /**
@@ -366,6 +369,16 @@ class DownloadsDataPageTest : ListeningPageHarness(SettingsPageId.DOWNLOADS_DATA
         compose.waitUntil(5_000) { navController!!.currentDestination?.route == Routes.DOWNLOADS }
     }
 
+    /** #579 (I127): "Saved while playing" on Downloads & data opens the cached songs screen and is found by "cached songs". */
+    @Test fun savedWhilePlayingOpensItsScreenAndIsFoundBySearch() {
+        show()
+        addRoutes(Routes.SAVED)
+        assertEquals("page", navController!!.currentDestination?.route)
+        tap(savedWhilePlaying)
+        compose.waitUntil(5_000) { navController!!.currentDestination?.route == Routes.SAVED }
+        assertTrue(SettingsIndex.search("cached songs").any { it.page == SettingsPageId.DOWNLOADS_DATA && it.title == savedWhilePlaying })
+    }
+
     /** The ledger's flag (b): `local_sections` had no row in Settings. It has one now, found by search, beside the folders' row. */
     @Test fun sectionsInLocalFilesIsNew() {
         show()
@@ -407,7 +420,7 @@ class DownloadsDataPageTest : ListeningPageHarness(SettingsPageId.DOWNLOADS_DATA
         val mine = SettingsIndex.entries.filter { it.page == SettingsPageId.DOWNLOADS_DATA && it.group.isNotBlank() }
         val lost = mine.filter { it.group !in drawn }
         assertTrue("search lines in groups the page doesn't have: ${lost.map { it.group + " › " + it.title }}", lost.isEmpty())
-        for (title in listOf(manage, wifiOnly, likes, keep, ownFiles, scanAgain, folders, sections, smart, space, clearSmart, saveCovers, savedCovers, recentCovers, loadAhead, dataSaver, useFor)) {
+        for (title in listOf(manage, savedWhilePlaying, wifiOnly, likes, keep, ownFiles, scanAgain, folders, sections, smart, space, clearSmart, saveCovers, savedCovers, recentCovers, loadAhead, dataSaver, useFor)) {
             assertEquals(title, 1, mine.count { it.title == title })
         }
         // Rows under a switch say what to turn on first.

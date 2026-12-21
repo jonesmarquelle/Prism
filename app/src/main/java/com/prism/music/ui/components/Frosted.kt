@@ -158,7 +158,7 @@ fun rememberArtPalette(url: String?): ArtPalette? {
     // afresh: checking `value != null` here kept the previous song's colors on Home (issue #3). The old colors
     // stay up until the new ones are ready, so nothing flashes.
     val palette by produceState(url?.let { synchronized(paletteCache) { paletteCache[it] } }, url) {
-        val u = url ?: return@produceState
+        val u = url ?: run { value = null; return@produceState }
         synchronized(paletteCache) { paletteCache[u] }?.let { value = it; return@produceState }
         value = withContext(Dispatchers.Default) {
             runCatching {
@@ -255,8 +255,8 @@ fun FrostedBackdrop(
     val settings = LocalAppSettings.current
     val pureBlack = settings.pureBlack
     val bg = MaterialTheme.colorScheme.background
-    // Turned off in Appearance: the page's own background, as before.
-    if (!settings.frostedPages) { Box(modifier.fillMaxSize().background(bg)); return }
+    // Turned off in Appearance, or Black theme in dark mode (I189: pure black pages stay #000).
+    if (!settings.frostedPages || (dark && pureBlack)) { Box(modifier.fillMaxSize().background(bg)); return }
     val shown by animateFloatAsState(if (frost != null) 1f else 0f, tween(500), label = "frost")
     val grainBrush = remember { ShaderBrush(ImageShader(grain, TileMode.Repeated, TileMode.Repeated)) }
     // Appearance → Color → Page background reaches the Ambient frost (1.7.2): Plain greys it, a tint colors it in that
@@ -360,6 +360,7 @@ internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawFrostedBackdro
     /** The Ambient frost in the page tint's color ([ambientTintTone]); then it settles into the (tinted) page color. */
     tintTone: ColorFilter? = null,
 ) {
+    if (dark && pureBlack) { drawRect(Color.Black); return }
         // Below the picture, where a page's text sits, the frost is always held to the theme's tone (as the whole Ambient
         // background is); under the picture itself (which dissolves into it) it keeps the picture's full color.
         val toned = tintTone ?: if (dark) {

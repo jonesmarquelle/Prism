@@ -11,7 +11,17 @@ import android.media.audiofx.DynamicsProcessing
 import android.media.audiofx.Equalizer
 import android.media.audiofx.LoudnessEnhancer
 import android.os.Build
+import com.prism.music.container
+import com.prism.music.data.prefs.AppSettings
 import com.prism.music.data.prefs.EqSettings
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
@@ -131,14 +141,35 @@ internal class EffectQueue(private val executor: ExecutorService) {
  * enhancer stay in that register for good, until the phone restarts (seen on the A16, Android 16: 32 of them left over
  * 15 days filled it). From then on every effect anyone asks for is refused ("memory limit exceeded"), Prism's included,
  * silently: the sliders moved and nothing changed. Made after a track, they're let go of with the process (measured).
+ *
+ * I103 / I194 (1.8.9.5, a POCO F5 Pro and a Poco C55: no sound at all until the equalizer was off): Android's 10-band
+ * DynamicsProcessing can be accepted on a phone and still make the sound silent, which Prism can't see. "Compatible
+ * equalizer" (Settings → Sound quality → Equalizer, off by default, never switched on by Prism itself) uses Android's
+ * plain Equalizer in its place, the 10 bands mapped onto the phone's few ([legacyLevels]). Only one of the two is on the
+ * session at a time: the other is let go of as the mode changes.
  */
 class AudioEffects(
     private val context: Context,
     executor: ExecutorService = EffectQueue.thread(),
     /** Tells other effect engines (Dolby and the like) about the session; not for Crossfade's short-lived tail session. */
     private val announce: Boolean = true,
+    /**
+     * The app's settings, followed for "Compatible equalizer" (I103), so the playback service and Crossfade's tail don't
+     * have to pass it on. Null (plain tests, no app) leaves it to [setCompatible].
+     */
+    settings: StateFlow<AppSettings>? = appSettings(context),
+    /** The SDK level the 10-band effect needs (28); tests set it, as the build's stand-in Android has none. */
+    private val sdk: Int = Build.VERSION.SDK_INT,
 ) {
     private val queue = EffectQueue(executor)
+
+    /** "Compatible equalizer": the plain Equalizer, never DynamicsProcessing. Read on the effects thread. */
+    @Volatile private var compatible: Boolean = settings?.value?.sound?.eqCompatible ?: false
+    private val watch: CoroutineScope? = settings?.let { s ->
+        CoroutineScope(SupervisorJob() + Dispatchers.Default).also { scope ->
+            scope.launch { s.map { it.sound.eqCompatible }.distinctUntilChanged().collect { setCompatible(it) } }
+        }
+    }
 
     // Touched only on the effects thread.
     private var sessionId = 0
@@ -154,6 +185,11 @@ class AudioEffects(
     private var equalizer: Equalizer? = null
     private var bass: BassBoost? = null
     private var loudness: LoudnessEnhancer? = null
+    /**
+     * Android made the 10-band effect on [sessionId] but it took no settings: the plain Equalizer for the rest of the
+     * session, rather than making (and failing) a new one at every change.
+     */
+    private var dynamicsFailed = false
 
     /** Tests only: told of each effect asked of Android, and of each announcement ("make bass 42", "open 42"). */
     @Volatile internal var trace: ((String) -> Unit)? = null
@@ -178,7 +214,7 @@ class AudioEffects(
             val norm = wantedNormalizationDb
             return buildList {
                 if (s.enabled && unavailable) add("EQ refused by Android")
-                else if (s.enabled) add(if (tenBand) "EQ 10-band" else "EQ")
+                else if (s.enabled) add(if (tenBand) "EQ 10-band" else if (compatible) "EQ compatible" else "EQ")
                 if (s.enabled && s.bassBoost > 0 && !unavailable) add("Bass")
                 if (norm != 0f) add("Normalize %.1f dB".format(norm))
             }.joinToString(" · ").ifEmpty { "None" }
@@ -208,6 +244,13 @@ class AudioEffects(
         queue.applyLatest { applyNow() }
     }
 
+    /** "Compatible equalizer" switched (I103): the plain Equalizer in place of the 10-band one, or back. */
+    fun setCompatible(on: Boolean) {
+        if (compatible == on) return
+        compatible = on
+        queue.applyLatest { applyNow() }
+    }
+
     /** Lets go of the effects and tells other effect engines the session is closed. */
     fun release(broadcast: Boolean = true) {
         queue.run { releaseNow(broadcast) }
@@ -215,6 +258,7 @@ class AudioEffects(
 
     /** The service is going: the effects are released after anything still queued, and the thread then ends. */
     fun shutdown() {
+        watch?.cancel()
         queue.close { releaseNow(broadcast = true); sessionId = 0 }
     }
 
@@ -227,6 +271,7 @@ class AudioEffects(
         live = false
         trackBeforeSession = false
         refusedLogged = false
+        dynamicsFailed = false
         setUnavailable(false)
         if (carried) trackReadyNow()
     }
@@ -253,6 +298,10 @@ class AudioEffects(
         return runCatching {
             if (refuseForTest?.invoke(kind) == true) throw RuntimeException("Cannot initialize effect engine (test)")
             make(sessionId)
+        }.onSuccess {
+            // I103 (1.8.9): which effect sits on the sound, so a log from a phone that goes silent with the equalizer
+            // on (a POCO on HyperOS) says whether Android's 10-band effect was made there. Once per effect made.
+            AudioDiagnostics.log("effects", "made $kind on session $sessionId")
         }.onFailure { e ->
             if (!refusedLogged) {
                 refusedLogged = true
@@ -277,33 +326,50 @@ class AudioEffects(
         val preGain = normalizationDb + if (s.enabled) s.preampDb else 0f
         if (!asks.equalizer && dynamics == null && equalizer == null) {
             tenBand = false
-        } else if (Build.VERSION.SDK_INT >= 28) {
-            val dp = dynamics ?: make("dynamics") { session ->
-                DynamicsProcessing(
-                    0, session,
-                    DynamicsProcessing.Config.Builder(
-                        DynamicsProcessing.VARIANT_FAVOR_FREQUENCY_RESOLUTION, 2,
-                        true, 10, false, 0, false, 0, true,
-                    ).build()
-                )
-            }?.also { dynamics = it }
-            val set = dp != null && runCatching {
-                val eq = DynamicsProcessing.Eq(true, true, 10)
-                for (i in 0 until 10) {
-                    eq.setBand(i, DynamicsProcessing.EqBand(true, EqPresets.frequencies[i], if (s.enabled) s.bands.getOrElse(i) { 0f } else 0f))
+        } else if (sdk >= 28 && !compatible && !dynamicsFailed) {
+            // Made only when asked for: one already made is kept for the session and switched off below.
+            val dp = dynamics ?: if (!asks.equalizer) null else {
+                // Some phones have room for one equalizer a session: the plain one goes before the 10-band one is made.
+                letGo(equalizer, "equalizer"); equalizer = null
+                make("dynamics") { session ->
+                    DynamicsProcessing(
+                        0, session,
+                        DynamicsProcessing.Config.Builder(
+                            DynamicsProcessing.VARIANT_FAVOR_FREQUENCY_RESOLUTION, 2,
+                            true, 10, false, 0, false, 0, true,
+                        ).build()
+                    )
                 }
-                dp.setPreEqAllChannelsTo(eq)
-                dp.setInputGainAllChannelsTo(preGain)
-                dp.setLimiterAllChannelsTo(DynamicsProcessing.Limiter(true, true, 1, 1f, 60f, 10f, -1f, 0f))
-                dp.enabled = asks.equalizer
-            }.isSuccess
-            if (!set) {
-                // Let go of it now rather than whenever it's collected, and fall back on the platform equalizer.
-                runCatching { dynamics?.release() }
-                dynamics = null
-                applyLegacyEq(s, normalizationDb, asks.equalizer)
-            }
-        } else applyLegacyEq(s, normalizationDb, asks.equalizer)
+            }?.also { dynamics = it }
+            // The plain Equalizer of "Compatible equalizer" (switched off now) goes once the 10-band one is there, or when
+            // nothing asks for an equalizer. It stays only while Android refuses the 10-band one (it's used then).
+            if (dp != null || !asks.equalizer) letGo(equalizer, "equalizer").also { equalizer = null }
+            if (dp != null) {
+                val set = runCatching {
+                    val eq = DynamicsProcessing.Eq(true, true, 10)
+                    for (i in 0 until 10) {
+                        eq.setBand(i, DynamicsProcessing.EqBand(true, EqPresets.frequencies[i], if (s.enabled) s.bands.getOrElse(i) { 0f } else 0f))
+                    }
+                    dp.setPreEqAllChannelsTo(eq)
+                    dp.setInputGainAllChannelsTo(preGain)
+                    dp.setLimiterAllChannelsTo(DynamicsProcessing.Limiter(true, true, 1, 1f, 60f, 10f, -1f, 0f))
+                    dp.enabled = asks.equalizer
+                }.isSuccess
+                if (!set) {
+                    AudioDiagnostics.log("effects", "the 10-band equalizer took no settings on session $sessionId: the platform equalizer instead")
+                    // Let go of it now rather than whenever it's collected, and fall back on the platform equalizer.
+                    runCatching { dp.release() }
+                    dynamics = null
+                    dynamicsFailed = true
+                    applyLegacyEq(s, normalizationDb, asks.equalizer)
+                }
+            } else if (asks.equalizer) applyLegacyEq(s, normalizationDb, true)
+        } else {
+            // "Compatible equalizer" (or no 10-band effect here): the 10-band one goes before the plain one is made, so the
+            // two never shape the sound together.
+            letGo(dynamics, "dynamics").also { dynamics = null }
+            applyLegacyEq(s, normalizationDb, asks.equalizer)
+        }
         tenBand = dynamics != null
 
         val b = bass ?: if (asks.bass) make("bass") { BassBoost(0, it) }?.also { bass = it } else null
@@ -359,19 +425,27 @@ class AudioEffects(
         }
     }
 
+    /**
+     * The plain Equalizer: made only when [on] (one already made is switched off otherwise). Its few bands take the 10
+     * bands' gains ([legacyGainsDb], [legacyLevels]).
+     */
     private fun applyLegacyEq(s: EqSettings, normalizationDb: Float, on: Boolean) {
-        val eq = equalizer ?: make("equalizer") { Equalizer(0, it) }?.also { equalizer = it } ?: return
+        val eq = equalizer ?: (if (on) make("equalizer") { Equalizer(0, it) } else null)?.also { equalizer = it } ?: return
         runCatching {
             val range = eq.bandLevelRange
-            for (band in 0 until eq.numberOfBands) {
-                val centerHz = eq.getCenterFreq(band.toShort()) / 1000f
-                val nearest = EqPresets.frequencies.indices.minBy { kotlin.math.abs(EqPresets.frequencies[it] - centerHz) }
-                val mb = ((s.bands.getOrElse(nearest) { 0f } + s.preampDb + normalizationDb) * 100).roundToInt()
-                    .coerceIn(range[0].toInt(), range[1].toInt())
-                eq.setBandLevel(band.toShort(), mb.toShort())
-            }
+            val centers = FloatArray(eq.numberOfBands.toInt()) { eq.getCenterFreq(it.toShort()) / 1000f }
+            legacyLevels(centers, legacyGainsDb(s, normalizationDb), range[0].toInt(), range[1].toInt())
+                .forEachIndexed { band, mb -> eq.setBandLevel(band.toShort(), mb.toShort()) }
             eq.enabled = on
         }
+    }
+
+    /** Lets go of [effect], the equalizer of the mode no longer in use ([kind] for the trace and the log). */
+    private fun letGo(effect: AudioEffect?, kind: String) {
+        effect ?: return
+        trace?.invoke("release $kind $sessionId")
+        runCatching { effect.release() }
+        AudioDiagnostics.log("effects", "let go of $kind on session $sessionId")
     }
 
     private fun releaseNow(broadcast: Boolean) {
@@ -389,6 +463,48 @@ class AudioEffects(
     }
 
     companion object {
+        /** The app's settings, or null where there's no Prism app (plain tests). */
+        private fun appSettings(context: Context): StateFlow<AppSettings>? = runCatching { context.container.settings.flow }.getOrNull()
+
+        /**
+         * The gain in dB for each of the 10 bands on the plain Equalizer: the band and the preamp only with the equalizer
+         * on, and a normalization gain either way. I103 / §12.6: with the equalizer off and only normalization asking for
+         * an effect, the bands and preamp left on the sliders were applied too.
+         */
+        internal fun legacyGainsDb(s: EqSettings, normalizationDb: Float): FloatArray = FloatArray(10) { i ->
+            normalizationDb + if (s.enabled) s.bands.getOrElse(i) { 0f } + s.preampDb else 0f
+        }
+
+        /**
+         * The level in millibels for each of the plain Equalizer's bands (centered at [centersHz]; most phones have 5):
+         * the mean of the 10 bands nearest to it on a log scale (60 Hz takes 31 and 62, 230 Hz 125 and 250...), or the
+         * nearest band where none falls to it; within [minMb] … [maxMb]. It used to take only the nearest band, so on a
+         * 5-band phone half the sliders did nothing.
+         */
+        internal fun legacyLevels(centersHz: FloatArray, gainsDb: FloatArray, minMb: Int, maxMb: Int): IntArray {
+            if (centersHz.isEmpty()) return IntArray(0)
+            fun dist(a: Float, b: Float) = kotlin.math.abs(kotlin.math.ln(a.coerceAtLeast(1f) / b.coerceAtLeast(1f)))
+            val owner = EqPresets.frequencies.map { f -> centersHz.indices.minBy { dist(f, centersHz[it]) } }
+            return IntArray(centersHz.size) { band ->
+                val mine = EqPresets.frequencies.indices.filter { owner[it] == band }
+                val db = if (mine.isNotEmpty()) mine.map { gainsDb[it] }.average().toFloat()
+                else gainsDb[EqPresets.frequencies.indices.minBy { dist(EqPresets.frequencies[it], centersHz[band]) }]
+                // A phone reporting its range upside down still gets a level (never an exception that leaves it off).
+                (db * 100).roundToInt().coerceIn(minOf(minMb, maxMb), maxOf(minMb, maxMb))
+            }
+        }
+
+        /**
+         * Whether Mix's second player gets an audio session of its own: only while Prism's own effects are made on the main
+         * one (Reddit R3: two players on a session share its effect chain). #610 / #581 (1.8.8.1): both reports had the
+         * equalizer on and flat, which makes nothing (#519), yet the second player got a session of its own, one that
+         * nothing else knows of: the effects other apps and the phone maker put on Prism's announced session (Dolby,
+         * Samsung's, an equalizer app) worked on the ending song until the hand-over and then no more, heard as the song
+         * changing, or out of step, at the cross. With nothing of Prism's in use it shares the main session, as with the
+         * equalizer off.
+         */
+        fun tailOwnSession(eq: EqSettings): Boolean = Asks.of(eq, 0f).let { it.equalizer || it.bass || it.loudness }
+
         fun spatialInfo(context: Context): SpatialInfo {
             val effects = runCatching { AudioEffect.queryEffects().toList() }.getOrDefault(emptyList())
             val dolby = effects.filter {

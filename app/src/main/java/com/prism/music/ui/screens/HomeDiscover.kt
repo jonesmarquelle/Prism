@@ -36,7 +36,7 @@ internal fun DiscoverMixSection(cfg: HomeSectionConfig, online: Boolean) {
     SongSection(
         cfg, cfg.titled(), mix.subtitle, songs,
         // A mix's queue: its skips and listens teach recommendations, as a Daily Mix's do.
-        play = { list, i -> c.player.playQueue(list, i, QueueSource(QueueKind.PLAYLIST, mix.title, originId = mix.id)) },
+        play = { list, i -> c.player.playTapped(list, i, QueueSource(QueueKind.PLAYLIST, mix.title, originId = mix.id)) },
         onMore = { nav.go(Routes.mix(mix.id)) },
     )
 }

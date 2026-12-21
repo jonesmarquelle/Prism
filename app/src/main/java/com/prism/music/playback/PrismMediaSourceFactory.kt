@@ -30,6 +30,8 @@ class PrismMediaSourceFactory(
     private val localAudio: ((MediaItem) -> Uri?)? = null,
     /** Live streams: prism://live/<id> resolved to the stream's HLS manifest. */
     liveDsf: DataSource.Factory? = null,
+    /** Limits how many periods may prepare ahead while casting with the phone's own sound off (I84). */
+    private val prepareGate: PrepareGate? = null,
 ) : MediaSource.Factory {
     private val extractors = DefaultExtractorsFactory().setConstantBitrateSeekingEnabled(true)
     private val audio = ProgressiveMediaSource.Factory(audioDsf, extractors).setLoadErrorHandlingPolicy(NoteVideoLegFailures(picture = false, DefaultLoadErrorHandlingPolicy()))
@@ -56,6 +58,11 @@ class PrismMediaSourceFactory(
     override fun getSupportedTypes(): IntArray = intArrayOf(C.CONTENT_TYPE_OTHER, C.CONTENT_TYPE_HLS)
 
     override fun createMediaSource(mediaItem: MediaItem): MediaSource {
+        val source = buildMediaSource(mediaItem)
+        return prepareGate?.wrap(source) ?: source
+    }
+
+    private fun buildMediaSource(mediaItem: MediaItem): MediaSource {
         if (live != null && mediaItem.localConfiguration?.uri?.authority == "live") {
             return live.createMediaSource(mediaItem.buildUpon().setMimeType(MimeTypes.APPLICATION_M3U8).setCustomCacheKey(null).build())
         }
@@ -112,12 +119,18 @@ internal class NoteVideoLegFailures(
     private val now: () -> Long = android.os.SystemClock::elapsedRealtime,
 ) : LoadErrorHandlingPolicy by inner {
     override fun getRetryDelayMsFor(loadErrorInfo: LoadErrorHandlingPolicy.LoadErrorInfo): Long {
+        var videoLeg = false
         runCatching {
             val asked = loadErrorInfo.loadEventInfo.dataSpec.uri
             // The picture's prism://video/<id>, or the sound's prism://audio/<id>?leg=video (a song alone isn't noted).
             if (asked.scheme == "prism" && (picture || asked.getQueryParameter("leg") == "video")) asked.lastPathSegment?.let { id ->
+                videoLeg = true
                 VideoLegs.last = VideoLegFailure(id, picture, loadErrorInfo.loadEventInfo.uri, loadErrorInfo.exception, now())
             }
+        }
+        // #558: the video's lookup found no way left: asking again finds none again, so the player hears of it at once.
+        if (videoLeg && generateSequence(loadErrorInfo.exception as Throwable) { it.cause }.any { it is com.prism.music.data.stream.VideoNoWayLeftException }) {
+            return C.TIME_UNSET
         }
         return inner.getRetryDelayMsFor(loadErrorInfo)
     }

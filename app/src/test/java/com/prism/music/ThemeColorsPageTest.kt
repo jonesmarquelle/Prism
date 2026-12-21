@@ -57,7 +57,7 @@ class ThemeColorsPageTest : ThemeLooksPageHarness() {
     private fun page() = show { ThemeColorsPage(0.dp, onSearch = {}) }
 
     private val motion = "Theme and motion"
-    private val defaultGroups = listOf(motion, "The light", "Accent", "Pages", "Glass")
+    private val defaultGroups = listOf(motion, "Your light", "Accent", "Pages", "Glass")
 
     // ------------------------------------------------------------------ Drawn
 
@@ -429,7 +429,7 @@ class ThemeColorsPageTest : ThemeLooksPageHarness() {
         assertEquals(SettingsTarget(p), to("appearance"))
         assertEquals(SettingsTarget(p, motion), to("appearance", tr(R.string.theme)))
         assertEquals(SettingsTarget(p, motion), to("appearance", tr(R.string.motion)))
-        assertEquals(SettingsTarget(p, "The light"), to("color"))
+        assertEquals(SettingsTarget(p, "Your light"), to("color"))
         assertEquals(SettingsTarget(p, "Accent"), to("color", tr(R.string.accent_color)))
         for (old in listOf(R.string.page_background, R.string.text_contrast, R.string.artist_album_pages)) assertEquals(SettingsTarget(p, "Pages"), to("color", tr(old)))
         assertEquals(SettingsTarget(p, "Pages"), to("glass"))

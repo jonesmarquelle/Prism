@@ -72,8 +72,9 @@ internal fun canvasToggleItem(
     on: Boolean,
     label: String = tr(R.string.prism_canvas),
     icon: androidx.compose.ui.graphics.vector.ImageVector = PrismIcons.Video,
+    value: String? = null,
     onToggle: () -> Unit,
-): ActionItem = ActionItem(icon, label, active = on, keepOpen = true, toggle = on, onClick = onToggle)
+): ActionItem = ActionItem(icon, label, value = value, active = on, keepOpen = true, toggle = on, onClick = onToggle)
 
 /**
  * What "Spotify canvas" and "Prism Canvas" show for a song that has both (owner, 2026-11-16): only the one that plays

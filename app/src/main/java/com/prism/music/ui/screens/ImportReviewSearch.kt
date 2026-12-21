@@ -20,7 +20,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.prism.music.R
-import com.prism.music.data.db.ImportMatchEntity
+import com.prism.music.data.db.ReviewRow
 import com.prism.music.data.imports.TrackMatcher
 import com.prism.music.data.imports.TrackToMatch
 import com.prism.music.data.model.Song
@@ -43,7 +43,7 @@ import kotlinx.coroutines.launch
 
 /** Search on a "Needs a look" card: YouTube Music's songs for what the listener types, each to play or pick. */
 @Composable
-internal fun ReviewSearch(m: ImportMatchEntity) {
+internal fun ReviewSearch(m: ReviewRow) {
     val c = LocalContainer.current
     val scope = rememberCoroutineScope()
     var open by rememberSaveable(m.songKey, "search") { mutableStateOf(false) }

@@ -152,6 +152,9 @@ object Parser {
         val videoId = r.str("playlistItemData", "videoId") ?: watch.str("videoId")
         val restRuns = cols.drop(1).flatten()
         val browse = r.obj("navigationEndpoint")
+        // I169: YouTube Music greys out unreleased / region-locked tracks (GREY_OUT, or a disabled play button). Only a hint: the row keeps its real id.
+        val unavailable = r.str("musicItemRendererDisplayPolicy") == "MUSIC_ITEM_RENDERER_DISPLAY_POLICY_GREY_OUT" ||
+            r.obj("overlay", "musicItemThumbnailOverlayRenderer", "content", "musicPlayButtonRenderer").str("disabled") == "true"
 
         // A podcast episode (search's Episodes): "Sep 30 • The Show", the show linked.
         val episodeShow = restRuns.firstOrNull { pageType(it["navigationEndpoint"]) == PODCAST }
@@ -189,6 +192,7 @@ object Parser {
                     thumbnail = thumb,
                     isVideo = isVideoType(vt), isUpload = vt == UPLOAD,
                     explicit = explicit,
+                    unavailable = unavailable,
                 ),
                 plays = plays?.takeIf { it > 0 },
             )

@@ -129,6 +129,26 @@ class SongVersions(private val prefs: SharedPreferences) {
                 .toList()
         }
 
+        /**
+         * #393 (1.8.8.5): of the listed [versions], those the words typed in the sheet's filter fit: each word somewhere in
+         * the title, the artists or the album (or "video" for a video), case and accents aside. Blank: all of them.
+         */
+        fun matching(versions: List<Song>, query: String): List<Song> {
+            val words = LibrarySearch.norm(query).split(' ').filter { it.isNotBlank() }
+            if (words.isEmpty()) return versions
+            return versions.filter { v ->
+                val hay = LibrarySearch.norm(listOfNotNull(v.title, v.artistText, v.album?.title, if (v.isVideo) "video" else null).joinToString(" "))
+                words.all { it in hay }
+            }
+        }
+
+        /**
+         * #393: what a search of YouTube for the typed words offers as [song]'s version: any song or video found, not the
+         * song itself, nor a live stream or an episode; one of each, in the search's order, at most [max].
+         */
+        fun searched(song: Song, results: List<Song>, max: Int = 20): List<Song> =
+            results.asSequence().filter { it.id != song.id && !it.isLive && !it.isEpisode }.distinctBy { it.id }.take(max).toList()
+
         /** [v] is [song]'s own recording put up again (same album and length): "Another upload" in the list. */
         fun sameRecording(song: Song, v: Song): Boolean =
             !v.isVideo && song.album?.title != null && v.album?.title.equals(song.album?.title, ignoreCase = true) &&

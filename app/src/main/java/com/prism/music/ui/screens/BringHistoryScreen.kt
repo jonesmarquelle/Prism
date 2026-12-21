@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -21,15 +22,17 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.prism.music.R
-import com.prism.music.data.db.ImportMatchEntity
+import com.prism.music.data.db.ReviewRow
 import com.prism.music.data.imports.HistoryImporter
 import com.prism.music.data.imports.HistoryImports
 import com.prism.music.data.imports.ImportPreview
@@ -84,8 +87,23 @@ internal fun broughtMessage(stats: HistoryImporter.Stats?): String {
         stats.stored > 0 -> listOfNotNull(tr(R.string.imp_brought, count(stats.stored), count(stats.songs)), added).joinToString(" ")
         added != null -> added
         stats.alreadyThere > 0 -> tr(R.string.imp_already_there, count(stats.alreadyThere))
+        // Every play in it was one Prism played itself (it reports them to that history): counted already.
+        stats.prismsOwn > 0 -> trp(R.plurals.imp_all_prisms_own, stats.prismsOwn, count(stats.prismsOwn))
         else -> tr(R.string.imp_brought, count(stats.stored), count(stats.songs))
     }
+}
+
+/**
+ * What Bring your history says when a picked file is looked at, or null to show what's in it. A Takeout history that
+ * was read but had no YouTube Music plays says so, with how many entries it read, rather than "nothing Prism can bring".
+ */
+internal fun pickedMessage(p: ImportPreview?): String? = when {
+    p == null -> tr(R.string.imp_nothing_found)
+    p.isEmpty && p.entries > 0 -> trp(R.plurals.imp_no_music_plays, p.entries, count(p.entries))
+    p.isEmpty -> tr(R.string.imp_nothing_found)
+    // An older or the same download again.
+    p.nothingNew -> if (p.plays > 0) tr(R.string.imp_nothing_new_range, day(p.firstAt), day(p.lastAt)) else tr(R.string.imp_nothing_new)
+    else -> null
 }
 
 /** "today", "1 day ago", "31 days ago": calendar days since [ms]. */
@@ -128,6 +146,9 @@ fun BringHistoryScreen(bottomPadding: Dp) {
     var playlists by remember { mutableStateOf(true) }
     var albums by remember { mutableStateOf(true) }
     var artists by remember { mutableStateOf(true) }
+    // #541 (1.8.8.5): the download's playlists left unticked (by their place in it), afresh for each download.
+    var skipPlaylists by remember(preview) { mutableStateOf(emptySet<Int>()) }
+    var choosingPlaylists by remember { mutableStateOf(false) }
 
     fun done(stats: HistoryImporter.Stats?) { message = broughtMessage(stats) }
 
@@ -146,10 +167,9 @@ fun BringHistoryScreen(bottomPadding: Dp) {
         scope.launch {
             val p = runCatching { imports.preview(s, picked) }.getOrNull()
             looking = false
+            val said = pickedMessage(p)
             when {
-                p == null || p.isEmpty -> message = tr(R.string.imp_nothing_found)
-                // An older or the same download again.
-                p.nothingNew -> message = if (p.plays > 0) tr(R.string.imp_nothing_new_range, day(p.firstAt), day(p.lastAt)) else tr(R.string.imp_nothing_new)
+                said != null || p == null -> message = said
                 else -> {
                     preview = p
                     val news = p.libraryNews
@@ -160,6 +180,25 @@ fun BringHistoryScreen(bottomPadding: Dp) {
         }
     }
 
+    // #541: the download's playlists, each ticked to come in or not.
+    if (choosingPlaylists) preview?.library?.playlists?.let { lists ->
+        com.prism.music.ui.components.PrismSheet({ choosingPlaylists = false }) { _ ->
+            Column(Modifier.fillMaxWidth().padding(bottom = 16.dp).navigationBarsPadding().testTag(IMPORT_PLAYLISTS)) {
+                Text(tr(R.string.imp_which_playlists), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 22.dp))
+                Row(Modifier.padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    PrismTextButton(onClick = { skipPlaylists = emptySet() }) { Text(tr(R.string.all)) }
+                    PrismTextButton(onClick = { skipPlaylists = lists.indices.toSet() }) { Text(tr(R.string.none)) }
+                }
+                androidx.compose.foundation.lazy.LazyColumn(Modifier.weight(1f, fill = false)) {
+                    items(lists.size) { i ->
+                        Toggle(lists[i].name, trp(R.plurals.n_songs, lists[i].tracks.size), i !in skipPlaylists) { on ->
+                            skipPlaylists = if (on) skipPlaylists - i else skipPlaylists + i
+                        }
+                    }
+                }
+            }
+        }
+    }
     removing?.let { r ->
         AlertDialog(
             onDismissRequest = { removing = null },
@@ -187,10 +226,11 @@ fun BringHistoryScreen(bottomPadding: Dp) {
                         else if (reading == null && !looking) {
                             message = null; preview = null; lastFmPeek = null; looking = true
                             scope.launch {
-                                val peek = imports.previewLastFm()
+                                val result = imports.previewLastFm()
+                                val peek = result.peek
                                 looking = false
                                 when {
-                                    peek == null -> message = tr(R.string.imp_cant_read)
+                                    peek == null -> message = result.error ?: tr(R.string.imp_lastfm_err_unreadable)
                                     peek.isEmpty -> message = peek.since?.let { tr(R.string.imp_lastfm_nothing_new, day(it)) } ?: tr(R.string.imp_lastfm_none)
                                     else -> lastFmPeek = peek
                                 }
@@ -220,8 +260,11 @@ fun BringHistoryScreen(bottomPadding: Dp) {
             item(key = "lastfm") {
                 Group(tr(R.string.imp_whats_in_it)) {
                     Note(
-                        if (p.since != null) trp(R.plurals.imp_lastfm_new, p.total, count(p.total), day(p.since))
-                        else trp(R.plurals.imp_lastfm_range, p.total, count(p.total), day(p.oldestAt), day(p.newestAt)),
+                        when {
+                            p.since != null -> trp(R.plurals.imp_lastfm_new, p.total, count(p.total), day(p.since))
+                            p.oldestAt != null -> trp(R.plurals.imp_lastfm_range, p.total, count(p.total), day(p.oldestAt), day(p.newestAt))
+                            else -> trp(R.plurals.imp_lastfm_count, p.total, count(p.total))
+                        },
                     )
                     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         PrismButton(
@@ -263,6 +306,13 @@ fun BringHistoryScreen(bottomPadding: Dp) {
                         val detail = if (again) trp(R.plurals.imp_playlists_new_count, news.playlistSongs, count(news.playlists), count(news.playlistSongs))
                             else tr(R.string.imp_playlists_detail, count(lib.playlists.size))
                         Toggle(tr(R.string.imp_playlists), detail, playlists, info = tr(R.string.imp_playlists_info)) { playlists = it }
+                        // #541: which of them come in (all, as before, until some are unticked).
+                        if (playlists && lib.playlists.size > 1) {
+                            val total = lib.playlists.size
+                            Item(tr(R.string.imp_which_playlists), tr(R.string.imp_playlists_ticked, count(total - skipPlaylists.size), count(total)), onClick = { choosingPlaylists = true }) {
+                                Icon(PrismIcons.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        }
                     }
                     if (news.albums > 0) {
                         val detail = if (again) tr(R.string.imp_albums_new_detail, count(news.albums)) else tr(R.string.imp_albums_detail, count(lib.albums.size))
@@ -275,7 +325,7 @@ fun BringHistoryScreen(bottomPadding: Dp) {
                     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         PrismButton(
                             onClick = {
-                                val choice = HistoryImports.Choice(history, LibraryJob.LibraryChoice(liked, playlists, albums, artists))
+                                val choice = HistoryImports.Choice(history, LibraryJob.LibraryChoice(liked, playlists && skipPlaylists.size < p.library.playlists.size, albums, artists, skipPlaylists))
                                 val s = p.source
                                 val picked = uris
                                 preview = null
@@ -407,20 +457,57 @@ private fun SpotifyLiveRow() {
 fun ImportReviewScreen(bottomPadding: Dp) {
     val c = LocalContainer.current
     val review by c.imports.review.collectAsState(null)
+    val withMatch by c.imports.reviewWithCandidates.collectAsState(0)
+    val context = androidx.compose.ui.platform.LocalContext.current
+    var confirming by remember { mutableStateOf<Int?>(null) }
+    var taking by remember { mutableStateOf(false) }
     SubPage(tr(R.string.imp_needs_a_look), bottomPadding, subtitle = tr(R.string.imp_needs_a_look_subtitle), horizontalPadding = 16.dp, spacing = 18.dp) {
         val list = review
         if (list == null) { item { com.prism.music.ui.components.LoadingState() }; return@SubPage }
         if (list.isEmpty()) { item { EmptyState(PrismIcons.Check, tr(R.string.imp_all_sorted), tr(R.string.imp_all_sorted_body)) }; return@SubPage }
+        // #541 (1.8.8.5): every song at once, each with its first match, after one confirm.
+        if (withMatch > 0) item(key = "takeAll") {
+            PrismOutlinedButton(onClick = { confirming = withMatch }, modifier = Modifier.testTag(IMPORT_TAKE_ALL), enabled = !taking) {
+                Text(tr(R.string.imp_take_best_for_all))
+            }
+        }
         list.forEach { m -> item(key = m.songKey) { ReviewCard(m) } }
+    }
+    confirming?.let { n ->
+        AlertDialog(
+            onDismissRequest = { confirming = null },
+            title = { Text(tr(R.string.imp_take_best_for_all_title)) },
+            text = { Text(trp(R.plurals.imp_take_best_for_all_text, n, count(n))) },
+            confirmButton = {
+                PrismTextButton(onClick = {
+                    confirming = null; taking = true
+                    c.scope.launch {
+                        val done = runCatching { c.imports.takeBestForAll() }.getOrDefault(0)
+                        taking = false
+                        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+                            android.widget.Toast.makeText(context, trp(R.plurals.imp_took_best, done, count(done)), android.widget.Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                }, modifier = Modifier.testTag(IMPORT_TAKE_ALL_YES)) { Text(tr(R.string.imp_take_them)) }
+            },
+            dismissButton = { PrismTextButton(onClick = { confirming = null }) { Text(tr(R.string.cancel)) } },
+        )
     }
 }
 
+/** Test tags of Needs a look's "Take the best match for all" and its confirm (#541). */
+internal const val IMPORT_TAKE_ALL = "import:takeAll"
+internal const val IMPORT_TAKE_ALL_YES = "import:takeAll:yes"
+/** Test tag of the sheet that ticks which playlists come in (#541). */
+internal const val IMPORT_PLAYLISTS = "import:playlists"
+
 /** [passedOver]: on "Passed over" (fork), where "None of these" was said already. */
 @Composable
-internal fun ReviewCard(m: ImportMatchEntity, passedOver: Boolean = false) {
+internal fun ReviewCard(m: ReviewRow, passedOver: Boolean = false) {
     val c = LocalContainer.current
     val ui = LocalUi.current
-    val candidates = remember(m.candidates) { HistoryImporter.candidatesOf(m) }
+    // Each row reads its own candidates when it shows (#743): the list itself carries none.
+    val candidates by produceState(emptyList<Song>(), m.songKey) { value = runCatching { c.imports.candidatesFor(m.songKey) }.getOrDefault(emptyList()) }
     val length = m.durationMs.takeIf { it > 0 }?.let { tr(R.string.imp_length, clock(it / 1000)) }
     Group("${m.title} · ${m.artist}") {
         listOfNotNull(m.album, length).joinToString(" · ").takeIf { it.isNotBlank() }?.let { Note(it) }

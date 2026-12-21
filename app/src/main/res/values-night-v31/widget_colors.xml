@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A widget's "Wallpaper colors" (#262) in dark theme: a deeper, quieter panel and a softer light. -->
+    <color name="widget_wallpaper_panel">@android:color/system_accent2_800</color>
+    <color name="widget_wallpaper_button">@android:color/system_accent1_200</color>
+</resources>

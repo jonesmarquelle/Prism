@@ -45,6 +45,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
@@ -264,7 +265,8 @@ fun PrismAccountScreen(onboarding: Boolean, bottomPadding: Dp, onDone: () -> Uni
                     Spacer(Modifier.height(8.dp))
                     val lists by c.prismLibrary.lists.collectAsState()
                     val albums by c.prismLibrary.albums.collectAsState()
-                    val liked by c.library.liked.collectAsState(initial = emptyList())
+                    // As Liked songs counts them (a song and its video as one, when that's on), so the two numbers agree.
+                    val liked by c.library.likedShown.collectAsState()
                     val stars by c.artistPrefs.favorites.collectAsState()
                     Text(
                         listOf(
@@ -304,6 +306,33 @@ fun PrismAccountScreen(onboarding: Boolean, bottomPadding: Dp, onDone: () -> Uni
                         if (at > 0) Text(
                             tr(R.string.last_copied, java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM).format(java.util.Date(at))),
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp),
+                        )
+                        val keptCopiesCount = remember(profile, lists) {
+                            val ids = lists.mapTo(HashSet()) { it.id }
+                            profile?.brought?.values?.distinct()?.count { it in ids } ?: 0
+                        }
+                        var clearingCopies by remember { mutableStateOf(false) }
+                        if (keptCopiesCount > 0) {
+                            PrismTextButton(
+                                { clearingCopies = true },
+                                Modifier.padding(top = 6.dp).testTag("clearKeptCopies"),
+                                enabled = bringing == null,
+                            ) {
+                                Text(tr(R.string.clear_kept_copies), color = MaterialTheme.colorScheme.error)
+                            }
+                        }
+                        if (clearingCopies) androidx.compose.material3.AlertDialog(
+                            onDismissRequest = { clearingCopies = false },
+                            title = { Text(tr(R.string.clear_kept_copies_title)) },
+                            text = { Text(tr(R.string.clear_kept_copies_body, trp(R.plurals.n_playlists, keptCopiesCount))) },
+                            confirmButton = {
+                                PrismTextButton({
+                                    clearingCopies = false
+                                    val removed = c.account.clearBroughtCopies()
+                                    Toast.makeText(context, tr(R.string.cleared_kept_copies, trp(R.plurals.n_playlists, removed)), Toast.LENGTH_SHORT).show()
+                                }) { Text(tr(R.string.clear_kept_copies), color = MaterialTheme.colorScheme.error) }
+                            },
+                            dismissButton = { PrismTextButton({ clearingCopies = false }) { Text(tr(R.string.cancel)) } },
                         )
                     }
                 }

@@ -57,6 +57,7 @@ class GesturesButtonsPageTest : ListeningPageHarness(SettingsPageId.GESTURES_BUT
     private val outside = t(R.string.notification_and_car)
     private val screen = t(R.string.screen)
 
+    private val coverTap = t(R.string.gb_cover_tap)
     private val swipeLeft = t(R.string.swipe_left)
     private val swipeRight = t(R.string.swipe_right)
     private val swipeUp = t(R.string.swipe_up)
@@ -143,9 +144,9 @@ class GesturesButtonsPageTest : ListeningPageHarness(SettingsPageId.GESTURES_BUT
     @Test fun fiveGroupsWithinTheBudgets() {
         show()
         budgets("defaults")
-        // The ledger's layout with a fresh install's settings: 7 · 4 · 6 · 2 · 2 (#464's switch in Swipes and touch, 1.8.5).
+        // The ledger's layout with a fresh install's settings: 7 · 4 · 7 · 2 · 2 (I37 cover tap in On the cover; Gestures work in Swipes and touch).
         assertEquals(listOf(cover, mini, touch, outside, screen), groupTitles())
-        assertEquals(listOf(7, 4, 6, 2, 2), sizes())
+        assertEquals(listOf(7, 4, 7, 2, 2), sizes())
         assertEquals("nothing differs from how Prism comes", 0, changedRows())
         assertFalse(listNode().config[SettingsRowChanged])
         assertTrue(groupTitles().none { it == SettingsPageId.GESTURES_BUTTONS.title })
@@ -154,14 +155,15 @@ class GesturesButtonsPageTest : ListeningPageHarness(SettingsPageId.GESTURES_BUT
         for (g in groupTitles()) assertFalse("a group and a row are both \"$g\"", g in titles)
         assertEquals(1, compose.onAllNodes(hasTestTag(SettingsTags.JUMP_CHIPS)).fetchSemanticsNodes().size)
 
-        // The nine gesture menus: each a Pick row that says what the gesture does.
+        // The ten gesture menus: each a Pick row that says what the gesture does.
         val d = AppSettings()
         val menus = listOf(
+            Triple(cover, coverTap, d.gestures.coverTap),
             Triple(cover, swipeLeft, d.gestures.coverSwipeLeft), Triple(cover, swipeRight, d.gestures.coverSwipeRight), Triple(cover, swipeUp, d.gestures.coverSwipeUp),
             Triple(cover, doubleTap, d.gestures.coverDoubleTap), Triple(cover, longPress, d.gestures.coverLongPress),
             Triple(mini, swipeLeft, d.gestures.miniSwipeLeft), Triple(mini, swipeRight, d.gestures.miniSwipeRight), Triple(mini, swipeUp, d.gestures.miniSwipeUp), Triple(mini, pullDown, d.gestures.miniSwipeDown),
         )
-        assertEquals(9, menus.size)
+        assertEquals(10, menus.size)
         for ((group, title, gesture) in menus) {
             val row = rowIn(group, title).fetchSemanticsNode()
             assertEquals("$group › $title", SettingsTags.ROW_PICK, row.config[SemanticsProperties.TestTag])
@@ -194,7 +196,10 @@ class GesturesButtonsPageTest : ListeningPageHarness(SettingsPageId.GESTURES_BUT
         show()
         val d = AppSettings()
 
-        // cover_swipe_left, cover_swipe_right, cover_swipe_up, cover_long_press
+        // cover_tap, cover_swipe_left, cover_swipe_right, cover_swipe_up, cover_long_press
+        pickIn(cover, coverTap, PlayerGesture.PLAY_PAUSE.label)
+        until("cover_tap") { it.gestures.coverTap == PlayerGesture.PLAY_PAUSE }
+        assertEquals(PlayerGesture.PLAY_PAUSE.label, valueIn(cover, coverTap))
         pickIn(cover, swipeLeft, PlayerGesture.LIKE.label)
         until("cover_swipe_left") { it.gestures.coverSwipeLeft == PlayerGesture.LIKE }
         assertEquals(PlayerGesture.LIKE.label, valueIn(cover, swipeLeft))
@@ -264,26 +269,27 @@ class GesturesButtonsPageTest : ListeningPageHarness(SettingsPageId.GESTURES_BUT
 
         // Every row now differs from how Prism comes, says so, and the page still fits.
         budgets("everything changed")
-        assertEquals(listOf(6, 4, 6, 2, 2), sizes())
-        assertEquals(19, changedRows())
+        assertEquals(listOf(6, 4, 7, 2, 2), sizes())
+        assertEquals(20, changedRows())
         // The root's line is live.
         val line = SettingsPageId.GESTURES_BUTTONS.value(stored)
         assertTrue(line, PlayerGesture.PLAY_PAUSE.label in line && haptics !in line)
 
         // Reset this page lists each of them (the hidden double-tap step too) and puts them all back.
         val lines = resetLines(confirm = true)
-        assertEquals(lines.joinToString("\n"), 21, lines.size)
+        assertEquals(lines.joinToString("\n"), 22, lines.size)
         assertTrue(lines.toString(), lines.any { it.startsWith("$mini · $swipeLeft: ${PlayerGesture.SLEEP.label} → ${d.gestures.miniSwipeLeft.label}") })
         assertTrue(lines.toString(), lines.any { it.startsWith("$work: $notLyrics → $onCover") })
         until("the reset") { it.behavior == d.behavior && it.sessionButtons == d.sessionButtons && it.haptics == d.haptics && it.swipeTabs == d.swipeTabs }
         until("the reset") {
-            it.gestures.coverSwipeLeft == d.gestures.coverSwipeLeft && it.gestures.coverSwipeRight == d.gestures.coverSwipeRight && it.gestures.coverSwipeUp == d.gestures.coverSwipeUp && it.gestures.coverDoubleTap == d.gestures.coverDoubleTap &&
+            it.gestures.coverTap == d.gestures.coverTap &&
+                it.gestures.coverSwipeLeft == d.gestures.coverSwipeLeft && it.gestures.coverSwipeRight == d.gestures.coverSwipeRight && it.gestures.coverSwipeUp == d.gestures.coverSwipeUp && it.gestures.coverDoubleTap == d.gestures.coverDoubleTap &&
                 it.gestures.coverLongPress == d.gestures.coverLongPress && it.gestures.miniSwipeLeft == d.gestures.miniSwipeLeft && it.gestures.miniSwipeRight == d.gestures.miniSwipeRight && it.gestures.miniSwipeUp == d.gestures.miniSwipeUp &&
                 it.gestures.miniSwipeDown == d.gestures.miniSwipeDown && it.doubleTapSeekSeconds == d.doubleTapSeekSeconds && it.holdSeekSeconds == d.holdSeekSeconds &&
                 it.carLyricsOnPhone == d.carLyricsOnPhone
         }
         assertEquals(0, changedRows())
-        assertEquals(listOf(7, 4, 6, 2, 2), sizes())
+        assertEquals(listOf(7, 4, 7, 2, 2), sizes())
     }
 
     /**
@@ -417,7 +423,7 @@ class GesturesButtonsPageTest : ListeningPageHarness(SettingsPageId.GESTURES_BUT
         val mine = SettingsIndex.entries.filter { it.page == SettingsPageId.GESTURES_BUTTONS && !it.isPage }
         val lost = mine.filter { it.group !in drawn }
         assertTrue("search lines in groups the page doesn't have: ${lost.map { it.group + " › " + it.title }}", lost.isEmpty())
-        assertEquals("a line a row (7 + 4 + 6 + 2 + 2)", 21, mine.size)
+        assertEquals("a line a row (7 + 4 + 7 + 2 + 2)", 22, mine.size)
     }
 
     @Test fun atLargeTextNothingIsCutOff() {

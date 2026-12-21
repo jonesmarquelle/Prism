@@ -215,7 +215,8 @@ class SettingsKitAdoptionTest {
         drawSheet(SettingsPageId.SOUND_QUALITY, tr(R.string.sound_streaming_quality), "sound-streaming-quality")
     }
 
-    @Test @Config(qualifiers = "w360dp-h900dp-xxhdpi") fun drawnLibraryViewSheet() =
+    // The page's tall window: Speed dial rows (I196) put the row further down the lazy list.
+    @Test fun drawnLibraryViewSheet() =
         drawSheet(SettingsPageId.HOME_LIBRARY, tr(R.string.hl_view), "home-library-view")
 
     // The page's tall window: the row is far down the lazy list.

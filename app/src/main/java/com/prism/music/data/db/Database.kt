@@ -406,6 +406,13 @@ interface PlayEventDao {
     )
     suspend fun historyOf(songIds: List<String>, limit: Int, minMs: Long): List<HistoryRow>
 
+    /** Live version of [historyOf] so removals and Undo while searching History update immediately (I161). */
+    @Query(
+        """SELECT e.id AS eventId, e.timestamp AS playedAt, e.playedMs AS playedFor, s.* FROM play_events e JOIN songs s ON s.id = e.songId
+           WHERE e.playedMs >= :minMs AND e.songId IN (:songIds) ORDER BY e.timestamp DESC LIMIT :limit"""
+    )
+    fun historyOfFlow(songIds: List<String>, limit: Int, minMs: Long): Flow<List<HistoryRow>>
+
     /** Plays by their own ids, as stored (History's "Remove from history" keeps them for Undo, #469). */
     @Query("SELECT * FROM play_events WHERE id IN (:ids)")
     suspend fun byIds(ids: List<Long>): List<PlayEventEntity>
@@ -717,6 +724,15 @@ interface LyricsSearchDao {
 
 data class LyricsText(val songId: String, val content: String)
 
+/** What each song's saved lyrics are at, without reading them (I122): how many rows, and the newest one's time. */
+@Dao
+interface LyricsStampDao {
+    @Query("SELECT songId, COUNT(*) AS rowCount, MAX(fetchedAt) AS latest FROM lyrics WHERE content != '' GROUP BY songId")
+    suspend fun all(): List<LyricsStamp>
+}
+
+data class LyricsStamp(val songId: String, val rowCount: Int, val latest: Long)
+
 @Dao
 interface MetaDao {
     @Query("SELECT * FROM genres WHERE `key` = :key")
@@ -790,6 +806,7 @@ abstract class PrismDatabase : RoomDatabase() {
     abstract fun plays(): PlayEventDao
     abstract fun lyrics(): LyricsDao
     abstract fun lyricsSearch(): LyricsSearchDao
+    abstract fun lyricsStamps(): LyricsStampDao
     abstract fun meta(): MetaDao
     abstract fun heatmaps(): HeatmapDao
     abstract fun romanized(): RomanizedDao
@@ -917,6 +934,27 @@ abstract class PrismDatabase : RoomDatabase() {
                 .addMigrations(*MIGRATIONS)
                 // Only a downgrade (installing an older Prism over a newer one) may start the database over.
                 .fallbackToDestructiveMigrationOnDowngrade(true)
+                .apply { if (builtInTests != null) setQueryCoroutineContext(kotlinx.coroutines.Dispatchers.IO + LeftBehindInTests) }
                 .build()
+                .also { db -> builtInTests?.let { synchronized(it) { it += db } } }
+
+        /**
+         * Unit tests only: Room refreshes its change tracking in the background after a write, and a refresh that ran
+         * after its test had ended met Robolectric's SQLite already reset ("Illegal connection pointer"). The error then
+         * failed whichever test came next (GuidePageTest, 1.8.8.5 C1). Only that error is let go; any other goes on to
+         * the thread's own handler.
+         */
+        private val LeftBehindInTests = kotlinx.coroutines.CoroutineExceptionHandler { _, e ->
+            if (e is IllegalStateException && e.message.orEmpty().startsWith("Illegal connection pointer")) return@CoroutineExceptionHandler
+            Thread.currentThread().let { t -> t.uncaughtExceptionHandler?.uncaughtException(t, e) }
+        }
+
+        /**
+         * The databases opened in unit tests (Robolectric), closed before the next test starts
+         * (`ClosePreviousDatabases` in the tests). Left open, Java's finalizer tidied their SQLite connections away after
+         * Robolectric had let go of them, which crashed the whole test run (1.8.8.5, C1). Null on a phone.
+         */
+        internal val builtInTests: MutableList<PrismDatabase>? =
+            if (android.os.Build.FINGERPRINT == "robolectric") ArrayList() else null
     }
 }

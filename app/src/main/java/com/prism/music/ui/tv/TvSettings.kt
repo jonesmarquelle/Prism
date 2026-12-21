@@ -57,7 +57,7 @@ fun TvSettingsScreen(
 ) {
     val scheme = MaterialTheme.colorScheme
     val light = tvLight()
-    Row(modifier.fillMaxSize().padding(start = 48.dp, top = 27.dp, bottom = 27.dp).testTag(TAG_SETTINGS)) {
+    Row(modifier.fillMaxSize().padding(horizontal = 48.dp, vertical = 27.dp).testTag(TAG_SETTINGS)) {
         LazyColumn(Modifier.width(300.dp).fillMaxHeight().rememberedFocus(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             itemsIndexed(groups) { i, g ->
                 ListItem(
@@ -81,7 +81,7 @@ fun TvSettingsScreen(
         // Right from the groups enters a group's settings at its first one (the design's path), whatever its height.
         val firstSetting = androidx.compose.runtime.remember { androidx.compose.ui.focus.FocusRequester() }
         LazyColumn(
-            Modifier.weight(1f).fillMaxHeight().tvGlass(TvShapes.panelStart).padding(20.dp)
+            Modifier.weight(1f).fillMaxHeight().tvGlass(TvShapes.panel).testTag("$TAG_SETTINGS/panel").padding(20.dp)
                 .focusProperties { onEnter = { if (byDpad()) firstSetting.requestFocus() } }.focusGroup(),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {

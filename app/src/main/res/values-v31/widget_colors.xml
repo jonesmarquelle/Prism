@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A widget's "Wallpaper colors" (#262): the panel in the wallpaper's deep tone, the play button and progress line in
+         its light one. Read by the launcher, so they follow a new wallpaper. Dark theme: values-night-v31. -->
+    <color name="widget_wallpaper_panel">@android:color/system_accent1_700</color>
+    <color name="widget_wallpaper_button">@android:color/system_accent1_100</color>
+</resources>

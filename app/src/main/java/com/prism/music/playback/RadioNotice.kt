@@ -10,6 +10,9 @@ class RadioNotice {
 
     fun asked(source: QueueSource) { waiting = source }
 
+    /** A radio has been asked for and its songs aren't in yet. */
+    val isWaiting: Boolean get() = waiting != null
+
     /** True once: when [source] is the radio asked for and [added] songs joined it. */
     fun take(source: QueueSource, added: Int): Boolean {
         if (added <= 0 || waiting !== source) return false

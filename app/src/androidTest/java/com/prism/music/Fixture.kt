@@ -84,6 +84,20 @@ object Fixture {
     }
 
     /**
+     * Grants a runtime [permission] to Prism: [android.app.UiAutomation.grantRuntimePermission] on API 29+, and
+     * `pm grant` through UiAutomation on API 28 and below (API 26–27 lack `grantRuntimePermission`).
+     */
+    fun grantPermission(permission: String) {
+        val ui = InstrumentationRegistry.getInstrumentation().uiAutomation
+        if (android.os.Build.VERSION.SDK_INT >= 29) {
+            ui.grantRuntimePermission(context.packageName, permission)
+        } else {
+            ui.executeShellCommand("pm grant ${context.packageName} $permission")
+                .use { java.io.FileInputStream(it.fileDescriptor).readBytes() }
+        }
+    }
+
+    /**
      * The screen as it is, to /sdcard/prism-tests/<name>.png (outside Prism's data, which the next test clears), for
      * a failure's report and the release check's screenshot tours.
      */
@@ -118,8 +132,7 @@ object Fixture {
         }
         data.write(pcm)
         if (android.os.Build.VERSION.SDK_INT < 29) {
-            InstrumentationRegistry.getInstrumentation().uiAutomation
-                .grantRuntimePermission(context.packageName, android.Manifest.permission.WRITE_EXTERNAL_STORAGE)
+            grantPermission(android.Manifest.permission.WRITE_EXTERNAL_STORAGE)
             @Suppress("DEPRECATION")
             val dir = android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_MUSIC).apply { mkdirs() }
             val file = java.io.File(dir, "$title.wav").apply { writeBytes(data.toByteArray()) }

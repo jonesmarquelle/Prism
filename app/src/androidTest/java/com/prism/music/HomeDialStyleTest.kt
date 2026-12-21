@@ -21,9 +21,12 @@ class HomeDialStyleTest {
     @Test fun aSectionCanBeAThreeByThreeGrid() {
         Fixture.ready()
         Fixture.launch()
+        compose.enablePrismAccessibilityChecks()
         compose.waitForText("Quick picks", 20_000)
+        compose.checkPrismAccessibility()
         val s = Fixture.container.settings
         runBlocking { s.setHomeLayout(s.current.home.layout.map { it.copy(style = SectionStyle.DIAL) }) }
         compose.waitUntil(15_000) { compose.onAllNodes(hasTestTag("dialPages")).fetchSemanticsNodes().isNotEmpty() }
+        compose.checkPrismAccessibility()
     }
 }

@@ -123,7 +123,7 @@
     <string name="your_background_photos_go_in_the">Ảnh hình nền của bạn sẽ nằm trong tệp</string>
     <string name="include_its_font">Kèm phông chữ</string>
     <string name="only_if_the_font_s_license">Chỉ khi giấy phép của phông chữ cho phép chia sẻ</string>
-    <string name="it_looks_just_like_yours_now">Giờ nó trông giống hệt của bạn. </string>
+    <string name="it_looks_just_like_yours_now">"Giờ nó trông giống hệt của bạn. "</string>
     <string name="a_look_only_changes_how_prism">Phong cách chỉ thay đổi giao diện của Prism, không gì khác, và Hoàn tác sẽ trả lại của bạn.</string>
     <string name="saved_to_your_looks">Đã lưu vào Phong cách của bạn</string>
     <string name="use_it">Dùng</string>
@@ -343,7 +343,7 @@
     <string name="gentle_motion">Chuyển động nhẹ</string>
     <string name="color_fields_drift_waves_roll_and">Mảng màu trôi, sóng cuộn và gợn lan ra, thật chậm</string>
     <string name="reset_all_to_ambient">Đặt lại tất cả về Môi trường</string>
-    <string name="prism_backup">Bản sao lưu Prism </string>
+    <string name="prism_backup">"Bản sao lưu Prism "</string>
     <string name="t_1f_gb" formatted="false">%.1f GB</string>
     <string name="t_0f_mb" formatted="false">%.0f MB</string>
     <string name="backup_failed">Sao lưu thất bại: %1$s</string>
@@ -351,7 +351,7 @@
     <string name="back_up_prism">Sao lưu Prism</string>
     <string name="pick_what_goes_into_the_file">Chọn những gì đưa vào tệp.</string>
     <string name="about_2">Khoảng %1$s.</string>
-    <string name="keep_it_private_it_can_sign"> Hãy giữ kín: tệp này có thể đăng nhập với tư cách bạn.</string>
+    <string name="keep_it_private_it_can_sign">" Hãy giữ kín: tệp này có thể đăng nhập với tư cách bạn."</string>
     <string name="choose_where">Chọn nơi lưu</string>
     <string name="backing_up">Đang sao lưu…</string>
     <string name="restore_this_backup">Khôi phục bản sao lưu này?</string>
@@ -507,7 +507,7 @@
     <string name="couldn_t_move_it_here_open">Không di chuyển được tới đây. Hãy mở lại danh sách phát và thử lại</string>
     <string name="couldn_t_move_it">Không di chuyển được: %1$s</string>
     <string name="mix_2">Mix</string>
-    <string name="as_it_was_when_you_last"> · như lần cuối bạn mở</string>
+    <string name="as_it_was_when_you_last">" · như lần cuối bạn mở"</string>
     <string name="search_in_album">Tìm trong album</string>
     <string name="search_in">Tìm trong %1$s</string>
     <string name="group_by_genre">Nhóm theo thể loại</string>
@@ -516,7 +516,7 @@
     <string name="add_songs_from_any_song_s">Thêm bài hát từ trình đơn của bất kỳ bài nào (⋯ hoặc nhấn giữ) → Thêm vào danh sách phát.</string>
     <string name="songs_you_add_will_show_up">Bài hát bạn thêm sẽ hiện ở đây.</string>
     <string name="sorting">Đang sắp xếp…</string>
-    <string name="loading_more"> · đang tải thêm…</string>
+    <string name="loading_more">" · đang tải thêm…"</string>
     <string name="other_versions">Phiên bản khác</string>
     <string name="its_plays_count_towards_your_recommendations">Lượt nghe của nó lại được tính vào đề xuất cho bạn</string>
     <string name="this_album">Album này</string>
@@ -552,11 +552,11 @@
     <string name="recently_added">Đã thêm gần đây</string>
     <string name="newest_first">Mới nhất trước</string>
     <string name="reverse_order">Đảo thứ tự</string>
-    <string name="with_videos"> (%1$s có video)</string>
-    <string name="downloading_3"> · %1$s đang tải xuống</string>
+    <string name="with_videos">" (%1$s có video)"</string>
+    <string name="downloading_3">" · %1$s đang tải xuống"</string>
     <string name="lossless_from_your_phone_s_music">%1$s lossless từ tệp nhạc trên điện thoại</string>
     <string name="lyrics_for_karaoke">Lời bài hát cho %1$s · %2$s karaoke</string>
-    <string name="getting_more"> · đang lấy thêm…</string>
+    <string name="getting_more">" · đang lấy thêm…"</string>
     <string name="downloading_4">Đang tải xuống %1$s…</string>
     <string name="failed">Thất bại</string>
     <string name="waiting_for_wi_fi">Đang chờ Wi-Fi</string>
@@ -575,7 +575,7 @@
     <string name="try_all_again">Thử lại tất cả</string>
     <string name="delete_the_smart_downloads_added_they">Xóa %1$s bài Tải xuống thông minh đã thêm? Chúng có thể quay lại sau nếu Tải xuống thông minh vẫn bật.</string>
     <string name="delete_the_saved_music_videos_the">Xóa %1$s video nhạc đã lưu? Các bài hát vẫn được giữ tải xuống.</string>
-    <string name="your_lossless_files_stay_on_the"> %1$s tệp lossless của bạn vẫn ở trên điện thoại; chúng chỉ rời khỏi Nội dung tải xuống.</string>
+    <string name="your_lossless_files_stay_on_the">" %1$s tệp lossless của bạn vẫn ở trên điện thoại; chúng chỉ rời khỏi Nội dung tải xuống."</string>
     <string name="light">Dải sáng</string>
     <string name="progress_and_play_the_playing_song">Tiến trình và nút Phát, bài đang phát, công tắc</string>
     <string name="accent">Màu nhấn</string>
@@ -597,7 +597,7 @@
     <string name="the_color_page">trang màu sắc</string>
     <string name="each_group_s_says_everything_it">Biểu tượng ⓘ của mỗi nhóm cho biết mọi thứ nó thay đổi trong ứng dụng, và mỗi lựa chọn đều cho thấy trông ra sao. Nhấn một lựa chọn và bản xem trước ở trên đổi ngay. Đặt lại màu, ở dưới cùng, sẽ trả mọi thứ về như cũ.</string>
     <string name="spectrum">Quang phổ</string>
-    <string name="the_light_the_colors_prism_lights">① Dải sáng: các màu Prism dùng để làm nổi bật.</string>
+    <string name="the_light_the_colors_prism_lights">① Dải sáng của bạn: các màu Prism dùng để làm nổi bật.</string>
     <string name="bands">Dải màu</string>
     <string name="smooth">Mượt</string>
     <string name="stripes_of_each_color_like_the">Sọc từng màu, giống logo</string>
@@ -757,6 +757,7 @@
     <string name="not_in_my_library">Chưa có trong thư viện</string>
     <string name="sort_by">Sắp xếp theo</string>
     <string name="skip">Bỏ qua</string>
+    <string name="coach_exit">Bỏ qua</string>
     <string name="pick_artists_you_like">Chọn nghệ sĩ bạn thích</string>
     <string name="they_shape_your_daily_mixes_and">Họ định hình Daily Mix và Release Radar của bạn. Họ được gắn sao trên điện thoại này; không theo dõi ai trên YouTube.</string>
     <string name="search_for_an_artist">Tìm nghệ sĩ</string>
@@ -874,7 +875,7 @@
     <string name="your_playlists_at_the_top_the">Danh sách phát ở trên cùng, các ô ở sau</string>
     <string name="the_tiles_at_the_top_your">Các ô ở trên cùng, danh sách phát ở dưới</string>
     <string name="t_1f_mb_used" formatted="false">Đã dùng %.1f MB</string>
-    <string name="in_progress"> · %1$s đang thực hiện</string>
+    <string name="in_progress">" · %1$s đang thực hiện"</string>
     <string name="open_downloads">Mở nội dung tải xuống →</string>
     <string name="open_a_playlist_link">Mở đường liên kết danh sách phát</string>
     <string name="youtube_com_playlist_list">youtube.com/playlist?list=…</string>
@@ -1019,7 +1020,7 @@
     <string name="every_color_finds_its_way">Mỗi sắc màu đều tìm thấy lối đi</string>
     <string name="we_follow_the_line_of_the">Ta đi theo dòng chảy của âm thanh</string>
     <string name="into_the_bright_of_the_day">Vào nơi ngày sáng rực rỡ</string>
-    <string name="every">Mỗi </string>
+    <string name="every">"Mỗi "</string>
     <string name="paper_planes">Paper Planes</string>
     <string name="slow_tide">Slow Tide</string>
     <string name="made_for_you">Dành riêng cho bạn</string>
@@ -1042,9 +1043,9 @@
     <string name="background_vocals">Bè phụ</string>
     <string name="of_the_line">%1$s%% của dòng</string>
     <string name="progress_line">Thanh tiến trình</string>
-    <string name="split_light_under_the_line_being">Dải sáng dưới dòng đang hát</string>
+    <string name="split_light_under_the_line_being">Thanh tiến trình: dải sáng dưới dòng đang hát.</string>
     <string name="shadow">Bóng đổ</string>
-    <string name="helps_the_words_read_over_photos">Giúp chữ dễ đọc trên ảnh và ảnh bìa động</string>
+    <string name="helps_the_words_read_over_photos">Bóng đổ: giúp chữ dễ đọc trên ảnh và ảnh bìa động.</string>
     <string name="capitals">Chữ in hoa</string>
     <string name="every_line_in_capitals">MỌI DÒNG ĐỀU IN HOA</string>
     <string name="the_line_being_sung">Dòng đang hát</string>
@@ -1084,8 +1085,8 @@
     <string name="on_the_line_above_the_progress">Khi bật, dòng phía trên thanh tiến trình và chế độ toàn màn hình hiển thị lời theo kiểu, màu, độ đậm và chữ in hoa chọn ở đây. Khi tắt, chúng giữ giao diện riêng của Prism.</string>
     <string name="moods_genres">Tâm trạng &amp; thể loại</string>
     <string name="best_fits_for_you_first">Phù hợp nhất với bạn trước</string>
-    <string name="minimal_swipe_the_cover_for_the">Tối giản: vuốt ảnh bìa để sang bài tiếp hoặc bài trước, và nhấn đúp để tua tới hoặc lui (Cử chỉ, bên dưới). </string>
-    <string name="cover_tap_the_cover_for_the">Ảnh bìa: nhấn ảnh bìa để hiện nút điều khiển; chúng tự ẩn sau vài giây. </string>
+    <string name="minimal_swipe_the_cover_for_the">"Tối giản: vuốt ảnh bìa để sang bài tiếp hoặc bài trước, và nhấn đúp để tua tới hoặc lui (Cử chỉ, bên dưới). "</string>
+    <string name="cover_tap_the_cover_for_the">"Ảnh bìa: nhấn ảnh bìa để hiện nút điều khiển; chúng tự ẩn sau vài giây. "</string>
     <string name="tablets_and_phones_turned_sideways_keep">Máy tính bảng và điện thoại xoay ngang vẫn giữ trình phát dạng hai cột.</string>
     <string name="layout">Bố cục</string>
     <string name="tonearm">Cần đĩa</string>
@@ -1249,6 +1250,7 @@
     <string name="t_1_min">&lt;1 phút</string>
     <string name="d_min" formatted="false">%,d phút</string>
     <string name="dh_dm" formatted="false">%,d giờ %d phút</string>
+    <string name="d_h" formatted="false">%,d giờ</string>
     <string name="show_minutes">Hiện số phút</string>
     <string name="show_hours">Hiện số giờ</string>
     <string name="prism_rewind">PRISM REWIND</string>
@@ -1258,8 +1260,8 @@
     <string name="the_30_days_before">30 ngày trước đó</string>
     <string name="this_time_yesterday">giờ này hôm qua</string>
     <string name="the_same_time_last_week">cùng kỳ tuần trước</string>
-    <string name="rewind_2">Rewind · </string>
-    <string name="replay_4">Replay · </string>
+    <string name="rewind_2">"Rewind · "</string>
+    <string name="replay_4">"Replay · "</string>
     <string name="rewind_3">Rewind</string>
     <string name="my_prism">Prism của tôi %1$s · %2$s</string>
     <string name="share_this_slide">Chia sẻ trang này</string>
@@ -1346,7 +1348,7 @@
     <string name="lossless_playback">Phát lossless</string>
     <string name="lossless_playback_always_plays_the_best">Phát lossless luôn phát âm thanh tốt nhất; tắt đi để chọn chất lượng</string>
     <string name="lossless_playback_and_data_saver">Phát lossless và Tiết kiệm dữ liệu</string>
-    <string name="normalize_volume_or_crossfade_songs">Chuẩn hóa âm lượng hoặc Chuyển tiếp mượt giữa các bài</string>
+    <string name="normalize_volume_or_crossfade_songs">Cùng độ to cho mọi bài hoặc Chuyển tiếp mượt giữa các bài</string>
     <string name="translate_lyrics">Dịch lời bài hát</string>
     <string name="pick_a_romanize_lyrics_option_first">Hãy chọn một tùy chọn Phiên âm Latin lời bài hát trước</string>
     <string name="lyrics_in_the_car">Lời bài hát trên xe</string>
@@ -1696,11 +1698,11 @@
     <string name="data_saver">Tiết kiệm dữ liệu</string>
     <string name="cellular_low_data">dữ liệu di động ít dữ liệu</string>
     <string name="sound">Âm thanh</string>
-    <string name="normalize_volume">Chuẩn hóa âm lượng</string>
+    <string name="normalize_volume">Cùng độ to cho mọi bài</string>
     <string name="loudness_lufs_level">độ lớn lufs mức</string>
     <string name="level">Mức</string>
-    <string name="normalize_loudness_lufs_loud_quiet_broadcast">chuẩn hóa độ lớn lufs to nhỏ phát sóng -14 -16 -23</string>
-    <string name="normalize_volume_level">Mức chuẩn hóa âm lượng</string>
+    <string name="normalize_loudness_lufs_loud_quiet_broadcast">chuẩn hóa âm lượng độ lớn độ to lufs to nhỏ phát sóng -14 -16 -23</string>
+    <string name="normalize_volume_level">Mức độ to</string>
     <string name="albums_as_they_are">Giữ nguyên album</string>
     <string name="album_mode_normalize_album_gain">chế độ album chuẩn hóa album gain</string>
     <string name="measure_songs_on_mobile_data">Đo bài hát khi dùng dữ liệu di động</string>
@@ -1885,7 +1887,7 @@
     <string name="backup_about">Sao lưu &amp; giới thiệu</string>
     <string name="looks_colors_fonts_the_player_and">Phong cách, màu sắc, phông chữ, trình phát và lời bài hát, thẻ, Trang chủ</string>
     <string name="lossless">Lossless</string>
-    <string name="normalized">Đã chuẩn hóa</string>
+    <string name="normalized">Cùng độ lớn</string>
     <string name="translated">Đã dịch</string>
     <string name="style_2">Kiểu %1$s · %2$s</string>
     <string name="swipes_and_taps_on_the_player">Vuốt và nhấn trên trình phát, nút trong thông báo và trên xe</string>
@@ -1920,7 +1922,7 @@
     <string name="a_minute_s_walk_through_prism">Một phút dạo quanh Prism</string>
     <string name="gpl_3_0_or_later_and">GPL-3.0-or-later, và những gì dùng để xây dựng</string>
     <string name="design_gallery">Thư viện thiết kế</string>
-    <string name="every_component_of_the_redesign_in">Mọi thành phần của bản thiết kế lại, ở từng trạng thái</string>
+    <string name="every_component_of_the_redesign_in">Mọi phần trong thiết kế của Prism, ở từng trạng thái</string>
     <string name="on_prism_is_drawn_lightly">Bật: Prism được hiển thị nhẹ nhàng</string>
     <string name="for_slower_phones_lighter_fewer_effects">Cho điện thoại chậm hơn: nhẹ hơn, ít hiệu ứng hơn</string>
     <string name="pauses_every_feature_still_works_and">Tạm dừng: %1$s. Mọi tính năng vẫn hoạt động, và các lựa chọn của bạn sẽ trở lại như cũ khi bạn tắt nó.</string>
@@ -2003,7 +2005,6 @@
     <string name="playback_stops_for_a_moment">Việc phát nhạc dừng trong giây lát</string>
     <string name="your_launcher_may_take_a_moment">Trình khởi chạy có thể mất chút thời gian để cập nhật.</string>
     <string name="your_font_3">Phông chữ của bạn…</string>
-    <string name="each_kind_of_picture_can_have">Mỗi loại ảnh có thể có hình dạng riêng: bài hát trong danh sách, album và danh sách phát, nghệ sĩ, và ảnh bìa trong trình phát. Video nhạc vẫn giữ góc bo tròn.</string>
     <string name="outlined">Viền</string>
     <string name="filled">Đặc</string>
     <string name="just_its_outline">Chỉ có đường viền</string>
@@ -2015,7 +2016,7 @@
     <string name="font_text_size_corners_spacing_navigation">Phông chữ, cỡ chữ, góc, khoảng cách, thanh điều hướng, thẻ, trình phát thu nhỏ và kiểu trình phát trở về như mặc định của Prism. Màu sắc, hình nền và mọi thứ khác vẫn giữ nguyên.</string>
     <string name="more_room_swipe_down_from_the">Thêm không gian; vuốt xuống từ trên cùng để xem</string>
     <string name="the_clock_battery_and_notification_icons">Đồng hồ, pin và biểu tượng thông báo ở trên cùng được ẩn khi Prism đang mở. Vuốt xuống từ mép trên và chúng sẽ hiện trong giây lát. Chế độ toàn màn hình và video toàn màn hình cũng ẩn các thanh khác, như trước.</string>
-    <string name="never_shows_only_the_icons_words">Không bao giờ chỉ hiện biểu tượng; Chỉ chữ chỉ hiện tên.</string>
+    <string name="never_shows_only_the_icons_words">Luôn luôn: biểu tượng và tên. Đã chọn: tên chỉ ở tab bạn đang mở. Không bao giờ: chỉ biểu tượng. Chỉ chữ: chỉ tên.</string>
     <string name="see_through_lets_the_page_show">Nhìn xuyên cho thấy trang phía sau thanh; Đặc thì che đi. Hiệu ứng mờ đến từ Kính (Chủ đề &amp; màu sắc → Kính).</string>
     <string name="slims_down_as_you_scroll">Thu gọn khi bạn cuộn</string>
     <string name="swipe_sideways_on_a_tab_s">Vuốt ngang trên trang của một thẻ</string>
@@ -2034,7 +2035,7 @@
     <string name="from_prism_s_next_start">Từ lần khởi động tới của Prism.</string>
     <string name="cast_mark">Dấu truyền</string>
     <string name="they_come_back_with_a_tap">Nhấn vào video để chúng hiện lại</string>
-    <string name="while_a_music_video_plays_the">Khi video nhạc đang phát, nút điều khiển bên dưới sẽ ẩn sau vài giây để video chiếm màn hình. Khi tạm dừng, chúng vẫn hiện.</string>
+    <string name="while_a_music_video_plays_the">Luôn hiện: nút điều khiển dưới video nhạc luôn nằm đó. Ẩn nút điều khiển: khi video nhạc đang phát, chúng ẩn sau vài giây để video chiếm màn hình; khi tạm dừng, chúng vẫn hiện. Ẩn nút điều khiển và các nút: các nút trên video cũng chờ bạn nhấn mới hiện.</string>
     <string name="opening_the_player_the_mini_player">Khi mở trình phát, ảnh bìa của trình phát thu nhỏ lớn dần thành trình phát</string>
     <string name="instead_of_the_whole_player_sliding">Thay vì cả trình phát trượt lên, nó hiện dần trong khi ảnh bìa di chuyển từ trình phát thu nhỏ đến vị trí của nó. Không áp dụng khi Giảm chuyển động, với bố cục đĩa than hoặc băng cassette, ảnh tràn viền hoặc video.</string>
     <string name="instead_of_the_time_left">Thay cho thời gian còn lại</string>
@@ -2076,7 +2077,7 @@
     <string name="none_yet">Chưa có</string>
     <string name="tap_to_remove_all">%1$s · %2$s · nhấn để xóa tất cả</string>
     <string name="save_one_from_the_player_s">Lưu một ảnh từ trình đơn ⋯ của trình phát và nó sẽ không bao giờ phải tải lại.</string>
-    <string name="tap_to_clear">%1$s · nhấn để xóa</string>
+    <string name="tap_to_clear">%1$s · Xóa</string>
     <string name="kept_up_to_400_mb_so">Được giữ (tối đa 400 MB) để lần sau bắt đầu ngay.</string>
     <string name="similar_music_when_the_queue_ends">Nhạc tương tự khi danh sách chờ kết thúc</string>
     <string name="prism_s_own_radio_picked_on">Đài phát riêng của Prism, chọn ngay trên điện thoại từ những gì bạn nghe, thích và lưu</string>
@@ -2162,7 +2163,7 @@
     <string name="korean_japanese_russian_and_greek_are">Tiếng Hàn, Nhật, Nga và Hy Lạp được phiên âm ngay trên điện thoại (theo từng từ với karaoke); các hệ chữ khác qua Google Dịch, chỉ nhận văn bản lời bài hát. Bật hoặc tắt cho một bài từ trình đơn ⋯ của trình phát.</string>
     <string name="so_other_players_show_them_too">Để các trình phát khác cũng hiện lời</string>
     <string name="synced_lyrics_go_into_your_flac">Lời đồng bộ được ghi vào thẻ của tệp FLAC, MP3 và M4A (AAC, ALAC) (dạng LRC): Tệp trên máy, và tệp lossless dùng để phát bài hát. Lời đã lưu sẽ được dùng, lời khác sẽ được tra cứu. Android hỏi một lần trước khi thay đổi bất kỳ tệp nào. Với một bài, hãy dùng trình đơn ⋯ của nó.</string>
-    <string name="tried_top_to_bottom_hold_one">Thử từ trên xuống dưới; nhấn giữ một nguồn để di chuyển. Đổi nguồn cho từng bài từ ⋯ của trình phát.</string>
+    <string name="tried_top_to_bottom_hold_one">Thử từ trên xuống dưới; nhấn giữ một nguồn để di chuyển. Đổi nguồn cho từng bài từ ⋯ của trình phát. Bạn cũng có thể tự đồng bộ lời bài hát ở đó.</string>
     <string name="on_the_car_s_player">Trên trình phát của xe</string>
     <string name="in_place_of_the_song_title">Thay cho tên bài và ảnh bìa. Nút Lời bài hát của xe cũng bật và tắt chúng.</string>
     <string name="lyrics_on_the_cover_only">Lời bài hát chỉ trên ảnh bìa</string>
@@ -2187,7 +2188,7 @@
     <string name="songs_you_ll_likely_play_ready">Những bài bạn có thể sẽ nghe, sẵn sàng ngoại tuyến</string>
     <string name="one_space_for_music_on_your">Một không gian cho nhạc trên điện thoại: bài bạn phát trực tuyến được giữ lại, nên nghe lại sẽ bắt đầu ngay và không tốn dữ liệu, còn những bài bạn có khả năng nghe tiếp nhất được tải trước, từng chút một. Khi đầy, những bài bạn ít có khả năng nghe lại nhất sẽ nhường chỗ. Được học ngay trên điện thoại từ những gì bạn nghe, nghe hết, bỏ qua và thích. Khi tắt, nó chỉ giữ những bài bạn đã nghe.</string>
     <string name="space_to_use_2">Dung lượng sử dụng: %1$s</string>
-    <string name="it_stops_when_storage_runs_low"> (sẽ dừng khi bộ nhớ sắp đầy)</string>
+    <string name="it_stops_when_storage_runs_low">" (sẽ dừng khi bộ nhớ sắp đầy)"</string>
     <string name="your_own_downloads_stay">Nội dung bạn tự tải xuống vẫn giữ nguyên</string>
     <string name="removes_the_songs_it_downloaded_ahead">Xóa các bài đã tải trước và các bài được giữ lại từ lúc phát trực tuyến.</string>
     <string name="downloaded_songs_keep_theirs">Bài hát đã tải xuống giữ ảnh bìa động của chúng</string>
@@ -2202,9 +2203,9 @@
     <string name="looked_up_as_each_song_starts">Tra cứu khi mỗi bài bắt đầu</string>
     <string name="only_once_you_open_the_lyrics">Chỉ khi bạn mở lời bài hát</string>
     <string name="off_prism_doesn_t_look_up">Khi tắt, Prism không tra cứu lời bài hát qua dữ liệu di động cho đến khi bạn mở (lời bài hát trên trình phát, Chế độ toàn màn hình hoặc danh sách nguồn). Lời đã lưu trên điện thoại vẫn hiện, và trên Wi-Fi không có gì thay đổi.</string>
-    <string name="saved_covers_play_either_way">Ảnh bìa đã lưu vẫn phát dù thế nào</string>
-    <string name="otherwise_they_wait_for_wi_fi">Nếu không, chúng chờ Wi-Fi</string>
-    <string name="for_normalize_volume_and_crossfade_1">Cho Chuẩn hóa âm lượng và Chuyển tiếp mượt, 1–4 MB mỗi bài</string>
+    <string name="saved_covers_play_either_way">Ảnh bìa đã lưu vẫn phát dù thế nào.</string>
+    <string name="otherwise_they_wait_for_wi_fi">Tắt: chúng chờ Wi-Fi.</string>
+    <string name="for_normalize_volume_and_crossfade_1">Cho Cùng độ to cho mọi bài và Chuyển tiếp mượt, 1–4 MB mỗi bài</string>
     <string name="normalize_volume_and_crossfade_measure_each">Cùng độ to và Chuyển tiếp mượt đo mỗi bài một lần: độ lớn, cách nhạc bắt đầu và kết thúc, nhịp. Bài hát trên điện thoại được đo từ đó. Khi tắt, phần còn lại chờ Wi-Fi.</string>
     <string name="a_few_mb_a_song">Vài MB mỗi bài</string>
     <string name="sing_needs_each_song_whole_on">Hát cùng cần toàn bộ bài hát trên điện thoại. Khi tắt, nó chờ Wi-Fi trừ khi bài đã được tải xuống hoặc đã phát hết.</string>
@@ -2221,7 +2222,7 @@
     <string name="this_copy_of_prism_was_built">Bản Prism này được xây dựng không có Last.fm.</string>
     <string name="opens_last_fm_to_let_prism">Mở Last.fm để cho phép Prism scrobble</string>
     <string name="connected_as">Đã kết nối với tên %1$s</string>
-    <string name="waiting_to_send"> · %1$s đang chờ gửi</string>
+    <string name="waiting_to_send">" · %1$s đang chờ gửi"</string>
     <string name="a_b_c_goes_to_last">\"A, B &amp; C\" được gửi tới Last.fm là A</string>
     <string name="last_fm_matches_one_artist_per">Last.fm khớp một nghệ sĩ mỗi bài; bài có khách mời thường không khớp cho đến khi được gửi chỉ với nghệ sĩ chính.</string>
     <string name="liking_here_loves_it_on_last">Thích ở đây sẽ Love trên Last.fm</string>
@@ -2250,7 +2251,7 @@
     <string name="software_spatial_audio_a_wider_stage">Âm thanh không gian bằng phần mềm: sân khấu rộng hơn, âm thanh đặt ra ngoài đầu bạn và cảm giác không gian phòng. Tích hợp sẵn trong Prism, nên không cần Dolby Atmos hay phần cứng âm thanh không gian.</string>
     <string name="t_10_bands_your_presets_headphone_correction">10 dải, cài đặt sẵn của bạn, hiệu chỉnh tai nghe</string>
     <string name="how_the_ending_song_goes_down">Cách bài đang kết thúc nhỏ dần và bài tiếp theo to dần trong lúc chuyển tiếp. Đường đi lên là bài tiếp theo.</string>
-    <string name="how_loud_normalize_volume_makes_every">Mức to của mọi bài. To hợp với nơi ồn ào và tai nghe nhỏ tiếng; Phát sóng chừa nhiều khoảng nhất cho những đoạn cao trào. Bài hát chỉ được tăng tối đa 6 dB.</string>
+    <string name="how_loud_normalize_volume_makes_every">Lựa chọn này quyết định mức to của mọi bài. To hợp với nơi ồn ào và tai nghe nhỏ tiếng; Phát sóng chừa nhiều khoảng nhất cho những đoạn cao trào. Bài hát chỉ được tăng tối đa 6 dB.</string>
     <string name="like_spotify_and_youtube">, như Spotify và YouTube</string>
     <string name="like_apple_music">, như Apple Music</string>
     <string name="like_tv_and_radio">, như TV và radio</string>
@@ -2278,7 +2279,7 @@
     <string name="join_2">Tham gia</string>
     <string name="joining">Đang tham gia %1$s…</string>
     <string name="friends_open_listen_together_in_prism">Bạn bè mở Nghe cùng nhau trong Prism trên cùng Wi-Fi, nhấn vào phiên của bạn và nhập mã này.</string>
-    <string name="not_showing_up_for_them_they">Họ không thấy phiên? Họ có thể tham gia bằng </string>
+    <string name="not_showing_up_for_them_they">"Họ không thấy phiên? Họ có thể tham gia bằng "</string>
     <string name="play_something_and_everyone_hears_it">Phát gì đó và mọi người cùng nghe</string>
     <string name="everyone_in_the_session_hears_this">Mọi người trong phiên đều nghe bài này</string>
     <string name="listening_2">Đang nghe (%1$s)</string>
@@ -2287,7 +2288,7 @@
     <string name="play_pause_and_skip_from_their">Phát, tạm dừng và bỏ qua từ điện thoại của họ. Họ luôn có thể thêm bài hát.</string>
     <string name="end_session">Kết thúc phiên</string>
     <string name="s_session">Phiên của %1$s</string>
-    <string name="listening_3"> · %1$s đang nghe</string>
+    <string name="listening_3">" · %1$s đang nghe"</string>
     <string name="play_here_too">Cũng phát ở đây</string>
     <string name="the_same_music_plays_on_this">Cùng một bản nhạc phát trên điện thoại này, đồng bộ với điện thoại của %1$s. Tắt: chỉ thêm bài vào danh sách chờ của họ.</string>
     <string name="out_of_step">Lệch nhịp</string>
@@ -2353,10 +2354,10 @@
     <string name="phone_speaker">Loa điện thoại</string>
     <string name="bluetooth">Bluetooth</string>
     <string name="wired">Có dây</string>
-    <string name="playing"> · Đang phát</string>
+    <string name="playing">" · Đang phát"</string>
     <string name="prism_devices">Thiết bị Prism</string>
     <string name="bring_here">Đưa về đây</string>
-    <string name="connecting"> · Đang kết nối…</string>
+    <string name="connecting">" · Đang kết nối…"</string>
     <string name="none_found_they_show_here_when">Không tìm thấy thiết bị nào. Chúng sẽ hiện ở đây khi ở trên Wi-Fi này với Google Cast (Chromecast, Google TV) hoặc DLNA / UPnP (thường gọi là chia sẻ phương tiện).</string>
     <string name="translation_unavailable_right_now_prism_will">Hiện không dịch được. Prism sẽ thử lại sau một lúc.</string>
     <string name="open_lyrics">Mở lời bài hát</string>
@@ -2369,7 +2370,7 @@
     <string name="no_lyrics_for_this_track">Bài này không có lời</string>
     <string name="change_lyrics_source">Đổi nguồn lời bài hát</string>
     <string name="lyrics_from">Lời bài hát từ %1$s</string>
-    <string name="karaoke"> · Karaoke</string>
+    <string name="karaoke">" · Karaoke"</string>
     <string name="downloading_japanese_kanji_readings">Đang tải cách đọc kanji tiếng Nhật… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">Không tải được cách đọc kanji tiếng Nhật. Nhấn để thử lại</string>
     <string name="better_romaji_for_japanese_tap_to">Romaji tốt hơn cho tiếng Nhật: nhấn để tải dữ liệu cách đọc (13 MB)</string>
@@ -2383,7 +2384,7 @@
     <string name="time_synced_lines">Dòng đồng bộ thời gian</string>
     <string name="plain_text">Văn bản thường</string>
     <string name="not_available_for_this_song">Không có cho bài hát này</string>
-    <string name="censored"> · Bị kiểm duyệt</string>
+    <string name="censored">" · Bị kiểm duyệt"</string>
     <string name="search_with_another_title">Tìm bằng tên khác</string>
     <string name="looking_up">Đang tra cứu \"%1$s\"</string>
     <string name="when_the_lyrics_are_listed_under">Khi lời bài hát được đăng dưới một tên khác</string>
@@ -2416,17 +2417,17 @@
     <string name="source">Nguồn</string>
     <string name="video_id">ID video</string>
     <string name="stream">Luồng</string>
-    <string name="t_2f_mb" formatted="false"> · %.2f MB</string>
+    <string name="t_2f_mb" formatted="false">" · %.2f MB"</string>
     <string name="format">Định dạng</string>
     <string name="hz_ch">%1$s Hz · %2$s kênh</string>
     <string name="output">Đầu ra</string>
     <string name="hz">%1$s @ %2$s Hz</string>
-    <string name="offload"> · offload</string>
+    <string name="offload">" · offload"</string>
     <string name="device">Thiết bị</string>
     <string name="spatializer">Bộ không gian hóa</string>
     <string name="t_1f_lufs" formatted="false">%.1f LUFS</string>
     <string name="t_1f_db_youtube" formatted="false">%.1f dB (YouTube)</string>
-    <string name="gain_1f_db" formatted="false"> · độ lợi %.1f dB</string>
+    <string name="gain_1f_db" formatted="false">" · độ lợi %.1f dB"</string>
     <string name="effects">Hiệu ứng</string>
     <string name="buffer">Bộ đệm</string>
     <string name="t_1f_s_d_kbps_est" formatted="false">%.1f giây · ước tính %d kbps</string>
@@ -2641,7 +2642,7 @@
     <string name="settings_playback_sound">Cài đặt → Phát nhạc, và Cài đặt → Âm thanh &amp; chất lượng.</string>
     <string name="speed_pitch_slowed_sped_up_or">Tốc độ &amp; cao độ: chậm lại, tăng tốc, hoặc bất kỳ tông nào, từ ⋯ của trình phát</string>
     <string name="how_songs_cross_in_a_crossfade">Cách các bài giao nhau khi chuyển tiếp mượt, dấu chỗ bài tiếp theo vào, và ảnh bìa hòa vào nhau</string>
-    <string name="normalize_volume_s_level_and_albums">Mức Chuẩn hóa âm lượng, và giữ nguyên album</string>
+    <string name="normalize_volume_s_level_and_albums">Cùng độ to: mức của nó, và giữ nguyên album</string>
     <string name="your_own_equalizer_presets_shared_as">Cài đặt sẵn bộ chỉnh âm của riêng bạn, chia sẻ dạng mã, một cho xe hơi và một cho tai nghe</string>
     <string name="fades_for_the_sleep_timer_and">Nhỏ dần cho hẹn giờ ngủ và khi tạm dừng, phát</string>
     <string name="liked_how_prism_1_6_looked">Thích giao diện Prism 1.6? Nó đã trở lại, như một lựa chọn.</string>
@@ -2701,7 +2702,7 @@
     <string name="sort">Sắp xếp</string>
     <string name="no_matches">Không có kết quả khớp</string>
     <string name="nothing_in_matches">Không có gì trong %1$s khớp với \"%2$s\"</string>
-    <string name="yet_more_songs_are_still_loading"> lúc này — vẫn đang tải thêm bài hát.</string>
+    <string name="yet_more_songs_are_still_loading">" lúc này — vẫn đang tải thêm bài hát."</string>
     <string name="no_songs">Không có bài hát %1$s</string>
     <string name="nothing_here_yet">Chưa có gì ở đây</string>
     <string name="start_radio">Bắt đầu đài phát</string>
@@ -2827,7 +2828,7 @@
     <string name="ones_that_aren_t_connected_yet">Những thiết bị chưa kết nối</string>
     <string name="one_moment">Chờ một chút…</string>
     <string name="move_the_music_there">Chuyển nhạc sang đó</string>
-    <string name="pairs_the_first_time"> · ghép nối lần đầu</string>
+    <string name="pairs_the_first_time">" · ghép nối lần đầu"</string>
     <string name="stop_casting">Dừng truyền</string>
     <string name="the_music_pauses_pick_this_phone">Nhạc sẽ tạm dừng; chọn điện thoại này để nghe tiếp ở đây</string>
     <string name="looking_on_this_wi_fi">Đang tìm trên Wi-Fi này…</string>
@@ -2897,10 +2898,10 @@
     <string name="couldn_t_start">Không bắt đầu được %1$s</string>
     <string name="point_at_a_prism_look_s">Hướng vào mã của một Phong cách Prism</string>
     <string name="hosting_code">Đang chủ trì · mã %1$s</string>
-    <string name="t_1_listening"> · 1 người đang nghe</string>
+    <string name="t_1_listening">" · 1 người đang nghe"</string>
     <string name="with">Với %1$s</string>
-    <string name="adding_songs"> · đang thêm bài hát</string>
-    <string name="out_of_step_2"> · lệch nhịp</string>
+    <string name="adding_songs">" · đang thêm bài hát"</string>
+    <string name="out_of_step_2">" · lệch nhịp"</string>
     <string name="open_listen_together">Mở Nghe cùng nhau</string>
     <string name="connected_to_last_fm_as">Đã kết nối Last.fm với tên %1$s</string>
     <string name="last_fm_didn_t_connect_try">Không kết nối được Last.fm. Hãy thử lại từ Cài đặt.</string>
@@ -2947,7 +2948,7 @@
     <string name="wouldn_t_play">không phát được</string>
     <string name="min">%1$s phút</string>
     <string name="downloaded_2">Đã tải xuống %1$s</string>
-    <string name="pages_2">%1$s trang: </string>
+    <string name="pages_2">"%1$s trang: "</string>
     <string name="offline">%1$s ngoại tuyến</string>
     <string name="copy_2">%1$s bản sao</string>
     <string name="hr">%1$s giờ</string>
@@ -2958,7 +2959,7 @@
     <string name="light_2">Dải sáng %1$s</string>
     <string name="dp">%1$s dp</string>
     <string name="kbps">%1$s %2$s kbps</string>
-    <string name="by"> của %1$s</string>
+    <string name="by">" của %1$s"</string>
     <string name="kbps_2">%1$s kbps</string>
     <string name="itag">itag %1$s</string>
     <string name="client">client %1$s</string>
@@ -2980,11 +2981,11 @@
     <string name="normal">Bình thường</string>
     <string name="low">Thấp</string>
     <string name="karaoke_2">Karaoke</string>
-    <string name="the_line_on_the_cover_art">Dòng lời trên ảnh bìa, sáng lên theo từng từ, và làm tên bài (trừ khi giữ tên bài)</string>
+    <string name="the_line_on_the_cover_art">Từng từ một, trên ảnh bìa</string>
     <string name="line_by_line">Theo từng dòng</string>
-    <string name="the_current_and_next_line_on">Dòng hiện tại và dòng tiếp theo trên ảnh bìa, và làm tên bài (trừ khi giữ tên bài)</string>
+    <string name="the_current_and_next_line_on">Dòng này và dòng kế, trên ảnh bìa</string>
     <string name="title_only">Chỉ tên bài</string>
-    <string name="the_current_line_in_place_of">Dòng hiện tại thay cho tên bài hát; ảnh bìa giữ nguyên</string>
+    <string name="the_current_line_in_place_of">Dòng lời thay cho tên bài hát</string>
     <string name="better_lyrics">Better Lyrics</string>
     <string name="apple_music_s_lyrics_word_by">Lời bài hát của Apple Music · theo từng từ</string>
     <string name="lyricsplus">LyricsPlus</string>
@@ -3000,7 +3001,7 @@
     <string name="unison">Unison</string>
     <string name="lyrics_listeners_submit_few_songs_so">Lời bài hát do người nghe gửi · hiện còn ít bài</string>
     <string name="prism_music">Prism Music</string>
-    <string name="lyricfind_lines_or_plain">Lời của LyricFind, qua YouTube Music · theo dòng hoặc văn bản thường</string>
+    <string name="lyricfind_lines_or_plain">Theo dòng hoặc văn bản thường</string>
     <string name="genius">Genius</string>
     <string name="plain_text_also_fills_in_starred">Văn bản thường · cũng điền lại những từ bị che bằng dấu sao</string>
     <string name="both">Cả hai</string>
@@ -3038,7 +3039,7 @@
     <string name="bold">Đậm</string>
     <string name="wide">Rộng</string>
     <string name="ink">Đơn giản</string>
-    <string name="the_light">Dải sáng</string>
+    <string name="the_light">Dải sáng của bạn</string>
     <string name="when_you_leave_prism">Khi bạn rời Prism</string>
     <string name="only_with_its_button">Chỉ bằng nút của nó</string>
     <string name="albums_playlists">Album &amp; danh sách phát</string>
@@ -3479,6 +3480,9 @@
     <plurals name="n_songs_picked">
         <item quantity="other">Đã chọn %d bài hát</item>
     </plurals>
+    <plurals name="n_phone_songs_left_out">
+        <item quantity="other">Đã bỏ qua %d bài hát trên điện thoại: YouTube Music không thể lưu chúng</item>
+    </plurals>
     <plurals name="n_downloads_failed">
         <item quantity="other">%d lượt tải xuống thất bại</item>
     </plurals>
@@ -3524,6 +3528,9 @@
     <plurals name="plays_word">
         <item quantity="other">lượt nghe</item>
     </plurals>
+    <plurals name="minutes_word">
+        <item quantity="other">phút</item>
+    </plurals>
     <plurals name="songs_word">
         <item quantity="other">bài hát</item>
     </plurals>
@@ -3546,7 +3553,7 @@
         <item quantity="other">Đang lấy lời bài hát cho %s tệp…</item>
     </plurals>
     <plurals name="n_playlists_couldn_t_be_read">
-        <item quantity="other"> (không đọc được %s danh sách phát)</item>
+        <item quantity="other">" (không đọc được %s danh sách phát)"</item>
     </plurals>
     <plurals name="taste_match_n_songs">
         <item quantity="other">Hợp gu %1$s%% · %2$s bài hát</item>
@@ -3737,6 +3744,9 @@
     <plurals name="downloading_n_songs">
         <item quantity="other">Đang tải xuống %s bài hát</item>
     </plurals>
+    <plurals name="removing_n_downloads">
+        <item quantity="other">Đang xóa %s nội dung tải xuống</item>
+    </plurals>
     <string name="kind_song">Bài hát</string>
     <string name="kind_video">Video</string>
     <string name="kind_album">Album</string>
@@ -3836,7 +3846,7 @@
     <string name="lyrics_earlier">%1$s · lời sớm hơn</string>
     <string name="lyrics_later">%1$s · lời muộn hơn</string>
     <plurals name="on_n_screens">
-        <item quantity="other"> trên %s màn hình</item>
+        <item quantity="other">" trên %s màn hình"</item>
     </plurals>
     <string name="on_discord">Đang bật trên Discord</string>
     <string name="it_didn_t_load">không tải được</string>
@@ -3862,7 +3872,7 @@
     <string name="off_a_page_changes_at_once">Khi tắt, trang đổi ngay lập tức nên lần chạm không rơi vào trang đang mờ đi.</string>
     <string name="fades_between_screens_keywords">hoạt ảnh chuyển cảnh mờ màn hình trang thẻ</string>
     <string name="hide_status_bar_on_the_player">Chỉ ẩn trên trình phát</string>
-    <string name="only_while_the_player_its_lyrics">Chỉ khi trình phát, lời bài hát hoặc hàng chờ đang mở</string>
+    <string name="only_while_the_player_its_lyrics">Ẩn trên trình phát: chỉ khi trình phát, lời bài hát hoặc danh sách chờ đang mở.</string>
     <string name="volume_bar_like_the_progress_bar">Thanh âm lượng giống thanh tiến trình</string>
     <string name="same_style_and_thickness">Kiểu và độ dày của thanh tiến trình</string>
     <string name="handle_at_the_top">Tay cầm ở trên cùng</string>
@@ -3950,7 +3960,7 @@
     <string name="trim_silence_info">Bài hát: chỉ bỏ khoảng lặng trước âm thanh đầu tiên và sau âm thanh cuối cùng, không bao giờ bỏ một quãng nghỉ trong bài. Podcast: các quãng nghỉ dài cũng được rút ngắn.</string>
     <string name="automatic_plain">Tự động</string>
     <string name="fixed_length">Độ dài cố định</string>
-    <string name="crossfade_choice_info">Tắt: các bài phát lần lượt nối nhau. Tự động: mỗi lần chuyển tiếp mượt khớp với cách bài hát kết thúc và bắt đầu. Độ dài cố định: lần nào cũng cùng độ dài.</string>
+    <string name="crossfade_choice_info">Tắt: các bài phát lần lượt nối nhau, trừ những chuyển tiếp bạn tự tạo. Tự động: mỗi lần chuyển tiếp mượt khớp với cách bài hát kết thúc và bắt đầu. Độ dài cố định: lần nào cũng cùng độ dài.</string>
     <string name="stopping_and_pausing">Dừng và tạm dừng</string>
     <string name="same_loudness_for_every_song">Cùng độ to cho mọi bài</string>
     <string name="as_each_song_was_mastered">Như bản master của từng bài</string>
@@ -3979,7 +3989,7 @@
     <string name="lines_timed_as_a_whole_move_too">Dòng được căn giờ theo cả dòng cũng chuyển động</string>
     <string name="word_by_word_on_every_line_info">Một số lời bài hát được căn giờ theo dòng, không theo từ. Khi bật, các từ của chúng được căn giờ theo độ dài, như màn hình karaoke lấp đầy một dòng; khi tắt, dòng như vậy sáng lên cùng lúc.</string>
     <string name="with_color_fills_white_fills_with_your_light">Với Màu lấp đầy, Trắng sẽ lấp các từ bằng dải sáng của bạn.</string>
-    <string name="glow_round_the_words">Ánh sáng dịu quanh các từ đang hát</string>
+    <string name="glow_round_the_words">Phát sáng: ánh sáng dịu quanh các từ đang hát.</string>
     <string name="glow_needs_android_12_or_later">Phát sáng cần Android 12 trở lên; trên điện thoại này các từ không phát sáng.</string>
     <string name="on_the_player">Trên trình phát</string>
     <string name="lyrics_animation_keywords">lời bài hát hoạt ảnh chuyển động lướt lấp đầy đậm dần máy đánh chữ karaoke đứng yên không có lyrics animation</string>
@@ -4193,7 +4203,7 @@
     <string name="own_files_keywords">mp3 aac m4a ogg opus cục bộ tệp của tôi tệp riêng nhạc thay cho luồng phát</string>
     <string name="x_from_your_file">%1$s, từ tệp của bạn</string>
     <string name="n_from_your_own_song_files">%1$s từ tệp bài hát của riêng bạn</string>
-    <string name="your_own_song_files_stay"> %1$s tệp bài hát của riêng bạn cũng vẫn ở trên điện thoại.</string>
+    <string name="your_own_song_files_stay">" %1$s tệp bài hát của riêng bạn cũng vẫn ở trên điện thoại."</string>
     <string name="mini_player_s_play_pause">Nút Phát/tạm dừng của trình phát thu nhỏ</string>
     <string name="play_pause_button">Nút Phát/tạm dừng</string>
     <string name="the_player_and_your_phone_s_controls_still_have_it">Trình phát và các nút điều khiển của điện thoại vẫn có nút này</string>
@@ -4204,7 +4214,7 @@
     <string name="crossfade_shape_info">Phần cuối thanh có hình dạng theo cách bài hát nhỏ dần, và thanh của bài tiếp theo lớn dần khi bài đó to dần, theo kiểu chuyển tiếp mượt của bạn (Phát nhạc → Chuyển tiếp mượt). Chỉ khi sắp có chuyển tiếp mượt: không áp dụng giữa các bài trong một album, khi đang truyền, với tập podcast hay phát trực tiếp. Với độ dài tự động, nó hiện khi đã lên kế hoạch hòa trộn. Dạng sóng và Dải lụa thì giữ dấu mốc.</string>
     <string name="imp_title">Mang lịch sử của bạn sang</string>
     <string name="imp_subtitle">Từ Spotify, YouTube Music và Last.fm, đọc ngay trên điện thoại này</string>
-    <string name="imp_row_detail">Spotify, YouTube Music, Last.fm</string>
+    <string name="imp_row_detail">Từ Spotify, YouTube Music hoặc Last.fm</string>
     <string name="imp_group_info">Mang lượt nghe, Bài hát đã thích và danh sách phát từ bản tải dữ liệu của Spotify, lịch sử YouTube Music từ Google Takeout, hoặc các lượt scrobble trên Last.fm của bạn. Các tệp được đọc trên điện thoại này; để tìm từng bài, Prism tìm kiếm bài đó, như tính năng tìm kiếm của nó.</string>
     <string name="imp_keywords">nhập spotify tải dữ liệu takeout google youtube music lịch sử last.fm scrobble bài hát đã thích danh sách phát chuyển sang di chuyển</string>
     <string name="imp_bring_from">Mang từ</string>
@@ -4718,13 +4728,13 @@
     <string name="lock_screen_detail">Trình phát riêng của Prism trên màn hình khóa khi đang phát nhạc</string>
     <string name="lock_screen_info">Nó thay thế những gì bạn thấy khi khóa máy, chỉ khi có nội dung đang phát, và chỉ điều khiển được nội dung đang phát: không mở được thư viện, tìm kiếm hay cài đặt từ đây. Mở khóa sẽ đóng nó và đưa bạn về chỗ cũ. Các nút điều khiển phương tiện của Android vẫn như cũ. Cuộc gọi và báo thức nằm trên nó.</string>
     <string name="lock_screen_keywords">màn hình khóa trình phát khóa keyguard ảnh bìa lời bài hát đồng hồ vuốt mở khóa hiển thị trên các ứng dụng khác điều khiển phương tiện bị hạn chế bị từ chối Thông tin ứng dụng</string>
-    <string name="lock_screen_needs_permission">Để tự hiện lên khi đang phát nhạc, tính năng này cần \"Hiển thị trên các ứng dụng khác\". Prism không bao giờ vẽ đè lên ứng dụng khác bằng quyền này.</string>
+    <string name="lock_screen_needs_permission">Để tự hiện lên khi đang phát nhạc, tính năng này cần \"Hiển thị trên các ứng dụng khác\". Màn hình khóa không bao giờ vẽ đè lên ứng dụng khác bằng quyền này.</string>
     <string name="lock_screen_allow">Cho phép</string>
     <string name="lock_screen_allow_step">2. Cho phép</string>
     <string name="lock_screen_allow_detail">Mở danh sách của Android: tìm Prism và bật lên</string>
     <string name="lock_screen_allow_info">Android chỉ cho một màn hình khởi chạy trong nền khi có quyền này. Nếu không có, một số điện thoại vẫn có thể hiện trình phát một lúc sau khi thức dậy, còn một số khác sẽ không hiện nó.</string>
     <string name="lock_screen_app_info">1. Mở Thông tin ứng dụng</string>
-    <string name="lock_screen_app_info_detail">⋮ ở góc trên bên phải → Cho phép cài đặt bị hạn chế. Không thấy? Chuyển sang bước 2</string>
+    <string name="lock_screen_app_info_detail">Ba chấm ở góc trên bên phải → Cho phép cài đặt bị hạn chế. Không thấy? Chuyển sang bước 2</string>
     <string name="lock_screen_app_info_info">Android giữ lại quyền này với các ứng dụng không cài từ cửa hàng, và báo rằng ứng dụng bị từ chối truy cập. Cho phép cài đặt bị hạn chế trong Thông tin ứng dụng sẽ gỡ giới hạn đó, sau khi bạn xác nhận là mình.</string>
     <string name="lock_screen_layout_label">Bố cục</string>
     <string name="lock_screen_layout_cover">Ảnh bìa</string>
@@ -5019,7 +5029,7 @@
     <string name="gb_lyrics_in_notification_info">Hiện câu đang hát làm tiêu đề trên màn hình khóa, trong thông báo và trên đồng hồ, dù có xe hay không.</string>
     <string name="gb_lyrics_in_notification_keywords">màn hình khóa thông báo đồng hồ lời bài hát tiêu đề câu trên điện thoại này nữa</string>
     <string name="gb_value_double_tap">Nhấn đúp: %1$s</string>
-    <string name="car_style_info">Cách câu đang hát hiện trên xe. Nó cũng định hình lời bài hát trong thông báo.</string>
+    <string name="car_style_info">Cách câu đang hát hiện trên xe. Nó cũng định hình lời bài hát trong thông báo. Karaoke và Theo từng dòng còn hiện dòng đó làm tên bài hát, trừ khi bạn chọn Chỉ tên bài.</string>
     <string name="car_long_lines">Câu dài</string>
     <string name="car_long_lines_info">Câu hát quá dài so với tiêu đề trên xe sẽ tiếp tục sang dòng thứ hai, thay cho tên bài hát.</string>
     <string name="car_long_lines_keywords">android auto xe ô tô lời bài hát câu dài xuống dòng hai dòng tiêu đề phụ đề</string>
@@ -5040,7 +5050,7 @@
     <string name="hl_locate_button">Nút tìm bài đang phát</string>
     <string name="hl_locate_button_info">Trong danh sách dài, một nút nhỏ phía trên trình phát thu nhỏ đưa bạn đến bài đang phát. Menu của danh sách luôn có “Đi tới bài đang phát”.</string>
     <string name="hl_locate_keywords">tìm nhảy cuộn tới hiện tại đang phát bài hát trong danh sách danh sách phát</string>
-    <string name="hl_artist_show_info">Bạn và nghệ sĩ này: lần nghe đầu tiên, số lượt nghe, thời gian và bài nghe nhiều nhất của bạn, tính trên điện thoại này. Tinh tuyển dành cho bạn: các bài nổi bật của họ, điều chỉnh theo những gì bạn nghe. Tiểu sử từ Wikipedia: tiểu sử ngắn bằng ngôn ngữ của bạn, khi Prism chắc chắn đúng là họ.</string>
+    <string name="hl_artist_show_info">Bạn và nghệ sĩ này: lần nghe đầu tiên, số lượt nghe, thời gian và bài nghe nhiều nhất của bạn, tính trên điện thoại này. Tinh tuyển dành cho bạn: các bài nổi bật của họ, điều chỉnh theo những gì bạn nghe. Bài hát bạn đã thích: những bài của họ mà bạn đã thích, khi có. Tiểu sử từ Wikipedia: tiểu sử ngắn bằng ngôn ngữ của bạn, khi Prism chắc chắn đúng là họ.</string>
     <string name="hl_arrange_search_keywords">tìm kiếm mục chip thứ tự gần đây nghệ sĩ của bạn tâm trạng ẩn</string>
     <string name="hl_as_prism_comes">Như mặc định của Prism</string>
     <string name="hl_root_library">Thư viện: %1$s</string>
@@ -5295,7 +5305,9 @@
     <string name="ms_new">Mới</string>
     <string name="ms_and_more">(+%1$d nữa)</string>
     <string name="ms_song_plays">Bạn đã phát %1$s %2$d lần</string>
-    <string name="ms_hours">%1$d giờ nghe nhạc</string>
+    <plurals name="ms_hours">
+        <item quantity="other">%1$d giờ nghe nhạc</item>
+    </plurals>
     <string name="ms_songs">%1$d bài hát khác nhau</string>
     <string name="ms_streak">%1$d ngày liên tiếp</string>
     <string name="ms_top_artist">%1$s là nghệ sĩ hàng đầu của bạn năm %2$d</string>
@@ -5348,7 +5360,7 @@
     <string name="canvas_lyrics_keywords">lời bài hát dòng lời toàn màn hình nút điều khiển ẩn karaoke</string>
     <!-- 1.8.7 It just plays -->
     <string name="smooth_scrolling">Cuộn mượt hơn</string>
-    <string name="smooth_scrolling_info">Yêu cầu màn hình dùng tốc độ làm mới cao nhất khi Prism đang mở. Cuộn trông mượt hơn trên màn hình 90 hoặc 120 Hz, nhưng tốn pin hơn. Màn hình 60 Hz không thay đổi gì.</string>
+    <string name="smooth_scrolling_info">Yêu cầu màn hình dùng tốc độ làm mới cao nhất khi Prism đang mở. Cuộn trông mượt hơn trên màn hình 90 hoặc 120 Hz, nhưng tốn pin hơn. Màn hình 60 Hz không thay đổi gì. Chế độ hiệu năng và Trình tiết kiệm pin sẽ tắt tính năng này khi chúng đang bật.</string>
     <string name="smooth_scrolling_keywords">120 hz 90 hz fps tốc độ làm mới cuộn mượt màn hình hiển thị nhanh tốc độ khung hình</string>
     <string name="saved_copy_plays_its_format">Bản đã lưu trên điện thoại này phát theo đúng định dạng đã lưu: %1$s</string>
     <string name="premium_held_back_by_mobile_quality">Chất lượng tốt nhất của Premium bị giới hạn bởi chất lượng dữ liệu di động của bạn (%1$s); trên Wi-Fi thì phát được</string>
@@ -5597,7 +5609,7 @@
     <string name="cover_and_title_blend_too">Ảnh bìa và tiêu đề cũng hòa vào nhau</string>
     <string name="cover_and_title_blend_in_a_crossfade">Ảnh bìa và tiêu đề hòa vào nhau khi chuyển tiếp mượt</string>
     <string name="skip_blend">Hòa vào nhau khi bỏ qua</string>
-    <string name="skip_blend_info">Tiếp theo, Trước đó và chạm vào một bài trong danh sách chờ sẽ hòa vào bài bạn chọn trong một giây rưỡi thay vì cắt ngang: bài đang phát tiếp tục cho đến khi bài kế tiếp sẵn sàng. Danh sách mới sẽ mờ dần trong chốc lát. Hoạt động cả khi tắt Chuyển tiếp mượt. Chế độ hiệu năng và tiết kiệm pin dùng hiệu ứng mờ ngắn thay thế; video, podcast, phát trực tiếp, truyền phát và Nghe cùng nhau luôn cắt ngang.</string>
+    <string name="skip_blend_info">Tiếp theo, Trước đó và chạm vào một bài trong danh sách chờ sẽ hòa vào bài bạn chọn trong vài giây thay vì cắt ngang, bắt đầu ở mức âm lượng của bài bạn rời đi: bài đang phát tiếp tục cho đến khi bài kế tiếp sẵn sàng. Danh sách mới sẽ mờ dần trong chốc lát. Hoạt động cả khi tắt Chuyển tiếp mượt. Chế độ hiệu năng và tiết kiệm pin dùng hiệu ứng mờ ngắn thay thế; video, podcast, phát trực tiếp, truyền phát và Nghe cùng nhau luôn cắt ngang.</string>
     <string name="skip_blend_keywords">bỏ qua tiếp theo trước hòa mờ cắt skip next previous blend fade cut</string>
     <string name="transition_to_the_next_song">Chuyển sang bài kế tiếp</string>
     <string name="transition_title">Chuyển bài</string>
@@ -5645,4 +5657,377 @@
     <string name="crossfade_automix_detail">Kiểu DJ, đúng phách</string>
     <string name="hear_it_on_the_next_song">Nghe thử ở bài kế tiếp</string>
     <string name="hear_it_on_the_next_song_none">Chưa có bài nào sắp tới để hòa vào</string>
+    <!-- 1.8.8.5 Library and queue -->
+    <string name="choose_playlist">Chọn %1$s</string>
+    <string name="already_in_those_playlists">Đã có trong các danh sách phát đó</string>
+    <string name="hide_from_library">Ẩn khỏi Thư viện</string>
+    <string name="show_in_library">Hiện trong Thư viện</string>
+    <string name="hidden_n">Đã ẩn (%1$d)</string>
+    <string name="folders">Thư mục</string>
+    <string name="video_controls_always_shown">Luôn hiện</string>
+    <string name="supporters_line">Những người giúp Prism tiếp tục hoạt động</string>
+    <string name="lyrics_source_ytm">YouTube Music (LyricFind)</string>
+    <string name="equalizer_info">Chỉnh âm thanh bằng các cài đặt sẵn hoặc dải tần của riêng bạn. Áp dụng cho mọi thứ Prism phát.</string>
+    <string name="rewind_on_december_1">Rewind</string>
+    <plurals name="buttons_and_n_more">
+        <item quantity="other">%1$s và %2$d nút khác</item>
+    </plurals>
+    <string name="tour_1885_queue_title">Danh sách chờ theo ý bạn</string>
+    <string name="tour_1885_queue_about">Hai lựa chọn mới cho danh sách chờ, cả hai đều tắt cho đến khi bạn chọn.</string>
+    <string name="tour_1885_queue_point_1">%1$s: tiếp theo, theo thứ tự bạn thêm</string>
+    <string name="tour_1885_queue_point_2">%1$s: phát ngay và giữ nguyên những bài sắp tới</string>
+    <string name="tour_1885_queue_point_3">Danh sách chờ cho biết còn bao nhiêu bài và kéo dài bao lâu</string>
+    <string name="tour_1885_queue_point_4">Vuốt bất kỳ bài nào trong Tìm kiếm để phát tiếp theo</string>
+    <string name="tour_1885_queue_coach">Chọn cách Thêm vào danh sách chờ hoạt động ở đây. Chạm vào bài hát nằm ngay bên dưới.</string>
+    <string name="tour_1885_also_about">Thư viện gọn gàng hơn, và các bản sửa từ báo cáo của bạn.</string>
+    <string name="tour_1885_also_many">Thêm vào danh sách phát: đánh dấu nhiều danh sách, rồi thêm vào tất cả cùng lúc</string>
+    <string name="tour_1885_also_hide">%1$s trong menu của danh sách phát, mà không xóa nó</string>
+    <string name="tour_1885_also_folders">Giữ một thư mục để %1$s, hoặc chạm Thư mục để chỉ xem thư mục</string>
+    <string name="tour_1885_also_likes">Bài bạn thích vẫn được giữ là đã thích trong lúc YouTube Music bắt kịp</string>
+    <plurals name="likes_not_on_youtube">
+        <item quantity="other">YouTube Music chưa lưu %d lượt thích của bạn. Chúng vẫn giữ nguyên như bạn đặt trong Prism.</item>
+    </plurals>
+    <plurals name="add_to_n_playlists">
+        <item quantity="other">Thêm vào %d danh sách phát</item>
+    </plurals>
+    <plurals name="added_to_n_playlists">
+        <item quantity="other">Đã thêm vào %d danh sách phát</item>
+    </plurals>
+    <string name="add_to_queue_puts">Thêm vào danh sách chờ sẽ đặt bài hát</string>
+    <string name="add_to_queue_at_the_end">Ở cuối</string>
+    <string name="add_to_queue_next_in_order">Tiếp theo, theo thứ tự đã thêm</string>
+    <string name="add_to_queue_puts_info">Ở cuối: sau mọi thứ đang chờ phát. Tiếp theo, theo thứ tự đã thêm: bài đầu tiên bạn thêm phát tiếp theo, bài kế sau nó, rồi bài đang phát dở tiếp tục. Các bài này vẫn được giữ khi bạn bắt đầu danh sách phát khác. Phát tiếp theo vẫn được đưa lên đầu.</string>
+    <string name="add_to_queue_keywords">danh sách chờ thứ tự spotify tiếp theo sau đó danh sách phát</string>
+    <string name="playback_queue_and_shuffle">Danh sách chờ và phát ngẫu nhiên</string>
+    <string name="tap_song_title">Chạm vào một bài trong danh sách</string>
+    <string name="tap_song_plays_the_list">Phát danh sách từ bài đó</string>
+    <string name="tap_song_keeps_the_queue">Phát ngay, giữ danh sách chờ của bạn</string>
+    <string name="tap_song_info">Phát danh sách từ bài đó: danh sách thay thế danh sách chờ của bạn. Phát ngay, giữ danh sách chờ của bạn: bài hát phát liền và mọi thứ bạn đang chờ vẫn nối tiếp sau nó.</string>
+    <string name="tap_song_keywords">chạm nhấn bài hát danh sách album danh sách phát thay thế giữ</string>
+    <!-- 1.8.8.5 what Performance mode pauses -->
+    <string name="performance_mode_pauses">Chế độ hiệu năng tạm dừng gì</string>
+    <string name="performance_mode_pauses_info">Bỏ chọn một mục để nó tiếp tục chạy khi bật Chế độ hiệu năng. Hoạt ảnh, lớp kính mờ phía sau các trang và ảnh ở đầu Trang chủ luôn bị tạm dừng.</string>
+    <string name="performance_mode_pauses_keywords">giữ màn hình khóa trình phát canvas hình nền làm mờ kính hiệu ứng nhạc tạm dừng</string>
+    <string name="performance_part_lock_screen">Trình phát màn hình khóa</string>
+    <string name="performance_part_backgrounds">Hình nền chuyển động</string>
+    <string name="performance_part_glass">Làm mờ và kính</string>
+    <!-- 1.8.8.5 Reddit fixes -->
+    <string name="hide_the_tab_line">Ẩn đường kẻ của thẻ</string>
+    <string name="hide_the_tab_line_info">Đường sáng ngắn trên thẻ đang mở. Khi ẩn, thẻ chỉ nổi bật bằng biểu tượng và tên sáng hơn.</string>
+    <string name="hide_the_tab_line_keywords">thanh thẻ đường kẻ gạch chân chỉ báo ánh sáng dấu thẻ hiện tại</string>
+    <string name="hide_the_tab_line_needs">Chỉ khi có tên dưới các thẻ</string>
+    <string name="artist_liked_title">Bài hát bạn đã thích</string>
+    <string name="artist_liked_keywords">bài hát đã thích của nghệ sĩ này yêu thích lượt thích trên trang nghệ sĩ</string>
+    <string name="imp_live_plays_checked">%1$s lượt phát · kiểm tra lần cuối %2$s</string>
+    <string name="imp_live_none_checked">Chưa có lượt phát nào từ nơi khác · kiểm tra lần cuối %1$s</string>
+    <string name="imp_live_count_info">Đếm những gì bạn phát trên YouTube Music ngoài Prism (ứng dụng của nó, trang web, loa), từ lúc bạn bật. Bài hát phát trong Prism không nằm trong đó: Prism đã đếm rồi. Để mang vào những gì đã phát trước đó, dùng Google Takeout trong Mang lịch sử của bạn sang.</string>
+    <plurals name="imp_no_music_plays">
+        <item quantity="other">Đã đọc lịch sử của bạn (%1$s mục), nhưng không có mục nào là lượt phát YouTube Music.</item>
+    </plurals>
+    <plurals name="imp_all_prisms_own">
+        <item quantity="other">Không có gì mới: %1$s lượt phát đó là của chính Prism, đã được đếm rồi.</item>
+    </plurals>
+    <!-- 1.8.8.5 car screen on -->
+    <string name="car_bluetooth_group">Xe có Bluetooth</string>
+    <string name="car_screen_on">Giữ màn hình sáng trong xe</string>
+    <string name="car_screen_on_info">Giữ màn hình sáng khi Prism phát qua Bluetooth của xe bạn, dành cho xe không có Android Auto. Hãy đánh dấu xe của bạn một lần khi đang kết nối với xe.</string>
+    <string name="car_screen_on_keywords">giữ màn hình sáng thức bluetooth xe hơi dàn âm thanh không có android auto hiển thị ngủ</string>
+    <string name="car_mark">Dùng thiết bị đang phát làm xe của tôi</string>
+    <string name="car_mark_none">Chưa đánh dấu xe nào</string>
+    <string name="car_marked">Xe của bạn: %1$s</string>
+    <string name="car_mark_not_bluetooth">Hiện nhạc không phát qua Bluetooth nên chưa đánh dấu gì</string>
+    <string name="car_mark_keywords">đánh dấu xe của tôi bluetooth thiết bị dàn âm thanh</string>
+    <string name="car_forget">Quên xe của tôi</string>
+    <string name="car_forget_keywords">quên xóa xe hơi bluetooth thiết bị</string>
+    <string name="car_needs_screen_on">Hãy bật \"Giữ màn hình sáng trong xe\" trước</string>
+    <string name="car_needs_marked">Hãy đánh dấu xe của bạn trước</string>
+    <!-- 1.8.8.5 car screen on -->
+    <string name="search_this_show_s_episodes">Tìm trong các tập của chương trình này</string>
+    <string name="no_episodes_of_this_show_for">Không có tập nào của chương trình này có \"%1$s\" trong tiêu đề hoặc mô tả.</string>
+    <string name="versions_filter">Lọc các phiên bản</string>
+    <string name="versions_search_youtube">Tìm “%1$s” trên YouTube</string>
+    <string name="own_in_mix">Nhạc của bạn trong bản mix</string>
+    <string name="own_in_mix_some">Một phần</string>
+    <string name="own_in_mix_little">Ít</string>
+    <string name="own_in_mix_info">Khi hàng chờ kết thúc với Của bạn và mới: bao nhiêu bài tiếp theo là bài của bạn. Một phần: khoảng hai trên năm. Ít: khoảng một trên năm, còn lại là bài mới với bạn.</string>
+    <string name="own_in_mix_keywords">tự động phát radio bài của tôi thư viện quen thuộc tỷ lệ ít hơn chủ yếu mới</string>
+    <string name="own_in_mix_needs">Chỉ với Của bạn và mới</string>
+    <string name="rows_in_lists">Hàng trong danh sách</string>
+    <string name="list_rows_plain">Trơn</string>
+    <string name="list_rows_lines">Đường kẻ</string>
+    <string name="list_rows_alternating">Xen kẽ</string>
+    <string name="rows_in_lists_info">Cách tách các bài trong hàng chờ, danh sách phát, album và Thư viện: đường kẻ mảnh giữa các bài, hoặc cứ cách một hàng lại sáng hơn hay tối hơn một chút.</string>
+    <string name="rows_in_lists_keywords">đường phân cách đường kẻ sọc vằn ngựa vằn xen kẽ hàng danh sách bài hát hàng chờ</string>
+    <string name="discord_failed_network">Không kết nối được với Discord. Có thể mạng đang chặn.</string>
+    <string name="discord_failed_code">Không kết nối được với Discord. Discord đã đóng kết nối (mã %1$d).</string>
+    <string name="discord_failed_http">Không kết nối được với Discord. Discord đã từ chối kết nối (HTTP %1$d).</string>
+    <string name="imp_take_best_for_all">Chọn kết quả khớp nhất cho tất cả</string>
+    <string name="imp_take_best_for_all_title">Chọn kết quả khớp nhất cho tất cả?</string>
+    <plurals name="imp_take_best_for_all_text">
+        <item quantity="other">Mỗi bài trong %1$s bài đang chờ ở đây sẽ nhận kết quả khớp đầu tiên được liệt kê cho bài đó. Không thể hoàn tác.</item>
+    </plurals>
+    <string name="imp_take_them">Chọn</string>
+    <plurals name="imp_took_best">
+        <item quantity="other">Đã khớp %1$s bài</item>
+    </plurals>
+    <string name="imp_which_playlists">Danh sách phát nào</string>
+    <string name="imp_playlists_ticked">%1$s trên %2$s</string>
+    <string name="remove_from_speed_dial">Xóa khỏi Quay số nhanh</string>
+    <string name="smart_info_editor">Danh sách phát thông minh tự lấp đầy từ các bài của bạn: bài bạn đã thích, đã phát, đã gắn thẻ, đã tải xuống hoặc lưu trên điện thoại này. Mỗi quy tắc chọn ra một số bài trong đó. Với \"Khớp mọi quy tắc\", một bài phải khớp từng quy tắc; với \"Khớp một quy tắc bất kỳ\", chỉ cần một. Danh sách tự cập nhật khi bạn nghe. Ví dụ: BPM từ 120, và Đã thích, sắp xếp theo Phát nhiều nhất.</string>
+    <string name="smart_info_bpm">Nhịp độ của bài tính bằng nhịp mỗi phút, do Prism đo từ âm thanh. Bài chưa được đo sẽ bị loại cho đến khi được đo. Để trống một ô nếu không muốn giới hạn. Ví dụ: từ 120 đến 140 để chạy bộ.</string>
+    <string name="smart_info_key">Giọng của bài, do Prism đo, kèm mã Camelot. Ví dụ: 8A, La thứ.</string>
+    <string name="smart_info_goes_with">Các bài ở giọng hòa hợp với giọng bạn chọn: cùng giọng, một bước sang mỗi bên trên vòng Camelot, hoặc giọng trưởng hay thứ tương ứng. Ví dụ: 8A cũng tìm ra 7A, 9A và 8B.</string>
+    <string name="smart_info_energy">Bài nghe sôi động đến đâu, từ 0 (êm dịu) đến 100 (mạnh mẽ), do Prism đo. Ví dụ: từ 70 để tập luyện.</string>
+    <string name="smart_info_loudness">Bài được làm to đến đâu, tính bằng LUFS, do Prism đo. Hầu hết các bài nằm giữa -14 và -6, càng thấp càng nhỏ tiếng. Ví dụ: từ -20 đến -12 cho các bài nhẹ nhàng.</string>
+    <string name="smart_info_liked">Các bài bạn đã thích. Không phải: các bài bạn chưa thích.</string>
+    <string name="smart_info_downloaded">Các bài bạn đã tải xuống trong Prism để phát ngoại tuyến. Không phải: các bài bạn chưa tải.</string>
+    <string name="smart_info_on_phone">Tệp nhạc lưu trên điện thoại này, không phải bản tải xuống. Ví dụ: không phải, để chỉ lấy các bài phát trực tuyến.</string>
+    <string name="smart_info_tag">Các bài có một trong các thẻ của riêng bạn. Chọn thẻ. Ví dụ: Tập luyện.</string>
+    <string name="smart_info_genre">Các bài thuộc một thể loại, theo cách Prism lưu cho từng bài (không tra cứu gì cho việc này). Gõ tên thể loại. Ví dụ: Jazz.</string>
+    <string name="smart_info_artist">Các bài có nghệ sĩ mà tên chứa các từ bạn gõ ở bất kỳ đâu. Ví dụ: \"taylor\" tìm ra Taylor Swift.</string>
+    <string name="smart_info_album">Các bài có tên album chứa các từ bạn gõ. Ví dụ: \"live\" tìm ra các album trực tiếp.</string>
+    <string name="smart_info_plays">Số lần bạn đã phát bài trong Prism. Để trống một ô nếu không muốn giới hạn. Ví dụ: ít nhất 10.</string>
+    <string name="smart_info_last_played">Lần cuối bạn phát bài trong Prism. Trong vòng: đã phát trong chừng đó ngày. Không trong vòng: đã phát trước đó nhưng không gần đây. Ví dụ: không trong 90 ngày qua.</string>
+    <string name="smart_info_added">Lúc bài vào thư viện của bạn: khi bạn thích bài, hoặc nếu không thì khi bạn phát lần đầu. Ví dụ: trong 30 ngày qua.</string>
+    <string name="smart_info_never_played">Các bài của bạn mà bạn chưa từng phát trong Prism, như bài đã thích hoặc đã tải xuống mà chưa nghe tới. Không phải: các bài bạn đã phát.</string>
+    <string name="canvas_moves_in_saver">Chuyển động khi bật tiết kiệm pin</string>
+    <string name="canvas_moves_in_saver_info">Tắt: Canvas và ảnh bìa động đứng yên khi tiết kiệm pin bật, để tiết kiệm pin. Bật: chúng vẫn chuyển động. Điện thoại nóng và Giảm chuyển động vẫn giữ chúng đứng yên.</string>
+    <string name="canvas_moves_in_saver_keywords">tiết kiệm pin tiết kiệm điện đứng yên đóng băng không chuyển động kẹt ảnh bìa động</string>
+    <string name="canvas_still_in_saver">Đứng yên vì tiết kiệm pin</string>
+    <string name="immersive_canvas_source">Nguồn Canvas</string>
+    <string name="immersive_canvas_source_info">Chế độ Đắm chìm hiển thị hình ảnh động nào. Bài không có loại bạn chọn sẽ hiển thị hình của trình phát. Mỗi loại cần bật công tắc riêng của nó trong Canvas.</string>
+    <string name="immersive_canvas_source_keywords">canvas ảnh bìa động spotify video nhạc vòng lặp đắm chìm hình ảnh động</string>
+    <string name="immersive_canvas_same">Giống trình phát</string>
+    <string name="immersive_canvas_video">Vòng lặp video nhạc</string>
+    <string name="player_screen_on">Giữ màn hình sáng trong trình phát</string>
+    <string name="player_screen_on_info">Khi trình phát đầy đủ đang mở và nhạc đang phát, màn hình luôn sáng. Khi tạm dừng hoặc đóng, màn hình tắt như bình thường. Lời bài hát và video nhạc luôn giữ màn hình sáng.</string>
+    <string name="player_screen_on_keywords">màn hình sáng luôn thức thời gian chờ ngủ hiển thị khóa đánh thức</string>
+    <!-- 1.8.8.5 car screen on -->
+    <string name="tonearm_classic">Cổ điển</string>
+    <string name="tonearm_turntable">Máy quay đĩa</string>
+    <string name="tonearm_shape">Hình dạng cần đĩa</string>
+    <string name="tonearm_choice_info">Kiểu máy quay đĩa uốn đầu cần vào phía giữa đĩa, như trên máy quay đĩa thật.</string>
+    <string name="mini_player_cover_color">Trình phát thu nhỏ nhuộm màu ảnh bìa</string>
+    <string name="tint_with_the_cover_color">Nhuộm theo màu ảnh bìa</string>
+    <string name="tint_with_the_cover_color_info">Toàn bộ trình phát thu nhỏ lấy màu ảnh bìa của bài đang phát, theo Độ đậm của phần tô, bất kể Tiến trình hiển thị gì.</string>
+    <string name="tint_with_the_cover_color_keywords">trình phát thu nhỏ màu ảnh bìa nhuộm màu nền nhấn album mini player</string>
+    <string name="mini_player_fill_needs_cover">Hãy chọn Lấp đầy cho Tiến trình, hoặc bật màu ảnh bìa trước</string>
+    <string name="add_to_home_screen">Thêm vào màn hình chính</string>
+    <string name="widget_wallpaper_colors">Màu hình nền</string>
+    <string name="sideways_video_full">Video toàn màn hình khi xoay ngang</string>
+    <string name="sideways_video_full_info">Khi xoay điện thoại hoặc máy tính bảng ngang, video nhạc đang phát tự động phủ kín màn hình. Khi tắt, video ở lại trong trình phát, và nút toàn màn hình vẫn phủ kín màn hình. Thoát toàn màn hình cũng giữ các video sau trong trình phát, cho đến khi bạn xoay điện thoại lại thẳng đứng. Vuốt xuống trên video toàn màn hình để thoát.</string>
+    <string name="sideways_video_full_keywords">ngang xoay máy tính bảng tự động toàn màn hình video nhạc landscape</string>
+    <string name="screen_stays_on">Luôn bật</string>
+    <string name="screen_sideways_full">Video xoay ngang phủ kín màn hình</string>
+    <string name="screen_sideways_in_player">Video xoay ngang ở lại trong trình phát</string>
+    <!-- 1.8.9 -->
+    <string name="tour_189_lyrics_title">Lời bài hát, từ mọi người</string>
+    <string name="tour_189_lyrics_about">Bài hát chỉ có lời thường, hoặc lời đồng bộ bị lệch? Hãy tự đồng bộ.</string>
+    <string name="tour_189_lyrics_point_1">%1$s trong menu lời bài hát: chạm khi mỗi dòng bắt đầu</string>
+    <string name="tour_189_lyrics_point_2">Sau đó dời tất cả sớm hơn hoặc muộn hơn, hoặc sửa một dòng</string>
+    <string name="tour_189_lyrics_point_3">%1$s, để người tiếp theo cũng có. Luôn hỏi trước</string>
+    <string name="tour_189_lyrics_point_4">%1$s khi lời của một bài hát bị lệch nhịp</string>
+    <string name="tour_189_lyrics_coach">Mở lời bài hát, rồi chọn ⋯ và %1$s.</string>
+    <string name="tour_189_also_about">Các bản sửa từ báo cáo của bạn, và vài điều bạn đã đề nghị.</string>
+    <string name="tour_189_also_drag">Kéo bài hát đến bất kỳ đâu trong danh sách chờ; danh sách tự cuộn khi bạn giữ bài ở mép</string>
+    <string name="tour_189_also_shuffle">%1$s: giữ thứ tự ngẫu nhiên, hoặc xáo lại</string>
+    <string name="tour_189_also_episodes">Có thể sắp xếp lại Tập để nghe sau, và bỏ các tập ra</string>
+    <string name="tour_189_also_widget">Nút trên tiện ích to ra khi bạn phóng lớn tiện ích</string>
+    <plurals name="your_n_artists">
+        <item quantity="other">%d nghệ sĩ của bạn</item>
+    </plurals>
+    <string name="tv_ambient_style">Màn hình nghỉ</string>
+    <string name="tv_ambient_cover">Ảnh bìa và lời</string>
+    <string name="tv_ambient_black">Đen</string>
+    <string name="tv_ambient_black_info">Chuyển màn hình sang đen tuyền trong khi nhạc vẫn phát, dành cho TV OLED hoặc phòng tối.</string>
+    <string name="spot_mobile_data">Cả khi dùng dữ liệu di động</string>
+    <string name="spot_mobile_data_info">Đọc lại danh sách phát Spotify và Bài hát đã thích mỗi ngày một lần cả khi dùng dữ liệu di động, thay vì đợi Wi-Fi.</string>
+    <string name="played_tap_title">Chạm vào bài đã phát khi đang phát ngẫu nhiên</string>
+    <string name="played_tap_new_shuffle">Xáo mới từ bài đó</string>
+    <string name="played_tap_keep_order">Giữ nguyên thứ tự</string>
+    <string name="played_tap_info">Xáo mới từ bài đó: bài hát được phát và mọi bài khác nối tiếp theo thứ tự mới. Giữ nguyên thứ tự: bài hát được phát lại và thứ tự ngẫu nhiên tiếp tục từ đó.</string>
+    <string name="played_tap_keywords">ngẫu nhiên shuffle đã phát lại xáo lại chạm thứ tự trước đó lịch sử</string>
+    <string name="canvas_loops_from_videos">Đoạn lặp từ video nhạc</string>
+    <string name="sync_these_lyrics">Đồng bộ lời này</string>
+    <string name="synced_by_you">Bạn đã đồng bộ</string>
+    <string name="lyrics_you_synced_on_this_phone">Lời bạn đã đồng bộ trên điện thoại này</string>
+    <string name="sync_lyrics_title">Đồng bộ lời bài hát</string>
+    <string name="sync_lyrics_tap_hint">Phát bài hát và chạm khi mỗi dòng bắt đầu</string>
+    <string name="sync_lyrics_tap_line">Chạm khi dòng này bắt đầu</string>
+    <string name="sync_lyrics_tap_last">Chạm dòng cuối</string>
+    <string name="sync_lyrics_progress">%1$d trong số %2$d dòng</string>
+    <string name="sync_lyrics_review">Xem lại</string>
+    <string name="sync_lyrics_adjust_existing">Chỉnh</string>
+    <string name="sync_lyrics_re_tap">Chạm lại</string>
+    <string name="sync_lyrics_nudge_all">Dời tất cả các dòng</string>
+    <string name="sync_lyrics_nudge_by">Đã dời %1$s</string>
+    <string name="sync_lyrics_tap_line_to_adjust">Chạm vào dòng bất kỳ để chỉnh thời gian</string>
+    <string name="sync_lyrics_stamp_now">Đặt thành lúc này</string>
+    <string name="sync_lyrics_play_line">Phát từ dòng này</string>
+    <string name="sync_lyrics_restart">Phát lại từ đầu</string>
+    <string name="sync_lyrics_rewind">Lùi 5 giây</string>
+    <string name="sync_lyrics_forward">Tới 5 giây</string>
+    <string name="sync_lyrics_saved">Đã lưu lời đồng bộ</string>
+    <string name="sync_lyrics_save_failed">Không thể lưu</string>
+    <plurals name="sync_lyrics_untimed_lines">
+        <item quantity="other">Còn %1$d dòng chưa gắn mốc thời gian</item>
+    </plurals>
+    <string name="sync_lyrics_discard_title">Bỏ các mốc thời gian của bạn?</string>
+    <string name="sync_lyrics_discard">Bỏ</string>
+    <string name="sync_lyrics_keep_timing">Tiếp tục căn giờ</string>
+    <string name="share_to_lrclib">Chia sẻ lên LRCLIB</string>
+    <string name="report_wrong_lyrics">Báo lời sai</string>
+    <string name="lrclib_share_saved_note">Đã lưu trên điện thoại này. Chia sẻ lời đồng bộ này lên LRCLIB để người khác cũng có?</string>
+    <string name="lrclib_share_intro">Chỉ các mục dưới đây được gửi đến LRCLIB. Không cần tài khoản, không có gì về bạn.</string>
+    <string name="lrclib_share_what_sent">Nội dung sẽ được gửi</string>
+    <string name="lrclib_field_title">Tên bài</string>
+    <string name="lrclib_field_artist">Nghệ sĩ</string>
+    <string name="lrclib_field_album">Album</string>
+    <string name="lrclib_field_length">Độ dài</string>
+    <string name="lrclib_field_length_sec">%1$d giây</string>
+    <string name="lrclib_field_synced">Lời đồng bộ</string>
+    <string name="lrclib_field_plain">Lời thường</string>
+    <string name="lrclib_missing_info">Bài hát này thiếu tên bài, nghệ sĩ hoặc độ dài nên không thể chia sẻ lên LRCLIB.</string>
+    <string name="lrclib_requesting">Đang chuẩn bị gửi…</string>
+    <string name="lrclib_solving">Đang giải bước kiểm tra của LRCLIB…</string>
+    <string name="lrclib_solving_tries">Đang giải bước kiểm tra của LRCLIB… %1$s lần thử</string>
+    <string name="lrclib_publishing">Đang gửi đến LRCLIB…</string>
+    <string name="lrclib_shared">Đã chia sẻ lên LRCLIB</string>
+    <string name="lrclib_share_failed">Không chia sẻ được lên LRCLIB</string>
+    <string name="lrclib_share_failed_kept">Lời đồng bộ của bạn vẫn được lưu trên điện thoại này.</string>
+    <string name="turn_off_translation">Tắt bản dịch</string>
+    <string name="clear_kept_copies">Xóa bản sao đã giữ</string>
+    <string name="clear_kept_copies_title">Xóa các bản sao danh sách phát đã giữ?</string>
+    <string name="clear_kept_copies_body">Xóa %1$s đã được sao chép từ YouTube Music vào Prism. Danh sách phát trên YouTube Music của bạn không bị ảnh hưởng.</string>
+    <string name="cleared_kept_copies">Đã xóa %1$s</string>
+    <string name="collection_older_copy">Không tải được bản mới nhất. Đây là bản sao đã giữ %1$s.</string>
+    <string name="songs_covers_shape_info">Bài hát trong danh sách và danh sách chờ. Video nhạc vẫn giữ góc bo tròn.</string>
+    <string name="albums_covers_shape_info">Album và danh sách phát, ở mọi nơi hiện ảnh bìa.</string>
+    <string name="artists_pictures_shape_info">Nghệ sĩ, ở mọi nơi hiện ảnh của họ.</string>
+    <string name="show_only_the_translation">Chỉ hiển thị bản dịch</string>
+    <string name="show_only_the_translation_info">Thay thế từng dòng gốc trong lời bài hát ở trình phát bằng bản dịch. Những dòng không có bản dịch vẫn giữ nguyên.</string>
+    <string name="sleep_timer_hours">Giờ</string>
+    <string name="sleep_timer_minutes">Phút</string>
+    <string name="sleep_timer_increase">Tăng</string>
+    <string name="sleep_timer_decrease">Giảm</string>
+    <string name="mini_player_large_cover">Ảnh bìa lớn hơn trên trình phát thu nhỏ</string>
+    <string name="larger_cover">Ảnh bìa lớn hơn</string>
+    <string name="larger_cover_info">Ảnh bìa album lớn hơn một chút trên trình phát thu nhỏ kiểu Thẻ.</string>
+    <string name="larger_cover_keywords">trình phát thu nhỏ mini player lớn hơn to hơn phóng to ảnh bìa album thẻ cover</string>
+    <string name="larger_cover_needs">Kiểu Thẻ</string>
+    <string name="look_tab_bar_color">Màu thanh thẻ</string>
+    <string name="look_canvas_brightness">Độ sáng Canvas</string>
+    <string name="look_lyrics_on_videos">Lời bài hát trên video nhạc</string>
+    <string name="look_lyrics_motion_speed">Tốc độ hoạt ảnh lời bài hát</string>
+    <string name="community_looks">Phong cách từ cộng đồng</string>
+    <string name="search_community_looks">Tìm theo tên, tác giả hoặc ghi chú</string>
+    <string name="java_apple_lossless_decoder">Java Apple Lossless Decoder (tệp Apple Lossless)</string>
+    <string name="peter_mcquillan_david_hammerton">Peter McQuillan, David Hammerton</string>
+    <string name="search_songs_hint">Tìm bài hát</string>
+    <string name="compatible_equalizer">Bộ chỉnh âm tương thích</string>
+    <string name="compatible_equalizer_info">Hãy thử tùy chọn này nếu không có tiếng khi bật bộ chỉnh âm. Nó dùng bộ chỉnh âm cơ bản của Android, chạy được trên nhiều điện thoại hơn nhưng có ít dải tần hơn (đa số có 5), nên các thanh trượt cạnh nhau được gộp lại. Prism không bao giờ tự bật tùy chọn này.</string>
+    <string name="compatible_equalizer_keywords">không có tiếng mất tiếng bộ chỉnh âm tương thích cơ bản 5 dải equalizer no sound</string>
+    <string name="floating_lyrics">Lời bài hát nổi</string>
+    <string name="floating_lyrics_detail">Dòng đang hát, trong một bong bóng nhỏ trên các ứng dụng khác khi Prism đang phát.</string>
+    <string name="floating_lyrics_info">Kéo đến đâu thì nó ở đó. Nhấn đúp để mở Prism. Nhấn giữ để chọn Đóng, bong bóng sẽ ẩn cho đến lần sau bạn mở Prism. Nó tự ẩn khi Prism đang hiện trên màn hình, khi màn hình tắt và sau 30 giây tạm dừng. Chỉ bài hát có lời theo thời gian mới hiện dòng lời.</string>
+    <string name="floating_lyrics_keywords">bong bóng lớp phủ trên ứng dụng khác nổi lên trên cửa sổ bật lên popup overlay bubble</string>
+    <string name="floating_lyrics_ask">Khi phát nhạc, Prism hiện dòng đang hát trong một bong bóng nhỏ phía trên ứng dụng bạn đang dùng. Để làm vậy, Android cần bạn cho phép \"Hiển thị trên các ứng dụng khác\". Prism không vẽ gì khác lên ứng dụng khác, và chỉ vẽ khi tính năng này đang bật: tắt đi thì bong bóng biến mất ngay.</string>
+    <string name="floating_lyrics_refused">Chưa cho phép \"Hiển thị trên các ứng dụng khác\", nên tính năng vẫn tắt.</string>
+    <string name="floating_lyrics_needs_permission">Đang chờ \"Hiển thị trên các ứng dụng khác\": tắt rồi bật lại để cho phép.</string>
+    <string name="floating_lyrics_open">Mở Prism</string>
+    <string name="dd_clear_smart_what">Thao tác này xóa các bài mà Tải xuống thông minh đã lưu trước và các bài được giữ lại từ lúc phát trực tuyến.</string>
+    <string name="dd_clear_saved_covers_what">Thao tác này xóa mọi ảnh bìa động bạn đã lưu từ trình phát.</string>
+    <string name="dd_clear_recent_covers_what">Thao tác này xóa các ảnh bìa động được giữ lại từ những bài bạn phát gần đây.</string>
+    <string name="ls_source_order_keywords">tự đồng bộ lời bài hát chia sẻ LRCLIB báo lời sai sync lyrics report</string>
+    <string name="queue_tap_skips_title">Nhấn bài phía sau sẽ bỏ qua các bài phía trên</string>
+    <string name="queue_tap_skips_info">Khi đang phát ngẫu nhiên, nhấn một bài ở phía dưới trong Tiếp theo từ sẽ phát bài đó và tiếp tục xuống danh sách từ đấy. Các bài phía trên được tính là đã bỏ qua và quay về Đã phát, thay vì phát sau bài đó.</string>
+    <string name="queue_tap_skips_keywords">danh sách chờ tiếp theo từ nhấn nhảy bỏ qua bài phía trên ngẫu nhiên tiến tới queue skip shuffle</string>
+    <string name="ls_where_lyrics_show">Nơi hiện lời bài hát</string>
+    <string name="ls_where_lyrics_show_info">Những nơi lời bài hát có thể xuất hiện ngoài trang lời bài hát và dòng lời trên trình phát. Mỗi nơi đều tắt cho đến khi bạn bật.</string>
+    <string name="ls_where_lyrics_show_keywords">phụ đề chú thích video nhạc clip karaoke trên màn hình captions subtitles</string>
+    <string name="ls_where_value_videos">Video nhạc</string>
+    <string name="ls_where_value_none">Chỉ trên trình phát</string>
+    <string name="lyrics_on_videos_info">Dòng đang hát hiện dọc phía dưới video nhạc đang phát, theo từng từ nếu bài hát hỗ trợ, kèm bản dịch bên dưới khi bật dịch. Nhấn để mở lời bài hát.</string>
+    <plurals name="imp_lastfm_count">
+        <item quantity="other">%1$s lượt scrobble</item>
+    </plurals>
+    <string name="imp_lastfm_err_private">Last.fm đang ẩn lịch sử nghe gần đây của bạn. Hãy tắt \"Ẩn thông tin nghe gần đây\" trong phần cài đặt quyền riêng tư của Last.fm rồi thử lại.</string>
+    <string name="imp_lastfm_err_user">Last.fm không tìm thấy tài khoản đó. Hãy thử kết nối lại Last.fm trong Cài đặt.</string>
+    <string name="imp_lastfm_err_busy">Last.fm đang bận. Hãy thử lại sau giây lát.</string>
+    <string name="imp_lastfm_err_api">Last.fm trả về lỗi (%1$d): %2$s</string>
+    <string name="imp_lastfm_err_network">Không kết nối được với Last.fm. Kiểm tra kết nối rồi thử lại.</string>
+    <string name="imp_lastfm_err_unreadable">Last.fm gửi phản hồi không mong đợi. Hãy thử lại sau giây lát.</string>
+    <string name="selftest_fix_solver_download">Không tải được tập lệnh trình phát của YouTube. Kiểm tra kết nối hoặc thử mạng khác, rồi kiểm tra lại.</string>
+    <string name="selftest_fix_solver_sig">Tập lệnh trình phát của YouTube không mở khóa được liên kết kiểm tra. Hãy kiểm tra bản cập nhật Prism.</string>
+    <string name="lastfm_love_needs_pro">Last.fm chỉ cho phép việc này khi có gói Pro.</string>
+    <string name="lyrics_motion_speed">Tốc độ hiệu ứng</string>
+    <string name="lyrics_motion_speed_info">Tốc độ chuyển động của mỗi từ khi được hát. 1× khớp đúng thời gian của bài hát.</string>
+    <string name="lyrics_motion_speed_keywords">hiệu ứng chuyển động tốc độ nhanh hơn chậm hơn quét karaoke animation speed</string>
+    <string name="car_translated_line">Dòng bản dịch</string>
+    <string name="car_translated_line_info">Hiện lời đã dịch dưới dòng gốc trên Android Auto khi đang bật dịch lời bài hát.</string>
+    <string name="car_translated_line_keywords">android auto ô tô xe bản dịch lời bài hát đã dịch translation lyrics</string>
+    <string name="car_needs_translation">Hãy bật Lời bài hát trên xe và Dịch sang trước</string>
+    <string name="crossfade_transition_editor_hint">Để tự chỉnh một đoạn chuyển, hãy mở danh sách phát, nhấn ⋯ ở một bài rồi chọn Chuyển sang bài kế tiếp.</string>
+    <string name="canvas_brightness_info">Độ sáng của Canvas toàn màn hình khi nhìn qua lớp làm tối. Giảm xuống giúp dễ đọc nút điều khiển hơn; 100% là giao diện thường.</string>
+    <string name="canvas_brightness_keywords">canvas độ sáng tối sáng làm mờ lớp phủ dễ nhìn brightness dim</string>
+    <string name="canvas_held_battery_saver">Tiết kiệm pin</string>
+    <string name="canvas_held_hot">Máy đang nóng</string>
+    <string name="nav_bar_tint_usual">Bình thường</string>
+    <string name="nav_bar_tint_accent">Theo màu nhấn</string>
+    <string name="nav_bar_tint_info">Nhuộm nền thanh thẻ bằng màu nhấn của bạn.</string>
+    <string name="nav_bar_tint_keywords">thanh thẻ điều hướng màu sắc màu nhấn nhuộm nền tab bar tint</string>
+    <string name="speed_dial_rows">Số hàng Quay số nhanh</string>
+    <string name="speed_dial_rows_info">Số hàng ô trên mỗi trang Quay số nhanh ở Trang chủ.</string>
+    <string name="speed_dial_rows_keywords">quay số nhanh hàng ô trang chủ lưới 3 5 6 speed dial rows</string>
+    <string name="screen_speed">Tốc độ màn hình</string>
+    <string name="screen_speed_phone">Điện thoại tự chọn</string>
+    <string name="screen_speed_fastest">Nhanh nhất</string>
+    <string name="screen_speed_60">60 Hz</string>
+    <string name="screen_speed_info">Tần số quét Prism yêu cầu từ màn hình khi đang mở. Chế độ hiệu năng và tiết kiệm pin tạm dừng Nhanh nhất; 60 Hz tiết kiệm pin.</string>
+    <string name="screen_speed_keywords">tần số quét tốc độ làm mới hz 60 90 120 cuộn mượt fps pin refresh rate</string>
+    <string name="lyric_share_count">%1$d/%2$d dòng</string>
+    <string name="lyric_share_max">Bạn có thể chọn tối đa %1$d dòng</string>
+    <string name="lyric_share_story">Tin</string>
+    <string name="lyric_share_square">Vuông</string>
+    <string name="lyric_share_colors">Màu ảnh bìa</string>
+    <string name="lyric_share_blur">Ảnh bìa làm mờ</string>
+    <string name="lyric_share_button">Chia sẻ</string>
+    <string name="lyric_share_cancel">Hủy</string>
+    <string name="lyric_share_chooser">Chia sẻ lời bài hát</string>
+    <string name="lyric_share_pick">Chọn để chia sẻ</string>
+    <string name="lyric_share_failed">Không tạo được ảnh</string>
+    <string name="spot_session_followed_artists_sub">Bằng ứng dụng nhà phát triển của riêng bạn hoặc dữ liệu tải xuống</string>
+    <string name="spot_session_followed_artists_info">Đăng nhập trên trang của Spotify chỉ đọc được bài hát đã thích và danh sách phát của bạn. Hãy chuyển nghệ sĩ đã theo dõi từ dữ liệu Spotify tải xuống trong Mang lịch sử của bạn sang, hoặc kết nối bằng ứng dụng nhà phát triển của riêng bạn.</string>
+    <string name="spot_session_followed_artists_data">Dữ liệu Spotify tải xuống</string>
+    <string name="spot_session_followed_artists_data_sub">Mở Mang lịch sử của bạn sang để nhập từ tệp xuất của Spotify</string>
+    <string name="spot_session_followed_artists_own_app_sub">Kết nối bằng API chính thức của Spotify (cần Spotify Premium)</string>
+    <string name="dd_saved_while_playing_keywords">bài đã lưu bộ nhớ đệm ngoại tuyến lưu khi phát cache offline</string>
+    <string name="hl_library_tabs">Thẻ trong Thư viện</string>
+    <string name="hl_library_tabs_info">Chọn thẻ nào hiện ở đầu Thư viện. Danh sách phát luôn hiện.</string>
+    <string name="hl_library_tabs_keywords">ẩn hiện thư viện thẻ bài hát album nghệ sĩ lịch sử tải xuống library tabs</string>
+    <string name="folders_first">Thư mục: Đầu tiên</string>
+    <string name="folders_last">Thư mục: Cuối cùng</string>
+    <string name="add_folder_to_queue">Thêm thư mục vào danh sách chờ</string>
+    <string name="select_all">Chọn tất cả</string>
+    <string name="select_none">Bỏ chọn tất cả</string>
+    <string name="playback_pause_on_duck">Tạm dừng khi có giọng dẫn đường</string>
+    <string name="playback_pause_on_duck_info">Khi một ứng dụng khác yêu cầu nhạc nhỏ đi, như giọng dẫn đường, trợ lý giọng nói và một số âm báo thông báo vẫn làm, Prism sẽ tạm dừng nhạc rồi phát tiếp sau đó thay vào đó. Áp dụng trên Android Auto và trên điện thoại.</string>
+    <string name="playback_pause_on_duck_keywords">dẫn đường bản đồ waze android auto giọng nói giảm âm lượng tạm dừng phát tiếp navigation maps</string>
+    <string name="gb_cover_tap">Nhấn</string>
+    <string name="gb_cover_tap_info">Việc xảy ra khi nhấn một lần vào ảnh bìa trên trình phát. Ở bố cục Ảnh bìa hoặc trên video toàn màn hình, nhấn vẫn để hiện hoặc ẩn nút điều khiển.</string>
+    <string name="gb_cover_tap_keywords">nhấn ảnh bìa một lần thao tác phát tạm dừng lời bài hát danh sách chờ thích tràn viền toàn màn hình tap cover</string>
+    <string name="tour_1895_lyrics_title">Lời bài hát, ở mọi nơi</string>
+    <string name="tour_1895_lyrics_about">Giờ lời bài hát có thể hiện ở nhiều nơi hơn, không chỉ ở trang lời bài hát.</string>
+    <string name="tour_1895_lyrics_point_1">%1$s: dòng đang hát nằm dọc cuối video nhạc</string>
+    <string name="tour_1895_lyrics_point_2">%1$s: dòng đó trong bong bóng nhỏ trên các ứng dụng khác</string>
+    <string name="tour_1895_lyrics_point_3">Dòng dịch nằm dưới dòng gốc trên Android Auto</string>
+    <string name="tour_1895_lyrics_point_4">Nhấn giữ một dòng lời để chọn vài dòng, rồi chia sẻ dạng ảnh</string>
+    <string name="tour_1895_lyrics_coach">Nhấn vào %1$s để bật.</string>
+    <string name="tour_1895_also_speed">%1$s: từng từ trong lời chuyển động chậm hơn hoặc nhanh hơn</string>
+    <string name="tour_1895_also_offline">Khi không có mạng, phát và phát ngẫu nhiên chỉ chọn bài phát được ngoại tuyến</string>
+    <string name="tour_1895_also_duck">%1$s: nhạc tạm dừng thay vì nhỏ đi</string>
+    <string name="tour_1895_also_cover">Chọn việc xảy ra khi nhấn vào ảnh bìa trên trình phát</string>
+    <string name="tv_ambient_keep_player">Giữ trình phát trên màn hình</string>
+    <string name="tv_ambient_keep_info">Giữ trình phát trên màn hình: trình phát vẫn hiển thị khi nhạc đang phát, thay cho màn hình thư giãn hoặc trình bảo vệ màn hình của TV.</string>
+    <string name="moved">Đã di chuyển “%1$s”</string>
 </resources>

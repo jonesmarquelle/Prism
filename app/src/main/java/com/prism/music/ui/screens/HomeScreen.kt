@@ -348,8 +348,9 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
     // YouTube (signed out, offline), yours stand in either way.
     val youtubeDialOnly = settings.speedDialYouTubeOnly && (dial?.items?.size ?: 0) >= 3
     val yoursFirst = settings.behavior.speedDialYoursFirst
-    val dialItems = remember(dial, dialMine, youtubeDialOnly, recent, liked, yoursFirst) {
-        speedDialTiles(dial?.items.orEmpty(), dialMine, (recent + liked).filter { !it.isEpisode && !it.isLive }.map(::SongItem), youtubeDialOnly, yoursFirst)
+    val dialRemoved by c.library.speedDialRemoved.collectAsState()
+    val dialItems = remember(dial, dialMine, youtubeDialOnly, recent, liked, yoursFirst, dialRemoved, settings.home.speedDialRows) {
+        speedDialTiles(dial?.items.orEmpty(), dialMine, (recent + liked).filter { !it.isEpisode && !it.isLive }.map(::SongItem), youtubeDialOnly, yoursFirst, dialRemoved, settings.home.speedDialRows)
     }
     // Quick picks made around the artists the listener plays (their favourites, new songs from radios of their top
     // artists, YouTube's own that fit): worked out once a session, again on pull to refresh.
@@ -437,7 +438,7 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
         if (!online) value = runCatching { c.yourMusic.offlinePicks() }.getOrDefault(emptyList())
     }
 
-    val onSong: (SongItem) -> Unit = { c.player.playSingle(it.song) }
+    val onSong: (SongItem) -> Unit = { c.player.playTappedSingle(it.song) }
     val openItem: (BrowseItem) -> Unit = { nav.open(it, onSong) }
 
     val list = rememberLazyListState()
@@ -512,7 +513,7 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
                             val songs = remember(dls) { if (dls.isEmpty()) emptyList() else c.downloads.completedSongs() }
                             if (songs.isNotEmpty()) SongSection(cfg, cfg.titled(tr(R.string.downloads)), null, songs.take(20)) { nav.go(Routes.DOWNLOADS) }
                         }
-                        HomeSections.SPEED_DIAL -> SpeedDialSection(cfg, if (online) dialItems else dialItems.filter { it is SongItem && c.availableOffline(it.id) }, youtubeDialOnly, openItem)
+                        HomeSections.SPEED_DIAL -> SpeedDialSection(cfg, if (online) dialItems else dialItems.filter { it is SongItem && c.availableOffline(it.id) }, youtubeDialOnly, settings.home.speedDialRows, openItem)
                         HomeSections.MADE_FOR_YOU -> MadeForYouSection(cfg, offline = !online, yours = yours?.mixes.orEmpty())
                         HomeSections.NEW_RELEASES -> if (online) NewReleasesSection(cfg)
                         HomeSections.SEASONAL -> if (online) HolidaySection(cfg)
@@ -538,19 +539,23 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
                         }
                         // Your own (1.7.6): a pinned album, playlist, artist or mix, or a rule over your listening.
                         else -> if (cfg.tile && OwnSections.canTile(cfg.key)) {
-                            // A pin as one tile (1.8.3, D48): opens its page; Play loads and plays it.
+                            // A pin as one tile (1.8.3, D48; Shuffle #659, 1.8.9): opens its page; Play / Shuffle loads and plays it.
                             val scope = androidx.compose.runtime.rememberCoroutineScope()
                             val context = androidx.compose.ui.platform.LocalContext.current
+                            fun startTile(shuffle: Boolean) {
+                                scope.launch {
+                                    val songs = OwnSections.songs(c, cfg.key).filter(offline)
+                                    if (songs.isEmpty()) android.widget.Toast.makeText(context, tr(R.string.couldn_t_load, cfg.titled()), android.widget.Toast.LENGTH_SHORT).show()
+                                    else c.player.playQueue(songs, 0, QueueSource(QueueKind.OTHER, cfg.titled()), shuffle = shuffle)
+                                }
+                            }
+                            val (tileArt, fallbackArt) = OwnSections.rememberTileArt(cfg.key, cfg.art)
                             PinnedTile(
-                                cfg.titled(), OwnSections.kindOf(cfg.key), cfg.art,
+                                cfg.titled(), OwnSections.kindOf(cfg.key), tileArt,
                                 onOpen = { OwnSections.pageOf(cfg.key)?.let { nav.go(it) } },
-                                onPlay = {
-                                    scope.launch {
-                                        val songs = OwnSections.songs(c, cfg.key).filter(offline)
-                                        if (songs.isEmpty()) android.widget.Toast.makeText(context, tr(R.string.couldn_t_load, cfg.titled()), android.widget.Toast.LENGTH_SHORT).show()
-                                        else c.player.playQueue(songs, 0, QueueSource(QueueKind.OTHER, cfg.titled()))
-                                    }
-                                },
+                                onPlay = { startTile(shuffle = false) },
+                                onShuffle = { startTile(shuffle = true) },
+                                fallbackArt = fallbackArt,
                                 modifier = Modifier.testTag("pinTile:${cfg.key}"),
                             )
                         } else if (OwnSections.isOwn(cfg.key)) {
@@ -786,6 +791,18 @@ private fun HomeTopRow(greeting: String, today: String, showGreeting: Boolean) {
 }
 
 /**
+ * The Rewind pill under the greeting: "Rewind 2026". 1.8.9.5's check: "Your Rewind 2026 is ready" was cut to
+ * "Your Rewind 2026 is r…" beside the greeting's buttons in English, German and Arabic; the pill's chevron says the rest.
+ */
+internal fun rewindChipLabel(year: Int): String = tr(R.string.rewind, year)
+
+/**
+ * The Rewind card's line, "85h 18m. Your top songs and artists…". A time that already ends in a dot (German
+ * "85 Std. 18 Min.") loses it, so the sentence's own dot doesn't make "Min.." (1.8.9.5's check).
+ */
+internal fun rewindCardLine(total: String): String = tr(R.string.your_top_songs_and_artists_your, total.trimEnd('.'))
+
+/**
  * The line under the greeting: what to pick up, in a pill of glass after a short line of split light. Rewind through
  * December once it's open, otherwise the album of the song played last ("Continue After Hours"), which it opens.
  */
@@ -798,7 +815,7 @@ private fun ContextLine() {
     val rewind = remember { Calendar.getInstance().get(Calendar.MONTH) == Calendar.DECEMBER && c.rewind.isOpen(year) }
     val album = recent.firstNotNullOfOrNull { s -> s.album?.takeIf { it.id != null && it.title.isNotBlank() } }
     val (label, open) = when {
-        rewind -> tr(R.string.your_rewind_is_ready, year) to { c.rewindRequest.value = year; nav.go(Routes.REPLAY) }
+        rewind -> rewindChipLabel(year) to { c.rewindRequest.value = year; nav.go(Routes.REPLAY) }
         album != null -> tr(R.string.continue_text, album.title) to { nav.go(Routes.album(album.id!!)) }
         else -> return
     }
@@ -932,9 +949,9 @@ private fun GreetingSection(cfg: HomeSectionConfig, recent: List<Song>) {
                         s.isLocal && s.album?.title != null -> {
                             val songs = c.localMusic.tracks.value.map { it.song }.filter { it.album?.title == s.album.title && it.primaryArtist == s.primaryArtist }
                             if (songs.size > 1) c.player.playQueue(songs, songs.indexOfFirst { it.id == s.id }.coerceAtLeast(0), com.prism.music.playback.QueueSource(com.prism.music.playback.QueueKind.ALBUM, s.album.title))
-                            else c.player.playSingle(s)
+                            else c.player.playTappedSingle(s)
                         }
-                        else -> c.player.playSingle(s)
+                        else -> c.player.playTappedSingle(s)
                     }
                 })
             }
@@ -1004,7 +1021,7 @@ internal fun SongSection(
     val songs = com.prism.music.data.ExplicitFilter.shown(com.prism.music.ui.theme.LocalAppSettings.current.behavior.explicitContent, listed)
     if (songs.isEmpty()) return
     val current by c.player.currentSong.collectAsState()
-    val start: (Int) -> Unit = { i -> play?.invoke(songs, i) ?: c.player.playQueue(songs, i, QueueSource(QueueKind.OTHER, title)) }
+    val start: (Int) -> Unit = { i -> play?.invoke(songs, i) ?: c.player.playTapped(songs, i, QueueSource(QueueKind.OTHER, title)) }
     val indexOf: (BrowseItem) -> Int = { item -> songs.indexOfFirst { it.id == item.id }.coerceAtLeast(0) }
     SectionHeader(title, strapline = strapline, onMore = onMore)
     when (cfg.style) {
@@ -1064,18 +1081,20 @@ private fun ShelfSection(cfg: HomeSectionConfig, shelf: Shelf, open: (BrowseItem
  * (and stand in on their own when YouTube has none, signed out or offline).
  */
 @Composable
-private fun SpeedDialSection(cfg: HomeSectionConfig, items: List<BrowseItem>, youtubeOnly: Boolean, open: (BrowseItem) -> Unit) {
+private fun SpeedDialSection(cfg: HomeSectionConfig, items: List<BrowseItem>, youtubeOnly: Boolean, rows: Int, open: (BrowseItem) -> Unit) {
     if (items.size < 3) return
+    val c = LocalContainer.current
+    val remove: (BrowseItem) -> Unit = { c.library.removeFromSpeedDial(it.id) }
     SectionHeader(cfg.title, strapline = tr(R.string.your_go_to_music))
     when (cfg.style) {
         SectionStyle.CAROUSEL -> ItemCarousel(items, open)
         SectionStyle.HERO -> HeroRow(items, open)
         SectionStyle.LIST -> StyledItems(SectionStyle.LIST, items, open)
-        SectionStyle.GRID, SectionStyle.DIAL -> SpeedDialPages(items, open, keepShortPage = youtubeOnly)
+        SectionStyle.GRID, SectionStyle.DIAL -> SpeedDialPages(items, open, keepShortPage = youtubeOnly, onRemove = remove, rows = rows)
     }
 }
 
-private const val SPEED_DIAL_SIZE = 27
+private fun normalizedDialRows(rows: Int): Int = if (rows in listOf(3, 5, 6)) rows else 3
 
 /**
  * Speed dial's tiles: YouTube's first, then the listener's own most played ([mine]) and, while the last page still has
@@ -1083,28 +1102,39 @@ private const val SPEED_DIAL_SIZE = 27
  * were cut to whole pages, two of them; now the last page is filled. With "YouTube Music's only" ([youtubeOnly]) only
  * YouTube's own tiles show, all of them ([speedDialPages]). With [yoursFirst] (#372: YouTube's answer to Prism isn't
  * what its app shows, and doesn't follow what you play), your own lead, and YouTube's fill in after them.
+ * I196 (#730, 1.8.9.5): [rows] (3, 5, or 6) sets how many rows of 3 tiles each page holds (up to 3 pages).
  */
-internal fun speedDialTiles(youtube: List<BrowseItem>, mine: List<BrowseItem>, more: List<BrowseItem>, youtubeOnly: Boolean, yoursFirst: Boolean = false): List<BrowseItem> {
+internal fun speedDialTiles(
+    youtube: List<BrowseItem>, mine: List<BrowseItem>, more: List<BrowseItem>, youtubeOnly: Boolean, yoursFirst: Boolean = false,
+    removed: Set<String> = emptySet(),
+    rows: Int = 3,
+): List<BrowseItem> {
+    val r = normalizedDialRows(rows)
+    val perPage = 3 * r
+    val maxTiles = perPage * 3
+    // #521: tiles the listener removed stay away, wherever they'd come from.
+    if (removed.isNotEmpty()) return speedDialTiles(youtube.filter { it.id !in removed }, mine.filter { it.id !in removed }, more.filter { it.id !in removed }, youtubeOnly, yoursFirst, rows = r)
     val theirs = youtube.filter { it !is MoodItem }
-    if (youtubeOnly) return theirs.distinctBy { it.id }.take(SPEED_DIAL_SIZE)
-    val first = (if (yoursFirst) mine + theirs else theirs + mine).distinctBy { it.id }.take(SPEED_DIAL_SIZE)
+    if (youtubeOnly) return theirs.distinctBy { it.id }.take(maxTiles)
+    val first = (if (yoursFirst) mine + theirs else theirs + mine).distinctBy { it.id }.take(maxTiles)
     // Whole pages: as many as there are tiles for, and a page begun is filled up from the rest.
-    val pages = minOf(SPEED_DIAL_SIZE / 9, (first.size + 8) / 9)
-    if (first.size >= pages * 9) return first
+    val pages = minOf(maxTiles / perPage, (first.size + perPage - 1) / perPage)
+    if (first.size >= pages * perPage) return first
     // Not a song whose album is a tile already.
     val shown = first.map { it.id }.toSet()
-    return (first + more.filter { (it as? SongItem)?.song?.album?.id !in shown }).distinctBy { it.id }.take(pages * 9)
+    return (first + more.filter { (it as? SongItem)?.song?.album?.id !in shown }).distinctBy { it.id }.take(pages * perPage)
 }
 
 /**
- * Speed dial's pages of 3 × 3: whole pages only (#267, 1.7.9.3: 19 tiles left a last page with one), unless there's
+ * Speed dial's pages of 3 × [rows]: whole pages only (#267, 1.7.9.3: 19 tiles left a last page with one), unless there's
  * less than a page, which shows as it is. With "YouTube Music's only" ([keepShortPage], #349) nothing can fill the last
  * page without going against the setting, and cutting it hid YouTube's own tiles (20 of them gave 2 pages, where they
  * make 3): it stays, short.
  */
-internal fun <T> speedDialPages(items: List<T>, keepShortPage: Boolean = false): List<List<T>> {
-    val whole = if (items.size > 9 && !keepShortPage) items.size - items.size % 9 else items.size
-    return items.take(whole).chunked(9)
+internal fun <T> speedDialPages(items: List<T>, keepShortPage: Boolean = false, rows: Int = 3): List<List<T>> {
+    val perPage = 3 * normalizedDialRows(rows)
+    val whole = if (items.size > perPage && !keepShortPage) items.size - items.size % perPage else items.size
+    return items.take(whole).chunked(perPage)
 }
 
 /** A shelf's items counted by kind, for the diagnostics log's Home line ("song=3 album=4 playlist=2"). */
@@ -1127,11 +1157,20 @@ internal suspend fun speedDialFromHistory(c: com.prism.music.AppContainer): List
 
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
-internal fun SpeedDialPages(items: List<BrowseItem>, open: (BrowseItem) -> Unit, keepShortPage: Boolean = false) {
-    val pages = remember(items, keepShortPage) { speedDialPages(items, keepShortPage) }
+internal fun SpeedDialPages(items: List<BrowseItem>, open: (BrowseItem) -> Unit, keepShortPage: Boolean = false, onRemove: ((BrowseItem) -> Unit)? = null, rows: Int = 3) {
+    val r = normalizedDialRows(rows)
+    val pages = remember(items, keepShortPage, r) { speedDialPages(items, keepShortPage, r) }
     val pager = androidx.compose.foundation.pager.rememberPagerState { pages.size }
     val ui = com.prism.music.ui.theme.LocalUi.current
-    val menu = rememberPlayMenu()
+    val plainMenu = rememberPlayMenu()
+    // #521: Home's own Speed dial offers "Remove from Speed dial" under the tile's usual actions.
+    var held by remember { mutableStateOf<Pair<BrowseItem, com.prism.music.ui.components.Playable>?>(null) }
+    held?.let { (item, pl) ->
+        com.prism.music.ui.components.PlayActionsSheet(
+            pl, extra = listOf(com.prism.music.ui.components.SheetItem(PrismIcons.Hidden, tr(R.string.remove_from_speed_dial)) { onRemove?.invoke(item) }),
+        ) { held = null }
+    }
+    val menuFor: (BrowseItem, com.prism.music.ui.components.Playable) -> Unit = { item, pl -> if (onRemove != null) held = item to pl else plainMenu(pl) }
     Column(Modifier.testTag("dialPages")) {
         androidx.compose.foundation.pager.HorizontalPager(
             pager,
@@ -1146,13 +1185,13 @@ internal fun SpeedDialPages(items: List<BrowseItem>, open: (BrowseItem) -> Unit,
                 pages[p].chunked(3).forEach { row ->
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         row.forEach { item ->
-                            SpeedDialTile(item, Modifier.weight(1f), ui.shape(14.dp), { open(item) }, item.playable()?.let { pl -> { menu(pl) } })
+                            SpeedDialTile(item, Modifier.weight(1f), ui.shape(14.dp), { open(item) }, item.playable()?.let { pl -> { menuFor(item, pl) } })
                         }
                         repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
                     }
                 }
                 // A short last page (#349) takes a full page's height, so what's under it stays put while swiping.
-                if (pages.size > 1) repeat(3 - (pages[p].size + 2) / 3) {
+                if (pages.size > 1) repeat(r - (pages[p].size + 2) / 3) {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { repeat(3) { Spacer(Modifier.weight(1f).aspectRatio(1f)) } }
                 }
             }
@@ -1262,13 +1301,16 @@ private suspend fun loadYearSoFar(
     YearSoFar(now, plays.totalMs(start, now), bars, top.first, top.second, graph, counted)
 }
 
+/** Test seam: overrides the clock used by [ReplaySection] when non-null (e.g. to test December Rewind vs Replay). */
+internal var homeReplayNow: (() -> Long)? = null
+
 /**
  * Home's Replay section: the Replay card (in December, once it's open, the Rewind's), then for a month's first week last
  * month's recap card under it (1.8.5). The recap stands on its own: in early January the year so far may be too short
  * for the Replay card, but December's recap still shows. [now] is the clock (tests set it).
  */
 @Composable
-internal fun ReplaySection(cfg: HomeSectionConfig, recap: RecapCardState, now: Long = System.currentTimeMillis()) {
+internal fun ReplaySection(cfg: HomeSectionConfig, recap: RecapCardState, now: Long = homeReplayNow?.invoke() ?: System.currentTimeMillis()) {
     val c = LocalContainer.current
     val nav = LocalNavigator.current
     Column {
@@ -1294,9 +1336,9 @@ private fun ReplayTeaser(cfg: HomeSectionConfig, now: Long) {
     val ms = soFar.ms
     if (ms < 60_000) return
     val total = listenTotal(ms)
-    val year = remember { Calendar.getInstance().apply { timeInMillis = now }.get(Calendar.YEAR) }
+    val year = remember(now) { Calendar.getInstance().apply { timeInMillis = now }.get(Calendar.YEAR) }
     // Through December (once this year's Rewind has opened), the teaser is the Rewind's own card and opens its story.
-    val rewind = remember { Calendar.getInstance().apply { timeInMillis = now }.get(Calendar.MONTH) == Calendar.DECEMBER && c.rewind.isOpen(year, now) }
+    val rewind = remember(now, year) { Calendar.getInstance().apply { timeInMillis = now }.get(Calendar.MONTH) == Calendar.DECEMBER && c.rewind.isOpen(year, now) }
     val ui = com.prism.music.ui.theme.LocalUi.current
     // Spotlight (the default) is the big card below; the other styles show the year so far as a few cards or rows:
     // the time listened, the top song and the top artist, each opening Replay.
@@ -1321,9 +1363,10 @@ private fun ReplayTeaser(cfg: HomeSectionConfig, now: Long) {
     val dark = com.prism.music.ui.theme.LocalIsDark.current
     val scheme = MaterialTheme.colorScheme
     val months = soFar.months
-    // The listener's pick of looks (Settings → Home screen → Replay card); December's Rewind card keeps its own below.
-    if (!rewind) {
-        val look = ReplayCardStyle.entries.firstOrNull { it.name == LocalAppSettings.current.replayCard } ?: ReplayCardStyle.WASH
+    val look = ReplayCardStyle.entries.firstOrNull { it.name == LocalAppSettings.current.replayCard } ?: ReplayCardStyle.WASH
+    // The listener's pick of looks (Settings → Home & Library → Replay card); in December the default Wash look keeps
+    // RewindHomeCard below, while any other picked look draws ReplayCard worded for Rewind.
+    if (homeYearCard(rewind, look) == HomeYearCard.STYLED) {
         val coverUrl = top.first?.thumbnail?.takeIf { look == ReplayCardStyle.COVER }
         val art = if (coverUrl != null) coil3.compose.rememberAsyncImagePainter(coverUrl) else null
         // How far through the year, to the minute; looked at again every 10 minutes while Home is open (the Ring shows
@@ -1333,15 +1376,54 @@ private fun ReplayTeaser(cfg: HomeSectionConfig, now: Long) {
         }
         ReplayCard(
             look,
-            ReplayCardData(year, total.full, months, top.first?.title, top.first?.artistName, top.second?.artistName, yearDone, 0, soFar.graph),
+            ReplayCardData(year, total.full, months, top.first?.title, top.first?.artistName, top.second?.artistName, yearDone, 0, soFar.graph, rewind = rewind),
             art, Modifier.padding(vertical = ui.gap(16.dp)),
-        ) { nav.go(Routes.REPLAY) }
+        ) {
+            if (rewind) c.rewindRequest.value = year
+            nav.go(Routes.REPLAY)
+        }
         return
     }
+    RewindHomeCard(
+        year = year,
+        totalFull = total.full,
+        onClick = {
+            c.rewindRequest.value = year
+            nav.go(Routes.REPLAY)
+        },
+        modifier = Modifier.padding(horizontal = 16.dp, vertical = ui.gap(16.dp)),
+    )
+}
+
+internal enum class HomeYearCard { REWIND_CARD, STYLED }
+
+/**
+ * Which full-width card Home draws for the year so far: in December (once Rewind is open), the default Wash look
+ * keeps [RewindHomeCard], while any other picked [ReplayCardStyle] draws [ReplayCard] in that look worded for Rewind.
+ */
+internal fun homeYearCard(rewind: Boolean, style: ReplayCardStyle): HomeYearCard =
+    if (rewind && style == ReplayCardStyle.WASH) HomeYearCard.REWIND_CARD else HomeYearCard.STYLED
+
+/**
+ * December's Rewind teaser card on Home. Unlike the non-December [ReplayCard], no month bars are drawn on the trailing
+ * edge, so the headline and subtitle use the full card width and wrap cleanly on narrow phones.
+ */
+@Composable
+internal fun RewindHomeCard(
+    year: Int,
+    totalFull: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    onHeadlineLayout: (androidx.compose.ui.text.TextLayoutResult) -> Unit = {},
+    onSubtitleLayout: (androidx.compose.ui.text.TextLayoutResult) -> Unit = {},
+) {
+    val ui = com.prism.music.ui.theme.LocalUi.current
+    val dark = com.prism.music.ui.theme.LocalIsDark.current
+    val scheme = MaterialTheme.colorScheme
     val hues = com.prism.music.ui.theme.PrismTokens.spectrumColors(dark).map { it.second }
     val wash = if (dark) 0.16f else 0.10f
     Box(
-        Modifier.padding(horizontal = 16.dp, vertical = ui.gap(16.dp)).fillMaxWidth().height(156.dp)
+        modifier.fillMaxWidth().heightIn(min = 156.dp)
             .pane(ui.card).border(0.7.dp, com.prism.music.ui.components.glassEdge(), ui.card)
             .drawBehind {
                 // Light through a prism landing on the card: three soft pools of color fanning from the top-right corner.
@@ -1353,41 +1435,31 @@ private fun ReplayTeaser(cfg: HomeSectionConfig, now: Long) {
                     )
                 }
             }
-            .clickable {
-                if (rewind) c.rewindRequest.value = year
-                nav.go(Routes.REPLAY)
-            }
+            .clickable(onClick = onClick)
             .padding(22.dp),
     ) {
-        Column(Modifier.align(Alignment.BottomStart).fillMaxWidth(0.68f)) {
-            com.prism.music.ui.components.Eyebrow(if (rewind) tr(R.string.rewind, year) else tr(R.string.replay, year))
+        Column(Modifier.align(Alignment.BottomStart).fillMaxWidth()) {
+            com.prism.music.ui.components.Eyebrow(tr(R.string.rewind, year), Modifier.padding(end = 32.dp))
             Box(Modifier.padding(top = 6.dp, bottom = 8.dp).size(28.dp, 2.dp).clip(CircleShape).background(com.prism.music.ui.theme.PrismTokens.spectrum(dark)))
             val big = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.ExtraLight)
-            if (rewind) Text(tr(R.string.your_year_in_music), style = big, color = scheme.onSurface, maxLines = 1)
-            else Text(total.full, Modifier.toggleListenUnit(), style = big, color = scheme.onSurface, maxLines = 1)
             Text(
-                (if (rewind) tr(R.string.your_top_songs_and_artists_your, total.full) else tr(R.string.your_top_songs_artists_and_genres)),
-                color = scheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium, maxLines = 2,
+                tr(R.string.your_year_in_music),
+                style = big,
+                color = scheme.onSurface,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                onTextLayout = onHeadlineLayout,
+            )
+            Text(
+                rewindCardLine(totalFull),
+                color = scheme.onSurfaceVariant,
+                style = MaterialTheme.typography.bodyMedium,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis,
+                onTextLayout = onSubtitleLayout,
             )
         }
-        // The year by month: one slim bar for each month so far, in hue order, the current one fully lit.
-        if (months.size >= 2 && !rewind) {
-            val most = months.max().coerceAtLeast(1L)
-            androidx.compose.foundation.Canvas(Modifier.align(Alignment.BottomEnd).size(width = (months.size * 7).dp, height = 54.dp)) {
-                val w = 3.dp.toPx()
-                val step = size.width / months.size
-                months.forEachIndexed { i, ms ->
-                    val h = (size.height * (ms.toFloat() / most)).coerceAtLeast(w)
-                    val col = hues[(i * (hues.size - 1)) / 11]
-                    val x = step * i + (step - w) / 2
-                    drawRoundRect(
-                        col.copy(alpha = if (i == months.lastIndex) 0.95f else 0.5f),
-                        topLeft = Offset(x, size.height - h), size = androidx.compose.ui.geometry.Size(w, h),
-                        cornerRadius = androidx.compose.ui.geometry.CornerRadius(w / 2),
-                    )
-                }
-            }
-        } else Icon(PrismIcons.Play, null, tint = scheme.onSurface, modifier = Modifier.align(Alignment.TopEnd))
+        Icon(PrismIcons.Play, null, tint = scheme.onSurface, modifier = Modifier.align(Alignment.TopEnd))
     }
 }
 

@@ -20,6 +20,7 @@ import com.prism.music.data.model.Song
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
@@ -63,27 +64,70 @@ class Rewinds(private val c: AppContainer) {
         album = albumTitle?.let { AlbumRef(it) }, durationSec = durationSec, thumbnail = thumbnail,
     )
 
+    /**
+     * The year's lyric line still on its way, for a Rewind that opened without waiting for it (I83: the network lookup
+     * took 2-3 s of the A16's 3 s first open, and the line is only on the #1 song's slide, a minute in).
+     */
+    class LaterLyric(val year: Int, val frozenAt: Long, val songId: String, val line: kotlinx.coroutines.Deferred<String?>) {
+        /** The line, for [year]'s story whose #1 song is [forSong]; null for any other song (or none). */
+        fun lineFor(year: Int, forSong: String?): kotlinx.coroutines.Deferred<String?>? =
+            line.takeIf { this.year == year && forSong != null && forSong == songId }
+    }
+
+    @Volatile private var laterLyric: LaterLyric? = null
+
+    /** [year]'s lyric line for its #1 song [songId], for a Rewind that opened without it ([LaterLyric]); null when none is coming for that song. */
+    fun lyricLater(year: Int, songId: String?): kotlinx.coroutines.Deferred<String?>? = laterLyric?.lineFor(year, songId)
+
+    /**
+     * The top artist's page, looked up once for both the Rewind's photo and its story's typeface (I83: it was fetched
+     * twice, one after the other, half a second each on the A16). A failed lookup is tried again next time.
+     */
+    private val artistPages = ArtistPageCache(c.scope) { id -> c.ytm.artist(id) }
+
+    suspend fun artistPage(id: String): com.prism.music.data.model.ArtistPage? = artistPages.get(id)
+
     suspend fun build(year: Int, dao: com.prism.music.data.imports.PlayStats = c.imports.replay()): RewindSnapshot = withContext(Dispatchers.IO) {
         // The slow, network-bound pieces (a lyric line, the top artist's photo) go first, alongside the counting.
         val zone = ZoneId.systemDefault()
         val now = System.currentTimeMillis()
         val (from0, end0) = RewindCalendar.bounds(year, zone)
         val topNow = dao.topSongs(from0, minOf(end0, now), 20).mergeUploads().firstOrNull()
-        val lyricJob = async { topNow?.let { lyricLine(it) } }
+        // A Rewind that's kept waits for its line and photo; the year under way opens without the line and gives the
+        // photo [ARTIST_WAIT_MS], taking either when it comes (I83: the story shows them a slide or more in).
+        val waits = keeper.keeps(year, dao)
+        val lyricJob = (if (waits) this else c.scope).async(Dispatchers.IO) { topNow?.let { lyricLine(it) } }
         val imageJob = async {
             dao.topArtists(from0, minOf(end0, now), 1).firstOrNull()?.let { lead ->
-                lead.artistId?.let { id -> withTimeoutOrNull(5_000) { runCatching { c.ytm.artist(id) }.getOrNull() } }
+                lead.artistId?.let { id -> artistPage(id) }
                     // Never another artist's photo, from a song that linked the name to the wrong page (1.8.8); a page
                     // whose title didn't read ("Artist") isn't judged, as in Replay.
                     ?.takeIf { ArtistPhotos.couldBe(it.name, lead.artistName) }?.thumbnail
             }
         }
-        RewindBuild.build(
+        val t0 = android.os.SystemClock.elapsedRealtime()
+        fun lap(what: String) = Log.i(TAG, "$year build: $what at ${android.os.SystemClock.elapsedRealtime() - t0} ms")
+        val s = RewindBuild.build(
             year, dao, now, zone,
             genresOf = { songs -> c.meta.cachedGenres(songs.map { it.song() }) },
-            lyric = { top -> if (top?.songId == topNow?.songId) lyricJob.await() else top?.let { lyricLine(it) } },
-            image = { imageJob.await() },
+            lyric = { top ->
+                lap("counted")
+                when {
+                    top?.songId != topNow?.songId -> top?.let { lyricLine(it) }
+                    waits -> lyricJob.await()
+                    else -> if (lyricJob.isCompleted) runCatching { lyricJob.await() }.getOrNull() else null
+                }
+            },
+            image = {
+                (if (waits) imageJob.await() else withTimeoutOrNull(ARTIST_WAIT_MS) { imageJob.await() }.also { if (!imageJob.isCompleted) imageJob.cancel() })
+                    .also { lap("image") }
+            },
         )
+        if (!waits && s.topLyric == null && topNow != null && s.songs.firstOrNull()?.songId == topNow.songId) {
+            laterLyric = LaterLyric(year, s.frozenAt, topNow.songId, lyricJob)
+            c.scope.launch { runCatching { lyricJob.await() }.getOrNull()?.let { keeper.fillLyric(year, s.frozenAt, it) } }
+        } else if (!waits && !lyricJob.isCompleted) lyricJob.cancel()
+        s
     }
 
     /** A line from [t], where its best part starts (its chorus, most likely); null without both. */
@@ -98,6 +142,9 @@ class Rewinds(private val c: AppContainer) {
 
     companion object {
         private const val TAG = "PrismRewind"
+
+        /** How long the year under way's story waits at the open for its top artist's page (photo, typeface; I83). */
+        const val ARTIST_WAIT_MS = 1_500L
 
         /** The "Your Rewind is ready" notification, 1 December at 10:00 this year (or next, once that's passed). */
         fun schedule(context: Context) {
@@ -139,4 +186,33 @@ class RewindWorker(context: Context, params: WorkerParameters) : CoroutineWorker
     }
 
     private companion object { const val TOLD = "told_year" }
+}
+
+/**
+ * Looks each id up once, sharing the answer between callers (I83). An answer that is null or failed is dropped as soon as
+ * the lookup itself ends, whoever is still waiting (every caller may have given up: the entry must not stay).
+ */
+internal class ArtistPageCache(
+    private val scope: kotlinx.coroutines.CoroutineScope,
+    private val timeoutMs: Long = 5_000,
+    private val lookup: suspend (String) -> com.prism.music.data.model.ArtistPage?,
+) {
+    private val pages = java.util.concurrent.ConcurrentHashMap<String, kotlinx.coroutines.Deferred<com.prism.music.data.model.ArtistPage?>>()
+    val size: Int get() = pages.size
+
+    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+    suspend fun get(id: String): com.prism.music.data.model.ArtistPage? {
+        val d = pages[id] ?: run {
+            val fresh = scope.async(Dispatchers.IO, start = kotlinx.coroutines.CoroutineStart.LAZY) {
+                withTimeoutOrNull(timeoutMs) { runCatching { lookup(id) }.getOrNull() }
+            }
+            val prev = pages.putIfAbsent(id, fresh)
+            if (prev != null) { fresh.cancel(); prev } else {
+                fresh.invokeOnCompletion { cause -> if (cause != null || fresh.getCompleted() == null) pages.remove(id, fresh) }
+                fresh.start()
+                fresh
+            }
+        }
+        return d.await()
+    }
 }

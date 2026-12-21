@@ -45,6 +45,21 @@ class LikedMergeTest {
         assertEquals(2, LikedMerge.merge(liked).size)
     }
 
+    /** u/Sikstienajn (1.8.8.5): Liked songs counted fewer than the account had; a part of a name matched an artist. */
+    @Test
+    fun onlyWholeArtistNamesMatch() {
+        val liked = listOf(
+            song("s1", "Love Story", "Taylor Swift"),
+            video("v1", "Love Story (Official Video)", "Taylor Swift Covers"),
+            song("s2", "Shake It Off", "Taylor Swift"),
+            video("v2", "Shake It Off", "VEVO"),
+            song("s3", "Lose Yourself", "Eminem"),
+            video("v3", "Lose Yourself", "Eminem - Topic"),
+            video("v4", "Lose Yourself (Official Video)", "EminemVEVO"),
+        )
+        assertEquals(listOf("s1", "v1", "s2", "v2", "s3"), LikedMerge.merge(liked).map { it.id })
+    }
+
     @Test
     fun noVideosNoChange() {
         val liked = listOf(song("s1", "One", "U2"), song("s2", "One", "Metallica"))

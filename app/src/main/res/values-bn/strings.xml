@@ -123,7 +123,7 @@
     <string name="your_background_photos_go_in_the">আপনার ব্যাকগ্রাউন্ডের ছবিগুলো ফাইলে যাবে</string>
     <string name="include_its_font">এর ফন্ট রাখুন</string>
     <string name="only_if_the_font_s_license">শুধু যদি ফন্টের লাইসেন্স শেয়ার করার অনুমতি দেয়</string>
-    <string name="it_looks_just_like_yours_now">এটি এখন হুবহু আপনারটার মতোই দেখতে। </string>
+    <string name="it_looks_just_like_yours_now">"এটি এখন হুবহু আপনারটার মতোই দেখতে। "</string>
     <string name="a_look_only_changes_how_prism">একটি লুক শুধু Prism দেখতে কেমন তা বদলায়, আর কিছু নয়, আর পূর্বাবস্থায় ফিরুন চাপলে আপনারটা ফিরে আসে।</string>
     <string name="saved_to_your_looks">আপনার লুকে সেভ হয়েছে</string>
     <string name="use_it">ব্যবহার করুন</string>
@@ -343,7 +343,7 @@
     <string name="gentle_motion">মৃদু নড়াচড়া</string>
     <string name="color_fields_drift_waves_roll_and">রঙের ক্ষেত্র ভেসে বেড়ায়, ঢেউ গড়ায় আর তরঙ্গ ছড়ায়, ধীরে ধীরে</string>
     <string name="reset_all_to_ambient">সব অ্যাম্বিয়েন্টে রিসেট করুন</string>
-    <string name="prism_backup">Prism ব্যাকআপ </string>
+    <string name="prism_backup">"Prism ব্যাকআপ "</string>
     <string name="t_1f_gb" formatted="false">%.1f GB</string>
     <string name="t_0f_mb" formatted="false">%.0f MB</string>
     <string name="backup_failed">ব্যাকআপ ব্যর্থ: %1$s</string>
@@ -351,7 +351,7 @@
     <string name="back_up_prism">Prism ব্যাকআপ করুন</string>
     <string name="pick_what_goes_into_the_file">ফাইলে কী যাবে বেছে নিন।</string>
     <string name="about_2">প্রায় %1$s।</string>
-    <string name="keep_it_private_it_can_sign"> এটি গোপন রাখুন: এটি দিয়ে আপনার হয়ে সাইন ইন করা যায়।</string>
+    <string name="keep_it_private_it_can_sign">" এটি গোপন রাখুন: এটি দিয়ে আপনার হয়ে সাইন ইন করা যায়।"</string>
     <string name="choose_where">কোথায় তা বাছুন</string>
     <string name="backing_up">ব্যাকআপ হচ্ছে…</string>
     <string name="restore_this_backup">এই ব্যাকআপ রিস্টোর করবেন?</string>
@@ -507,7 +507,7 @@
     <string name="couldn_t_move_it_here_open">এখানে সরানো যায়নি। প্লেলিস্টটি আবার খুলে চেষ্টা করুন</string>
     <string name="couldn_t_move_it">সরানো যায়নি: %1$s</string>
     <string name="mix_2">মিক্স</string>
-    <string name="as_it_was_when_you_last"> · শেষবার খোলার সময় যেমন ছিল</string>
+    <string name="as_it_was_when_you_last">" · শেষবার খোলার সময় যেমন ছিল"</string>
     <string name="search_in_album">অ্যালবামে সার্চ করুন</string>
     <string name="search_in">%1$s-এ সার্চ করুন</string>
     <string name="group_by_genre">ঘরানা অনুযায়ী সাজান</string>
@@ -516,7 +516,7 @@
     <string name="add_songs_from_any_song_s">যেকোনো গানের মেনু (⋯ বা টিপে ধরে রাখুন) → প্লেলিস্টে যোগ করুন থেকে গান যোগ করুন।</string>
     <string name="songs_you_add_will_show_up">আপনার যোগ করা গান এখানে দেখা যাবে।</string>
     <string name="sorting">সাজানো হচ্ছে…</string>
-    <string name="loading_more"> · আরও লোড হচ্ছে…</string>
+    <string name="loading_more">" · আরও লোড হচ্ছে…"</string>
     <string name="other_versions">অন্য সংস্করণ</string>
     <string name="its_plays_count_towards_your_recommendations">এটি চালানো আবার আপনার সাজেশনে গণনা হবে</string>
     <string name="this_album">এই অ্যালবাম</string>
@@ -552,11 +552,11 @@
     <string name="recently_added">সম্প্রতি যোগ করা</string>
     <string name="newest_first">নতুনগুলো আগে</string>
     <string name="reverse_order">উল্টো ক্রম</string>
-    <string name="with_videos"> (%1$sটি ভিডিওসহ)</string>
-    <string name="downloading_3"> · %1$sটি ডাউনলোড হচ্ছে</string>
+    <string name="with_videos">" (%1$sটি ভিডিওসহ)"</string>
+    <string name="downloading_3">" · %1$sটি ডাউনলোড হচ্ছে"</string>
     <string name="lossless_from_your_phone_s_music">আপনার ফোনের মিউজিক ফাইল থেকে %1$sটি লসলেস</string>
     <string name="lyrics_for_karaoke">%1$sটির লিরিক্স · %2$sটি কারাওকে</string>
-    <string name="getting_more"> · আরও আনা হচ্ছে…</string>
+    <string name="getting_more">" · আরও আনা হচ্ছে…"</string>
     <string name="downloading_4">%1$s ডাউনলোড হচ্ছে…</string>
     <string name="failed">ব্যর্থ</string>
     <string name="waiting_for_wi_fi">Wi-Fi-এর অপেক্ষায়</string>
@@ -575,7 +575,7 @@
     <string name="try_all_again">সব আবার চেষ্টা করুন</string>
     <string name="delete_the_smart_downloads_added_they">যোগ হওয়া %1$sটি স্মার্ট ডাউনলোড মুছবেন? স্মার্ট ডাউনলোড চালু থাকলে পরে আবার আসতে পারে।</string>
     <string name="delete_the_saved_music_videos_the">সেভ করা %1$sটি মিউজিক ভিডিও মুছবেন? গানগুলো ডাউনলোড করাই থাকবে।</string>
-    <string name="your_lossless_files_stay_on_the"> আপনার %1$sটি লসলেস ফাইল ফোনেই থাকবে; শুধু ডাউনলোড থেকে সরে যাবে।</string>
+    <string name="your_lossless_files_stay_on_the">" আপনার %1$sটি লসলেস ফাইল ফোনেই থাকবে; শুধু ডাউনলোড থেকে সরে যাবে।"</string>
     <string name="light">আলো</string>
     <string name="progress_and_play_the_playing_song">অগ্রগতি আর প্লে, যে গান চলছে, সুইচ</string>
     <string name="accent">অ্যাকসেন্ট</string>
@@ -597,7 +597,7 @@
     <string name="the_color_page">রঙের পেজ</string>
     <string name="each_group_s_says_everything_it">প্রতিটি গ্রুপের ⓘ অ্যাপে এটি যা যা বদলায় সব বলে, আর প্রতিটি বিকল্প দেখায় এটি দেখতে কেমন। একটিতে ট্যাপ করলে ওপরের প্রিভিউ সাথে সাথে বদলায়। নিচে থাকা রং রিসেট করুন সবকিছু আগের মতো করে দেয়।</string>
     <string name="spectrum">বর্ণালি</string>
-    <string name="the_light_the_colors_prism_lights">① আলো: যে রঙে Prism তার হাইলাইটগুলো আলোকিত করে।</string>
+    <string name="the_light_the_colors_prism_lights">① আপনার আলো: যে রঙে Prism তার হাইলাইটগুলো আলোকিত করে।</string>
     <string name="bands">ব্যান্ড</string>
     <string name="smooth">মসৃণ</string>
     <string name="stripes_of_each_color_like_the">প্রতিটি রঙের ডোরা, লোগোর মতো</string>
@@ -757,6 +757,7 @@
     <string name="not_in_my_library">আমার লাইব্রেরিতে নেই</string>
     <string name="sort_by">সাজান</string>
     <string name="skip">বাদ দিন</string>
+    <string name="coach_exit">বাদ দিন</string>
     <string name="pick_artists_you_like">পছন্দের শিল্পী বাছুন</string>
     <string name="they_shape_your_daily_mixes_and">এঁরা আপনার ডেইলি মিক্স আর Release Radar গড়ে তোলেন। এই ফোনে তাঁদের তারা দেওয়া থাকে; YouTube-এ কাউকে ফলো করা হয় না।</string>
     <string name="search_for_an_artist">শিল্পী সার্চ করুন</string>
@@ -874,7 +875,7 @@
     <string name="your_playlists_at_the_top_the">ওপরে আপনার প্লেলিস্ট, তার পরে টাইল</string>
     <string name="the_tiles_at_the_top_your">ওপরে টাইল, নিচে আপনার প্লেলিস্ট</string>
     <string name="t_1f_mb_used" formatted="false">%.1f MB ব্যবহৃত</string>
-    <string name="in_progress"> · %1$sটি চলছে</string>
+    <string name="in_progress">" · %1$sটি চলছে"</string>
     <string name="open_downloads">ডাউনলোড খুলুন →</string>
     <string name="open_a_playlist_link">প্লেলিস্টের লিঙ্ক খুলুন</string>
     <string name="youtube_com_playlist_list">youtube.com/playlist?list=…</string>
@@ -1019,7 +1020,7 @@
     <string name="every_color_finds_its_way">প্রতিটি রং তার পথ খুঁজে নেয়</string>
     <string name="we_follow_the_line_of_the">আমরা সুরের রেখা ধরে চলি</string>
     <string name="into_the_bright_of_the_day">দিনের উজ্জ্বলতার দিকে</string>
-    <string name="every">প্রতিটি </string>
+    <string name="every">"প্রতিটি "</string>
     <string name="paper_planes">Paper Planes</string>
     <string name="slow_tide">Slow Tide</string>
     <string name="made_for_you">আপনার জন্য তৈরি</string>
@@ -1042,9 +1043,9 @@
     <string name="background_vocals">ব্যাকগ্রাউন্ড ভোকাল</string>
     <string name="of_the_line">লাইনের %1$s%%</string>
     <string name="progress_line">অগ্রগতি রেখা</string>
-    <string name="split_light_under_the_line_being">যে লাইন গাওয়া হচ্ছে তার নিচে বর্ণালি আলো</string>
+    <string name="split_light_under_the_line_being">অগ্রগতি রেখা: যে লাইন গাওয়া হচ্ছে তার নিচে বর্ণালি আলো।</string>
     <string name="shadow">ছায়া</string>
-    <string name="helps_the_words_read_over_photos">ছবি আর চলমান কভারের ওপর শব্দ পড়তে সাহায্য করে</string>
+    <string name="helps_the_words_read_over_photos">ছায়া: ছবি আর চলমান কভারের ওপর শব্দ পড়তে সাহায্য করে।</string>
     <string name="capitals">বড় হাতের অক্ষর</string>
     <string name="every_line_in_capitals">প্রতিটি লাইন বড় হাতের অক্ষরে</string>
     <string name="the_line_being_sung">যে লাইন গাওয়া হচ্ছে</string>
@@ -1084,8 +1085,8 @@
     <string name="on_the_line_above_the_progress">চালু থাকলে, অগ্রগতি বারের ওপরের লাইন আর ইমারসিভ মোড এখানে বাছা স্টাইল, রং, পুরুত্ব আর বড় হাতের অক্ষরে লিরিক্স দেখায়। বন্ধ থাকলে, সেগুলো Prism-এর নিজের চেহারা রাখে।</string>
     <string name="moods_genres">মুড ও ঘরানা</string>
     <string name="best_fits_for_you_first">আপনার জন্য সবচেয়ে মানানসইগুলো আগে</string>
-    <string name="minimal_swipe_the_cover_for_the">মিনিমাল: পরের বা আগের গানের জন্য কভার সোয়াইপ করুন, আর এগোতে বা পেছাতে ডাবল-ট্যাপ করুন (নিচে জেসচার)। </string>
-    <string name="cover_tap_the_cover_for_the">কভার: কন্ট্রোলের জন্য কভারে ট্যাপ করুন; কয়েক সেকেন্ড পরে আবার লুকিয়ে যায়। </string>
+    <string name="minimal_swipe_the_cover_for_the">"মিনিমাল: পরের বা আগের গানের জন্য কভার সোয়াইপ করুন, আর এগোতে বা পেছাতে ডাবল-ট্যাপ করুন (নিচে জেসচার)। "</string>
+    <string name="cover_tap_the_cover_for_the">"কভার: কন্ট্রোলের জন্য কভারে ট্যাপ করুন; কয়েক সেকেন্ড পরে আবার লুকিয়ে যায়। "</string>
     <string name="tablets_and_phones_turned_sideways_keep">ট্যাবলেট আর আড়াআড়ি রাখা ফোনে পাশাপাশি প্লেয়ারই থাকে।</string>
     <string name="layout">লেআউট</string>
     <string name="tonearm">টোনআর্ম</string>
@@ -1249,6 +1250,7 @@
     <string name="t_1_min">&lt;১ মিনিট</string>
     <string name="d_min" formatted="false">%,d মিনিট</string>
     <string name="dh_dm" formatted="false">%,d ঘ %d মি</string>
+    <string name="d_h" formatted="false">%,d ঘ</string>
     <string name="show_minutes">মিনিট দেখান</string>
     <string name="show_hours">ঘণ্টা দেখান</string>
     <string name="prism_rewind">PRISM REWIND</string>
@@ -1258,8 +1260,8 @@
     <string name="the_30_days_before">তার আগের ৩০ দিনের</string>
     <string name="this_time_yesterday">গতকাল এই সময়ের</string>
     <string name="the_same_time_last_week">গত সপ্তাহের একই সময়ের</string>
-    <string name="rewind_2">Rewind · </string>
-    <string name="replay_4">Replay · </string>
+    <string name="rewind_2">"Rewind · "</string>
+    <string name="replay_4">"Replay · "</string>
     <string name="rewind_3">Rewind</string>
     <string name="my_prism">আমার Prism %1$s · %2$s</string>
     <string name="share_this_slide">এই স্লাইড শেয়ার করুন</string>
@@ -1346,7 +1348,7 @@
     <string name="lossless_playback">লসলেস প্লেব্যাক</string>
     <string name="lossless_playback_always_plays_the_best">লসলেস প্লেব্যাক সবসময় সেরা অডিও চালায়; কোয়ালিটি বাছতে এটি বন্ধ করুন</string>
     <string name="lossless_playback_and_data_saver">লসলেস প্লেব্যাক আর ডেটা সেভার</string>
-    <string name="normalize_volume_or_crossfade_songs">ভলিউম সমান করুন বা গান ক্রসফেড করুন</string>
+    <string name="normalize_volume_or_crossfade_songs">প্রতিটি গানে একই আওয়াজ বা গান ক্রসফেড করুন</string>
     <string name="translate_lyrics">লিরিক্স অনুবাদ করুন</string>
     <string name="pick_a_romanize_lyrics_option_first">আগে রোমান হরফে লিরিক্সের একটি বিকল্প বাছুন</string>
     <string name="lyrics_in_the_car">গাড়িতে লিরিক্স</string>
@@ -1696,11 +1698,11 @@
     <string name="data_saver">ডেটা সেভার</string>
     <string name="cellular_low_data">মোবাইল ডেটা কম ডেটা</string>
     <string name="sound">সাউন্ড</string>
-    <string name="normalize_volume">ভলিউম সমান করুন</string>
+    <string name="normalize_volume">প্রতিটি গানে একই আওয়াজ</string>
     <string name="loudness_lufs_level">লাউডনেস lufs মাত্রা</string>
     <string name="level">মাত্রা</string>
-    <string name="normalize_loudness_lufs_loud_quiet_broadcast">সমান করা লাউডনেস lufs জোরে আস্তে সম্প্রচার -14 -16 -23</string>
-    <string name="normalize_volume_level">ভলিউম সমান করার মাত্রা</string>
+    <string name="normalize_loudness_lufs_loud_quiet_broadcast">ভলিউম সমান করা লাউডনেস আওয়াজ lufs জোরে আস্তে সম্প্রচার -14 -16 -23</string>
+    <string name="normalize_volume_level">লাউডনেসের মাত্রা</string>
     <string name="albums_as_they_are">অ্যালবাম যেমন আছে</string>
     <string name="album_mode_normalize_album_gain">অ্যালবাম মোড সমান করা অ্যালবাম গেইন</string>
     <string name="measure_songs_on_mobile_data">মোবাইল ডেটায় গান মাপুন</string>
@@ -1885,7 +1887,7 @@
     <string name="backup_about">ব্যাকআপ ও সম্পর্কে</string>
     <string name="looks_colors_fonts_the_player_and">লুক, রং, ফন্ট, প্লেয়ার আর লিরিক্স, ট্যাব, হোম</string>
     <string name="lossless">লসলেস</string>
-    <string name="normalized">সমান করা</string>
+    <string name="normalized">একই জোরের শব্দ</string>
     <string name="translated">অনূদিত</string>
     <string name="style_2">%1$s স্টাইল · %2$s</string>
     <string name="swipes_and_taps_on_the_player">প্লেয়ারে সোয়াইপ আর ট্যাপ, নোটিফিকেশন আর গাড়ির বোতাম</string>
@@ -1920,7 +1922,7 @@
     <string name="a_minute_s_walk_through_prism">এক মিনিটে Prism ঘুরে দেখা</string>
     <string name="gpl_3_0_or_later_and">GPL-3.0-or-later, আর এটি যা দিয়ে তৈরি</string>
     <string name="design_gallery">ডিজাইন গ্যালারি</string>
-    <string name="every_component_of_the_redesign_in">নতুন ডিজাইনের প্রতিটি উপাদান, প্রতিটি অবস্থায়</string>
+    <string name="every_component_of_the_redesign_in">Prism-এর ডিজাইনের প্রতিটি অংশ, প্রতিটি অবস্থায়</string>
     <string name="on_prism_is_drawn_lightly">চালু: Prism হালকাভাবে আঁকা হচ্ছে</string>
     <string name="for_slower_phones_lighter_fewer_effects">ধীর ফোনের জন্য: হালকা, কম ইফেক্ট</string>
     <string name="pauses_every_feature_still_works_and">থামায়: %1$s। সব ফিচার তবুও কাজ করে, আর এটি বন্ধ করলে আপনার নিজের বাছাইগুলো আগের মতো ফিরে আসে।</string>
@@ -2003,7 +2005,6 @@
     <string name="playback_stops_for_a_moment">প্লেব্যাক কিছুক্ষণের জন্য থামে</string>
     <string name="your_launcher_may_take_a_moment">আপনার লঞ্চার আপডেট হতে একটু সময় নিতে পারে।</string>
     <string name="your_font_3">আপনার ফন্ট…</string>
-    <string name="each_kind_of_picture_can_have">প্রতিটি ধরনের ছবির নিজস্ব আকৃতি থাকতে পারে: তালিকার গান, অ্যালবাম আর প্লেলিস্ট, শিল্পী, আর প্লেয়ারের কভার। মিউজিক ভিডিও তার গোলাকার কোণ রাখে।</string>
     <string name="outlined">আউটলাইন</string>
     <string name="filled">ভরাট</string>
     <string name="just_its_outline">শুধু এর রেখা</string>
@@ -2015,7 +2016,7 @@
     <string name="font_text_size_corners_spacing_navigation">ফন্ট, লেখার আকার, কোণ, ব্যবধান, নেভিগেশন বার, ট্যাব, মিনি প্লেয়ার আর প্লেয়ারের স্টাইল Prism-এর শুরুর অবস্থায় ফিরে যাবে। আপনার রং, ব্যাকগ্রাউন্ড আর বাকি সবকিছু যেমন আছে তেমনই থাকবে।</string>
     <string name="more_room_swipe_down_from_the">আরও জায়গা; দেখতে ওপর থেকে নিচে সোয়াইপ করুন</string>
     <string name="the_clock_battery_and_notification_icons">Prism খোলা থাকার সময় ওপরের ঘড়ি, ব্যাটারি আর নোটিফিকেশন আইকন লুকানো থাকে। ওপরের প্রান্ত থেকে নিচে সোয়াইপ করলে কিছুক্ষণের জন্য দেখা যায়। ইমারসিভ মোড আর পূর্ণ স্ক্রিন ভিডিও আগের মতোই অন্য বারগুলোও লুকায়।</string>
-    <string name="never_shows_only_the_icons_words">কখনও নয় দেখায় শুধু আইকন; শুধু শব্দ দেখায় শুধু নাম।</string>
+    <string name="never_shows_only_the_icons_words">সবসময়: আইকন আর নাম। বাছাই করা: নাম শুধু আপনি যে ট্যাবে আছেন সেখানে। কখনও নয়: শুধু আইকন। শুধু শব্দ: শুধু নাম।</string>
     <string name="see_through_lets_the_page_show">স্বচ্ছ হলে বারের ভেতর দিয়ে পেজ দেখা যায়; ভরাট হলে লুকায়। ব্লার নিজে আসে কাচ থেকে (থিম ও রং → কাচ)।</string>
     <string name="slims_down_as_you_scroll">স্ক্রল করলে সরু হয়</string>
     <string name="swipe_sideways_on_a_tab_s">ট্যাবের পেজে পাশে সোয়াইপ করুন</string>
@@ -2034,7 +2035,7 @@
     <string name="from_prism_s_next_start">Prism পরের বার শুরু হলে।</string>
     <string name="cast_mark">কাস্ট চিহ্ন</string>
     <string name="they_come_back_with_a_tap">ভিডিওতে ট্যাপ করলে ফিরে আসে</string>
-    <string name="while_a_music_video_plays_the">মিউজিক ভিডিও চলার সময়, এর নিচের কন্ট্রোলগুলো কয়েক সেকেন্ড পরে সরে যায়, যাতে ভিডিও পুরো স্ক্রিন পায়। বিরতিতে সেগুলো থাকে।</string>
+    <string name="while_a_music_video_plays_the">সবসময় দেখানো: মিউজিক ভিডিওর নিচের কন্ট্রোলগুলো থাকে। কন্ট্রোল লুকান: মিউজিক ভিডিও চলার সময় সেগুলো কয়েক সেকেন্ড পরে সরে যায়, যাতে ভিডিও স্ক্রিন পায়; বিরতিতে থাকে। কন্ট্রোল ও বোতাম লুকান: ভিডিওর নিজের বোতামগুলোও ট্যাপের অপেক্ষায় থাকে।</string>
     <string name="opening_the_player_the_mini_player">প্লেয়ার খোলার সময় মিনি প্লেয়ারের কভার বড় হয়ে এতে মিশে যায়</string>
     <string name="instead_of_the_whole_player_sliding">পুরো প্লেয়ার ওপরে না সরে, কভার মিনি প্লেয়ার থেকে নিজের জায়গায় যাওয়ার সময় প্লেয়ারটি ধীরে দেখা দেয়। নড়াচড়া কমান চালু থাকলে নয়, আর রেকর্ড বা টেপ লেআউট, প্রান্ত পর্যন্ত আর্টওয়ার্ক বা ভিডিওর ক্ষেত্রেও নয়।</string>
     <string name="instead_of_the_time_left">বাকি সময়ের বদলে</string>
@@ -2076,7 +2077,7 @@
     <string name="none_yet">এখনও নেই</string>
     <string name="tap_to_remove_all">%1$s · %2$s · সব সরাতে ট্যাপ করুন</string>
     <string name="save_one_from_the_player_s">প্লেয়ারের ⋯ মেনু থেকে একটি সেভ করুন, আর এটি আর কখনও লোড করতে হবে না।</string>
-    <string name="tap_to_clear">%1$s · মুছতে ট্যাপ করুন</string>
+    <string name="tap_to_clear">%1$s · মুছুন</string>
     <string name="kept_up_to_400_mb_so">রাখা হয় (সর্বোচ্চ 400 MB) যাতে পরের বার সাথে সাথে শুরু হয়।</string>
     <string name="similar_music_when_the_queue_ends">সারি শেষ হলে একই রকম গান</string>
     <string name="prism_s_own_radio_picked_on">Prism-এর নিজের রেডিও, আপনি যা চালান, পছন্দ করেন আর রাখেন তা থেকে আপনার ফোনেই বাছাই করা</string>
@@ -2162,7 +2163,7 @@
     <string name="korean_japanese_russian_and_greek_are">কোরিয়ান, জাপানি, রুশ আর গ্রিক ফোনেই রোমান হরফে লেখা হয় (কারাওকেসহ শব্দে শব্দে); অন্য লিপি Google Translate দিয়ে, যাকে শুধু লিরিক্সের লেখা পাঠানো হয়। একটি গানের জন্য প্লেয়ারের ⋯ মেনু থেকে চালু বা বন্ধ করুন।</string>
     <string name="so_other_players_show_them_too">যাতে অন্য প্লেয়ারও সেগুলো দেখায়</string>
     <string name="synced_lyrics_go_into_your_flac">সিঙ্ক করা লিরিক্স আপনার FLAC, MP3 আর M4A (AAC, ALAC) ফাইলের ট্যাগে যায় (LRC হিসেবে): লোকাল ফাইল, আর গানের জন্য চালানো লসলেস ফাইল। আগে সেভ করা লিরিক্স ব্যবহার হয়, বাকিগুলো খোঁজা হয়। কোনো ফাইল বদলানোর আগে Android একবার জিজ্ঞেস করে। একটি গানের জন্য তার ⋯ মেনু ব্যবহার করুন।</string>
-    <string name="tried_top_to_bottom_hold_one">ওপর থেকে নিচে চেষ্টা করা হয়; সরাতে একটি ধরে রাখুন। প্লেয়ারের ⋯ থেকে প্রতিটি গানের সোর্স বদলান।</string>
+    <string name="tried_top_to_bottom_hold_one">ওপর থেকে নিচে চেষ্টা করা হয়; সরাতে একটি ধরে রাখুন। প্লেয়ারের ⋯ থেকে প্রতিটি গানের সোর্স বদলান। সেখানে গানের লিরিক্স নিজেও সিঙ্ক করতে পারেন।</string>
     <string name="on_the_car_s_player">গাড়ির প্লেয়ারে</string>
     <string name="in_place_of_the_song_title">গানের শিরোনাম আর কভারের জায়গায়। গাড়ির লিরিক্স বোতামও এগুলো চালু-বন্ধ করে।</string>
     <string name="lyrics_on_the_cover_only">শুধু কভারে লিরিক্স</string>
@@ -2187,7 +2188,7 @@
     <string name="songs_you_ll_likely_play_ready">যে গান সম্ভবত চালাবেন, অফলাইনের জন্য তৈরি</string>
     <string name="one_space_for_music_on_your">আপনার ফোনে গানের জন্য একটিই জায়গা: যে গান স্ট্রিম করেন তা থেকে যায়, তাই আবার চালালে সাথে সাথে শুরু হয় আর ডেটা লাগে না, আর যে গানগুলো সম্ভবত এরপর চালাবেন সেগুলো আগে থেকে একটু একটু করে ডাউনলোড হয়। ভরে গেলে, যে গানগুলোতে ফেরার সম্ভাবনা সবচেয়ে কম সেগুলো জায়গা ছেড়ে দেয়। আপনি যা চালান, শেষ করেন, স্কিপ করেন আর পছন্দ করেন তা থেকে আপনার ফোনেই শেখে। বন্ধ থাকলে শুধু আপনার চালানো গান রাখে।</string>
     <string name="space_to_use_2">ব্যবহারের জায়গা: %1$s</string>
-    <string name="it_stops_when_storage_runs_low"> (স্টোরেজ কমে গেলে থেমে যায়)</string>
+    <string name="it_stops_when_storage_runs_low">" (স্টোরেজ কমে গেলে থেমে যায়)"</string>
     <string name="your_own_downloads_stay">আপনার নিজের ডাউনলোড থাকবে</string>
     <string name="removes_the_songs_it_downloaded_ahead">আগে থেকে ডাউনলোড করা গান আর স্ট্রিমিং থেকে রাখা গানগুলো সরিয়ে দেয়।</string>
     <string name="downloaded_songs_keep_theirs">ডাউনলোড করা গান নিজেদেরটা রাখে</string>
@@ -2202,9 +2203,9 @@
     <string name="looked_up_as_each_song_starts">প্রতিটি গান শুরু হলে খোঁজা হয়</string>
     <string name="only_once_you_open_the_lyrics">শুধু লিরিক্স খুললে</string>
     <string name="off_prism_doesn_t_look_up">বন্ধ থাকলে, আপনি না খোলা পর্যন্ত (প্লেয়ারের লিরিক্স, ইমারসিভ মোড বা সোর্সের তালিকা) Prism মোবাইল ডেটায় লিরিক্স খোঁজে না। ফোনে আগে সেভ করা লিরিক্স তবুও দেখায়, আর Wi-Fi-তে কিছুই বদলায় না।</string>
-    <string name="saved_covers_play_either_way">সেভ করা কভার যেকোনো অবস্থায় চলে</string>
-    <string name="otherwise_they_wait_for_wi_fi">নইলে সেগুলো Wi-Fi-এর অপেক্ষা করে</string>
-    <string name="for_normalize_volume_and_crossfade_1">ভলিউম সমান করা আর ক্রসফেডের জন্য, প্রতি গানে 1–4 MB</string>
+    <string name="saved_covers_play_either_way">সেভ করা কভার যেকোনো অবস্থায় চলে।</string>
+    <string name="otherwise_they_wait_for_wi_fi">বন্ধ থাকলে: সেগুলো Wi-Fi-এর অপেক্ষা করে।</string>
+    <string name="for_normalize_volume_and_crossfade_1">প্রতিটি গানে একই আওয়াজ আর ক্রসফেডের জন্য, প্রতি গানে 1–4 MB</string>
     <string name="normalize_volume_and_crossfade_measure_each">একই আওয়াজ আর ক্রসফেড প্রতিটি গান একবার মাপে: এর আওয়াজ, এর বাজনা কীভাবে শুরু ও শেষ হয়, এর বিট। আপনার ফোনে থাকা গান সেখান থেকেই মাপা হয়। বন্ধ থাকলে বাকিগুলো Wi-Fi-এর অপেক্ষা করে।</string>
     <string name="a_few_mb_a_song">প্রতি গানে কয়েক MB</string>
     <string name="sing_needs_each_song_whole_on">গলা মেলানোর জন্য প্রতিটি গান পুরোটা ফোনে থাকা দরকার। বন্ধ থাকলে, গানটি ডাউনলোড করা বা আগে পুরো চালানো না থাকলে এটি Wi-Fi-এর অপেক্ষা করে।</string>
@@ -2221,7 +2222,7 @@
     <string name="this_copy_of_prism_was_built">Prism-এর এই কপিটি Last.fm ছাড়া তৈরি।</string>
     <string name="opens_last_fm_to_let_prism">Prism-কে স্ক্রবল করতে দিতে Last.fm খোলে</string>
     <string name="connected_as">%1$s হিসেবে কানেক্ট করা</string>
-    <string name="waiting_to_send"> · %1$sটি পাঠানোর অপেক্ষায়</string>
+    <string name="waiting_to_send">" · %1$sটি পাঠানোর অপেক্ষায়"</string>
     <string name="a_b_c_goes_to_last">\"A, B ও C\" Last.fm-এ যায় A হিসেবে</string>
     <string name="last_fm_matches_one_artist_per">Last.fm প্রতি গানে একজন শিল্পী মেলায়; অতিথি শিল্পীসহ গান প্রায়ই মেলে না যতক্ষণ না শুধু মূল শিল্পীর নামে পাঠানো হয়।</string>
     <string name="liking_here_loves_it_on_last">এখানে পছন্দ করলে Last.fm-এ Love হয়</string>
@@ -2250,7 +2251,7 @@
     <string name="software_spatial_audio_a_wider_stage">সফটওয়্যার স্প্যাশিয়াল অডিও: আরও চওড়া মঞ্চ, মাথার বাইরে রাখা সাউন্ড আর ঘরের অনুভূতি। Prism-এ বিল্ট-ইন, তাই Dolby Atmos বা স্প্যাশিয়াল অডিও হার্ডওয়্যার লাগে না।</string>
     <string name="t_10_bands_your_presets_headphone_correction">১০টি ব্যান্ড, আপনার প্রিসেট, হেডফোন সংশোধন</string>
     <string name="how_the_ending_song_goes_down">ক্রসফেডের সময় শেষ হতে থাকা গান কীভাবে কমে আর পরেরটি কীভাবে বাড়ে। ওপরে উঠতে থাকা রেখাটি পরের গান।</string>
-    <string name="how_loud_normalize_volume_makes_every">প্রতিটি গান কতটা জোরে করা হয়। জোরে মানায় শব্দময় জায়গা আর আস্তে ইয়ারবাডে; সম্প্রচার বড় মুহূর্তের জন্য সবচেয়ে বেশি জায়গা রাখে। গান সর্বোচ্চ 6 dB পর্যন্ত বাড়ানো হয়।</string>
+    <string name="how_loud_normalize_volume_makes_every">আপনার বাছাই ঠিক করে প্রতিটি গান কতটা জোরে করা হবে। জোরে মানায় শব্দময় জায়গা আর আস্তে ইয়ারবাডে; সম্প্রচার বড় মুহূর্তের জন্য সবচেয়ে বেশি জায়গা রাখে। গান সর্বোচ্চ 6 dB পর্যন্ত বাড়ানো হয়।</string>
     <string name="like_spotify_and_youtube">, Spotify আর YouTube-এর মতো</string>
     <string name="like_apple_music">, Apple Music-এর মতো</string>
     <string name="like_tv_and_radio">, টিভি আর রেডিওর মতো</string>
@@ -2278,7 +2279,7 @@
     <string name="join_2">যোগ দিন</string>
     <string name="joining">%1$s-এ যোগ দেওয়া হচ্ছে…</string>
     <string name="friends_open_listen_together_in_prism">বন্ধুরা একই Wi-Fi-তে Prism-এ একসাথে শুনুন খুলে, আপনার সেশনে ট্যাপ করে এই কোডটি লিখবেন।</string>
-    <string name="not_showing_up_for_them_they">তাঁদের কাছে দেখাচ্ছে না? তাঁরা যোগ দিতে পারেন এটি দিয়ে: </string>
+    <string name="not_showing_up_for_them_they">"তাঁদের কাছে দেখাচ্ছে না? তাঁরা যোগ দিতে পারেন এটি দিয়ে: "</string>
     <string name="play_something_and_everyone_hears_it">কিছু চালান, সবাই শুনবে</string>
     <string name="everyone_in_the_session_hears_this">সেশনের সবাই এটি শুনছেন</string>
     <string name="listening_2">শুনছেন (%1$s)</string>
@@ -2287,7 +2288,7 @@
     <string name="play_pause_and_skip_from_their">তাঁদের ফোন থেকেও চালানো, বিরতি আর স্কিপ। তাঁরা সবসময় গান যোগ করতে পারেন।</string>
     <string name="end_session">সেশন শেষ করুন</string>
     <string name="s_session">%1$s-এর সেশন</string>
-    <string name="listening_3"> · %1$s জন শুনছেন</string>
+    <string name="listening_3">" · %1$s জন শুনছেন"</string>
     <string name="play_here_too">এখানেও চালান</string>
     <string name="the_same_music_plays_on_this">একই গান এই ফোনে চলে, %1$s-এর সাথে তাল মিলিয়ে। বন্ধ: শুধু তাঁদের সারিতে গান যোগ করুন।</string>
     <string name="out_of_step">তাল কেটে গেছে</string>
@@ -2353,10 +2354,10 @@
     <string name="phone_speaker">ফোনের স্পিকার</string>
     <string name="bluetooth">Bluetooth</string>
     <string name="wired">তারযুক্ত</string>
-    <string name="playing"> · চলছে</string>
+    <string name="playing">" · চলছে"</string>
     <string name="prism_devices">Prism ডিভাইস</string>
     <string name="bring_here">এখানে আনুন</string>
-    <string name="connecting"> · কানেক্ট হচ্ছে…</string>
+    <string name="connecting">" · কানেক্ট হচ্ছে…"</string>
     <string name="none_found_they_show_here_when">কিছু পাওয়া যায়নি। Google Cast (Chromecast, Google TV) বা DLNA / UPnP (প্রায়ই মিডিয়া শেয়ারিং বলা হয়) সহ এই Wi-Fi-তে থাকলে এখানে দেখা যায়।</string>
     <string name="translation_unavailable_right_now_prism_will">এখন অনুবাদ পাওয়া যাচ্ছে না। Prism কিছুক্ষণ পরে আবার চেষ্টা করবে।</string>
     <string name="open_lyrics">লিরিক্স খুলুন</string>
@@ -2369,7 +2370,7 @@
     <string name="no_lyrics_for_this_track">এই ট্র্যাকের কোনো লিরিক্স নেই</string>
     <string name="change_lyrics_source">লিরিক্সের সোর্স বদলান</string>
     <string name="lyrics_from">%1$s থেকে লিরিক্স</string>
-    <string name="karaoke"> · কারাওকে</string>
+    <string name="karaoke">" · কারাওকে"</string>
     <string name="downloading_japanese_kanji_readings">জাপানি কাঞ্জির উচ্চারণ ডাউনলোড হচ্ছে… %1$s%%</string>
     <string name="couldn_t_download_the_japanese_kanji">জাপানি কাঞ্জির উচ্চারণ ডাউনলোড করা যায়নি। আবার চেষ্টা করতে ট্যাপ করুন</string>
     <string name="better_romaji_for_japanese_tap_to">জাপানির জন্য আরও ভালো রোমাজি: উচ্চারণের ডেটা ডাউনলোড করতে ট্যাপ করুন (13 MB)</string>
@@ -2383,7 +2384,7 @@
     <string name="time_synced_lines">সময় মেলানো লাইন</string>
     <string name="plain_text">সাধারণ লেখা</string>
     <string name="not_available_for_this_song">এই গানের জন্য পাওয়া যায় না</string>
-    <string name="censored"> · সেন্সর করা</string>
+    <string name="censored">" · সেন্সর করা"</string>
     <string name="search_with_another_title">অন্য শিরোনাম দিয়ে সার্চ করুন</string>
     <string name="looking_up">\"%1$s\" খোঁজা হচ্ছে</string>
     <string name="when_the_lyrics_are_listed_under">যখন লিরিক্স অন্য নামে তালিকাভুক্ত থাকে</string>
@@ -2416,17 +2417,17 @@
     <string name="source">সোর্স</string>
     <string name="video_id">ভিডিও আইডি</string>
     <string name="stream">স্ট্রিম</string>
-    <string name="t_2f_mb" formatted="false"> · %.2f MB</string>
+    <string name="t_2f_mb" formatted="false">" · %.2f MB"</string>
     <string name="format">ফরম্যাট</string>
     <string name="hz_ch">%1$s Hz · %2$s চ্যানেল</string>
     <string name="output">আউটপুট</string>
     <string name="hz">%1$s @ %2$s Hz</string>
-    <string name="offload"> · অফলোড</string>
+    <string name="offload">" · অফলোড"</string>
     <string name="device">ডিভাইস</string>
     <string name="spatializer">স্প্যাশিয়ালাইজার</string>
     <string name="t_1f_lufs" formatted="false">%.1f LUFS</string>
     <string name="t_1f_db_youtube" formatted="false">%.1f dB (YouTube)</string>
-    <string name="gain_1f_db" formatted="false"> · গেইন %.1f dB</string>
+    <string name="gain_1f_db" formatted="false">" · গেইন %.1f dB"</string>
     <string name="effects">ইফেক্ট</string>
     <string name="buffer">বাফার</string>
     <string name="t_1f_s_d_kbps_est" formatted="false">%.1f সে. · আনুমানিক %d kbps</string>
@@ -2641,7 +2642,7 @@
     <string name="settings_playback_sound">সেটিংস → প্লেব্যাক, আর সেটিংস → সাউন্ড ও কোয়ালিটি।</string>
     <string name="speed_pitch_slowed_sped_up_or">গতি ও পিচ: ধীর, দ্রুত, বা যেকোনো স্কেল, প্লেয়ারের ⋯ থেকে</string>
     <string name="how_songs_cross_in_a_crossfade">ক্রসফেডে গান কীভাবে মেশে, পরেরটি যেখানে আসে সেখানে চিহ্ন, আর মিশে যাওয়া কভার</string>
-    <string name="normalize_volume_s_level_and_albums">ভলিউম সমান করার মাত্রা, আর অ্যালবাম যেমন আছে তেমন রাখা</string>
+    <string name="normalize_volume_s_level_and_albums">প্রতিটি গানে একই আওয়াজ: এর মাত্রা, আর অ্যালবাম যেমন আছে তেমন রাখা</string>
     <string name="your_own_equalizer_presets_shared_as">আপনার নিজের ইকুয়ালাইজার প্রিসেট, কোড হিসেবে শেয়ার করা, একটি গাড়ির জন্য আর একটি ইয়ারবাডের জন্য</string>
     <string name="fades_for_the_sleep_timer_and">স্লিপ টাইমার আর বিরতি ও প্লে-র জন্য ফেড</string>
     <string name="liked_how_prism_1_6_looked">Prism 1.6 দেখতে যেমন ছিল পছন্দ করতেন? এটি ফিরে এসেছে, একটি বিকল্প হিসেবে।</string>
@@ -2701,7 +2702,7 @@
     <string name="sort">সাজান</string>
     <string name="no_matches">কিছু মেলেনি</string>
     <string name="nothing_in_matches">%1$s-এ \"%2$s\"-এর সাথে কিছু মেলেনি</string>
-    <string name="yet_more_songs_are_still_loading"> এখনও — আরও গান লোড হচ্ছে।</string>
+    <string name="yet_more_songs_are_still_loading">" এখনও — আরও গান লোড হচ্ছে।"</string>
     <string name="no_songs">কোনো %1$s গান নেই</string>
     <string name="nothing_here_yet">এখানে এখনও কিছু নেই</string>
     <string name="start_radio">রেডিও শুরু করুন</string>
@@ -2827,7 +2828,7 @@
     <string name="ones_that_aren_t_connected_yet">যেগুলো এখনও কানেক্ট হয়নি</string>
     <string name="one_moment">এক মুহূর্ত…</string>
     <string name="move_the_music_there">গান সেখানে সরান</string>
-    <string name="pairs_the_first_time"> · প্রথমবার পেয়ার হয়</string>
+    <string name="pairs_the_first_time">" · প্রথমবার পেয়ার হয়"</string>
     <string name="stop_casting">কাস্টিং থামান</string>
     <string name="the_music_pauses_pick_this_phone">গান থেমে যায়; এখানে চালিয়ে যেতে এই ফোন বাছুন</string>
     <string name="looking_on_this_wi_fi">এই Wi-Fi-তে খোঁজা হচ্ছে…</string>
@@ -2897,10 +2898,10 @@
     <string name="couldn_t_start">%1$s শুরু করা যায়নি</string>
     <string name="point_at_a_prism_look_s">Prism লুকের কোডের দিকে ধরুন</string>
     <string name="hosting_code">হোস্ট করছেন · কোড %1$s</string>
-    <string name="t_1_listening"> · ১ জন শুনছেন</string>
+    <string name="t_1_listening">" · ১ জন শুনছেন"</string>
     <string name="with">%1$s-এর সাথে</string>
-    <string name="adding_songs"> · গান যোগ হচ্ছে</string>
-    <string name="out_of_step_2"> · তাল কেটে গেছে</string>
+    <string name="adding_songs">" · গান যোগ হচ্ছে"</string>
+    <string name="out_of_step_2">" · তাল কেটে গেছে"</string>
     <string name="open_listen_together">একসাথে শুনুন খুলুন</string>
     <string name="connected_to_last_fm_as">Last.fm-এ %1$s হিসেবে কানেক্ট হয়েছে</string>
     <string name="last_fm_didn_t_connect_try">Last.fm কানেক্ট হয়নি। সেটিংস থেকে আবার চেষ্টা করুন।</string>
@@ -2947,7 +2948,7 @@
     <string name="wouldn_t_play">চলেনি</string>
     <string name="min">%1$s মিনিট</string>
     <string name="downloaded_2">%1$s ডাউনলোড করা</string>
-    <string name="pages_2">%1$sটি পেজ: </string>
+    <string name="pages_2">"%1$sটি পেজ: "</string>
     <string name="offline">%1$s অফলাইন</string>
     <string name="copy_2">%1$s কপি</string>
     <string name="hr">%1$s ঘণ্টা</string>
@@ -2958,7 +2959,7 @@
     <string name="light_2">%1$s আলো</string>
     <string name="dp">%1$s dp</string>
     <string name="kbps">%1$s %2$s kbps</string>
-    <string name="by"> %1$s-এর</string>
+    <string name="by">" %1$s-এর"</string>
     <string name="kbps_2">%1$s kbps</string>
     <string name="itag">itag %1$s</string>
     <string name="client">ক্লায়েন্ট %1$s</string>
@@ -2980,11 +2981,11 @@
     <string name="normal">সাধারণ</string>
     <string name="low">নিম্ন</string>
     <string name="karaoke_2">কারাওকে</string>
-    <string name="the_line_on_the_cover_art">কভার আর্টে লাইন, শব্দে শব্দে আলোকিত হয়, আর শিরোনাম হিসেবে (যদি না শিরোনাম রাখা হয়)</string>
+    <string name="the_line_on_the_cover_art">শব্দে শব্দে, কভারে</string>
     <string name="line_by_line">লাইন ধরে ধরে</string>
-    <string name="the_current_and_next_line_on">কভার আর্টে বর্তমান আর পরের লাইন, আর শিরোনাম হিসেবে (যদি না শিরোনাম রাখা হয়)</string>
+    <string name="the_current_and_next_line_on">এই লাইন আর পরেরটা, কভারে</string>
     <string name="title_only">শুধু শিরোনাম</string>
-    <string name="the_current_line_in_place_of">গানের শিরোনামের জায়গায় বর্তমান লাইন; কভার যেমন আছে তেমনই থাকে</string>
+    <string name="the_current_line_in_place_of">গানের শিরোনামের জায়গায় লাইন</string>
     <string name="better_lyrics">Better Lyrics</string>
     <string name="apple_music_s_lyrics_word_by">Apple Music-এর লিরিক্স · শব্দে শব্দে</string>
     <string name="lyricsplus">LyricsPlus</string>
@@ -3000,7 +3001,7 @@
     <string name="unison">Unison</string>
     <string name="lyrics_listeners_submit_few_songs_so">শ্রোতাদের জমা দেওয়া লিরিক্স · এখনও কম গান</string>
     <string name="prism_music">Prism Music</string>
-    <string name="lyricfind_lines_or_plain">YouTube Music-এর মাধ্যমে LyricFind-এর লিরিক্স · লাইন বা সাধারণ</string>
+    <string name="lyricfind_lines_or_plain">লাইন বা সাধারণ লেখা</string>
     <string name="genius">Genius</string>
     <string name="plain_text_also_fills_in_starred">সাধারণ লেখা · তারা দিয়ে ঢাকা শব্দও পূরণ করে</string>
     <string name="both">দুটোই</string>
@@ -3038,7 +3039,7 @@
     <string name="bold">বোল্ড</string>
     <string name="wide">চওড়া</string>
     <string name="ink">সাদামাটা</string>
-    <string name="the_light">আলো</string>
+    <string name="the_light">আপনার আলো</string>
     <string name="when_you_leave_prism">Prism ছেড়ে গেলে</string>
     <string name="only_with_its_button">শুধু এর বোতাম দিয়ে</string>
     <string name="albums_playlists">অ্যালবাম ও প্লেলিস্ট</string>
@@ -3486,6 +3487,10 @@
         <item quantity="one">%dটি গান বাছা হয়েছে</item>
         <item quantity="other">%dটি গান বাছা হয়েছে</item>
     </plurals>
+    <plurals name="n_phone_songs_left_out">
+        <item quantity="one">আপনার ফোনের %dটি গান বাদ পড়েছে: YouTube Music এটি রাখতে পারে না</item>
+        <item quantity="other">আপনার ফোনের %dটি গান বাদ পড়েছে: YouTube Music এগুলো রাখতে পারে না</item>
+    </plurals>
     <plurals name="n_downloads_failed">
         <item quantity="one">%dটি ডাউনলোড ব্যর্থ</item>
         <item quantity="other">%dটি ডাউনলোড ব্যর্থ</item>
@@ -3546,6 +3551,10 @@
         <item quantity="one">বার চালানো</item>
         <item quantity="other">বার চালানো</item>
     </plurals>
+    <plurals name="minutes_word">
+        <item quantity="one">মিনিট</item>
+        <item quantity="other">মিনিট</item>
+    </plurals>
     <plurals name="songs_word">
         <item quantity="one">গান</item>
         <item quantity="other">গান</item>
@@ -3575,8 +3584,8 @@
         <item quantity="other">%sটি ফাইলের লিরিক্স আনা হচ্ছে…</item>
     </plurals>
     <plurals name="n_playlists_couldn_t_be_read">
-        <item quantity="one"> (%sটি প্লেলিস্ট পড়া যায়নি)</item>
-        <item quantity="other"> (%sটি প্লেলিস্ট পড়া যায়নি)</item>
+        <item quantity="one">" (%sটি প্লেলিস্ট পড়া যায়নি)"</item>
+        <item quantity="other">" (%sটি প্লেলিস্ট পড়া যায়নি)"</item>
     </plurals>
     <plurals name="taste_match_n_songs">
         <item quantity="one">%1$s%% রুচির মিল · %2$sটি গান</item>
@@ -3785,6 +3794,10 @@
         <item quantity="one">%sটি গান ডাউনলোড হচ্ছে</item>
         <item quantity="other">%sটি গান ডাউনলোড হচ্ছে</item>
     </plurals>
+    <plurals name="removing_n_downloads">
+        <item quantity="one">%sটি ডাউনলোড সরানো হচ্ছে</item>
+        <item quantity="other">%sটি ডাউনলোড সরানো হচ্ছে</item>
+    </plurals>
     <string name="kind_song">গান</string>
     <string name="kind_video">ভিডিও</string>
     <string name="kind_album">অ্যালবাম</string>
@@ -3885,8 +3898,8 @@
     <string name="lyrics_earlier">%1$s · লিরিক্স আগে</string>
     <string name="lyrics_later">%1$s · লিরিক্স পরে</string>
     <plurals name="on_n_screens">
-        <item quantity="one"> %sটি স্ক্রিনে</item>
-        <item quantity="other"> %sটি স্ক্রিনে</item>
+        <item quantity="one">" %sটি স্ক্রিনে"</item>
+        <item quantity="other">" %sটি স্ক্রিনে"</item>
     </plurals>
     <string name="on_discord">Discord-এ চালু</string>
     <string name="it_didn_t_load">লোড হয়নি</string>
@@ -3912,7 +3925,7 @@
     <string name="off_a_page_changes_at_once">বন্ধ থাকলে পেজ সঙ্গে সঙ্গে বদলায়, তাই ট্যাপ মিলিয়ে যাওয়া পেজে পড়ে না।</string>
     <string name="fades_between_screens_keywords">অ্যানিমেশন ট্রানজিশন ফেড স্ক্রিন পেজ ট্যাব</string>
     <string name="hide_status_bar_on_the_player">শুধু প্লেয়ারে লুকান</string>
-    <string name="only_while_the_player_its_lyrics">শুধু যখন প্লেয়ার, এর লিরিক্স বা কিউ খোলা থাকে</string>
+    <string name="only_while_the_player_its_lyrics">প্লেয়ারে লুকানো: শুধু যখন প্লেয়ার, এর লিরিক্স বা সারি খোলা থাকে।</string>
     <string name="volume_bar_like_the_progress_bar">ভলিউম বার প্রগ্রেস বারের মতো</string>
     <string name="same_style_and_thickness">প্রগ্রেস বারের স্টাইল ও পুরুত্ব</string>
     <string name="handle_at_the_top">উপরে হ্যান্ডেল</string>
@@ -4000,7 +4013,7 @@
     <string name="trim_silence_info">গান: শুধু প্রথম শব্দের আগের আর শেষ শব্দের পরের নীরবতা বাদ যায়, গানের ভেতরের কোনো বিরতি কখনো নয়। পডকাস্ট: লম্বা বিরতিগুলোও ছোট করা হয়।</string>
     <string name="automatic_plain">স্বয়ংক্রিয়</string>
     <string name="fixed_length">নির্দিষ্ট দৈর্ঘ্য</string>
-    <string name="crossfade_choice_info">বন্ধ: গান একটার পর একটা চলে। স্বয়ংক্রিয়: প্রতিটি ক্রসফেড গানগুলো কীভাবে শেষ আর শুরু হয় তার সঙ্গে মিলিয়ে হয়। নির্দিষ্ট দৈর্ঘ্য: প্রতিবার একই দৈর্ঘ্য।</string>
+    <string name="crossfade_choice_info">বন্ধ: গান একটার পর একটা চলে, শুধু যেগুলো আপনি নিজে বানিয়েছেন সেই ট্রানজিশন ছাড়া। স্বয়ংক্রিয়: প্রতিটি ক্রসফেড গানগুলো কীভাবে শেষ আর শুরু হয় তার সঙ্গে মিলিয়ে হয়। নির্দিষ্ট দৈর্ঘ্য: প্রতিবার একই দৈর্ঘ্য।</string>
     <string name="stopping_and_pausing">থামানো আর বিরতি</string>
     <string name="same_loudness_for_every_song">প্রতিটি গানে একই আওয়াজ</string>
     <string name="as_each_song_was_mastered">প্রতিটি গান যেভাবে মাস্টার করা হয়েছিল</string>
@@ -4029,7 +4042,7 @@
     <string name="lines_timed_as_a_whole_move_too">পুরো লাইন ধরে সময় মেলানো লাইনও নড়ে</string>
     <string name="word_by_word_on_every_line_info">কিছু লিরিক্সের সময় শব্দ ধরে নয়, লাইন ধরে মেলানো। চালু থাকলে তাদের শব্দের সময় শব্দের দৈর্ঘ্য অনুযায়ী ঠিক হয়, যেভাবে কারাওকে স্ক্রিন একটি লাইন ভরে; বন্ধ থাকলে এমন লাইন একবারে জ্বলে ওঠে।</string>
     <string name="with_color_fills_white_fills_with_your_light">রং ভরে ওঠে-র সঙ্গে সাদা শব্দগুলোকে আপনার আলোয় ভরে।</string>
-    <string name="glow_round_the_words">গাওয়া শব্দগুলোর চারপাশে নরম আলো</string>
+    <string name="glow_round_the_words">আভা: গাওয়া শব্দগুলোর চারপাশে নরম আলো।</string>
     <string name="glow_needs_android_12_or_later">আভার জন্য Android 12 বা পরের সংস্করণ লাগে; এই ফোনে শব্দে আভা দেখা যায় না।</string>
     <string name="on_the_player">প্লেয়ারে</string>
     <string name="lyrics_animation_keywords">লিরিক্স অ্যানিমেশন নড়াচড়া সুইপ ভরা মোটা বোল্ড টাইপরাইটার কারাওকে স্থির কোনোটি নয় lyrics animation</string>
@@ -4243,7 +4256,7 @@
     <string name="own_files_keywords">mp3 aac m4a ogg opus লোকাল নিজের ফাইল গানের ফাইল মিউজিক স্ট্রিমের বদলে অফলাইন</string>
     <string name="x_from_your_file">%1$s, আপনার ফাইল থেকে</string>
     <string name="n_from_your_own_song_files">আপনার নিজের গানের ফাইল থেকে %1$sটি</string>
-    <string name="your_own_song_files_stay"> আপনার নিজের %1$sটি গানের ফাইলও ফোনে থেকে যায়।</string>
+    <string name="your_own_song_files_stay">" আপনার নিজের %1$sটি গানের ফাইলও ফোনে থেকে যায়।"</string>
     <string name="mini_player_s_play_pause">মিনি প্লেয়ারের চালান/বিরতি</string>
     <string name="play_pause_button">চালান/বিরতি বোতাম</string>
     <string name="the_player_and_your_phone_s_controls_still_have_it">প্লেয়ার আর আপনার ফোনের কন্ট্রোলে এটি থেকেই যায়</string>
@@ -4254,7 +4267,7 @@
     <string name="crossfade_shape_info">বারের শেষ অংশ গানটি যেভাবে মিলিয়ে যায় সেই আকার নেয়, আর পরের গানের বার সেটি যেভাবে ফুটে ওঠে সেভাবে বেড়ে ওঠে, আপনার ক্রসফেডের ধরন অনুযায়ী (প্লেব্যাক → ক্রসফেড)। শুধু যখন ক্রসফেড আসছে: অ্যালবামের ট্র্যাকগুলোর মাঝে নয়, কাস্ট করার সময় নয়, পর্ব বা লাইভ স্ট্রিমে নয়। স্বয়ংক্রিয় দৈর্ঘ্যে ব্লেন্ডটা ঠিক হয়ে গেলে এটি দেখায়। ওয়েভফর্ম আর রিবন এর বদলে চিহ্নটাই রাখে।</string>
     <string name="imp_title">আপনার ইতিহাস নিয়ে আসুন</string>
     <string name="imp_subtitle">Spotify, YouTube Music আর Last.fm থেকে, এই ফোনেই পড়া হয়</string>
-    <string name="imp_row_detail">Spotify, YouTube Music, Last.fm</string>
+    <string name="imp_row_detail">Spotify, YouTube Music বা Last.fm থেকে</string>
     <string name="imp_group_info">Spotify-এর ডেটা ডাউনলোড থেকে আপনার প্লে, পছন্দের গান আর প্লেলিস্ট, Google Takeout থেকে আপনার YouTube Music ইতিহাস, অথবা আপনার Last.fm স্ক্রবল নিয়ে আসুন। ফাইলগুলো এই ফোনেই পড়া হয়; প্রতিটি গান খুঁজে পেতে Prism সেটি সার্চ করে, ঠিক যেমন তার সার্চ করে।</string>
     <string name="imp_keywords">ইমপোর্ট spotify ডেটা ডাউনলোড takeout google youtube music ইতিহাস last.fm স্ক্রবল পছন্দের গান প্লেলিস্ট ট্রান্সফার স্থানান্তর</string>
     <string name="imp_bring_from">কোথা থেকে আনবেন</string>
@@ -4782,13 +4795,13 @@
     <string name="lock_screen_detail">গান চলার সময় লক স্ক্রিনে Prism-এর নিজের প্লেয়ার</string>
     <string name="lock_screen_info">লক থাকা অবস্থায় যা দেখা যায় এটা তার জায়গা নেয়, শুধু যখন কিছু চলছে, আর শুধু যা চলছে তা নিয়ন্ত্রণ করতে পারে: এখান থেকে লাইব্রেরি, সার্চ বা সেটিংস খোলা যায় না। আনলক করলে এটা বন্ধ হয় আর আপনি যেখানে ছিলেন সেখানেই থাকেন। Android-এর নিজের মিডিয়া কন্ট্রোল যেমন আছে তেমনই থাকে। কল আর অ্যালার্ম এর উপরে থাকে।</string>
     <string name="lock_screen_keywords">লক স্ক্রিন প্লেয়ার লক কীগার্ড কভার লিরিক্স ঘড়ি সোয়াইপ আনলক অন্যান্য অ্যাপের উপরে মিডিয়া কন্ট্রোল সীমাবদ্ধ প্রত্যাখ্যান অ্যাপের তথ্য</string>
-    <string name="lock_screen_needs_permission">গান চলার সময় নিজে থেকে আসতে এটার \"অন্যান্য অ্যাপের উপরে দেখান\" দরকার। Prism এটা দিয়ে কখনো অন্য অ্যাপের উপর কিছু আঁকে না।</string>
+    <string name="lock_screen_needs_permission">গান চলার সময় নিজে থেকে আসতে এটার \"অন্যান্য অ্যাপের উপরে দেখান\" দরকার। লক স্ক্রিন এটা দিয়ে কখনো অন্য অ্যাপের উপর কিছু আঁকে না।</string>
     <string name="lock_screen_allow">অনুমতি দিন</string>
     <string name="lock_screen_allow_step">2. অনুমতি দিন</string>
     <string name="lock_screen_allow_detail">Android-এর তালিকা খোলে: Prism খুঁজে চালু করুন</string>
     <string name="lock_screen_allow_info">Android ব্যাকগ্রাউন্ডে কোনো স্ক্রিন চালু হতে দেয় শুধু এই অনুমতি থাকলে। এটা ছাড়াও কিছু ফোন জাগার কিছুক্ষণ পর প্লেয়ার আনতে পারে, আর কিছু ফোন একেবারেই দেখাবে না।</string>
     <string name="lock_screen_app_info">1. অ্যাপের তথ্য খুলুন</string>
-    <string name="lock_screen_app_info_detail">⋮ উপরে ডানদিকে → সীমাবদ্ধ সেটিংসের অনুমতি দিন। কিছু নেই? 2-এ যান</string>
+    <string name="lock_screen_app_info_detail">উপরে ডানদিকের তিনটি ডট → সীমাবদ্ধ সেটিংসের অনুমতি দিন। কিছু নেই? 2-এ যান</string>
     <string name="lock_screen_app_info_info">যেসব অ্যাপ কোনো স্টোর থেকে ইনস্টল করা হয়নি, Android সেগুলোর জন্য এই অনুমতি আটকে রাখে এবং বলে যে অ্যাপের অ্যাক্সেস প্রত্যাখ্যান করা হয়েছে। অ্যাপের তথ্যে সীমাবদ্ধ সেটিংসের অনুমতি দিলে এটি উঠে যায়, আপনি যে আপনিই তা নিশ্চিত করার পর।</string>
     <string name="lock_screen_layout_label">লেআউট</string>
     <string name="lock_screen_layout_cover">কভার</string>
@@ -5091,7 +5104,7 @@
     <string name="gb_lyrics_in_notification_info">যে লাইন গাওয়া হচ্ছে তা লক স্ক্রিন, নোটিফিকেশন আর ঘড়িতে শিরোনাম হিসেবে দেখায়, গাড়ি থাকুক বা না থাকুক।</string>
     <string name="gb_lyrics_in_notification_keywords">লক স্ক্রিন নোটিফিকেশন ঘড়ি লিরিক্স শিরোনাম লাইন এই ফোনেও lock screen notification watch lyrics title</string>
     <string name="gb_value_double_tap">ডাবল ট্যাপ: %1$s</string>
-    <string name="car_style_info">গাড়িতে গাওয়া লাইনটি কেমন দেখায়। নোটিফিকেশনের লিরিক্সও এটি অনুযায়ী হয়।</string>
+    <string name="car_style_info">গাড়িতে গাওয়া লাইনটি কেমন দেখায়। নোটিফিকেশনের লিরিক্সও এটি অনুযায়ী হয়। কারাওকে আর লাইন ধরে ধরে লাইনটিকে গানের শিরোনাম হিসেবেও দেখায়, যদি না শুধু শিরোনাম বাছা হয়।</string>
     <string name="car_long_lines">লম্বা লাইন</string>
     <string name="car_long_lines_info">গাড়ির শিরোনামের জন্য খুব লম্বা লিরিক দ্বিতীয় লাইনে গড়িয়ে যায়, গানের নামের জায়গায়।</string>
     <string name="car_long_lines_keywords">অ্যান্ড্রয়েড অটো গাড়ি লিরিক্স লম্বা লাইন মোড়ানো দুই লাইন শিরোনাম উপশিরোনাম android auto car lyrics wrap</string>
@@ -5112,7 +5125,7 @@
     <string name="hl_locate_button">চলমান গান খুঁজে পাওয়ার বোতাম</string>
     <string name="hl_locate_button_info">লম্বা তালিকায় মিনি প্লেয়ারের ওপরে একটি ছোট বোতাম আপনাকে চলমান গানে নিয়ে যায়। তালিকার মেনুতে সবসময় «চলমান গানে যান» থাকে।</string>
     <string name="hl_locate_keywords">খুঁজুন লাফ দিন স্ক্রল চলমান গান তালিকায় প্লেলিস্ট locate jump scroll to current now playing song</string>
-    <string name="hl_artist_show_info">আপনি আর এই শিল্পী: আপনার প্রথম প্লে, প্লে সংখ্যা, সময় আর সেরা গান, এই ফোনে গোনা। আপনার জন্য অপরিহার্য: তাঁর সেরা গানগুলো, আপনি যা শোনেন সেই অনুযায়ী সাজানো। Wikipedia থেকে পরিচিতি: আপনার ভাষায় ছোট পরিচিতি, যখন Prism নিশ্চিত যে এটি তিনিই।</string>
+    <string name="hl_artist_show_info">আপনি আর এই শিল্পী: আপনার প্রথম প্লে, প্লে সংখ্যা, সময় আর সেরা গান, এই ফোনে গোনা। আপনার জন্য অপরিহার্য: তাঁর সেরা গানগুলো, আপনি যা শোনেন সেই অনুযায়ী সাজানো। আপনার পছন্দের গান: তাঁর যে গানগুলো আপনি পছন্দ করেছেন, থাকলে। Wikipedia থেকে পরিচিতি: আপনার ভাষায় ছোট পরিচিতি, যখন Prism নিশ্চিত যে এটি তিনিই।</string>
     <string name="hl_arrange_search_keywords">সার্চ বিভাগ চিপ ক্রম সাম্প্রতিক আপনার শিল্পী মুড লুকান search sections chips order recent moods hide</string>
     <string name="hl_as_prism_comes">Prism যেমন আসে</string>
     <string name="hl_root_library">লাইব্রেরি: %1$s</string>
@@ -5370,7 +5383,10 @@
     <string name="ms_new">নতুন মাইলফলক</string>
     <string name="ms_and_more">(+আরও %1$d)</string>
     <string name="ms_song_plays">আপনি %1$s %2$d বার চালিয়েছেন</string>
-    <string name="ms_hours">%1$d ঘণ্টা গান</string>
+    <plurals name="ms_hours">
+        <item quantity="one">%1$d ঘণ্টা গান</item>
+        <item quantity="other">%1$d ঘণ্টা গান</item>
+    </plurals>
     <string name="ms_songs">%1$dটি ভিন্ন গান</string>
     <string name="ms_streak">টানা %1$d দিন</string>
     <string name="ms_top_artist">%1$s %2$d সালে আপনার সেরা শিল্পী</string>
@@ -5423,7 +5439,7 @@
     <string name="canvas_lyrics_keywords">লিরিক্স লাইন পূর্ণ স্ক্রিন কন্ট্রোল মিলিয়ে যাওয়া লুকানো কারাওকে</string>
     <!-- 1.8.7 It just plays -->
     <string name="smooth_scrolling">আরও মসৃণ স্ক্রলিং</string>
-    <string name="smooth_scrolling_info">Prism খোলা থাকলে স্ক্রিনের কাছে তার সবচেয়ে দ্রুত রিফ্রেশ রেট চায়। ৯০ বা ১২০ Hz স্ক্রিনে স্ক্রলিং আরও মসৃণ দেখায়, তবে ব্যাটারি বেশি খরচ হয়। ৬০ Hz স্ক্রিনে কিছু বদলায় না।</string>
+    <string name="smooth_scrolling_info">Prism খোলা থাকলে স্ক্রিনের কাছে তার সবচেয়ে দ্রুত রিফ্রেশ রেট চায়। ৯০ বা ১২০ Hz স্ক্রিনে স্ক্রলিং আরও মসৃণ দেখায়, তবে ব্যাটারি বেশি খরচ হয়। ৬০ Hz স্ক্রিনে কিছু বদলায় না। পারফরম্যান্স মোড আর ব্যাটারি সেভার চালু থাকাকালীন এটি বন্ধ করে রাখে।</string>
     <string name="smooth_scrolling_keywords">120 hz 90 hz fps রিফ্রেশ রেট মসৃণ স্ক্রলিং স্ক্রিন ডিসপ্লে দ্রুত ফ্রেম রেট</string>
     <string name="saved_copy_plays_its_format">এই ফোনে সংরক্ষিত কপি যে ফরম্যাটে সংরক্ষিত হয়েছিল সেই ফরম্যাটেই চলে: %1$s</string>
     <string name="premium_held_back_by_mobile_quality">আপনার মোবাইল ডেটা কোয়ালিটির (%1$s) কারণে Premium-এর সেরা কোয়ালিটি আটকে আছে; Wi-Fi-তে সেটি চলে</string>
@@ -5673,7 +5689,7 @@
     <string name="cover_and_title_blend_too">কভার আর শিরোনামও মিশে যায়</string>
     <string name="cover_and_title_blend_in_a_crossfade">ক্রসফেডে কভার আর শিরোনাম মিশে যায়</string>
     <string name="skip_blend">বাদ দিলে মিশে যাক</string>
-    <string name="skip_blend_info">পরবর্তী, আগের আর সারিতে ট্যাপ করলে হঠাৎ কেটে না গিয়ে দেড় সেকেন্ডে আপনার বেছে নেওয়া গানে মিশে যায়: বর্তমান গান চলতে থাকে যতক্ষণ না পরেরটি তৈরি হয়। নতুন তালিকা অল্প সময়ে ফেড আউট হয়। ক্রসফেড বন্ধ থাকলেও কাজ করে। পারফরম্যান্স মোড আর ব্যাটারি সেভার তার বদলে ছোট ফেড ব্যবহার করে; ভিডিও, পডকাস্ট, লাইভ স্ট্রিম, কাস্টিং আর একসাথে শুনুন সবসময় কেটে যায়।</string>
+    <string name="skip_blend_info">পরবর্তী, আগের আর সারিতে ট্যাপ করলে হঠাৎ কেটে না গিয়ে কয়েক সেকেন্ডে আপনার বেছে নেওয়া গানে মিশে যায়, আর ছেড়ে আসা গানের ভলিউম থেকেই শুরু হয়: বর্তমান গান চলতে থাকে যতক্ষণ না পরেরটি তৈরি হয়। নতুন তালিকা অল্প সময়ে ফেড আউট হয়। ক্রসফেড বন্ধ থাকলেও কাজ করে। পারফরম্যান্স মোড আর ব্যাটারি সেভার তার বদলে ছোট ফেড ব্যবহার করে; ভিডিও, পডকাস্ট, লাইভ স্ট্রিম, কাস্টিং আর একসাথে শুনুন সবসময় কেটে যায়।</string>
     <string name="skip_blend_keywords">বাদ পরবর্তী আগের মেশানো ফেড কাট ক্রসফেড</string>
     <string name="transition_to_the_next_song">পরের গানে ট্রানজিশন</string>
     <string name="transition_title">ট্রানজিশন</string>
@@ -5721,4 +5737,388 @@
     <string name="crossfade_automix_detail">DJ-ধাঁচের চাল, বিটে বিটে</string>
     <string name="hear_it_on_the_next_song">পরের গানে শুনুন</string>
     <string name="hear_it_on_the_next_song_none">মেশানোর মতো কিছু এখনো আসছে না</string>
+    <!-- 1.8.8.5 Library and queue -->
+    <string name="choose_playlist">%1$s বেছে নিন</string>
+    <string name="already_in_those_playlists">ওই প্লেলিস্টগুলোতে আগে থেকেই আছে</string>
+    <string name="hide_from_library">লাইব্রেরি থেকে লুকান</string>
+    <string name="show_in_library">লাইব্রেরিতে দেখান</string>
+    <string name="hidden_n">লুকানো (%1$d)</string>
+    <string name="folders">ফোল্ডার</string>
+    <string name="video_controls_always_shown">সবসময় দেখানো</string>
+    <string name="supporters_line">যাঁরা Prism চালু রাখতে সাহায্য করেন</string>
+    <string name="lyrics_source_ytm">YouTube Music (LyricFind)</string>
+    <string name="equalizer_info">প্রিসেট বা নিজের ব্যান্ড দিয়ে শব্দকে সাজান। Prism যা কিছু চালায় সবকিছুতেই এটি কাজ করে।</string>
+    <string name="rewind_on_december_1">Rewind</string>
+    <plurals name="buttons_and_n_more">
+        <item quantity="one">%1$s আর %2$d টি</item>
+        <item quantity="other">%1$s আর %2$d টি</item>
+    </plurals>
+    <string name="tour_1885_queue_title">আপনার সারি, আপনার মতো</string>
+    <string name="tour_1885_queue_about">সারির জন্য দুটি নতুন পছন্দ, আপনি না বাছা পর্যন্ত দুটোই বন্ধ থাকে।</string>
+    <string name="tour_1885_queue_point_1">%1$s: এরপর, যে ক্রমে যোগ করেন সেই ক্রমে</string>
+    <string name="tour_1885_queue_point_2">%1$s: এখনই চালান আর আসছে যা আছে তা রেখে দিন</string>
+    <string name="tour_1885_queue_point_3">সারি বলে কতগুলো গান বাকি আর কতক্ষণ চলবে</string>
+    <string name="tour_1885_queue_point_4">সার্চে যেকোনো গান সোয়াইপ করুন, সেটি এরপর চলবে</string>
+    <string name="tour_1885_queue_coach">সারিতে যোগ করুন কীভাবে কাজ করবে তা এখানে বাছুন। গানে ট্যাপ করা ঠিক নিচে।</string>
+    <string name="tour_1885_also_about">আরও গোছানো লাইব্রেরি, আর আপনাদের রিপোর্ট থেকে সমাধান।</string>
+    <string name="tour_1885_also_many">প্লেলিস্টে যোগ করুন: কয়েকটি প্লেলিস্টে টিক দিন, তারপর সবগুলোতে একসঙ্গে যোগ করুন</string>
+    <string name="tour_1885_also_hide">প্লেলিস্টের মেনুতে %1$s, মুছে না ফেলেই</string>
+    <string name="tour_1885_also_folders">%1$s-এর জন্য ফোল্ডার চেপে ধরুন, অথবা শুধু ফোল্ডার দেখতে ফোল্ডারে ট্যাপ করুন</string>
+    <string name="tour_1885_also_likes">YouTube Music ধরে ফেলা পর্যন্ত আপনার পছন্দের গান পছন্দেই থাকে</string>
+    <plurals name="likes_not_on_youtube">
+        <item quantity="one">YouTube Music আপনার %d টি পছন্দ সংরক্ষণ করেনি। Prism-এ আপনি যেমন রেখেছেন তেমনই থাকে।</item>
+        <item quantity="other">YouTube Music আপনার %d টি পছন্দ সংরক্ষণ করেনি। Prism-এ আপনি যেমন রেখেছেন তেমনই থাকে।</item>
+    </plurals>
+    <plurals name="add_to_n_playlists">
+        <item quantity="one">%d টি প্লেলিস্টে যোগ করুন</item>
+        <item quantity="other">%d টি প্লেলিস্টে যোগ করুন</item>
+    </plurals>
+    <plurals name="added_to_n_playlists">
+        <item quantity="one">%d টি প্লেলিস্টে যোগ করা হয়েছে</item>
+        <item quantity="other">%d টি প্লেলিস্টে যোগ করা হয়েছে</item>
+    </plurals>
+    <string name="add_to_queue_puts">সারিতে যোগ করুন গানগুলোকে রাখে</string>
+    <string name="add_to_queue_at_the_end">শেষে</string>
+    <string name="add_to_queue_next_in_order">এরপর, যোগ করার ক্রমে</string>
+    <string name="add_to_queue_puts_info">শেষে: আসছে সবকিছুর পরে। এরপর, যোগ করার ক্রমে: আপনার যোগ করা প্রথম গান এরপর চলে, তার পরেরটা তারপর, আর তারপর যা চলছিল তা এগিয়ে যায়। অন্য প্লেলিস্ট শুরু করলেও এগুলো থেকে যায়। এরপর চালান এখনও সবার আগে যায়।</string>
+    <string name="add_to_queue_keywords">সারি ক্রম spotify এরপর এর পরে তালিকা প্লেলিস্ট</string>
+    <string name="playback_queue_and_shuffle">সারি ও শাফেল</string>
+    <string name="tap_song_title">তালিকায় গানে ট্যাপ করা</string>
+    <string name="tap_song_plays_the_list">ওই গান থেকে তালিকা চালায়</string>
+    <string name="tap_song_keeps_the_queue">এখনই চালায়, আপনার সারি রাখে</string>
+    <string name="tap_song_info">ওই গান থেকে তালিকা চালায়: তালিকা আপনার সারির জায়গা নেয়। এখনই চালায়, আপনার সারি রাখে: গানটা সঙ্গে সঙ্গে চলে আর আপনার সামনে যা ছিল সব তার পরে আসে।</string>
+    <string name="tap_song_keywords">ট্যাপ ক্লিক গান তালিকা অ্যালবাম প্লেলিস্ট বদল সারি রাখা</string>
+    <!-- 1.8.8.5 what Performance mode pauses -->
+    <string name="performance_mode_pauses">পারফরম্যান্স মোড যা থামায়</string>
+    <string name="performance_mode_pauses_info">পারফরম্যান্স মোড চালু থাকলেও কোনো অংশ চালু রাখতে তার টিক তুলে দিন। অ্যানিমেশন, পেজের পেছনের ঝাপসা আভা আর হোমের ওপরের ছবি সবসময় থেমে থাকে।</string>
+    <string name="performance_mode_pauses_keywords">রাখা লক স্ক্রিন প্লেয়ার canvas ব্যাকগ্রাউন্ড ব্লার কাচ ভিজুয়ালাইজার থামানো</string>
+    <string name="performance_part_lock_screen">লক স্ক্রিন প্লেয়ার</string>
+    <string name="performance_part_backgrounds">চলমান ব্যাকগ্রাউন্ড</string>
+    <string name="performance_part_glass">ব্লার আর কাচ</string>
+    <!-- 1.8.8.5 Reddit fixes -->
+    <string name="hide_the_tab_line">ট্যাবের রেখা লুকান</string>
+    <string name="hide_the_tab_line_info">আপনি যে ট্যাবে আছেন তার ওপরের ছোট আলোর রেখা। লুকালে ট্যাবটি শুধু উজ্জ্বল আইকন আর নামে দেখা যায়।</string>
+    <string name="hide_the_tab_line_keywords">ট্যাব বার রেখা আন্ডারলাইন নির্দেশক আলো চিহ্ন বর্তমান ট্যাব</string>
+    <string name="hide_the_tab_line_needs">শুধু ট্যাবের নিচে নাম থাকলে</string>
+    <string name="artist_liked_title">আপনার পছন্দের গান</string>
+    <string name="artist_liked_keywords">এই শিল্পীর পছন্দের গান প্রিয় লাইক শিল্পীর পাতা</string>
+    <string name="imp_live_plays_checked">%1$sটি প্লে · শেষবার দেখা হয়েছে %2$s</string>
+    <string name="imp_live_none_checked">অন্য কোথাও থেকে এখনও কোনো প্লে নেই · শেষবার দেখা হয়েছে %1$s</string>
+    <string name="imp_live_count_info">Prism-এর বাইরে YouTube Music-এ আপনি যা চালান (তার অ্যাপ, ওয়েবসাইট, স্পিকার), চালু করার মুহূর্ত থেকে তা গোনে। Prism-এ চালানো গান এতে নেই, কারণ Prism সেগুলো আগেই গোনে। আগে যা চালিয়েছেন তা আনতে Bring your history-তে Google Takeout ব্যবহার করুন।</string>
+    <plurals name="imp_no_music_plays">
+        <item quantity="one">আপনার ইতিহাস পড়া হয়েছে (%1$sটি এন্ট্রি), কিন্তু সেটি YouTube Music-এর প্লে ছিল না।</item>
+        <item quantity="other">আপনার ইতিহাস পড়া হয়েছে (%1$sটি এন্ট্রি), কিন্তু কোনোটিই YouTube Music-এর প্লে ছিল না।</item>
+    </plurals>
+    <plurals name="imp_all_prisms_own">
+        <item quantity="one">নতুন কিছু নেই: ওই প্লেটি Prism-এর নিজের ছিল, আগেই গোনা হয়েছে।</item>
+        <item quantity="other">নতুন কিছু নেই: ওই %1$sটি প্লে Prism-এর নিজের ছিল, আগেই গোনা হয়েছে।</item>
+    </plurals>
+    <!-- 1.8.8.5 car screen on -->
+    <string name="car_bluetooth_group">Bluetooth গাড়ি</string>
+    <string name="car_screen_on">গাড়িতে স্ক্রিন চালু রাখুন</string>
+    <string name="car_screen_on_info">গাড়ির Bluetooth দিয়ে Prism চলার সময় স্ক্রিন চালু রাখে, যে গাড়িতে Android Auto নেই তার জন্য। গাড়ির সাথে কানেক্ট থাকা অবস্থায় একবার আপনার গাড়ি চিহ্নিত করুন।</string>
+    <string name="car_screen_on_keywords">স্ক্রিন চালু রাখা জাগ্রত গাড়ি Bluetooth স্টেরিও android auto ছাড়া ডিসপ্লে স্লিপ keep screen on</string>
+    <string name="car_mark">এখন যে ডিভাইসে চলছে সেটিকে আমার গাড়ি করুন</string>
+    <string name="car_mark_none">এখনও কোনো গাড়ি চিহ্নিত নেই</string>
+    <string name="car_marked">আপনার গাড়ি: %1$s</string>
+    <string name="car_mark_not_bluetooth">এখন Bluetooth দিয়ে গান চলছে না, তাই কিছু চিহ্নিত হয়নি</string>
+    <string name="car_mark_keywords">আমার গাড়ি চিহ্নিত Bluetooth ডিভাইস স্টেরিও mark my car</string>
+    <string name="car_forget">আমার গাড়ি ভুলে যান</string>
+    <string name="car_forget_keywords">ভুলে যান সরান গাড়ি Bluetooth ডিভাইস forget car</string>
+    <string name="car_needs_screen_on">আগে \"গাড়িতে স্ক্রিন চালু রাখুন\" চালু করুন</string>
+    <string name="car_needs_marked">আগে আপনার গাড়ি চিহ্নিত করুন</string>
+    <!-- 1.8.8.5 car screen on -->
+    <string name="search_this_show_s_episodes">এই শোয়ের পর্বে খুঁজুন</string>
+    <string name="no_episodes_of_this_show_for">এই শোয়ের কোনো পর্বের শিরোনাম বা বিবরণে \"%1$s\" নেই।</string>
+    <string name="versions_filter">ভার্সন ফিল্টার করুন</string>
+    <string name="versions_search_youtube">YouTube-এ “%1$s” খুঁজুন</string>
+    <string name="own_in_mix">মিক্সে আপনার গান</string>
+    <string name="own_in_mix_some">কিছু</string>
+    <string name="own_in_mix_little">অল্প</string>
+    <string name="own_in_mix_info">সারি শেষ হলে \"আপনার ও নতুন\" চালু থাকলে, পরের গানগুলোর কতগুলো আপনার নিজের। কিছু: প্রায় পাঁচটির মধ্যে দুটি। অল্প: প্রায় পাঁচটির মধ্যে একটি, বাকিগুলো আপনার কাছে নতুন।</string>
+    <string name="own_in_mix_keywords">অটোপ্লে রেডিও নিজের গান লাইব্রেরি চেনা অংশ কম বেশির ভাগ নতুন</string>
+    <string name="own_in_mix_needs">শুধু \"আপনার ও নতুন\"-এর সাথে</string>
+    <string name="rows_in_lists">তালিকায় সারি</string>
+    <string name="list_rows_plain">সাধারণ</string>
+    <string name="list_rows_lines">রেখা</string>
+    <string name="list_rows_alternating">একটি পরপর</string>
+    <string name="rows_in_lists_info">সারি, প্লেলিস্ট, অ্যালবাম ও লাইব্রেরির গানগুলো কীভাবে আলাদা দেখায়: মাঝে সরু রেখা, অথবা প্রতি দ্বিতীয় সারি একটু হালকা বা গাঢ়।</string>
+    <string name="rows_in_lists_keywords">বিভাজক রেখা দাগ ডোরা জেব্রা একটি পরপর সারি গানের তালিকা সারি</string>
+    <string name="discord_failed_network">Discord-এ পৌঁছানো যাচ্ছে না। নেটওয়ার্ক হয়তো আটকে দিচ্ছে।</string>
+    <string name="discord_failed_code">Discord-এ পৌঁছানো যাচ্ছে না। সংযোগ বন্ধ করে দিয়েছে (কোড %1$d)।</string>
+    <string name="discord_failed_http">Discord-এ পৌঁছানো যাচ্ছে না। সংযোগ ফিরিয়ে দিয়েছে (HTTP %1$d)।</string>
+    <string name="imp_take_best_for_all">সবার জন্য সেরা মিল নিন</string>
+    <string name="imp_take_best_for_all_title">সবার জন্য সেরা মিল নেবেন?</string>
+    <plurals name="imp_take_best_for_all_text">
+        <item quantity="one">এখানে অপেক্ষারত %1$sটি গান তার জন্য তালিকার প্রথম মিলটি পাবে। এটি ফেরানো যাবে না।</item>
+        <item quantity="other">এখানে অপেক্ষারত %1$sটি গানের প্রতিটি তার জন্য তালিকার প্রথম মিলটি পাবে। এটি ফেরানো যাবে না।</item>
+    </plurals>
+    <string name="imp_take_them">নিয়ে নিন</string>
+    <plurals name="imp_took_best">
+        <item quantity="one">%1$sটি গান মিলেছে</item>
+        <item quantity="other">%1$sটি গান মিলেছে</item>
+    </plurals>
+    <string name="imp_which_playlists">কোন প্লেলিস্ট</string>
+    <string name="imp_playlists_ticked">%2$s-এর মধ্যে %1$s</string>
+    <string name="remove_from_speed_dial">স্পিড ডায়াল থেকে সরান</string>
+    <string name="smart_info_editor">স্মার্ট প্লেলিস্ট আপনার গান থেকে নিজে ভরে ওঠে: যেগুলো পছন্দ করেছেন, বাজিয়েছেন, ট্যাগ করেছেন, ডাউনলোড করেছেন বা এই ফোনে রেখেছেন। প্রতিটি নিয়ম তার কিছু গান বেছে নেয়। \"সব নিয়ম মেলে\" হলে গানকে প্রতিটি নিয়ম মানতে হবে, \"যেকোনো নিয়ম মেলে\" হলে একটি হলেই চলে। আপনি শোনার সাথে সাথে এটি নিজে হালনাগাদ হয়। উদাহরণ: BPM 120 থেকে, আর পছন্দ করা, সবচেয়ে বেশি বাজানো অনুযায়ী সাজানো।</string>
+    <string name="smart_info_bpm">গানের গতি, প্রতি মিনিটের বিটে, যা Prism শব্দ থেকে মেপেছে। এখনো মাপা হয়নি এমন গান মাপা না হওয়া পর্যন্ত বাদ থাকে। সীমা না চাইলে ঘরটি খালি রাখুন। উদাহরণ: দৌড়ানোর জন্য 120 থেকে 140।</string>
+    <string name="smart_info_key">গানের স্কেল, যা Prism মেপেছে, তার Camelot কোডসহ। উদাহরণ: 8A, A minor।</string>
+    <string name="smart_info_goes_with">আপনার বাছা স্কেলের সাথে সহজে মেশে এমন স্কেলের গান: একই স্কেল, Camelot চাকায় দুই দিকে এক ধাপ, বা তার রিলেটিভ মেজর বা মাইনর। উদাহরণ: 8A-এর সাথে 7A, 9A ও 8B-ও আসে।</string>
+    <string name="smart_info_energy">গানটি কতটা প্রাণবন্ত শোনায়, 0 (শান্ত) থেকে 100 (তীব্র), যা Prism মেপেছে। উদাহরণ: ওয়ার্কআউটের জন্য 70 থেকে।</string>
+    <string name="smart_info_loudness">গানটি কত জোরে তৈরি করা হয়েছে, LUFS-এ, যা Prism মেপেছে। বেশির ভাগ গান -14 থেকে -6-এর মধ্যে, আর কম মানে শান্ত। উদাহরণ: শান্ত গানের জন্য -20 থেকে -12।</string>
+    <string name="smart_info_liked">আপনার পছন্দ করা গান। নয়: যেগুলো করেননি।</string>
+    <string name="smart_info_downloaded">অফলাইনে বাজাতে Prism-এ ডাউনলোড করা গান। নয়: যেগুলো করেননি।</string>
+    <string name="smart_info_on_phone">এই ফোনে রাখা মিউজিক ফাইল, ডাউনলোড নয়। উদাহরণ: নয়, শুধু স্ট্রিম হওয়া গানের জন্য।</string>
+    <string name="smart_info_tag">আপনার নিজের কোনো ট্যাগ আছে এমন গান। ট্যাগটি বাছুন। উদাহরণ: ওয়ার্কআউট।</string>
+    <string name="smart_info_genre">কোনো ঘরানার গান, যেভাবে Prism প্রতিটি গানের জন্য সেভ করে রেখেছে (এর জন্য কিছু খোঁজা হয় না)। ঘরানার নাম লিখুন। উদাহরণ: Jazz।</string>
+    <string name="smart_info_artist">যে গানের শিল্পীদের নামের যেকোনো জায়গায় আপনার লেখা শব্দ আছে। উদাহরণ: \"taylor\" লিখলে Taylor Swift আসে।</string>
+    <string name="smart_info_album">যে গানের অ্যালবামের নামে আপনার লেখা শব্দ আছে। উদাহরণ: \"live\" লিখলে লাইভ অ্যালবাম আসে।</string>
+    <string name="smart_info_plays">Prism-এ আপনি গানটি কতবার বাজিয়েছেন। সীমা না চাইলে ঘরটি খালি রাখুন। উদাহরণ: কমপক্ষে 10।</string>
+    <string name="smart_info_last_played">Prism-এ আপনি গানটি শেষবার কখন বাজিয়েছেন। গত: এত দিনের মধ্যে বাজানো। গত নয়: আগে বাজানো, কিন্তু সম্প্রতি নয়। উদাহরণ: গত 90 দিনে নয়।</string>
+    <string name="smart_info_added">গানটি কখন আপনার লাইব্রেরিতে এসেছে: যখন পছন্দ করেছেন, না হলে যখন প্রথম বাজিয়েছেন। উদাহরণ: গত 30 দিনে।</string>
+    <string name="smart_info_never_played">Prism-এ আপনি কখনো বাজাননি এমন আপনার গান, যেমন পছন্দ বা ডাউনলোড করেছেন কিন্তু এখনো শোনা হয়নি। নয়: যেগুলো বাজিয়েছেন।</string>
+    <string name="canvas_moves_in_saver">ব্যাটারি সেভারে নড়বে</string>
+    <string name="canvas_moves_in_saver_info">বন্ধ থাকলে ব্যাটারি সেভার চালু থাকার সময় Canvas ও অ্যানিমেটেড কভার ব্যাটারি বাঁচাতে স্থির থাকে। চালু থাকলে চলতেই থাকে। ফোন গরম হলে এবং নড়াচড়া কমান চালু থাকলে তবুও স্থির থাকে।</string>
+    <string name="canvas_moves_in_saver_keywords">ব্যাটারি সেভার পাওয়ার সেভিং স্থির থেমে নড়ে না অ্যানিমেটেড কভার canvas</string>
+    <string name="canvas_still_in_saver">ব্যাটারি সেভারে স্থির</string>
+    <string name="immersive_canvas_source">Canvas-এর উৎস</string>
+    <string name="immersive_canvas_source_info">ইমারসিভ মোড কোন চলমান ছবি দেখায়। আপনার বাছা ধরনটি যে গানের নেই, সেটি প্লেয়ারেরটি দেখায়। প্রতিটি ধরনের জন্য Canvas-এর নিচে তার নিজের সুইচ চালু থাকতে হবে।</string>
+    <string name="immersive_canvas_source_keywords">canvas অ্যানিমেটেড কভার spotify মিউজিক ভিডিও লুপ ইমারসিভ চলমান ছবি</string>
+    <string name="immersive_canvas_same">প্লেয়ারের মতোই</string>
+    <string name="immersive_canvas_video">মিউজিক ভিডিও লুপ</string>
+    <string name="player_screen_on">প্লেয়ারে স্ক্রিন চালু রাখুন</string>
+    <string name="player_screen_on_info">পুরো প্লেয়ার খোলা থাকলে ও গান বাজলে স্ক্রিন চালু থাকে। থামালে বা বন্ধ করলে আগের মতোই স্ক্রিন বন্ধ হয়ে যায়। লিরিক্স ও মিউজিক ভিডিও দুই ক্ষেত্রেই স্ক্রিন চালু রাখে।</string>
+    <string name="player_screen_on_keywords">স্ক্রিন জাগ্রত চালু ঘুম টাইমআউট ডিসপ্লে লক জাগানো</string>
+    <!-- 1.8.8.5 car screen on -->
+    <string name="tonearm_classic">ক্লাসিক</string>
+    <string name="tonearm_turntable">টার্নটেবল</string>
+    <string name="tonearm_shape">টোনআর্মের আকৃতি</string>
+    <string name="tonearm_choice_info">টার্নটেবল আর্মের মাথা রেকর্ডের মাঝের দিকে বাঁকিয়ে দেয়, যেমন সত্যিকারের রেকর্ড প্লেয়ারে থাকে।</string>
+    <string name="mini_player_cover_color">কভারের রঙে রাঙানো মিনি প্লেয়ার</string>
+    <string name="tint_with_the_cover_color">কভারের রঙে রাঙান</string>
+    <string name="tint_with_the_cover_color_info">পুরো মিনি প্লেয়ার চলতি গানের কভারের রং নেয়, ফিলের তীব্রতা অনুযায়ী, অগ্রগতি যাই দেখাক না কেন।</string>
+    <string name="tint_with_the_cover_color_keywords">মিনি প্লেয়ার কভারের রং রাঙানো ব্যাকগ্রাউন্ড অ্যালবাম আর্ট mini player cover color tint</string>
+    <string name="mini_player_fill_needs_cover">আগে অগ্রগতির জন্য ভরাট বেছে নিন, অথবা কভারের রং চালু করুন</string>
+    <string name="add_to_home_screen">হোম স্ক্রিনে যোগ করুন</string>
+    <string name="widget_wallpaper_colors">ওয়ালপেপারের রং</string>
+    <string name="sideways_video_full">আড়াআড়ি করলে ভিডিও পূর্ণ স্ক্রিনে যায়</string>
+    <string name="sideways_video_full_info">ফোন বা ট্যাবলেট আড়াআড়ি করলে চলতি মিউজিক ভিডিও নিজে থেকেই স্ক্রিন ভরে নেয়। বন্ধ থাকলে এটি প্লেয়ারেই থাকে, আর এর পূর্ণ স্ক্রিন বোতাম তখনও স্ক্রিন ভরে দেয়। পূর্ণ স্ক্রিন থেকে বের হলে পরের ভিডিওগুলোও প্লেয়ারে থাকে, ফোন আবার সোজা না করা পর্যন্ত। পূর্ণ স্ক্রিন ভিডিওতে নিচে সোয়াইপ করলে সেটি থেকে বের হওয়া যায়।</string>
+    <string name="sideways_video_full_keywords">আড়াআড়ি ল্যান্ডস্কেপ ট্যাবলেট ঘোরানো স্বয়ংক্রিয় পূর্ণ স্ক্রিন মিউজিক ভিডিও landscape fullscreen</string>
+    <string name="screen_stays_on">চালু থাকে</string>
+    <string name="screen_sideways_full">আড়াআড়ি ভিডিও স্ক্রিন ভরে</string>
+    <string name="screen_sideways_in_player">আড়াআড়ি ভিডিও প্লেয়ারে থাকে</string>
+    <!-- 1.8.9 -->
+    <string name="tour_189_lyrics_title">লিরিক্স, সবার কাছ থেকে</string>
+    <string name="tour_189_lyrics_about">কোনো গানের শুধু সাধারণ লিরিক্স আছে, বা সিঙ্ক করা লিরিক্স মিলছে না? নিজেই সিঙ্ক করে নিন।</string>
+    <string name="tour_189_lyrics_point_1">লিরিক্স মেনুতে %1$s: প্রতিটি লাইন শুরু হলে ট্যাপ করুন</string>
+    <string name="tour_189_lyrics_point_2">তারপর সবগুলো আগে বা পরে সরান, অথবা একটি লাইন ঠিক করুন</string>
+    <string name="tour_189_lyrics_point_3">%1$s, যাতে পরের জনও পান। সবসময় আগে জিজ্ঞেস করে</string>
+    <string name="tour_189_lyrics_point_4">কোনো গানের লিরিক্স তাল না মিললে %1$s</string>
+    <string name="tour_189_lyrics_coach">লিরিক্স খুলুন, তারপর ⋯ এবং %1$s।</string>
+    <string name="tour_189_also_about">আপনাদের রিপোর্ট থেকে সমাধান, আর আপনাদের চাওয়া কয়েকটি জিনিস।</string>
+    <string name="tour_189_also_drag">সারির যেকোনো জায়গায় গান টেনে নিন; কিনারায় ধরে রাখলে সারি স্ক্রোল হয়</string>
+    <string name="tour_189_also_shuffle">%1$s: শাফেল করা ক্রম রাখুন, বা আবার শাফেল করুন</string>
+    <string name="tour_189_also_episodes">পরে শোনার পর্ব নতুন করে সাজানো যায়, আর পর্ব সরিয়েও নেওয়া যায়</string>
+    <string name="tour_189_also_widget">উইজেট বড় করলে উইজেটের বোতামগুলোও বড় হয়</string>
+    <plurals name="your_n_artists">
+        <item quantity="one">আপনার %d জন শিল্পী</item>
+        <item quantity="other">আপনার %d জন শিল্পী</item>
+    </plurals>
+    <string name="tv_ambient_style">বিশ্রামের স্ক্রিন</string>
+    <string name="tv_ambient_cover">কভার ও লিরিক্স</string>
+    <string name="tv_ambient_black">কালো</string>
+    <string name="tv_ambient_black_info">গান চলতে থাকে আর স্ক্রিন পুরোপুরি কালো হয়ে যায়, OLED টিভি বা অন্ধকার ঘরের জন্য।</string>
+    <string name="spot_mobile_data">মোবাইল ডেটাতেও</string>
+    <string name="spot_mobile_data_info">Wi-Fi-এর অপেক্ষা না করে দিনে একবার মোবাইল ডেটাতেও আপনার Spotify প্লেলিস্ট আর পছন্দের গান আবার পড়ে নেওয়া হয়।</string>
+    <string name="played_tap_title">শাফেল চলাকালে আগে বাজা গানে ট্যাপ করলে</string>
+    <string name="played_tap_new_shuffle">এটি থেকে নতুন শাফেল</string>
+    <string name="played_tap_keep_order">ক্রম একই রাখুন</string>
+    <string name="played_tap_info">এটি থেকে নতুন শাফেল: গানটি বাজে আর বাকি সব গান নতুন ক্রমে এর পরে আসে। ক্রম একই রাখুন: গানটি আবার বাজে আর শাফেল করা ক্রম সেখান থেকেই চলতে থাকে।</string>
+    <string name="played_tap_keywords">শাফেল আগে বাজা গান আবার রিশাফেল ট্যাপ ক্রম আগের ইতিহাস shuffle</string>
+    <string name="canvas_loops_from_videos">মিউজিক ভিডিও থেকে লুপ</string>
+    <string name="sync_these_lyrics">এই লিরিক্স সিঙ্ক করুন</string>
+    <string name="synced_by_you">আপনার সিঙ্ক করা</string>
+    <string name="lyrics_you_synced_on_this_phone">এই ফোনে আপনার সিঙ্ক করা লিরিক্স</string>
+    <string name="sync_lyrics_title">লিরিক্স সিঙ্ক করুন</string>
+    <string name="sync_lyrics_tap_hint">গানটি চালান আর প্রতিটি লাইন শুরু হলে ট্যাপ করুন</string>
+    <string name="sync_lyrics_tap_line">এই লাইন শুরু হলে ট্যাপ করুন</string>
+    <string name="sync_lyrics_tap_last">শেষ লাইনের জন্য ট্যাপ করুন</string>
+    <string name="sync_lyrics_progress">%2$dটির মধ্যে %1$dটি লাইন</string>
+    <string name="sync_lyrics_review">পর্যালোচনা</string>
+    <string name="sync_lyrics_adjust_existing">সমন্বয়</string>
+    <string name="sync_lyrics_re_tap">আবার ট্যাপ করুন</string>
+    <string name="sync_lyrics_nudge_all">সব লাইন সরান</string>
+    <string name="sync_lyrics_nudge_by">%1$s সরানো হয়েছে</string>
+    <string name="sync_lyrics_tap_line_to_adjust">কোনো লাইনের সময় ঠিক করতে সেটিতে ট্যাপ করুন</string>
+    <string name="sync_lyrics_stamp_now">এই মুহূর্তে সেট করুন</string>
+    <string name="sync_lyrics_play_line">এই লাইন থেকে চালান</string>
+    <string name="sync_lyrics_restart">গান শুরু থেকে চালান</string>
+    <string name="sync_lyrics_rewind">৫ সেকেন্ড পিছনে</string>
+    <string name="sync_lyrics_forward">৫ সেকেন্ড সামনে</string>
+    <string name="sync_lyrics_saved">সিঙ্ক করা লিরিক্স সেভ হয়েছে</string>
+    <string name="sync_lyrics_save_failed">সেভ করা যায়নি</string>
+    <plurals name="sync_lyrics_untimed_lines">
+        <item quantity="one">%1$dটি লাইনে এখনো সময় দেওয়া হয়নি</item>
+        <item quantity="other">%1$dটি লাইনে এখনো সময় দেওয়া হয়নি</item>
+    </plurals>
+    <string name="sync_lyrics_discard_title">আপনার টাইমিং বাদ দেবেন?</string>
+    <string name="sync_lyrics_discard">বাদ দিন</string>
+    <string name="sync_lyrics_keep_timing">টাইমিং চালিয়ে যান</string>
+    <string name="share_to_lrclib">LRCLIB-এ শেয়ার করুন</string>
+    <string name="report_wrong_lyrics">ভুল লিরিক্স রিপোর্ট করুন</string>
+    <string name="lrclib_share_saved_note">এই ফোনে সেভ হয়েছে। অন্যরাও যাতে পান, তাই এই সিঙ্ক করা লিরিক্স LRCLIB-এ শেয়ার করবেন?</string>
+    <string name="lrclib_share_intro">শুধু নিচের ঘরগুলো LRCLIB-এ পাঠানো হয়। কোনো অ্যাকাউন্ট নেই, আপনার সম্পর্কে কিছুই নয়।</string>
+    <string name="lrclib_share_what_sent">যা পাঠানো হবে</string>
+    <string name="lrclib_field_title">শিরোনাম</string>
+    <string name="lrclib_field_artist">শিল্পী</string>
+    <string name="lrclib_field_album">অ্যালবাম</string>
+    <string name="lrclib_field_length">দৈর্ঘ্য</string>
+    <string name="lrclib_field_length_sec">%1$d সেকেন্ড</string>
+    <string name="lrclib_field_synced">সিঙ্ক করা লিরিক্স</string>
+    <string name="lrclib_field_plain">সাধারণ লিরিক্স</string>
+    <string name="lrclib_missing_info">এই গানের শিরোনাম, শিল্পী বা দৈর্ঘ্য নেই, তাই এটি LRCLIB-এ শেয়ার করা যাবে না।</string>
+    <string name="lrclib_requesting">পাঠানোর প্রস্তুতি চলছে…</string>
+    <string name="lrclib_solving">LRCLIB-এর যাচাই সমাধান করা হচ্ছে…</string>
+    <string name="lrclib_solving_tries">LRCLIB-এর যাচাই সমাধান করা হচ্ছে… %1$sটি চেষ্টা</string>
+    <string name="lrclib_publishing">LRCLIB-এ পাঠানো হচ্ছে…</string>
+    <string name="lrclib_shared">LRCLIB-এ শেয়ার হয়েছে</string>
+    <string name="lrclib_share_failed">LRCLIB-এ শেয়ার করা যায়নি</string>
+    <string name="lrclib_share_failed_kept">আপনার সিঙ্ক করা লিরিক্স এখনও এই ফোনে সেভ আছে।</string>
+    <string name="turn_off_translation">অনুবাদ বন্ধ করুন</string>
+    <string name="clear_kept_copies">রাখা কপি মুছুন</string>
+    <string name="clear_kept_copies_title">প্লেলিস্টের রাখা কপিগুলো মুছবেন?</string>
+    <string name="clear_kept_copies_body">YouTube Music থেকে Prism-এ কপি করা %1$s সরিয়ে দেয়। আপনার YouTube Music প্লেলিস্টে কোনো হাত পড়বে না।</string>
+    <string name="cleared_kept_copies">%1$s সরানো হয়েছে</string>
+    <string name="collection_older_copy">সর্বশেষটি লোড করা যায়নি। এটি %1$s রাখা কপি।</string>
+    <string name="songs_covers_shape_info">তালিকা আর সারিতে থাকা গান। মিউজিক ভিডিওর কোণা গোলাকারই থাকে।</string>
+    <string name="albums_covers_shape_info">অ্যালবাম আর প্লেলিস্ট, যেখানেই তাদের কভার দেখা যায়।</string>
+    <string name="artists_pictures_shape_info">শিল্পী, যেখানেই তাদের ছবি দেখা যায়।</string>
+    <string name="show_only_the_translation">শুধু অনুবাদ দেখান</string>
+    <string name="show_only_the_translation_info">প্লেয়ারের গানের কথায় প্রতিটি মূল লাইনের বদলে তার অনুবাদ দেখায়। যেসব লাইনের অনুবাদ নেই সেগুলো আগের মতোই থাকে।</string>
+    <string name="sleep_timer_hours">ঘণ্টা</string>
+    <string name="sleep_timer_minutes">মিনিট</string>
+    <string name="sleep_timer_increase">বাড়ান</string>
+    <string name="sleep_timer_decrease">কমান</string>
+    <string name="mini_player_large_cover">মিনি প্লেয়ারে বড় কভার</string>
+    <string name="larger_cover">বড় কভার</string>
+    <string name="larger_cover_info">কার্ড মিনি প্লেয়ারে অ্যালবাম কভারটি একটু বড় দেখায়।</string>
+    <string name="larger_cover_keywords">মিনি প্লেয়ার বড় আরও বড় কভার আর্টওয়ার্ক অ্যালবাম আর্ট কার্ড mini player cover</string>
+    <string name="larger_cover_needs">কার্ড স্টাইল</string>
+    <string name="look_tab_bar_color">ট্যাব বারের রং</string>
+    <string name="look_canvas_brightness">Canvas-এর উজ্জ্বলতা</string>
+    <string name="look_lyrics_on_videos">মিউজিক ভিডিওতে গানের কথা</string>
+    <string name="look_lyrics_motion_speed">গানের কথার অ্যানিমেশনের গতি</string>
+    <string name="community_looks">কমিউনিটি লুক</string>
+    <string name="search_community_looks">নাম, নির্মাতা বা নোট দিয়ে খুঁজুন</string>
+    <string name="java_apple_lossless_decoder">Java Apple Lossless Decoder (Apple Lossless ফাইল)</string>
+    <string name="peter_mcquillan_david_hammerton">Peter McQuillan, David Hammerton</string>
+    <string name="search_songs_hint">গান খুঁজুন</string>
+    <string name="compatible_equalizer">সামঞ্জস্যপূর্ণ ইকুয়ালাইজার</string>
+    <string name="compatible_equalizer_info">ইকুয়ালাইজার চালু থাকা অবস্থায় শব্দ না এলে এটি চেষ্টা করুন। এটি Android-এর সাধারণ ইকুয়ালাইজার ব্যবহার করে, যা বেশি ফোনে চলে কিন্তু এতে ব্যান্ড কম (বেশিরভাগে 5টি), তাই পাশাপাশি স্লাইডারগুলো একসাথে করা হয়। Prism এটি নিজে থেকে কখনো চালু করে না।</string>
+    <string name="compatible_equalizer_keywords">শব্দ নেই নীরব ইকুয়ালাইজার সামঞ্জস্য সাধারণ 5 ব্যান্ড equalizer no sound</string>
+    <string name="floating_lyrics">ভাসমান লিরিক্স</string>
+    <string name="floating_lyrics_detail">Prism চলার সময় অন্য অ্যাপের উপরে একটি ছোট বাবলে গাওয়া হচ্ছে এমন লাইন।</string>
+    <string name="floating_lyrics_info">যেখানে খুশি টেনে নিন, সেখানেই থাকবে। দুবার ট্যাপ করলে Prism খোলে। বন্ধ করুন পেতে এটি ধরে রাখুন, তাতে পরের বার Prism খোলা পর্যন্ত লুকানো থাকে। Prism স্ক্রিনে থাকলে, স্ক্রিন বন্ধ থাকলে এবং 30 সেকেন্ড বিরতির পরে এটি নিজে থেকেই লুকিয়ে যায়। শুধু সময় মেলানো লিরিক্স আছে এমন গানে লাইন দেখা যায়।</string>
+    <string name="floating_lyrics_keywords">বাবল ওভারলে অন্য অ্যাপের উপরে পপ আপ উইন্ডো ভাসমান অন্যান্য অ্যাপের উপরে দেখান bubble overlay popup</string>
+    <string name="floating_lyrics_ask">গান চলার সময় Prism গাওয়া হচ্ছে এমন লাইনটি আপনার ব্যবহার করা অ্যাপের উপরে একটি ছোট বাবলে দেখায়। এর জন্য Android-এ আপনাকে \"অন্যান্য অ্যাপের উপরে দেখান\" অনুমতি দিতে হবে। Prism অন্য অ্যাপের উপরে আর কিছু আঁকে না, আর শুধু এটি চালু থাকলেই: বন্ধ করলে বাবল সঙ্গে সঙ্গে চলে যায়।</string>
+    <string name="floating_lyrics_refused">\"অন্যান্য অ্যাপের উপরে দেখান\" অনুমতি দেওয়া হয়নি, তাই এটি বন্ধ থাকে।</string>
+    <string name="floating_lyrics_needs_permission">\"অন্যান্য অ্যাপের উপরে দেখান\" এর অপেক্ষায়: অনুমতি দিতে এটি বন্ধ করে আবার চালু করুন।</string>
+    <string name="floating_lyrics_open">Prism খুলুন</string>
+    <string name="dd_clear_smart_what">এতে স্মার্ট ডাউনলোড আগে থেকে যেসব গান সেভ করেছিল আর স্ট্রিমিং থেকে যেগুলো রাখা হয়েছিল, সেগুলো সরে যায়।</string>
+    <string name="dd_clear_saved_covers_what">এতে প্লেয়ার থেকে আপনার সেভ করা সব অ্যানিমেটেড কভার সরে যায়।</string>
+    <string name="dd_clear_recent_covers_what">এতে সম্প্রতি চালানো গানের রেখে দেওয়া অ্যানিমেটেড কভারগুলো সরে যায়।</string>
+    <string name="ls_source_order_keywords">নিজে লিরিক্স সিঙ্ক শেয়ার LRCLIB ভুল লিরিক্স রিপোর্ট sync lyrics</string>
+    <string name="queue_tap_skips_title">সামনের গানে ট্যাপ করলে উপরের গানগুলো বাদ যায়</string>
+    <string name="queue_tap_skips_info">শাফেল চলাকালে, এরপর যেখান থেকে তালিকার নিচের কোনো গানে ট্যাপ করলে সেটি চলে এবং সেখান থেকেই তালিকা এগোয়। তার উপরের গানগুলো বাদ দেওয়া ধরা হয় এবং পরে না বেজে চালানো হয়েছে অংশে ফিরে যায়।</string>
+    <string name="queue_tap_skips_keywords">সারি এরপর যেখান থেকে ট্যাপ লাফ স্কিপ উপরের গান শাফেল queue skip shuffle</string>
+    <string name="ls_where_lyrics_show">লিরিক্স কোথায় দেখাবে</string>
+    <string name="ls_where_lyrics_show_info">লিরিক্স পেজ আর প্লেয়ারের লাইন ছাড়াও যেসব জায়গায় লিরিক্স দেখা যেতে পারে। আপনি চালু না করা পর্যন্ত প্রতিটি বন্ধ থাকে।</string>
+    <string name="ls_where_lyrics_show_keywords">ক্যাপশন সাবটাইটেল মিউজিক ভিডিও ক্লিপ কারাওকে স্ক্রিনে captions subtitles</string>
+    <string name="ls_where_value_videos">মিউজিক ভিডিও</string>
+    <string name="ls_where_value_none">শুধু প্লেয়ারে</string>
+    <string name="lyrics_on_videos_info">চলমান মিউজিক ভিডিওর নিচের দিকে গাওয়া হচ্ছে এমন লাইন দেখা যায়, গানে থাকলে শব্দ ধরে ধরে, আর অনুবাদ চালু থাকলে তার নিচে অনুবাদ। লিরিক্স খুলতে এতে ট্যাপ করুন।</string>
+    <plurals name="imp_lastfm_count">
+        <item quantity="one">%1$sটি স্ক্রবল</item>
+        <item quantity="other">%1$sটি স্ক্রবল</item>
+    </plurals>
+    <string name="imp_lastfm_err_private">Last.fm আপনার সাম্প্রতিক শোনা লুকিয়ে রাখছে। Last.fm-এর গোপনীয়তা সেটিংসে \"Hide recent listening information\" বন্ধ করে আবার চেষ্টা করুন।</string>
+    <string name="imp_lastfm_err_user">Last.fm ওই অ্যাকাউন্টটি খুঁজে পায়নি। সেটিংসে Last.fm আবার কানেক্ট করে দেখুন।</string>
+    <string name="imp_lastfm_err_busy">Last.fm এখন ব্যস্ত। একটু পরে আবার চেষ্টা করুন।</string>
+    <string name="imp_lastfm_err_api">Last.fm একটি ত্রুটি পাঠিয়েছে (%1$d): %2$s</string>
+    <string name="imp_lastfm_err_network">Last.fm-এ পৌঁছানো যায়নি। আপনার সংযোগ দেখে আবার চেষ্টা করুন।</string>
+    <string name="imp_lastfm_err_unreadable">Last.fm অপ্রত্যাশিত উত্তর পাঠিয়েছে। একটু পরে আবার চেষ্টা করুন।</string>
+    <string name="selftest_fix_solver_download">YouTube-এর প্লেয়ার স্ক্রিপ্ট ডাউনলোড করা যায়নি। আপনার সংযোগ দেখুন বা অন্য নেটওয়ার্ক চেষ্টা করুন, তারপর আবার পরীক্ষা করুন।</string>
+    <string name="selftest_fix_solver_sig">YouTube-এর প্লেয়ার স্ক্রিপ্ট পরীক্ষার লিংকটি খুলতে পারেনি। Prism-এর আপডেট আছে কিনা দেখুন।</string>
+    <string name="lastfm_love_needs_pro">Last.fm শুধু Pro সাবস্ক্রিপশন থাকলে এটি করতে দেয়।</string>
+    <string name="lyrics_motion_speed">অ্যানিমেশনের গতি</string>
+    <string name="lyrics_motion_speed_info">গাওয়ার সময় প্রতিটি শব্দ কত দ্রুত অ্যানিমেট হবে। 1× গানের সময়ের সাথে মেলে।</string>
+    <string name="lyrics_motion_speed_keywords">অ্যানিমেশন গতি দ্রুত ধীর সুইপ কারাওকে animation speed</string>
+    <string name="car_translated_line">অনূদিত লাইন</string>
+    <string name="car_translated_line_info">লিরিক্স অনুবাদ চালু থাকলে Android Auto-তে মূল লাইনের নিচে অনুবাদ দেখায়।</string>
+    <string name="car_translated_line_keywords">android auto গাড়ি অনুবাদ অনূদিত লিরিক্স translation lyrics</string>
+    <string name="car_needs_translation">আগে গাড়িতে লিরিক্স এবং যে ভাষায় অনুবাদ চালু করুন</string>
+    <string name="crossfade_transition_editor_hint">কোনো একটি ট্রানজিশন হাতে বদলাতে একটি প্লেলিস্ট খুলুন, কোনো গানে ⋯ ট্যাপ করুন এবং পরের গানে ট্রানজিশন বাছুন।</string>
+    <string name="canvas_brightness_info">ফুল-স্ক্রিন Canvas তার গাঢ় আস্তরণের ভেতর দিয়ে কতটা উজ্জ্বল দেখাবে। কম রাখলে কন্ট্রোল পড়া সহজ হয়; 100% হলো স্বাভাবিক রূপ।</string>
+    <string name="canvas_brightness_keywords">canvas উজ্জ্বলতা গাঢ় হালকা ম্লান আস্তরণ দৃশ্যমানতা brightness dim</string>
+    <string name="canvas_held_battery_saver">ব্যাটারি সেভার</string>
+    <string name="canvas_held_hot">ফোন গরম</string>
+    <string name="nav_bar_tint_usual">স্বাভাবিক</string>
+    <string name="nav_bar_tint_accent">অ্যাকসেন্টের সাথে মেলান</string>
+    <string name="nav_bar_tint_info">ট্যাব বারের ভরাটে আপনার অ্যাকসেন্ট রঙের আভা দেয়।</string>
+    <string name="nav_bar_tint_keywords">ট্যাব বার নেভিগেশন রং অ্যাকসেন্ট আভা ভরাট tab bar accent</string>
+    <string name="speed_dial_rows">স্পিড ডায়ালের সারি</string>
+    <string name="speed_dial_rows_info">হোমে স্পিড ডায়ালের প্রতিটি পেজে টাইলের কয়টি সারি দেখাবে।</string>
+    <string name="speed_dial_rows_keywords">স্পিড ডায়াল সারি টাইল হোম গ্রিড 3 5 6 speed dial rows</string>
+    <string name="screen_speed">স্ক্রিনের গতি</string>
+    <string name="screen_speed_phone">ফোন ঠিক করবে</string>
+    <string name="screen_speed_fastest">দ্রুততম</string>
+    <string name="screen_speed_60">60 Hz</string>
+    <string name="screen_speed_info">Prism খোলা থাকলে আপনার স্ক্রিনের কাছে কোন রিফ্রেশ রেট চাইবে। পারফরম্যান্স মোড আর ব্যাটারি সেভার দ্রুততম থামিয়ে রাখে; 60 Hz ব্যাটারি বাঁচায়।</string>
+    <string name="screen_speed_keywords">রিফ্রেশ রেট hz 60 90 120 মসৃণ স্ক্রোলিং fps ব্যাটারি refresh rate</string>
+    <string name="lyric_share_count">%2$dটির মধ্যে %1$dটি লাইন</string>
+    <string name="lyric_share_max">আপনি সর্বোচ্চ %1$dটি লাইন বাছতে পারেন</string>
+    <string name="lyric_share_story">স্টোরি</string>
+    <string name="lyric_share_square">বর্গাকার</string>
+    <string name="lyric_share_colors">কভারের রং</string>
+    <string name="lyric_share_blur">ঝাপসা কভার</string>
+    <string name="lyric_share_button">শেয়ার</string>
+    <string name="lyric_share_cancel">বাতিল</string>
+    <string name="lyric_share_chooser">লিরিক্সের লাইন শেয়ার করুন</string>
+    <string name="lyric_share_pick">শেয়ারের জন্য বাছুন</string>
+    <string name="lyric_share_failed">ছবিটি বানানো যায়নি</string>
+    <string name="spot_session_followed_artists_sub">নিজের ডেভেলপার অ্যাপ বা ডেটা ডাউনলোড দিয়ে</string>
+    <string name="spot_session_followed_artists_info">Spotify-এর পেজে সাইন ইন করলে শুধু আপনার পছন্দের গান আর প্লেলিস্ট পড়া হয়। ফলো করা শিল্পীদের আপনার ইতিহাস নিয়ে আসুন থেকে Spotify-এর ডেটা ডাউনলোড দিয়ে আনুন, অথবা নিজের ডেভেলপার অ্যাপ দিয়ে কানেক্ট করুন।</string>
+    <string name="spot_session_followed_artists_data">Spotify ডেটা ডাউনলোড</string>
+    <string name="spot_session_followed_artists_data_sub">আপনার Spotify এক্সপোর্ট থেকে ইমপোর্ট করতে আপনার ইতিহাস নিয়ে আসুন খুলুন</string>
+    <string name="spot_session_followed_artists_own_app_sub">Spotify-এর অফিসিয়াল API দিয়ে কানেক্ট করুন (Spotify Premium লাগে)</string>
+    <string name="dd_saved_while_playing_keywords">ক্যাশ করা গান ক্যাশ অফলাইন চলার সময় সেভ হওয়া cache offline</string>
+    <string name="hl_library_tabs">লাইব্রেরির ট্যাব</string>
+    <string name="hl_library_tabs_info">লাইব্রেরির উপরে কোন ট্যাবগুলো দেখাবে তা বাছুন। প্লেলিস্ট সবসময় দেখায়।</string>
+    <string name="hl_library_tabs_keywords">লুকান দেখান লাইব্রেরি ট্যাব গান অ্যালবাম শিল্পী ইতিহাস ডাউনলোড library tabs</string>
+    <string name="folders_first">ফোল্ডার: প্রথমে</string>
+    <string name="folders_last">ফোল্ডার: শেষে</string>
+    <string name="add_folder_to_queue">ফোল্ডার সারিতে যোগ করুন</string>
+    <string name="select_all">সব বাছুন</string>
+    <string name="select_none">কিছুই না বাছুন</string>
+    <string name="playback_pause_on_duck">নেভিগেশনের কথার সময় থামান</string>
+    <string name="playback_pause_on_duck_info">যখন অন্য কোনো অ্যাপ গান আস্তে করতে বলে, যেমন নেভিগেশনের কণ্ঠ, ভয়েস অ্যাসিস্ট্যান্ট আর কিছু নোটিফিকেশনের শব্দ করে, তখন Prism তার বদলে গান থামায় এবং পরে আবার চালায়। Android Auto আর ফোন দুটোতেই প্রযোজ্য।</string>
+    <string name="playback_pause_on_duck_keywords">নেভিগেশন ম্যাপ waze android auto ভয়েস ভলিউম কমানো থামান আবার চালান navigation ducking</string>
+    <string name="gb_cover_tap">ট্যাপ</string>
+    <string name="gb_cover_tap_info">প্লেয়ারের কভারে একবার ট্যাপ করলে কী হবে। কভার লেআউটে বা ফুল-স্ক্রিন ভিডিওর ওপর ট্যাপ করলে আগের মতোই কন্ট্রোল দেখায় বা লুকায়।</string>
+    <string name="gb_cover_tap_keywords">ট্যাপ কভার একবার ট্যাপ আর্টওয়ার্ক কাজ চালান থামান লিরিক্স সারি লাইক ফুল ব্লিড ইমারসিভ tap cover</string>
+    <string name="tour_1895_lyrics_title">লিরিক্স, সবখানে</string>
+    <string name="tour_1895_lyrics_about">লিরিক্স এখন লিরিক্স পেজ ছাড়াও আরও অনেক জায়গায় দেখা যায়।</string>
+    <string name="tour_1895_lyrics_point_1">%1$s: মিউজিক ভিডিওর নিচের দিকে গাওয়া লাইনটি</string>
+    <string name="tour_1895_lyrics_point_2">%1$s: অন্য অ্যাপের ওপরে একটি ছোট বাবলে লাইনটি</string>
+    <string name="tour_1895_lyrics_point_3">Android Auto-তে মূল লাইনের নিচে অনুবাদ করা লাইন</string>
+    <string name="tour_1895_lyrics_point_4">কয়েকটি লাইন বাছতে একটি লাইন চেপে ধরুন, তারপর ছবি হিসেবে শেয়ার করুন</string>
+    <string name="tour_1895_lyrics_coach">এগুলো চালু করতে %1$s-এ ট্যাপ করুন।</string>
+    <string name="tour_1895_also_speed">%1$s: লিরিক্সের শব্দের অ্যানিমেশন ধীরে বা দ্রুত</string>
+    <string name="tour_1895_also_offline">ইন্টারনেট না থাকলে, চালানো আর শাফেলে শুধু অফলাইনে চলে এমন গান বাছা হয়</string>
+    <string name="tour_1895_also_duck">%1$s: গানের আওয়াজ কমার বদলে গান থেমে যায়</string>
+    <string name="tour_1895_also_cover">প্লেয়ারের কভারে ট্যাপ করলে কী হবে বাছুন</string>
+    <string name="tv_ambient_keep_player">প্লেয়ার চালু রাখুন</string>
+    <string name="tv_ambient_keep_info">প্লেয়ার চালু রাখুন: গান চলার সময় অ্যাম্বিয়েন্ট স্ক্রিন বা টিভির স্ক্রিনসেভারের বদলে প্লেয়ারই স্ক্রিনে থাকে।</string>
+    <string name="moved">“%1$s” স্থানান্তর করা হয়েছে</string>
 </resources>

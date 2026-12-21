@@ -255,7 +255,7 @@ fun UploadsScreen(bottomPadding: Dp) {
                                         extraActions = listOf(com.prism.music.ui.components.SheetItem(PrismIcons.Delete, tr(R.string.delete_from_your_uploads), danger = true) { deleting = s }),
                                     ) {
                                         if (ready != null && s.id !in ready) Toast.makeText(context, tr(R.string.you_re_offline_and_this_song), Toast.LENGTH_SHORT).show()
-                                        else playable(songs).let { q -> c.player.playQueue(q, q.indexOfFirst { it.id == s.id }.coerceAtLeast(0), source) }
+                                        else playable(songs).let { q -> c.player.playTapped(q, q.indexOfFirst { it.id == s.id }.coerceAtLeast(0), source) }
                                     }
                                 }
                             }

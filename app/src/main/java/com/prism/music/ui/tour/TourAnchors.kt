@@ -1,5 +1,7 @@
 package com.prism.music.ui.tour
 
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.SideEffect
@@ -37,6 +39,10 @@ enum class TourAnchor {
     LIBRARY_TAB,
     /** Settings → Playback → Song to song: the Crossfade row (What's new's "Show me"). */
     CROSSFADE,
+    /** Settings → Playback → Queue and shuffle: the "Add to queue puts songs" row (1.8.8.5's "Show me"). */
+    ADD_TO_QUEUE,
+    /** Settings → Lyrics & Sing → Sources and timing: the "Where lyrics show" row (1.8.9.5's Show me). */
+    WHERE_LYRICS_SHOW,
     ;
 
     /** `Modifier.tourAnchor(this)`, for a file that would rather not import it (one line to merge). */
@@ -75,13 +81,32 @@ object TourAnchors {
     }
 
     internal fun clear() = marks.clear()
+
+    // One requester per anchor, shared by whatever control carries it (an anchor is on one control at a time).
+    private val requesters = TourAnchor.entries.associateWith { BringIntoViewRequester() }
+
+    internal fun requesterOf(anchor: TourAnchor) = requesters.getValue(anchor)
+
+    /**
+     * A coach step's control can be drawn yet off screen (the last row of a long group): its place in the window is
+     * then empty, so no mark and no hole. While [anchor] has no mark, ask it to scroll into view (it only moves what
+     * scrolls, never the layout); the mark follows by itself. Gives up after about 1.5 s: the coach offers Next at 2 s.
+     */
+    suspend fun bringIntoViewIfHidden(anchor: TourAnchor) {
+        var tries = 0
+        while (running && marks[anchor] == null && tries < 10) {
+            requesters.getValue(anchor).bringIntoView()
+            kotlinx.coroutines.delay(150)
+            tries++
+        }
+    }
 }
 
 /**
  * Marks this control as [anchor] for the coach. A no-op while no tour runs: it only reads [TourAnchors.running], and
  * starts following the control's place when a tour starts. Null marks nothing (for a shared piece of code, as the tabs).
  */
-fun Modifier.tourAnchor(anchor: TourAnchor?): Modifier = if (anchor == null) this else this then TourAnchorElement(anchor)
+fun Modifier.tourAnchor(anchor: TourAnchor?): Modifier = if (anchor == null) this else this.bringIntoViewRequester(TourAnchors.requesterOf(anchor)).then(TourAnchorElement(anchor))
 
 private class TourAnchorElement(val anchor: TourAnchor) : ModifierNodeElement<TourAnchorNode>() {
     override fun create() = TourAnchorNode(anchor)

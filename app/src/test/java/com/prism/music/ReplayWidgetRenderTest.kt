@@ -39,6 +39,8 @@ class ReplayWidgetRenderTest {
 
     // Strings keeps the first resources it's given; each test has its own (its language).
     @Before fun words() { Strings.resources = context.resources }
+    // The next test class in this JVM mustn't inherit this one's language (1.8.9: Arabic leaked into Settings tests).
+    @org.junit.After fun forgetWords() { Strings.resources = null }
 
     private val week = ReplayWeek(
         SongPlays("x", 14, 52 * 60_000L, "Blinding Lights", "The Weeknd", null, "After Hours", 200, "UCw", "The Weeknd"),

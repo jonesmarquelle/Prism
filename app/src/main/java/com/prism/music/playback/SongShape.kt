@@ -61,6 +61,57 @@ class SongShape(val energy: FloatArray, val bass: FloatArray) {
         return if (b > a) a to b else null
     }
 
+    /** Streaming equivalent of [of]: reads mono PCM in pieces without holding the whole song. */
+    class Stream(private val rate: Int) {
+        private val lp = Biquad.of(EqFilter(EqFilter.Type.LOW_PASS, BASS_HZ, 0.0, 0.707), rate)
+        private val z = DoubleArray(4)
+        private var e = FloatArray(256)
+        private var b = FloatArray(256)
+        private var seconds = 0
+        private var sumE = 0.0
+        private var sumB = 0.0
+        private var inSec = 0
+
+        fun add(pcm: FloatArray, length: Int = pcm.size) {
+            if (rate <= 0) return
+            for (i in 0 until length) {
+                val x = pcm[i].toDouble()
+                sumE += x * x
+                var y = x
+                if (lp != null) {
+                    val y1 = lp.b0 * y + z[0]; z[0] = lp.b1 * y - lp.a1 * y1 + z[1]; z[1] = lp.b2 * y - lp.a2 * y1; y = y1
+                    val y2 = lp.b0 * y + z[2]; z[2] = lp.b1 * y - lp.a1 * y2 + z[3]; z[3] = lp.b2 * y - lp.a2 * y2; y = y2
+                }
+                sumB += y * y
+                if (++inSec == rate) {
+                    emit(rate)
+                    sumE = 0.0; sumB = 0.0; inSec = 0
+                }
+            }
+        }
+
+        private fun emit(len: Int) {
+            if (seconds == e.size) {
+                val next = e.size * 2
+                e = e.copyOf(next); b = b.copyOf(next)
+            }
+            // An empty last piece (a rate of 1 Hz, or none) divides by one, as the whole-song version did.
+            val div = len.coerceAtLeast(1)
+            e[seconds] = sqrt(sumE / div).toFloat()
+            b[seconds] = sqrt(sumB / div).toFloat()
+            seconds++
+        }
+
+        fun finish(): SongShape {
+            if (rate > 0 && inSec >= rate / 2) emit(inSec)
+            val ef = e.copyOf(seconds)
+            val bf = b.copyOf(seconds)
+            val top = ef.maxOrNull()?.takeIf { it > 0f } ?: 1f
+            for (s in 0 until seconds) { ef[s] /= top; bf[s] = (bf[s] / top).coerceAtMost(1f) }
+            return decode(SongShape(ef, bf).encode()) ?: SongShape(ef, bf)
+        }
+    }
+
     companion object {
         /** Stored as `<id>.shape<VERSION>`: bumped when [of] changes what it measures. */
         const val VERSION = 1
@@ -98,31 +149,9 @@ class SongShape(val energy: FloatArray, val bass: FloatArray) {
          * half a second is left out), as stored ([encode]d and read back), so what's read later is what was measured.
          */
         fun of(pcm: FloatArray, count: Int, rate: Int): SongShape {
-            val whole = count / rate
-            val n = whole + if (count - whole * rate >= rate / 2) 1 else 0
-            val e = FloatArray(n); val b = FloatArray(n)
-            val lp = Biquad.of(EqFilter(EqFilter.Type.LOW_PASS, BASS_HZ, 0.0, 0.707), rate)
-            val z = DoubleArray(4)
-            for (s in 0 until n) {
-                val from = s * rate; val to = minOf(count, from + rate)
-                var sumE = 0.0; var sumB = 0.0
-                for (i in from until to) {
-                    val x = pcm[i].toDouble()
-                    sumE += x * x
-                    var y = x
-                    if (lp != null) {
-                        // Two stages of the same low-pass (transposed direct form II).
-                        val y1 = lp.b0 * y + z[0]; z[0] = lp.b1 * y - lp.a1 * y1 + z[1]; z[1] = lp.b2 * y - lp.a2 * y1; y = y1
-                        val y2 = lp.b0 * y + z[2]; z[2] = lp.b1 * y - lp.a1 * y2 + z[3]; z[3] = lp.b2 * y - lp.a2 * y2; y = y2
-                    }
-                    sumB += y * y
-                }
-                val len = (to - from).coerceAtLeast(1)
-                e[s] = sqrt(sumE / len).toFloat(); b[s] = sqrt(sumB / len).toFloat()
-            }
-            val top = e.maxOrNull()?.takeIf { it > 0f } ?: 1f
-            for (s in 0 until n) { e[s] /= top; b[s] = (b[s] / top).coerceAtMost(1f) }
-            return decode(SongShape(e, b).encode()) ?: SongShape(e, b)
+            val stream = Stream(rate)
+            stream.add(pcm, count)
+            return stream.finish()
         }
 
         private fun median(x: FloatArray, from: Int, to: Int): Float {

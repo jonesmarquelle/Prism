@@ -117,6 +117,8 @@ data class ImportPreview(
     val lastImportAt: Long? = null,
     /** What of the library is new to Prism (a first import: all of it). */
     val libraryNews: LibraryNews = LibraryNews.of(library),
+    /** History entries read (Takeout), music or not: a history with none of YouTube Music's plays says it was read. */
+    val entries: Int = 0,
 ) {
     val isEmpty: Boolean get() = plays == 0 && library.isEmpty
 

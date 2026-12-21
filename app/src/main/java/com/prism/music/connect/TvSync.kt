@@ -77,11 +77,54 @@ object TvSync {
      * Where the phone's playhead goes to stay with the TV ([w], received [ageMs] ago), or null when it's close enough or
      * the TV isn't moving (paused, or still loading the song).
      */
-    fun follow(phoneMs: Long, w: TvWhere, ageMs: Long): Long? {
+    fun follow(phoneMs: Long, w: TvWhere, ageMs: Long, capMs: Long = Long.MAX_VALUE): Long? {
         if (!w.playing || w.buffering) return null
-        val tv = w.positionMs + ageMs.coerceIn(0, 2_000)
+        // 1.8.9.5 C4 (I171): a TV playing the song's longer video is past the song's end for a while; the phone's
+        // playhead goes no further than [capMs] (where it's held, [holdAt]), as past its end it would move on.
+        val tv = minOf(w.positionMs + ageMs.coerceIn(0, 2_000), capMs)
         return if (abs(phoneMs - tv) > DRIFT_MS) tv else null
     }
+
+    /**
+     * 1.8.9.5 I250: whether the TV ([w]) plays on: playing, not loading, and not at its song's end ([TvWhere.playing] is
+     * its play-when-ready, still on when its last song has ended).
+     */
+    fun moves(w: TvWhere): Boolean = w.playing && !w.buffering && !(w.durationMs > 0 && w.positionMs >= w.durationMs)
+
+    /** 1.8.9.5 C4 (I171): the TV's song longer than the phone's by more than this (a music video's intro or outro) is waited for. */
+    const val HOLD_MARGIN_MS = 1_000L
+    /** How far before the end of its song the phone's muted player is held while the TV's video plays on. */
+    const val HOLD_LEAD_MS = 1_000L
+    /** The phone's muted player's speed while held: it all but stands still, and still plays (its Pause still pauses the TV). */
+    const val HOLD_SPEED = 0.001f
+    /** Let go, the phone's player goes to this close to its song's end, so it moves on at once. */
+    const val RUN_OUT_MS = 150L
+    /** The TV not heard from for this long, the phone isn't held for it any more. */
+    const val HOLD_STALE_MS = 8_000L
+    /** Held, the TV this far back from the phone's place started the song over (repeat one): it's done with it. */
+    const val TV_BACK_MS = 10_000L
+
+    /**
+     * Whether the TV ([w]) plays [songId] for longer than the phone's own [phoneDurationMs] (I171: a music video with an
+     * intro or an outro): the phone then waits for the TV's end rather than moving on at its own.
+     */
+    fun longerOnTv(songId: String?, phoneDurationMs: Long, w: TvWhere?): Boolean =
+        w != null && songId != null && w.songId == songId && phoneDurationMs > 0 && w.durationMs > phoneDurationMs + HOLD_MARGIN_MS
+
+    /** Where the phone's muted player is held in a song of [durationMs] while the TV's longer video plays on. */
+    fun holdAt(durationMs: Long): Long = (durationMs - HOLD_LEAD_MS).coerceAtLeast(0)
+
+    /**
+     * Held at the end of [songId] (at [phoneMs]), whether the TV ([w]) is done with it: on to another song by itself, at
+     * its own end (the last song), or back at its start (repeat one).
+     */
+    fun tvDone(songId: String?, phoneMs: Long, w: TvWhere): Boolean =
+        w.songId != songId || (w.durationMs > 0 && w.positionMs >= w.durationMs - RUN_OUT_MS) ||
+            // Back at its start (repeat one): for a short song, half of where the phone is counts as "back".
+            w.positionMs + minOf(TV_BACK_MS, phoneMs / 2) < phoneMs
+
+    /** The longest the phone is held for a TV video of [tvDurationMs] over a song of [songDurationMs]: its extra time and 10 s. */
+    fun maxHoldMs(tvDurationMs: Long, songDurationMs: Long): Long = (tvDurationMs - songDurationMs).coerceAtLeast(0) + 10_000
 
     /**
      * A song picked on the TV as the phone's queue index now: the sent window's ([picked]) if the phone's queue still

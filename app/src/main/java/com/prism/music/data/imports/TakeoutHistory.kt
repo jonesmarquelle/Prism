@@ -32,7 +32,7 @@ object TakeoutHistory {
      * what's inside: [entry] only takes YouTube Music plays of a video, with their time. Searches, subscriptions and the
      * rest give none. The English name counts as a history even with no music in it, as it always has.
      */
-    fun read(name: String, input: InputStream, onPlay: (ParsedPlay) -> Unit): Boolean {
+    fun read(name: String, input: InputStream, onEntry: () -> Unit = {}, onPlay: (ParsedPlay) -> Unit): Boolean {
         var found = false
         // A Takeout with My Activity in it too lists the same plays there: each counts once, whichever file it's in.
         val seen = HashSet<Long>()
@@ -41,6 +41,8 @@ object TakeoutHistory {
             if (isHistoryFile(file)) found = true
             var later: Long? = null
             ImportFiles.arrayItems(stream).forEach { o ->
+                // Every history entry read, music or not: a history with no YouTube Music plays in it says how many it read.
+                if (o.str("header") != null) onEntry()
                 val p = entry(o, later) ?: return@forEach
                 found = true
                 // Newest first: this play's "next" is the one read before it (out of order: no gap known).
@@ -53,8 +55,10 @@ object TakeoutHistory {
 
     /** One entry, [laterAt] the next play's time; null for anything that isn't a YouTube Music play of a known video. */
     internal fun entry(o: JsonObject, laterAt: Long?): ParsedPlay? {
-        if (o.str("header") != "YouTube Music") return null
         val url = o.str("titleUrl") ?: return null
+        // Takeout heads some YouTube Music plays "YouTube": their link to music.youtube.com tells them apart from videos.
+        val header = o.str("header")
+        if (header != "YouTube Music" && !(header == "YouTube" && MUSIC_URL.containsMatchIn(url))) return null
         val id = videoId(url) ?: return null
         val at = o.str("time")?.let { runCatching { Instant.parse(it).toEpochMilli() }.getOrNull() } ?: return null
         val raw = o.str("title") ?: return null
@@ -71,6 +75,7 @@ object TakeoutHistory {
     }
 
     private val ID = Regex("[?&]v=([A-Za-z0-9_-]{11})")
+    private val MUSIC_URL = Regex("^https?://music\\.youtube\\.com/", RegexOption.IGNORE_CASE)
 
     fun videoId(url: String): String? = ID.find(url)?.groupValues?.get(1)
 }

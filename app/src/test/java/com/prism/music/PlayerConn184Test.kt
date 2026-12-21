@@ -42,6 +42,8 @@ class PlayerConn184Test {
 
     private fun songs(n: Int, prefix: String = "s") = (0 until n).map { Song("$prefix$it", "Song $it") }
     private val playlist = QueueSource(QueueKind.PLAYLIST, "A playlist", originId = "PLtest")
+    /** Another list (Q3, #604: a tap on the page of the list playing shuffled keeps it shuffled). */
+    private val another = QueueSource(QueueKind.PLAYLIST, "Another playlist", originId = "PLother")
 
     /** The settings are stored off the main thread: waits until they read as asked. */
     private fun settled(until: (AppSettings) -> Boolean) = runBlocking { withTimeout(10_000) { c.settings.flow.first(until) } }
@@ -202,7 +204,7 @@ class PlayerConn184Test {
         c.player.toggleShuffle()
         c.player.toggleShuffle()
         assertTrue(c.queue.smartShuffle.value)
-        assertEquals("Smart Shuffle ends with the queue: its picks are dropped", listOf(false), serviceHears { c.player.playQueue(songs(20), 3, playlist) })
+        assertEquals("Smart Shuffle ends with the queue: its picks are dropped", listOf(false), serviceHears { c.player.playQueue(songs(20), 3, another) })
         assertFalse(player.shuffleModeEnabled)
     }
 
@@ -225,7 +227,7 @@ class PlayerConn184Test {
         settled { it.behavior.keepShuffle }
         c.player.playQueue(songs(8, "old"), 0, playlist)
         val list = songs(20)
-        c.player.playQueue(list, 3, playlist)
+        c.player.playQueue(list, 3, another)
         assertFalse(player.shuffleModeEnabled)
         assertEquals(list.map { it.id }, order())
         assertEquals("s3", player.currentMediaItem?.mediaId)
@@ -238,7 +240,7 @@ class PlayerConn184Test {
         assertTrue(c.queue.smartShuffle.value)
 
         val list = songs(20)
-        c.player.playQueue(list, 3, playlist)
+        c.player.playQueue(list, 3, another)
         assertFalse(player.shuffleModeEnabled)
         assertFalse(c.queue.smartShuffle.value)
         assertEquals("s3", player.currentMediaItem?.mediaId)

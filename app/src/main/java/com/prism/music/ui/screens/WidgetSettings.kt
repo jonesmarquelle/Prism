@@ -109,7 +109,7 @@ private fun WidgetSettingsScreen(id: Int, style: WidgetStyle, onDone: () -> Unit
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
             Group(tr(R.string.background)) {
                 ChoiceCards(
-                    WidgetBackground.entries, o.background, title = { it.label }, detail = { null },
+                    WidgetBackground.shown(), o.background, title = { it.label }, detail = { null },
                     onSelect = { b -> if (b == WidgetBackground.COLOR && o.background != b) picking = true else change(o.copy(background = b)) },
                 ) { b -> BackgroundSwatch(b, o) }
                 if (o.background == WidgetBackground.COLOR) Item(tr(R.string.pick_the_color), null, onClick = { picking = true }) {
@@ -179,6 +179,10 @@ private fun BackgroundSwatch(b: WidgetBackground, o: WidgetOptions) {
         WidgetBackground.COLOR -> androidx.compose.ui.graphics.SolidColor(Color(o.color))
         WidgetBackground.COVER -> androidx.compose.ui.graphics.Brush.linearGradient(listOf(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.tertiary))
         WidgetBackground.CLEAR -> androidx.compose.ui.graphics.SolidColor(Color.Transparent)
+        // #262: the wallpaper's two tones, as the widget takes them (only offered from Android 12).
+        WidgetBackground.WALLPAPER -> androidx.compose.ui.graphics.Brush.linearGradient(
+            listOf(androidx.compose.ui.res.colorResource(R.color.widget_wallpaper_panel), androidx.compose.ui.res.colorResource(R.color.widget_wallpaper_button)),
+        )
     }
     Box(Modifier.fillMaxWidth().padding(10.dp).height(36.dp).clip(MaterialTheme.shapes.medium).background(fill)
         .then(if (b == WidgetBackground.CLEAR) Modifier.background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0x33FFFFFF), Color(0x11FFFFFF)))) else Modifier))
