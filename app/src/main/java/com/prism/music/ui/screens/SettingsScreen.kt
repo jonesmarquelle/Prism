@@ -236,8 +236,10 @@ private fun SettingsDestination(bottomPadding: Dp, target: SettingsTarget, showB
 }
 
 /** What Performance mode pauses, in plain words (its ⓘ and the pages' notice). */
-internal val PERFORMANCE_PAUSES =
-    tr(R.string.blur_and_frosted_glass_the_frost_all)
+internal val PERFORMANCE_PAUSES: String
+    // B5 (1.8.9.6): Rewind's and Replay's stories hold still too (drifting colors, the top artist's slow photo zoom);
+    // the callers used to lowercase the whole text, which would lowercase those two names.
+    get() = tr(R.string.blur_and_frosted_glass_the_frost_all).lowercase() + "; " + tr(R.string.performance_pauses_stories)
 
 
 /** At the top of a page whose effects Performance mode is pausing. */
@@ -247,7 +249,7 @@ internal fun PerformancePaused() {
     Group("") {
         Item(
             tr(R.string.performance_mode_is_on), tr(R.string.some_of_these_effects_are_paused),
-            info = tr(R.string.paused_you_can_still_change_them, PERFORMANCE_PAUSES.lowercase()),
+            info = tr(R.string.paused_you_can_still_change_them, PERFORMANCE_PAUSES),
             icon = PrismIcons.Speed, onClick = { c.settings.setPerformanceMode(false) },
         ) { PrismTextButton(onClick = { c.settings.setPerformanceMode(false) }) { Text(tr(R.string.turn_off)) } }
     }

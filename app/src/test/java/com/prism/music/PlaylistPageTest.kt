@@ -152,4 +152,84 @@ class PlaylistPageTest {
         // node, its whole text and its place inside the page are what is checked).
         assertEquals(listOf("3 days, 1 hour, 16 minutes"), node.fetchSemanticsNode().config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Text)!!.map { it.text })
     }
+
+    @Test fun hoursAndMinutesChoiceConvertsDaysToHoursInPlaylistHeader() {
+        val hoursOnly = com.prism.music.data.prefs.PlaylistLengthFormat.HOURS_AND_MINUTES
+        val defaultFmt = com.prism.music.data.prefs.PlaylistLengthFormat.DAYS_AND_HOURS
+        assertEquals("3 days, 1 hour, 16 minutes", com.prism.music.ui.screens.formatPlaylistLength("3 days, 1 hour, 16 minutes", defaultFmt))
+        assertEquals("73 hr 16 min", com.prism.music.ui.screens.formatPlaylistLength("3 days, 1 hour, 16 minutes", hoursOnly))
+        assertEquals("72 hr 57 min", com.prism.music.ui.screens.formatPlaylistLength("3 days, 57 minutes", hoursOnly))
+        assertEquals("1,294 tracks · 73 hr 16 min", com.prism.music.ui.screens.formatPlaylistLength("1,294 tracks • 3 days, 1 hour, 16 minutes", hoursOnly))
+        assertEquals("813 songs · 73 hr 16 min", com.prism.music.ui.screens.formatPlaylistLength("859 tracks • 3 days, 1 hour, 16 minutes", hoursOnly, playableCount = 813))
+        assertEquals("1 view · 813 songs · 3 days, 57 minutes", com.prism.music.ui.screens.formatPlaylistLength("1 view • 1,294 tracks • 3 days, 57 minutes", defaultFmt, playableCount = 813))
+        assertEquals("859 tracks · 3 days, 1 hour, 16 minutes", com.prism.music.ui.screens.formatPlaylistLength("859 tracks • 3 days, 1 hour, 16 minutes", defaultFmt, playableCount = 859))
+        assertEquals("48 hr", com.prism.music.ui.screens.formatPlaylistLength("2 days", hoursOnly))
+        assertEquals("3 hours, 12 minutes", com.prism.music.ui.screens.formatPlaylistLength("3 hours, 12 minutes", hoursOnly))
+
+        val p = CollectionPage(
+            "PL_long", CollectionKind.PLAYLIST, "Everything", "Mira Vale", thumbnail = null, songs = emptyList(), secondSubtitle = "3 days, 1 hour, 16 minutes",
+            playlistId = "PL_long", owned = true,
+        )
+        compose.setContent {
+            PrismTheme(AppSettings(library = com.prism.music.data.prefs.LibraryPrefs(playlistLength = hoursOnly)), artworkColor = null) {
+                val nav = Navigator(androidx.navigation.compose.rememberNavController(), openPlayer = {})
+                CompositionLocalProvider(LocalContainer provides c, LocalNavigator provides nav) {
+                    HeaderDetails(p, centred = true, privacy = "UNLISTED", saved = null, onSaved = {})
+                }
+            }
+        }
+        compose.onNodeWithTag("collectionLength").assertIsDisplayed()
+        compose.onNodeWithText("73 hr 16 min").assertIsDisplayed()
+    }
+
+    @Test fun aPlaylistRowShowsEachSongsLength() {
+        val track = Song(
+            "s1", "Tidewater", listOf(ArtistRef("Mira Vale")),
+            album = com.prism.music.data.model.AlbumRef("al1", "Salt Air"),
+            durationSec = 200,
+        )
+        showPage(CollectionType.PLAYLIST, page("PL_len", owned = false, songs = listOf(track)))
+        compose.onNodeWithText("3:20", substring = true).assertIsDisplayed()
+    }
+
+    @Test fun playlistHeaderShowsPlayableCountWhenLoadedAndDiffers() {
+        val s1 = song("s1", "Tidewater")
+        val s2 = song("s2", "Low Light")
+        val grayed = song("s3", "Gone").copy(unavailable = true)
+        val p = CollectionPage(
+            "PL_big", CollectionKind.PLAYLIST, "Everything", "Mira Vale", thumbnail = null,
+            songs = listOf(s1, s2, grayed),
+            secondSubtitle = "859 songs • 3 days, 1 hour, 16 minutes",
+            playlistId = "PL_big",
+        )
+        showPage(CollectionType.PLAYLIST, p)
+        compose.onNodeWithTag("collectionLength").assertIsDisplayed()
+        compose.onNodeWithText("2 songs · 3 days, 1 hour, 16 minutes").assertIsDisplayed()
+    }
+
+    @Test fun playlistHeaderKeepsYouTubeCountWhileLoadingMore() {
+        val s1 = song("s1", "Tidewater")
+        val s2 = song("s2", "Low Light")
+        val p = CollectionPage(
+            "PL_loading", CollectionKind.PLAYLIST, "Everything", "Mira Vale", thumbnail = null,
+            songs = listOf(s1, s2),
+            secondSubtitle = "859 songs • 3 days, 1 hour, 16 minutes",
+            continuation = "tok1",
+            playlistId = "PL_loading",
+        )
+        val gate = kotlinx.coroutines.CompletableDeferred<com.prism.music.data.innertube.YouTubeMusic.PlaylistChunk>()
+        val live = LiveCollection(p, c.scope, loadMore = { gate.await() })
+        compose.setContent {
+            val nav = Navigator(androidx.navigation.compose.rememberNavController(), openPlayer = {})
+            PrismTheme(AppSettings(), artworkColor = null) {
+                CompositionLocalProvider(LocalContainer provides c, LocalNavigator provides nav) {
+                    CollectionContent(CollectionType.PLAYLIST, live, null, bottomPadding = 150.dp) {}
+                }
+            }
+        }
+        compose.waitForIdle()
+        compose.onNodeWithTag("collectionLength").assertIsDisplayed()
+        compose.onNodeWithText("859 songs · 3 days, 1 hour, 16 minutes").assertIsDisplayed()
+        gate.cancel()
+    }
 }

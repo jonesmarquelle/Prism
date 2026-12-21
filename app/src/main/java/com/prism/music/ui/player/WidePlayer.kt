@@ -57,6 +57,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -221,10 +222,11 @@ internal fun WidePlayerContent(
                 when (p) {
                     PlayerPane.LYRICS -> Column(Modifier.fillMaxSize()) {
                         LyricsPanel(lyricsState, isPlaying && !covered, controlsOpen = true, onRevealControls = {}, onHideControls = {}, modifier = Modifier.weight(1f).fillMaxWidth(), lyricsGround = false, onChangeSource = onLyricsSource)
+                        KaraokePanel(song, Modifier.padding(bottom = 6.dp))
                         LyricsButtonsRow(song, lyricsState, onChangeSource = onLyricsSource, onNeedsDownload = onSingNeedsDownload)
                         Spacer(Modifier.height(10.dp))
                     }
-                    PlayerPane.QUEUE -> InlineQueue(onRevealPlayer = {}, onHidePlayer = {}, modifier = Modifier.fillMaxSize())
+                    PlayerPane.QUEUE -> InlineQueue(onRevealPlayer = {}, onHidePlayer = {}, modifier = Modifier.fillMaxSize(), onCollapse = onCollapse)
                     PlayerPane.STATS -> NerdStatsPanel(Modifier.fillMaxSize())
                 }
             }
@@ -349,7 +351,7 @@ internal fun PlayerCredits(song: Song, onMore: () -> Unit, onCollapse: () -> Uni
             @Suppress("NAME_SHADOWING") val song = com.prism.music.data.SongVersions.shownOf(song)
             if (settings.shows(PlayerPart.TITLE)) PlayerMarquee(
                 song.title, MaterialTheme.typography.titleLarge.copy(fontSize = 22.sp, lineHeight = 28.sp), Color.White, scrolls,
-                Modifier.combinedClickable(enabled = song.album?.id != null || menuHeld != null, onLongClick = menuHeld) {
+                Modifier.testTag("playerTitle").combinedClickable(enabled = song.album?.id != null || menuHeld != null, onLongClick = menuHeld) {
                     song.album?.id?.let { onCollapse(); nav.go(Routes.album(it)) }
                 },
             )
@@ -361,7 +363,7 @@ internal fun PlayerCredits(song: Song, onMore: () -> Unit, onCollapse: () -> Uni
                     artistLinkText(song.artistText, linked, settings.view.artistLinks) { a -> onCollapse(); nav.go(Routes.artist(a)) },
                     MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.W500, fontSize = 17.sp, lineHeight = 22.sp),
                     Color.White.copy(alpha = 0.6f), scrolls,
-                    Modifier.combinedClickable(enabled = linked.isNotEmpty() || menuHeld != null, onLongClick = menuHeld) {
+                    Modifier.testTag("playerArtist").combinedClickable(enabled = linked.isNotEmpty() || menuHeld != null, onLongClick = menuHeld) {
                         if (linked.size > 1) pickArtist = true else linked.firstOrNull()?.let { onCollapse(); nav.go(Routes.artist(it)) }
                     },
                     delayMs = 5500,

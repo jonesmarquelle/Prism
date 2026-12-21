@@ -1,0 +1,473 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Desktop settings words (DesktopWords) -->
+    <string name="d_sidebar_player_bar">Bar sisi &amp; bar pemain</string>
+    <string name="d_keys_mouse">Kekunci &amp; tetikus</string>
+    <string name="d_sidebar">Bar sisi</string>
+    <string name="d_player_bar">Bar pemain</string>
+    <string name="d_sidebar_style">Gaya bar sisi</string>
+    <string name="d_sidebar_labels">Label bar sisi</string>
+    <string name="d_sidebar_items">Item bar sisi</string>
+    <string name="d_sidebar_size">Saiz bar sisi</string>
+    <string name="d_sidebar_fill">Isian bar sisi</string>
+    <string name="d_sidebar_tint">Bar sisi dalam warna aksen</string>
+    <string name="d_sidebar_icon_color">Warna ikon bar sisi</string>
+    <string name="d_sidebar_mark_hidden">Sembunyikan tanda di sebelah halaman yang dibuka</string>
+    <string name="d_joined">Satukan bar sisi dan bar pemain</string>
+    <string name="d_player_bar_style">Gaya bar pemain</string>
+    <string name="d_player_bar_buttons">Butang bar pemain</string>
+    <string name="d_player_bar_progress">Kemajuan bar pemain</string>
+    <string name="d_player_bar_cover">Kulit lebih besar pada bar pemain</string>
+    <string name="d_cover_click">Klik pada kulit</string>
+    <string name="d_cover_double_click">Klik dua kali pada kulit</string>
+    <string name="d_cover_right_click">Klik kanan pada kulit</string>
+    <string name="d_scroll_on_cover">Tatal pada kulit</string>
+    <string name="d_side_scroll_left">Tatal ke kiri pada kulit</string>
+    <string name="d_side_scroll_right">Tatal ke kanan pada kulit</string>
+    <string name="d_bar_scroll_left">Tatal ke kiri pada bar pemain</string>
+    <string name="d_bar_scroll_right">Tatal ke kanan pada bar pemain</string>
+    <string name="d_bar_scroll_up">Tatal ke atas pada bar pemain</string>
+    <string name="d_bar_scroll_down">Tatal ke bawah pada bar pemain</string>
+    <string name="d_media_buttons">Butang dulang dan pemain mini</string>
+    <string name="d_hover_add">Butang Tambah ke baris gilir apabila dituding</string>
+    <string name="d_whole_player">Tindakan tetikus kulit di seluruh pemain</string>
+    <string name="d_cover_beside_lyrics">Klik kulit kecil di sebelah lirik untuk main atau jeda</string>
+    <string name="d_keep_playing_in_tray">Terus bermain dalam dulang</string>
+    <string name="d_keep_playing_in_tray_info">Hidup: menutup tetingkap membiarkan Prism terus bermain dalam dulang dan bukannya keluar.</string>
+    <string name="d_pause_on_mute">Jeda apabila Windows diredamkan</string>
+    <string name="d_windows_notification">Pemberitahuan Windows untuk keluaran baharu</string>
+    <string name="d_full_window_view">Paparan tetingkap penuh</string>
+    <string name="d_keep_screen_on">Kekalkan skrin hidup dalam tetingkap penuh</string>
+    <string name="d_lyrics_window">Lirik dalam tetingkap sentiasa di atas</string>
+    <string name="d_copy_look_code">Salin kod Gaya</string>
+    <string name="d_item_names">Nama dalam bar sisi</string>
+    <string name="d_player_bar_progress_color">Warna kemajuan bar pemain</string>
+    <string name="d_every_tab">Setiap tab</string>
+    <string name="d_always_on_top_lyrics_info">Tetingkap kecil dengan baris yang sedang dinyanyikan, kekal di atas tetingkap lain anda.</string>
+    <string name="d_hue">Rona</string>
+    <string name="d_lightness">Kecerahan</string>
+
+    <!-- Desktop wording overrides for phone-only strings -->
+    <string name="d_override_big_cover_click">Kulit besar; klik untuk kawalan</string>
+    <string name="d_override_bars_come_back">Seperti sekarang: ia kembali apabila anda mengklik atau berhenti menatal</string>
+    <string name="d_override_immersive_controls">Lirik dan baris gilir memenuhi seluruh tetingkap; klik untuk kawalan</string>
+    <string name="d_override_lyrics_synced_here">Lirik yang anda segerakkan pada komputer ini</string>
+    <string name="d_override_system_volume">Kelantangan Windows</string>
+    <string name="d_override_perf_mode_subtitle">Untuk komputer yang lebih perlahan: lebih ringan, kurang kesan</string>
+    <string name="d_override_double_click_seeks">Klik dua kali untuk mencari</string>
+    <string name="d_override_look_keeps">Gaya menyimpan warna, fon, ikon, latar belakang, rupa pemain dan lirik bersama-sama. Pilih satu dan semuanya berubah serentak.</string>
+    <string name="d_override_look_step_go_back">%1$s · klik untuk kembali ke sebelum ini</string>
+    <string name="d_override_look_step_undo">%1$s · klik untuk buat asal</string>
+    <string name="d_override_click_still_changes">Klik masih menukar lagu</string>
+    <string name="d_override_cover_click_info">Apa yang dilakukan oleh satu klik pada kulit pemain. Dalam susun atur Kulit atau di atas video skrin penuh, klik masih menunjukkan atau menyembunyikan kawalan.</string>
+    <string name="d_override_mouse_actions_work_info">Tempat klik, klik dua kali dan klik kanan pada kulit berfungsi. Di mana-mana: juga di ruang sekitar butang dan bar, dan pada kawalan di bawah lirik yang terbuka. Di mana-mana kecuali lirik: di sekitar butang dan bar, tetapi tidak semasa lirik terbuka. Butang dan bar mengekalkan klik mereka sendiri, dan menatal lirik kekal sebagai tatalan sahaja.</string>
+    <string name="d_override_lyrics_cover_plays_info">Apabila lirik dibuka, mengklik kulit kecil akan main atau jeda, dan klik kanan menutup lirik. Mati: mengklik menutup lirik.</string>
+    <string name="d_override_hover_add_info">Tunjukkan butang pantas Tambah ke baris gilir apabila menuding pada baris lagu.</string>
+    <string name="d_override_mouse_and_scroll">Tetikus &amp; tatalan</string>
+    <string name="d_override_about_data_info">Data anda kekal di sini: Prism tiada pelayan. Sejarah dan tetapan anda hanya ada pada komputer ini.</string>
+    <string name="d_override_keeps_audio_log">Menyimpan log pada komputer ini tentang apa yang dilakukan audio. Tiada apa dihantar ke mana-mana kecuali anda berkongsinya.</string>
+    <string name="d_override_support_prism_info">Sokongan membiayai peranti ujian dan alatan yang digunakan untuk membuat Prism. Semua ciri kekal percuma, sama ada anda menyokong atau tidak. Membuka Ko-fi dalam pelayar anda.</string>
+    <string name="d_override_lossless_info">Sentiasa memainkan audio terbaik yang ada dan mengekalkan hi-res pada resolusi penuh.</string>
+    <string name="d_override_volume_leveling_info">Setiap lagu diukur pada komputer ini dan dibawa ke tahap yang sama: yang kuat diperlahankan, yang perlahan dikuatkan, dengan pengehad supaya tiada yang terpotong.</string>
+    <string name="d_override_artist_link_info">Apabila ada lebih daripada seorang artis di bawah tajuk, setiap nama boleh membuka halamannya sendiri apabila diklik. Klik di antara nama, atau pada nama yang tidak dapat dibezakan, masih bertanya artis yang mana.</string>
+    <string name="d_override_one_click_asks">Satu klik bertanya yang mana</string>
+    <string name="d_override_visualizer_info">Ia mendengar bunyi Prism sendiri (tanpa mikrofon) dan hanya berjalan semasa pemain dibuka dan sedang bermain. Pada komputer lama, Mati menjadikan pemain paling ringan.</string>
+    <string name="d_override_player_bg_white_info">Apa yang ada di belakang pemain. Putih ialah pemain putih dengan teks dan kawalan gelap, sepadan dengan tema cerah; apabila lirik atau baris gilir dibuka, ia bertukar kepada kulit kabur yang gelap, seperti Jaring warna.</string>
+    <string name="d_override_right_hand_time_info">Masa di hujung kanan bar kemajuan. Mengkliknya pada pemain juga menukar ini.</string>
+    <string name="d_override_explicit_songs_info">Lagu yang ditanda eksplisit (E) oleh YouTube Music. Tunjukkan: seperti sekarang. Langkau: ia kekal dalam senarai dengan tanda E, tetapi tidak pernah dimainkan: radio, automain dan campuran meninggalkannya, dan baris gilir melangkau mana-mana yang masuk. Sembunyikan: juga ditinggalkan daripada carian, Laman Utama dan senarai lagu. Lagu hanya dikira selepas YouTube Music menandanya; lagu yang disimpan secara setempat tanpa tanda itu masih dimainkan.</string>
+    <string name="d_override_music_videos_info">Video di mana-mana: video muzik dimainkan sebagai video. Lagu dalam radio: automain dan radio memainkan lagu video itu. Lagu di semua tempat: mana-mana video muzik yang anda klik dimainkan sebagai lagunya, dan butang Video masih memaparkan video.</string>
+    <string name="d_override_pause_fade_info">Menjeda memudarkan bunyi dalam suku saat, dan bermain menaikkannya dengan cara yang sama. Jeda daripada sistem (fon kepala dicabut) tetap berhenti serta-merta.</string>
+    <string name="d_override_keep_shuffle_info">Apabila baris gilir terakhir dirombak, lagu yang anda klik dalam senarai dimainkan dahulu dan selebihnya senarai itu dirombak. Radio, lagu tunggal dan video dibiarkan.</string>
+    <string name="d_override_shuffle_button_info">Rombak dan Rombak Pintar: setiap klik beralih daripada mati ke Rombak, ke Rombak Pintar dan kembali ke mati. Rombak sahaja: butang hanya menghidupkan dan mematikan Rombak.</string>
+    <string name="d_override_played_click_title">Mengklik lagu yang sudah dimainkan semasa dirombak</string>
+    <string name="d_override_queue_click_skips_title">Klik lagu di hadapan melangkau lagu di atasnya</string>
+    <string name="d_override_queue_click_skips_info">Semasa dirombak, mengklik lagu yang lebih jauh dalam Seterusnya daripada akan memainkannya dan terus ke bawah senarai dari situ. Lagu di atasnya dikira dilangkau dan kembali ke Dimainkan, bukannya dimainkan selepasnya.</string>
+    <string name="d_override_click_song_title">Mengklik lagu dalam senarai</string>
+    <string name="d_override_glass_blur_info">Sejauh mana warna di belakang kaca menyebar. Perkara kecil seperti teks tetap mempunyai garis luar samar di belakang Kaca Cecair walau setinggi mana pun nilainya; Kaca Kabur melenyapkannya juga. 100% ialah lalai Prism. Melebihi itu, kerjanya lebih berat untuk komputer yang lebih perlahan.</string>
+    <string name="d_override_glass_kinds_info">Kaca Kabur: kabur lembut di belakang bar dan kawalan. Kaca Cecair: membengkokkan apa yang ada di belakangnya seperti kaca sebenar. Biasa menyebarkan warna di belakangnya dan menggelapkannya; Jernih membiarkan warna seperti sedia ada. Dengan mana-mana satu, teks di belakang bar tidak dapat dibaca.</string>
+    <string name="d_override_glass_more_detail">Kad, cip dan butang bulat</string>
+    <string name="d_override_theme_info">Sistem mengikut mod gelap Windows. Hitam ialah Gelap di atas hitam pekat: apa jua latar belakang yang anda pilih, warna dan coraknya kekal, lebih lembut, di atas hitam. Sistem dan Cerah menyimpan hitam yang anda pilih terakhir: pilih Hitam, kemudian Sistem, untuk halaman hitam pada waktu malam.</string>
+    <string name="d_override_hist_info">Apa yang Prism simpan daripada apa yang anda mainkan dan cari, pada komputer ini, dan apa yang diberitahunya kepada sejarah YouTube Music anda apabila anda log masuk.</string>
+    <string name="d_override_tune_familiar_new_info">Mengikut sejarah anda sendiri di komputer ini, jadi tepat: lagu yang telah anda main berbanding yang belum. Ke arah Biasa, muzik anda sendiri turut masuk ke radio.</string>
+    <string name="d_override_tune_radios_info">Untuk setiap radio dan untuk automain. Di tengah, radio dimainkan seperti sedia ada. Setiap peluncur hanya mengikut apa yang diketahui Prism tentang sesebuah lagu, dan lagu yang tidak diketahuinya tidak digerakkan.</string>
+    <string name="d_override_artist_show_info">Anda dan artis ini: main pertama anda, bilangan main, masa dan lagu teratas, dikira pada komputer ini. Pilihan utama untuk anda: lagu teratas mereka, disusun mengikut apa yang anda mainkan. Lagu yang anda sukai: lagu mereka yang pernah anda sukai, jika ada. Bio daripada Wikipedia: bio ringkas dalam bahasa anda, apabila Prism pasti itu memang mereka.</string>
+    <string name="d_override_drag_section_info">Seret pemegang bahagian untuk mengalihkannya; klik untuk menunjukkan atau menyembunyikannya.</string>
+    <string name="d_override_speed_dial_ytm_info">Dail pantas bermula dengan jubin YouTube Music sendiri dan diisi dengan apa yang paling kerap anda mainkan pada komputer ini. Jika dihidupkan, ia hanya menggunakan jubin YouTube Music. Apabila YouTube Music tiada apa-apa (log keluar, atau di luar talian), jubin anda tetap dipaparkan.</string>
+    <string name="d_override_speed_dial_plays_first_info">YouTube menghantar petak laman webnya kepada Prism, yang bukan petak dalam aplikasinya dan tidak selalu mengikut apa yang anda mainkan. Jika dihidupkan, apa yang paling kerap anda mainkan pada komputer ini dalam tiga bulan lalu muncul dahulu, dan petak YouTube mengisi selebihnya.</string>
+    <string name="d_override_pick_plays_similar">Mengklik pilihan memainkannya, kemudian lagu yang serupa</string>
+    <string name="d_override_pick_plays_quick_picks">Mengklik pilihan memainkan Pilihan pantas mengikut urutan bermula daripadanya</string>
+    <string name="d_override_last_album_info">Album yang terakhir anda mainkan (atau Rewind anda, pada bulan Disember), di bawah ucapan Laman Utama. Klik untuk membukanya.</string>
+    <string name="d_override_sidebar_items_info">Tandakan sehingga %1$s item dan seret satu untuk mengalihkannya; klik nama item untuk menamakannya semula. Kekalkan Laman Utama, Pustaka atau Tetapan, supaya Tetapan sentiasa boleh dicapai.</string>
+    <string name="d_override_romanize_info">Korea, Jepun, Rusia dan Greek dieja pada komputer ini (perkataan demi perkataan dengan karaoke); tulisan lain oleh Google Translate, yang hanya menerima teks lirik.</string>
+    <string name="d_override_lyrics_offset_info">Mengalihkan lirik setiap lagu sedikit lebih awal atau lebih lewat, di atas pemasaan lagu itu sendiri. Untuk pembesar suara atau fon kepala yang memainkan bunyi lewat, supaya perkataan menyala bersama suara semula. Ia berubah serta-merta, juga untuk lagu yang sedang dimainkan.</string>
+    <string name="d_override_lyrics_source_button_info">Butang yang menunjukkan asal lirik; klik untuk memilih sumber lain.</string>
+    <string name="d_override_system_language">Bahasa Windows</string>
+    <string name="d_override_text_size_info">Ditambah pada saiz teks Windows sendiri.</string>
+    <string name="d_override_controls_style_info">Milik Prism sendiri, disinari cahaya anda, atau Prism 1.6: kawalan klasik dalam aksen anda.</string>
+    <string name="d_override_video_crop_info">Gambar video YouTube adalah lebar, dengan bar hitam di atas dan bawah. Jika hidup, Prism memangkas bar itu dan menggunakan bahagian tengah gambar sebagai kulit segi empat sama: pada pemain dan dalam senarai.</string>
+    <string name="d_override_sound_output_not_responding">Fon kepala atau pembesar suara anda tidak bertindak balas. Cuba sambung semula atau pilih peranti output lain</string>
+
+    <!-- Tray, window chrome, theme menu & mini player -->
+    <string name="d_open_prism">Buka Prism</string>
+    <string name="d_mini_player">Pemain mini</string>
+    <string name="d_quit">Keluar</string>
+    <string name="d_forward">Ke hadapan</string>
+    <string name="d_switch_to_light">Tukar ke tema cerah</string>
+    <string name="d_switch_to_dark">Tukar ke tema gelap</string>
+    <string name="d_minimize">Minimumkan</string>
+    <string name="d_maximize">Maksimumkan</string>
+    <string name="d_same_as_windows">Sama seperti Windows</string>
+    <string name="d_reset_look">Tetapkan semula Gaya</string>
+    <string name="d_apply">Guna</string>
+    <string name="d_theme_and_looks">Tema dan Gaya</string>
+    <string name="d_album_cover">Kulit album</string>
+    <string name="d_cover">Kulit</string>
+    <string name="d_pick_a_song_to_play">Pilih lagu untuk dimainkan</string>
+    <string name="d_repeat_state">Ulang: %1$s</string>
+    <string name="d_prism_mini_player">Pemain Mini Prism</string>
+    <string name="d_close_mini_player">Tutup pemain mini</string>
+    <string name="d_close_player">Tutup pemain</string>
+
+    <!-- Update banner (UpdateStrings) -->
+    <string name="d_update_is_out">Prism %1$s sudah keluar</string>
+    <string name="d_update_downloading">Memuat turun Prism %1$s…</string>
+    <string name="d_update_downloading_percent">Memuat turun Prism %1$s… %2$d%%</string>
+    <string name="d_update_installing">Membuka pemasang. Prism ditutup supaya boleh dikemas kini.</string>
+
+    <!-- About page (AboutStrings) -->
+    <string name="d_about_prism">Perihal Prism</string>
+    <string name="d_about_version">Versi %1$s</string>
+    <string name="d_about_version_preview">Versi %1$s (pratonton)</string>
+    <string name="d_about_free_software">Prism ialah perisian bebas di bawah GNU General Public License, versi 3 atau lebih baharu. Anda boleh menggunakan, mengkaji, berkongsi dan mengubahnya; salinan dan versi yang diubah mesti kekal di bawah lesen yang sama, bersama kod sumbernya.</string>
+    <string name="d_about_source_code">Kod sumber</string>
+    <string name="d_about_gpl_3">GNU GPL 3.0</string>
+    <string name="d_about_prisms_license">Lesen Prism</string>
+    <string name="d_about_built_with">Dibina dengan</string>
+    <string name="d_about_click_one">Klik satu untuk membaca lesennya.</string>
+    <string name="d_about_project_page">Halaman projek</string>
+
+    <!-- Sign-in & Prism Connect (SignInStrings) -->
+    <string name="d_signin_title">Bawa YouTube Music anda</string>
+    <string name="d_signin_intro">Suka, senarai main dan sejarah anda. Maklumat log masuk kekal pada komputer ini, dikunci untuk akaun Windows anda; Prism tiada pelayan.</string>
+    <string name="d_signin_from_phone">Daripada telefon anda</string>
+    <string name="d_signin_from_phone_how_2">Imbas ini dengan kamera telefon dan buka dalam Prism. Ia menggandingkan komputer ini untuk penyegerakan, dan log masuk juga jika telefon anda sudah log masuk.</string>
+    <string name="d_signin_or_enter">Kod %1$s</string>
+    <string name="d_signin_link">Atau buka pautan ini pada telefon:</string>
+    <string name="d_signin_phone_version">Telefon anda memerlukan versi Prism yang boleh menghantar maklumat log masuk ke komputer.</string>
+    <string name="d_signin_no_network">Komputer ini tidak berada pada rangkaian yang boleh dicapai telefon. Gunakan fail sandaran.</string>
+    <string name="d_signin_port_busy">Prism tidak dapat menunggu sambungan telefon di sini. Gunakan fail sandaran.</string>
+    <string name="d_signin_waiting">Menunggu telefon anda…</string>
+    <string name="d_signin_paired_with">Digandingkan dengan %1$s. Menunggu maklumat log masuk…</string>
+    <string name="d_signin_paired_sync">Digandingkan dengan %1$s untuk penyegerakan. Untuk log masuk juga, imbas kod QR dengan telefon yang sudah log masuk.</string>
+    <string name="d_signin_from_backup">Daripada fail sandaran</string>
+    <string name="d_signin_from_backup_how">Pilih sandaran yang dibuat pada telefon anda (Tetapan › Sandaran &amp; perihal, dengan Akaun ditandakan). Hanya maklumat log masuknya digunakan.</string>
+    <string name="d_signin_choose_file">Pilih fail</string>
+    <string name="d_signin_pick_title">Pilih sandaran Prism</string>
+    <string name="d_signin_no_sign_in">Sandaran ini tiada maklumat log masuk</string>
+    <string name="d_signin_not_a_backup">Itu bukan sandaran Prism</string>
+    <string name="d_signin_could_not_save">Prism tidak dapat menyimpan maklumat log masuk pada komputer ini</string>
+    <string name="d_signin_signed_in">Telah log masuk</string>
+    <string name="d_signin_signed_in_as">Log masuk sebagai %1$s</string>
+    <string name="d_signin_sign_out_note">Log keluar mengalih keluar maklumat log masuk daripada komputer ini.</string>
+    <string name="d_signin_sign_out_and_forget">Log keluar dan lupakan telefon</string>
+    <string name="d_signin_sign_out_failed">Prism tidak dapat memadamkan fail log masuk, jadi ia akan log masuk semula lain kali. Mulakan semula Prism dan log keluar sekali lagi.</string>
+    <string name="d_signin_link_stopped">Prism berhenti menunggu telefon. Buka Log masuk semula, atau gunakan fail sandaran.</string>
+    <string name="d_signin_paired_phones">Telefon yang digandingkan</string>
+    <string name="d_signin_paired_phones_note">Telefon ini boleh menghantar maklumat log masuk ke sini semasa halaman ini dibuka. Lupakan yang tidak lagi anda gunakan.</string>
+    <string name="d_signin_forget">Lupakan</string>
+    <string name="d_signin_switch_title">Tukar akaun?</string>
+    <string name="d_signin_switch_ask">%1$s mahu melog masuk komputer ini sebagai %2$s dan bukannya %3$s.</string>
+    <string name="d_signin_switch_no">Kekalkan yang semasa</string>
+    <string name="d_signin_another_account">akaun lain</string>
+    <string name="d_signin_phone_too_old">Untuk log masuk pada komputer ini, kemas kini Prism pada telefon anda dahulu</string>
+    <string name="d_signin_only_sign_in">Komputer ini hanya menerima maklumat log masuk</string>
+    <string name="d_signin_not_pairing">%1$s tidak sedang menggandingkan: buka Log masuk pada komputer</string>
+    <string name="d_signin_too_many_tries">Terlalu banyak cubaan gandingan. Tunggu seminit</string>
+    <string name="d_signin_code_didnt_match">Kod itu tidak sepadan. Cuba lagi</string>
+    <string name="d_signin_not_paired_any_more">%1$s tidak lagi digandingkan dengan %2$s</string>
+    <string name="d_signin_signed_in_from">Telah log masuk daripada %1$s</string>
+    <string name="d_signin_only_phone">Hanya telefon boleh melog masuk komputer ini</string>
+    <string name="d_signin_pairing_busy">Telefon lain sedang digandingkan. Cuba lagi sebentar lagi</string>
+    <string name="d_signin_switch_declined">Komputer ini mengekalkan akaun yang sedang dilog masuk</string>
+
+    <!-- Bring library & startup notices (BringLibraryStrings) -->
+    <string name="d_bring_title">Bawa pustaka daripada telefon anda</string>
+    <string name="d_bring_how">Rekod main, suka dan senarai main milik Prism daripada sandaran telefon. Pada telefon: Tetapan › Sandaran &amp; perihal, dengan \"Sejarah pendengaran &amp; Replay\" ditandakan. Akaun YouTube Music anda tidak diubah.</string>
+    <string name="d_bring_choose">Pilih fail sandaran</string>
+    <string name="d_bring_working">Membawa pustaka anda…</string>
+    <string name="d_bring_done">Selesai: %1$s dan %2$s kini ada di sini.</string>
+    <string name="d_bring_kept">Pustaka terdahulu komputer ini disimpan dalam %1$s.</string>
+    <string name="d_bring_ask_title">Gantikan pustaka komputer ini?</string>
+    <string name="d_bring_ask_text">Komputer ini sudah ada rekod main atau suka sendiri. Pustaka telefon akan menggantikannya; salinan milik komputer ini disimpan, jadi tiada apa yang hilang.</string>
+    <string name="d_bring_replace">Gantikan</string>
+    <string name="d_bring_no_library">Sandaran itu tiada pustaka. Buat semula dengan \"Sejarah pendengaran &amp; Replay\" ditandakan.</string>
+    <string name="d_bring_failed">Tidak dapat membawa pustaka. Tiada apa yang diubah.</string>
+    <string name="d_bring_no_database">Prism tidak dapat menyimpan pustaka sekarang, jadi tiada tempat untuk membawanya.</string>
+    <string name="d_bring_too_new">Pustaka anda pada komputer ini daripada Prism yang lebih baharu. Kemas kini Prism untuk membukanya. Sementara itu, Prism bermain seperti biasa tetapi tidak menyimpan apa-apa yang baharu; pustaka anda dibiarkan seperti sedia ada.</string>
+    <string name="d_bring_unreadable">Prism tidak dapat membuka pustaka anda pada komputer ini, jadi buat masa ini tiada yang baharu disimpan. Fail anda dibiarkan seperti sedia ada.</string>
+
+    <!-- Library actions & song/playlist menus -->
+    <string name="d_lib_couldnt_sync_like">Tidak dapat menyegerakkan suka: %1$s</string>
+    <plurals name="d_lib_not_on_youtube">
+        <item quantity="other">%1$d suka masih belum ada di YouTube Music. Semuanya kekal disukai dalam Prism.</item>
+    </plurals>
+    <string name="d_lib_added_to_playlist">Ditambah ke senarai main</string>
+    <string name="d_lib_already_in_playlist">Sudah ada dalam senarai main</string>
+    <string name="d_lib_couldnt_add_to_playlist">Tidak dapat menambah ke senarai main</string>
+    <string name="d_lib_enter_playlist_name">Masukkan nama senarai main</string>
+    <string name="d_lib_playlist_created">Senarai main dibuat</string>
+    <string name="d_lib_couldnt_create_playlist">Tidak dapat membuat senarai main</string>
+    <string name="d_lib_removed_from_playlist">Dialih keluar daripada senarai main</string>
+    <string name="d_lib_couldnt_remove_from_playlist">Tidak dapat mengalih keluar daripada senarai main</string>
+    <string name="d_lib_playlist_renamed">Senarai main dinamakan semula</string>
+    <string name="d_lib_couldnt_rename_playlist">Tidak dapat menamakan semula senarai main</string>
+    <string name="d_lib_playlist_deleted">Senarai main dipadam</string>
+    <string name="d_lib_couldnt_delete_playlist">Tidak dapat memadam senarai main</string>
+    <string name="d_song_menu_more_options">Lagi pilihan untuk %1$s</string>
+    <string name="d_song_menu_add_to_playlist_ellipsis">Tambah ke senarai main…</string>
+    <string name="d_song_menu_sign_in_to_add">Log masuk untuk menambah ke senarai main</string>
+    <string name="d_song_menu_remove_from_playlist">Alih keluar daripada senarai main ini</string>
+    <string name="d_song_menu_sign_in_to_remove">Log masuk untuk mengalih keluar</string>
+    <string name="d_playlist_no_playlists_yet">Belum ada senarai main.</string>
+    <string name="d_playlist_name_label">Nama senarai main</string>
+    <string name="d_playlist_adds_song">Menambah \"%1$s\"</string>
+    <string name="d_playlist_rename_title">Namakan semula senarai main</string>
+    <string name="d_playlist_delete_confirm">Padam \"%1$s\" daripada pustaka YouTube Music anda? Tindakan ini tidak boleh dibuat asal.</string>
+    <string name="d_playlist_options">Pilihan senarai main</string>
+    <string name="d_playlist_sign_in_to_rename">Log masuk untuk menamakan semula</string>
+    <string name="d_playlist_sign_in_to_delete">Log masuk untuk memadam</string>
+
+    <!-- Common & desktop screens -->
+    <string name="d_ok">OK</string>
+    <string name="d_retry">Cuba lagi</string>
+    <string name="d_related">Berkaitan</string>
+    <string name="d_loading">Memuatkan…</string>
+    <string name="d_loading_named">Memuatkan %1$s…</string>
+    <string name="d_replay_subtitle">Statistik pendengaran merentas peranti anda</string>
+    <string name="d_home_shortcuts_hint">Space main/jeda · Ctrl → seterusnya · Ctrl L lirik</string>
+    <string name="d_home_loading">Memuatkan Laman Utama…</string>
+    <string name="d_home_error">Tidak dapat memuatkan Laman Utama</string>
+    <string name="d_home_empty_title">Belum ada apa-apa di Laman Utama</string>
+    <string name="d_home_empty_subtitle">Cuba Teroka atau Cari untuk mencari muzik.</string>
+    <string name="d_coming_soon_search">Akan datang. Buat masa ini, guna Cari (Ctrl K) untuk mencari lagu dan menambahnya ke baris gilir.</string>
+    <string name="d_explore_loading">Memuatkan Teroka…</string>
+    <string name="d_explore_error">Tidak dapat memuatkan Teroka</string>
+    <string name="d_explore_empty_title">Tiada apa untuk diteroka sekarang</string>
+    <string name="d_explore_empty_subtitle">Cuba lagi sebentar lagi.</string>
+    <string name="d_explore_category_error">Tidak dapat memuatkan kategori</string>
+    <string name="d_library_sign_in_title">Log masuk untuk melihat pustaka anda</string>
+    <string name="d_library_sign_in_subtitle">Senarai main, album, artis dan lagu yang disukai muncul di sini selepas anda log masuk.</string>
+    <string name="d_library_loading">Memuatkan pustaka anda…</string>
+    <string name="d_library_error">Tidak dapat memuatkan pustaka</string>
+    <string name="d_library_empty_title">Pustaka anda kosong</string>
+    <string name="d_library_empty_subtitle">Sukai lagu atau simpan album dan senarai main untuk melihatnya di sini.</string>
+    <string name="d_library_tab_empty">Tiada apa-apa dalam %1$s</string>
+    <string name="d_artist_loading">Memuatkan artis…</string>
+    <string name="d_artist_error">Tidak dapat memuatkan artis</string>
+    <string name="d_artist_not_found">Artis tidak ditemui</string>
+    <string name="d_artist_empty">Tiada apa disenaraikan untuk artis ini</string>
+    <string name="d_collection_album_error">Tidak dapat memuatkan album</string>
+    <string name="d_collection_playlist_error">Tidak dapat memuatkan senarai main</string>
+    <string name="d_collection_album_not_found">Album tidak ditemui</string>
+    <string name="d_collection_playlist_empty">Senarai main kosong</string>
+    <string name="d_collection_album_no_tracks">Tiada trek disenaraikan</string>
+    <string name="d_collection_playlist_no_tracks">Tiada trek dalam senarai main ini</string>
+    <string name="d_mix_fallback">campuran</string>
+    <string name="d_mix_gone_title">Campuran ini tiada lagi</string>
+    <string name="d_mix_gone_subtitle">Dibuat untuk anda menghasilkan campuran baharu setiap hari.</string>
+    <string name="d_search_results_for">Hasil untuk \"%1$s\"</string>
+    <string name="d_search_hint">Taip dalam kotak carian bar sisi (Ctrl K) untuk mencari lagu, album, artis dan senarai main.</string>
+    <string name="d_search_searching">Mencari di YouTube Music…</string>
+    <string name="d_search_failed">Carian gagal</string>
+    <string name="d_search_no_results">Tiada hasil ditemui.</string>
+    <string name="d_search_unreachable">Tidak dapat menghubungi YouTube Music</string>
+    <string name="d_player_queue_hint">Tambah lagu ke baris gilir daripada Cari</string>
+    <string name="d_player_up_next_count">SETERUSNYA · %1$d</string>
+    <string name="d_player_related_none">Tiada apa-apa yang berkaitan ditemui untuk lagu ini</string>
+    <string name="d_player_no_track">Tiada trek dipilih.</string>
+    <string name="d_player_queue_empty">Baris gilir kosong</string>
+    <string name="d_player_drag_reorder">Seret untuk menyusun semula</string>
+    <string name="d_player_remove_from_queue">Alih keluar daripada baris gilir</string>
+    <string name="d_lyrics_loading">Memuatkan lirik...</string>
+    <string name="d_lyrics_none">Tiada lirik untuk lagu ini</string>
+    <string name="d_lyrics_romanize">Rumikan</string>
+    <string name="d_lyrics_word_synced">Segerak setiap perkataan</string>
+    <string name="d_lyrics_synced">Disegerakkan</string>
+    <string name="d_lyrics_plain">Teks biasa</string>
+    <string name="d_lyrics_embedded">Terbenam</string>
+    <string name="d_lyrics_synced_by_you">Disegerakkan oleh anda</string>
+    <string name="d_eq_correction_info">Setiap peranti bunyi menyimpan pembetulannya sendiri, yang digunakan setiap kali Windows memainkan Prism melaluinya. Pembetulan datang daripada projek AutoEq (Jaakko Pasanen, lesen MIT), daripada ukuran oleh oratory1990, crinacle dan lain-lain. Hanya nama fon kepala yang dicari, di GitHub.</string>
+    <!-- desktop/extras1 -->
+    <string name="d_lastfm">Last.fm</string>
+    <string name="d_lastfm_waiting">Benarkan Prism pada halaman Last.fm dalam pelayar anda… Klik untuk berhenti menunggu.</string>
+    <string name="d_lastfm_failed">Last.fm tidak bersambung. Klik untuk cuba lagi.</string>
+    <string name="d_discord_no_app">Menunggu aplikasi Discord</string>
+    <string name="d_discord_info">Profil Discord anda memaparkan lagu dan sejauh mana ia dimainkan, melalui aplikasi Discord yang dibuka pada komputer ini. Tiada log masuk Discord dalam Prism. Semasa dihidupkan, nama lagu dan artis dihantar kepada Discord ketika anda mendengar.</string>
+    <!-- desktop/replay -->
+    <string name="d_rewind_ready_text">Tahun anda dalam muzik: lagu dan artis teratas anda dan banyak lagi, dibuat pada komputer ini.</string>
+    <string name="d_share_save">Simpan sebagai gambar…</string>
+    <string name="d_share_copy">Salin gambar</string>
+    <string name="d_share_saved">Disimpan: %1$s</string>
+    <string name="d_share_copied">Gambar disalin</string>
+    <string name="d_share_failed">Gambar tidak dapat dibuat</string>
+    <string name="d_story_keys">Klik atau tekan → untuk seterusnya, ← untuk kembali, Space untuk jeda, Esc untuk tutup</string>
+    <!-- desktop/backup -->
+    <string name="d_backup_library_detail">Tag, senarai main Prism, folder dan pin, artis bertanda bintang, kulit album dan Blend anda</string>
+    <string name="d_restore_it_holds">Ia mengandungi: %1$s. Itu diganti dengan yang ada dalam sandaran pada komputer ini; selebihnya kekal seperti sedia ada. Kemudian Prism dimulakan semula.</string>
+    <string name="d_restore_open_again">Prism ditutup sekarang. Buka semula untuk menyelesaikan pemulihan.</string>
+    <string name="d_restore_undone">Sandaran anda tidak dapat diletakkan, jadi tiada apa yang berubah.</string>
+    <string name="d_imp_subtitle">Daripada Spotify dan YouTube Music, dibaca pada komputer ini</string>
+    <string name="d_imp_row_detail">Daripada Spotify atau YouTube Music</string>
+    <string name="d_imp_group_info">Bawa rekod main anda daripada muat turun data Spotify, atau sejarah YouTube Music anda daripada Google Takeout. Ia dibaca pada komputer ini dan disimpan berasingan daripada rekod main Prism sendiri.</string>
+    <string name="d_imp_bring_from_info">Spotify: di spotify.com, Akaun → Privasi → Muat turun data anda. Data akaun tiba dalam beberapa hari (setahun rekod main); Sejarah penstriman lanjutan tiba dalam masa sehingga 30 hari (setiap rekod main sejak anda menyertai). Pilih zip yang diterima, atau fail di dalamnya.\n\nYouTube Music: di takeout.google.com, pilih YouTube dan YouTube Music, sejarah sahaja, sebagai JSON. Pilih zip atau watch-history.json.\n\nTiada apa yang dihantar ke mana-mana. Untuk mencari setiap lagu, Prism mencarinya seperti carian sendiri.</string>
+    <string name="d_imp_spotify_detail">Muat turun datanya: rekod main anda</string>
+    <string name="d_imp_brought">%1$s rekod main daripada %2$s lagu dibawa masuk. Prism sedang memadankannya sekarang.</string>
+    <string name="d_imp_library_on_phone">Lagu yang disukai, senarai main, album dan artisnya belum dibawa pada komputer. Bawa muat turun ini pada telefon anda untuk itu.</string>
+    <string name="d_imp_remove_text">Rekod mainnya keluar daripada Replay, Rewind dan campuran anda.</string>
+    <string name="d_imp_matching_now">Sedang memadankan: %1$s daripada %2$s</string>
+    <!-- desktop/lyric-tools -->
+    <!-- Sync these lyrics on a computer (B32): the keys, under the line count. -->
+    <string name="d_sync_keys">Tekan Space atau Enter apabila setiap baris bermula. ↑ ↓ pilih baris, ← → alihkannya (Shift: lebih jauh), Alt + ← → alihkan semuanya, Backspace buat asal, P main atau jeda, Ctrl + S simpan. Klik baris untuk main dari situ.</string>
+    <!-- When another song is playing than the one being synced. -->
+    <string name="d_sync_play_this_song">Mainkan lagu ini semula untuk menandakan barisnya.</string>
+    <string name="d_lrclib_saved_note">Disimpan pada komputer ini. Kongsi lirik disegerakkan ini ke LRCLIB supaya orang lain turut mendapatnya?</string>
+    <string name="d_lrclib_failed_kept">Lirik disegerakkan anda masih disimpan pada komputer ini.</string>
+    <!-- Picked lyric lines copied as text (B33). -->
+    <string name="d_lyric_lines_copied">Baris disalin</string>
+    <!-- desktop/finish-m4 -->
+    <!-- Self-test, diagnostics and crash log (B47). -->
+    <string name="d_override_selftest_info">Beberapa semakan ringkas, satu demi satu, dan apa yang perlu dilakukan apabila ada yang gagal. Semakan hanya menghubungi YouTube dan satu perkhidmatan lirik, sama seperti memainkan lagu. Hasilnya kekal pada komputer ini melainkan anda menyalinnya.</string>
+    <string name="d_override_selftest_fix_online">Sambungkan komputer ini ke internet, kemudian semak semula.</string>
+    <string name="d_override_selftest_fix_solver">Prism tidak dapat menjalankan skrip pemain YouTube pada komputer ini. Semak kemas kini Prism, kemudian semak semula.</string>
+    <string name="d_selftest_copy">Salin hasil</string>
+    <!-- The last crash's row: %1$s is its date and time. -->
+    <string name="d_last_crash_copy">%1$s · klik untuk menyalin butirannya</string>
+    <string name="d_crash_info">Prism tertutup tanpa diduga. Punca masalah disimpan pada komputer ini (hanya beberapa ranap terakhir). Berkongsinya, melalui GitHub contohnya, membantu membetulkannya. Tiada apa-apa dihantar ke mana-mana melainkan anda berkongsinya.</string>
+    <string name="d_copy_diagnostics">Salin diagnostik</string>
+    <string name="d_copy_diagnostics_info">Log, ranap terakhir dan tetapan audio, sebagai teks. Tampalkannya di tempat anda melaporkan masalah.</string>
+    <string name="d_open_diagnostics_folder">Buka folder</string>
+    <string name="d_open_diagnostics_folder_info">Tempat log dan laporan ranap disimpan pada komputer ini</string>
+    <!-- Customize Home's "Add a section": how to pin an album, playlist or artist on the desktop. -->
+    <string name="d_override_to_pin_section">Untuk menyemat album atau senarai main sebagai bahagian: buka halamannya dan klik \"Semat ke Laman Utama\".</string>
+    <!-- desktop/spotify-uploads -->
+    <!-- Spotify with your own developer app (B6): the page's words where the phone's say phone or tap. -->
+    <string name="d_spot_about">Web API rasmi Spotify, melalui aplikasi pembangun yang anda buat untuk diri sendiri dalam papan pemuka Spotify. Spotify membenarkan aplikasi pembangun dalam Mod Pembangunan sehingga 5 pengguna dan memerlukan pemiliknya mempunyai Spotify Premium; aplikasi anda hanya untuk anda. Anda log masuk pada halaman Spotify sendiri dalam pelayar anda, jadi Prism tidak pernah melihat kata laluan anda, dan ia menyimpan akses pada komputer ini sahaja, dimeterai untuk akaun Windows anda, tidak sekali-kali dalam sandaran. Tiada apa-apa pergi ke mana-mana selain Spotify dan, untuk mencari setiap lagu, carian YouTube Music.</string>
+    <string name="d_spot_step_2">2. Klik Create app. Berikan apa-apa nama dan perihalan (contohnya \"My Prism\"). Laman web boleh dibiarkan kosong.</string>
+    <string name="d_spot_step_3">3. Di bawah Redirect URIs, tambah alamat ini dengan tepat (klik Salin), kemudian klik Add. Jika aplikasi anda sudah berfungsi dengan Prism pada telefon anda, alamat itu sudah ada di sana: aplikasi dan alamat yang sama berfungsi pada kedua-duanya.</string>
+    <string name="d_spot_step_4">4. Di bawah \"Which API/SDKs are you planning to use?\", tandakan Web API. Setuju dengan terma Spotify dan klik Save.</string>
+    <string name="d_spot_step_6">6. Tampal Client ID di sini dan klik Sambung. Spotify meminta persetujuan anda dalam pelayar anda; selepas itu anda boleh menutup tab tersebut.</string>
+    <string name="d_spot_browser_done">Spotify telah menjawab. Anda boleh menutup tab ini dan kembali ke Prism.</string>
+    <string name="d_spot_no_browser">Prism tidak dapat membuka pelayar anda. Cuba lagi.</string>
+    <string name="d_spot_keep_in_step_sub">Dibaca semula apabila dibuka, dan sekali sehari</string>
+    <string name="d_spot_keep_in_step_info">Apabila anda membuka salah satu daripadanya, Prism bertanya kepada Spotify sama ada ia berubah dan membacanya semula jika berubah. Kesemuanya dibaca semula sekali sehari semasa Prism dibuka walau apa pun.</string>
+    <!-- Under the switches: what the phone has that this computer doesn't yet. -->
+    <string name="d_spot_later">Lagu yang disukai di kedua-dua belah, Main balik terkini serta Lagu dan artis teratas berfungsi pada telefon anda. Semua itu akan hadir ke komputer kemudian.</string>
+    <!-- Uploads (B9): the page's drop line. -->
+    <string name="d_uploads_drop">Atau lepaskan fail muzik di sini: MP3, M4A, WMA, FLAC atau OGG</string>
+    <!-- desktop/podcasts-smart -->
+    <string name="d_podcasts_loading">Memuatkan podcast…</string>
+    <string name="d_podcasts_error">Tidak dapat memuatkan podcast</string>
+    <string name="d_podcasts_searching">Mencari podcast…</string>
+    <string name="d_episode_mark_played">Tanda sebagai telah dimainkan</string>
+    <string name="d_episode_mark_unplayed">Tanda sebagai belum dimainkan</string>
+    <string name="d_episode_forget_progress">Tetapkan semula kemajuan</string>
+    <string name="d_smart_unmeasured_note">%1$d lagu belum mempunyai tempo, kunci atau tenaga yang disimpan (imbasan audio akan datang kemudian).</string>
+    <string name="d_smart_days">Hari</string>
+    <string name="d_tag_delete_confirm">Buang tag \"%1$s\" daripada setiap lagu?</string>
+    <!-- desktop/finish-m9 -->
+    <string name="d_open_files_not_ready">Fail muzik setempat belum boleh dibuka.</string>
+    <string name="d_link_opening">Membuka pautan…</string>
+    <string name="d_link_invalid">Pautan itu tidak dapat dibuka.</string>
+    <string name="d_blend_subtitle">Senarai main untuk dua citarasa. Minta rakan imbas kod QR anda pada telefonnya, atau tampal kodnya di sini.</string>
+    <string name="d_blend_copy_code">Salin kod saya</string>
+    <string name="d_blend_paste_hint">Tampal kod PRISMBLEND1:</string>
+    <string name="d_tour_step_search">Cari mana-mana lagu, atau tekan Ctrl+K pada bila-bila masa.</string>
+    <string name="d_tour_step_player">Klik bar pemain untuk membuka lirik penuh dan baris gilir anda.</string>
+    <string name="d_tour_step_library">Buka Pustaka untuk lagu yang disukai, senarai main, podcast dan Blend anda.</string>
+    <string name="d_tour_step_settings">Buka Tetapan untuk memilih Gaya, melaras bunyi atau membaca Panduan.</string>
+    <string name="d_guide_playing_body">Tekan Space untuk main atau jeda, Ctrl+Kiri/Kanan untuk langkau, Ctrl+Atas/Bawah untuk kelantangan, dan Ctrl+M untuk pemain mini.</string>
+    <string name="d_guide_lyrics_body">Tekan Ctrl+L untuk lirik tetingkap penuh dan baris gilir anda, atau Ctrl+Shift+A untuk skrin meja Ambien yang tenang (Esc menutupnya).</string>
+    <string name="d_guide_library_body">Lagu yang disukai dan senarai main anda kekal disegerakkan dengan YouTube Music. Gunakan Blend dalam Pustaka untuk menggabungkan citarasa dengan rakan melalui kod QR atau kod yang ditampal.</string>
+    <string name="d_guide_looks_body">Sesuaikan warna, kaca, latar dan fon dalam Tetapan → Gaya, atau tampal kod Gaya daripada telefon anda.</string>
+    <string name="d_guide_links_title">Pautan dan fail</string>
+    <string name="d_guide_links_body">Tampal atau lepaskan mana-mana pautan YouTube Music, YouTube atau prism:// ke atas Prism untuk membukanya serta-merta.</string>
+    <string name="d_whats_new_intro">Inilah yang baharu dalam Prism Desktop %1$s.</string>
+    <string name="d_whats_new_ambient">Skrin meja Ambien: kulit besar, jam dan lirik langsung daripada menu pemain atau Ctrl+Shift+A.</string>
+    <string name="d_whats_new_links">Buka pautan YouTube Music dan prism:// dengan menampalnya dalam Cari atau melepaskannya ke atas tetingkap.</string>
+    <string name="d_whats_new_blend">Blend: kongsi citarasa anda sebagai kod QR untuk telefon rakan, atau tampal kodnya dalam Pustaka → Blend.</string>
+    <!-- desktop/sing -->
+    <string name="d_mb_download_mb_on_this_computer">Muat turun %1$s MB, %2$s MB pada komputer ini</string>
+    <string name="d_sing_separates_each_song_s_voice">Nyanyi mengasingkan suara setiap lagu daripada muziknya pada komputer ini, tanpa pelayan. Ia perlukan satu muat turun sekali sahaja: %1$s.</string>
+    <string name="d_sing_quick_slow">Komputer ini terlalu perlahan untuk pengasingan penuh, jadi Nyanyi menggunakan cara pantas: ia mengeluarkan bahagian tengah campuran, tempat suara biasanya berada. Hasilnya kurang bersih, dan lagu mono kekal seperti asal.</string>
+    <string name="d_on_this_computer_click_to_remove">Pada komputer ini, %1$s · klik untuk alih keluar</string>
+    <string name="d_takes_the_singer_s_voice_out">Mengeluarkan suara penyanyi daripada lagu, pada komputer ini, untuk karaoke. Dimuat turun sekali.</string>
+    <string name="d_the_playing_song_and_the_next">Lagu yang sedang dimainkan dan lagu seterusnya diasingkan di latar belakang walaupun Nyanyi dimatikan. Ini menggunakan lebih banyak pemproses semasa muzik dimainkan.</string>
+    <string name="d_mic_blocked">Windows menghalang apl daripada menggunakan mikrofon. Hidupkan \"Benarkan apl desktop mengakses mikrofon anda\" dalam tetapan privasi Windows, kemudian cuba lagi.</string>
+    <string name="d_mic_busy">Apl lain sedang menggunakan mikrofon. Tutup apl itu dan cuba lagi.</string>
+    <string name="d_mic_silent">Prism hanya mendengar kesunyian. Windows mungkin menghalang apl daripada menggunakan mikrofon: semak \"Benarkan apl desktop mengakses mikrofon anda\" dalam tetapan privasi Windows.</string>
+    <string name="d_open_mic_settings">Buka tetapan mikrofon</string>
+    <string name="d_recognize_kept">Ia akan dicari pada kali seterusnya Prism dalam talian. Anda akan menemuinya di bawah Dikenal pasti.</string>
+    <string name="d_recognize_hint">Kenal pasti lagu yang dimainkan berhampiran anda</string>
+    <!-- desktop/devices -->
+    <string name="d_this_computer">Komputer ini</string>
+    <string name="d_remote_search_no_answer">Carian tidak menjawab. Cuba lagi.</string>
+    <string name="d_connect_sign_in_there">Untuk log masuk pada komputer ini, buka Log masuk padanya dan pasangkan dari situ.</string>
+    <string name="d_find_devices">Cari pembesar suara, TV dan Prism</string>
+    <string name="d_find_devices_info">Mencari pembesar suara, TV, Chromecast dan peranti lain dengan Prism pada rangkaian rumah anda. Windows mungkin bertanya sekali sama ada Prism boleh menggunakan rangkaian anda.</string>
+    <string name="d_move_to">Alih ke %1$s</string>
+    <string name="d_type_the_code_shown">Taip kod enam digit yang dipaparkan.</string>
+    <string name="d_prism_tv">Prism TV</string>
+    <!-- desktop/spotify-web -->
+    <string name="d_spot_signin_no_browser">Log masuk memerlukan Microsoft Edge atau Google Chrome pada komputer ini.</string>
+    <string name="d_spot_signin_window">Halaman log masuk Spotify dibuka dalam tetingkap kecilnya sendiri. Ia tertutup sendiri sebaik sahaja anda log masuk.</string>
+    <string name="d_spot_signin_waiting">Log masuk ke Spotify dalam tetingkap yang dibuka…</string>
+    <string name="d_spot_signin_on_computer">Log masuk anda kekal pada komputer ini, dimeterai untuk akaun Windows anda, tidak pernah dalam sandaran.</string>
+    <string name="d_spot_session_about">Anda log masuk pada halaman Spotify sendiri. Log masuk kekal pada komputer ini sahaja, dimeterai untuk akaun Windows anda, tidak pernah dalam sandaran. Prism hanya membaca lagu yang anda sukai dan senarai main. Tiada apa-apa yang diubah pada Spotify.</string>
+    <string name="d_spot_session_playlists_info">Senarai main Spotify anda dipaparkan dalam Pustaka bertanda Spotify, dan dimainkan melalui padanan YouTube Music, mengikut susunan Spotify. Lagu dipadankan sekali dan diingati. Mematikannya mengeluarkan senarai itu daripada Pustaka.</string>
+    <string name="d_spot_session_likes_info">Lagu Disukai Spotify anda dipaparkan dalam Pustaka sebagai senarai main bertanda Spotify, dimainkan melalui padanan YouTube Music. Tiada apa-apa ditulis ke Spotify, dan lagu yang anda sukai dalam Prism kekal seperti sedia ada.</string>
+    <string name="d_spot_session_followed_info">Hidup: senarai main yang anda ikuti di Spotify masuk ke Pustaka dengan sendiri, 50 yang pertama, dan kekal dikemas kini. Mati: hanya senarai main anda sendiri yang masuk.</string>
+    <string name="d_spot_session_later">Main balik terkini serta Lagu dan artis teratas memerlukan apl pembangun anda sendiri: Spotify tidak memberikannya kepada log masuk ini.</string>
+    <string name="d_spot_session_subtitle">Log masuk pada halaman Spotify sendiri · baca sahaja</string>
+    <string name="d_imp_library_comes">Lagu Disukainya (%1$s baharu) dan senarai main (%2$s baharu) masuk ke Pustaka sebagai senarai Spotify, diisi apabila lagunya ditemui. Album dan artis belum dibawa ke komputer.</string>
+    <string name="d_spot_download_subtitle">Daripada muat turun data Spotify anda</string>
+    <!-- desktop/offline -->
+    <string name="d_offline_out_of_space">Ruang komputer ini habis</string>
+    <string name="d_offline_was_offline">Komputer ini luar talian</string>
+    <string name="d_offline_saved_in">Disimpan dalam %1$s</string>
+    <string name="d_offline_downloads_empty">Lagu yang anda muat turun dimainkan di sini tanpa internet.</string>
+    <string name="d_offline_pick_folder">Pilih folder untuk muat turun</string>
+    <string name="d_offline_tile_downloads">Lagu pada komputer ini</string>
+    <string name="d_offline_smart_info">Satu ruang untuk muzik pada komputer ini: lagu yang dimuatkan awal kekal, dan lagu yang paling mungkin anda mainkan seterusnya dimuat turun awal, sedikit demi sedikit. Apabila penuh, lagu yang paling kecil kemungkinan anda kembali kepadanya memberi ruang. Dipelajari pada komputer ini daripada apa yang anda mainkan, habiskan, langkau dan sukai.</string>
+    <string name="d_offline_space_info">Ruang untuk kira-kira %1$s lagu · %2$s digunakan · %3$s kosong pada komputer ini</string>
+    <string name="d_offline_not_here">Anda luar talian, dan ini tiada pada komputer ini</string>
+    <string name="d_offline_own_files_info">Lagu yang anda ada sebagai fail MP3, AAC (.m4a) atau Ogg/Opus dalam folder muzik anda (Pustaka → Fail setempat) dimainkan daripada fail anda dan bukan penstriman. Prism hanya menggunakan fail yang pasti lagu yang sama (tajuk, artis dan tempoh yang sama), dan hanya apabila ia tidak lebih buruk daripada penstriman: di bawah 128 kbps (96 untuk Opus) atau 44.1 kHz, penstriman yang dimainkan. Fail tanpa kehilangan bagi lagu yang sama diutamakan. Fail anda tidak pernah diubah, dialihkan atau dipadam.</string>
+    <string name="d_offline_lossless_files">Main fail tanpa kehilangan anda</string>
+    <string name="d_offline_lossless_files_info">Fail FLAC, ALAC dan WAV yang sepadan dalam folder muzik anda (Pustaka → Fail setempat) dimainkan sebagai ganti penstriman, pada resolusi penuh.</string>
+    <string name="d_offline_tile_local">Lagu dalam folder anda</string>
+    <string name="d_offline_pick_music_folder">Pilih folder dengan muzik anda</string>
+    <string name="d_offline_add_folder">Tambah folder</string>
+    <string name="d_offline_remove_folder">Keluarkan folder ini (failnya kekal)</string>
+    <string name="d_offline_local_empty">Tambah folder dengan muzik anda: lagunya dipaparkan di sini dan dimainkan daripada komputer ini.</string>
+    <string name="d_offline_nothing_to_play">Prism tidak boleh memainkan fail itu</string>
+    <string name="d_offline_lyrics_not_saved">Lirik tidak dapat disimpan ke dalam fail ini. Ia mungkin sedang dimainkan atau dibuka dalam program lain.</string>
+    <string name="d_offline_size_gb">%1$s GB</string>
+    <string name="d_offline_size_mb">%1$s MB</string>
+    <!-- /desktop/offline -->
+    <!-- desktop/sound -->
+    <string name="d_sound_seconds">%1$s s</string>
+    <!-- /desktop/sound -->
+    <!-- Phone/desktop sync (plan-sync.md, section Q) -->
+    <string name="d_sync_bringing">Membawa Prism anda…</string>
+    <string name="d_sync_here">Senarai main, Look dan Replay telefon anda sudah di sini</string>
+    <string name="d_sync_failed">Tidak dapat membawa Prism anda: %1$s</string>
+    <string name="d_sync_scan">Imbas kod QR ini dengan kamera telefon anda</string>
+    <string name="d_sync_typed">Tidak dapat mengimbas? Pada telefon, ketik %1$s dan masukkan %2$s dan %3$s.</string>
+    <string name="d_whats_new_sync_2">Imbas kod QR di sini dengan kamera telefon: Prism membawa senarai main, Look dan Replay anda, dan pada Wi-Fi yang sama ia kekal seiring. Terdapat dalam %1$s.</string>
+    <string name="d_sync_too_long">Terlalu lama. Pastikan telefon anda pada Wi-Fi yang sama dengan Prism dibuka.</string>
+    <string name="d_sync_not_pairing">%1$s tidak menggandingkan untuk segerak sekarang. Buka %2$s padanya, kemudian cuba lagi.</string>
+    <string name="d_sync_sign_in_first">%1$s belum log masuk. Imbas kod QR-nya sahaja: itu akan log masuk dan menggandingkannya.</string>
+    <string name="d_sync_scan_signed_out_2">Log keluar di sini: imbas kod QR dengan kamera telefon. Ia menggandingkan komputer ini untuk penyegerakan, dan log masuk juga jika telefon anda sudah log masuk.</string>
+    <string name="d_sync_waiting">Menunggu telefon. Jika tidak segerak tidak lama lagi, imbas kod QR sekali lagi.</string>
+    <string name="d_sync_mark_failed">Log masuk pada %1$s, tetapi gandingan segerak tidak dapat disimpan. Imbas kod QR-nya sekali lagi.</string>
+    <string name="d_sync_firewall">Windows mungkin bertanya sama ada Prism boleh menggunakan rangkaian anda. Pilih Benarkan akses. Wi-Fi rumah anda patut ditetapkan kepada Peribadi dalam tetapan Windows.</string>
+</resources>

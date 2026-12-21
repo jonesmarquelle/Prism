@@ -138,7 +138,7 @@ class LyricCoverageLiveTest {
             override suspend fun clearMisses() {}
             override suspend fun allFor(songId: String) = rows.values.filter { it.songId == songId && it.content.isNotEmpty() }
         }
-        val repo = LyricsRepository(http, dao, ytm, { settings }).apply { wordShifts = MemPrefs() }
+        val repo = LyricsRepository(http, dao, ytm, { settings }).apply { wordShifts = MemPrefs().asStore() }
         val out = StringBuilder("kind\tid\ttitle\tartist\tsec\tauto\tautoKind\t" + sources.joinToString("\t") { it.name } + "\n")
         for ((k, s) in list) {
             val before = codes.toMap().mapValues { it.value.get() }

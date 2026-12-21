@@ -1,0 +1,475 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Desktop settings words (DesktopWords) -->
+    <string name="d_sidebar_player_bar">Barra laterale e barra del player</string>
+    <string name="d_keys_mouse">Tasti e mouse</string>
+    <string name="d_sidebar">Barra laterale</string>
+    <string name="d_player_bar">Barra del player</string>
+    <string name="d_sidebar_style">Stile della barra laterale</string>
+    <string name="d_sidebar_labels">Etichette della barra laterale</string>
+    <string name="d_sidebar_items">Voci della barra laterale</string>
+    <string name="d_sidebar_size">Dimensione della barra laterale</string>
+    <string name="d_sidebar_fill">Riempimento della barra laterale</string>
+    <string name="d_sidebar_tint">Barra laterale nel colore d'accento</string>
+    <string name="d_sidebar_icon_color">Colore delle icone della barra laterale</string>
+    <string name="d_sidebar_mark_hidden">Nascondi il segno accanto alla pagina aperta</string>
+    <string name="d_joined">Barra laterale e barra del player unite</string>
+    <string name="d_player_bar_style">Stile della barra del player</string>
+    <string name="d_player_bar_buttons">Pulsanti della barra del player</string>
+    <string name="d_player_bar_progress">Avanzamento nella barra del player</string>
+    <string name="d_player_bar_cover">Copertina più grande nella barra del player</string>
+    <string name="d_cover_click">Clic sulla copertina</string>
+    <string name="d_cover_double_click">Doppio clic sulla copertina</string>
+    <string name="d_cover_right_click">Clic destro sulla copertina</string>
+    <string name="d_scroll_on_cover">Rotellina sulla copertina</string>
+    <string name="d_side_scroll_left">Scorrimento a sinistra sulla copertina</string>
+    <string name="d_side_scroll_right">Scorrimento a destra sulla copertina</string>
+    <string name="d_bar_scroll_left">Scorrimento a sinistra sulla barra del player</string>
+    <string name="d_bar_scroll_right">Scorrimento a destra sulla barra del player</string>
+    <string name="d_bar_scroll_up">Scorrimento in su sulla barra del player</string>
+    <string name="d_bar_scroll_down">Scorrimento in giù sulla barra del player</string>
+    <string name="d_media_buttons">Pulsanti dell'area di notifica e del mini player</string>
+    <string name="d_hover_add">Pulsante Aggiungi alla coda al passaggio del mouse</string>
+    <string name="d_whole_player">Azioni del mouse della copertina su tutto il player</string>
+    <string name="d_cover_beside_lyrics">Clic sulla copertina piccola accanto ai testi per riprodurre o mettere in pausa</string>
+    <string name="d_keep_playing_in_tray">Continua a riprodurre nell'area di notifica</string>
+    <string name="d_keep_playing_in_tray_info">Attivo: chiudendo la finestra, Prism continua a suonare nell'area di notifica invece di chiudersi.</string>
+    <string name="d_pause_on_mute">Metti in pausa quando Windows è in muto</string>
+    <string name="d_windows_notification">Notifiche di Windows per le nuove uscite</string>
+    <string name="d_full_window_view">Vista a finestra intera</string>
+    <string name="d_keep_screen_on">Tieni acceso lo schermo a finestra intera</string>
+    <string name="d_lyrics_window">Testi in una finestra sempre in primo piano</string>
+    <string name="d_copy_look_code">Copia il codice del Look</string>
+    <string name="d_item_names">Nomi nella barra laterale</string>
+    <string name="d_player_bar_progress_color">Colore dell'avanzamento nella barra del player</string>
+    <string name="d_every_tab">Tutte le schede</string>
+    <string name="d_always_on_top_lyrics_info">Una piccola finestra con il verso che si sta cantando, sempre sopra le altre finestre.</string>
+    <string name="d_hue">Tonalità</string>
+    <string name="d_lightness">Luminosità</string>
+
+    <!-- Desktop wording overrides for phone-only strings -->
+    <string name="d_override_big_cover_click">Una copertina grande; cliccala per i controlli</string>
+    <string name="d_override_bars_come_back">Come ora: tornano quando clicchi o smetti di scorrere</string>
+    <string name="d_override_immersive_controls">Testi e coda occupano tutta la finestra; clicca per i controlli</string>
+    <string name="d_override_lyrics_synced_here">Testo che hai sincronizzato su questo computer</string>
+    <string name="d_override_system_volume">Volume di Windows</string>
+    <string name="d_override_perf_mode_subtitle">Per computer più lenti: più leggero, meno effetti</string>
+    <string name="d_override_double_click_seeks">Il doppio clic va avanti/indietro</string>
+    <string name="d_override_look_keeps">Un Look tiene insieme colori, caratteri, icone, sfondi e l'aspetto del player e dei testi. Scegline uno e cambia tutto in un colpo.</string>
+    <string name="d_override_look_step_go_back">%1$s · clicca per tornare a prima di questo</string>
+    <string name="d_override_look_step_undo">%1$s · clicca per annullare</string>
+    <string name="d_override_click_still_changes">Un clic cambia comunque brano</string>
+    <string name="d_override_cover_click_info">Cosa fa un singolo clic sulla copertina del player. Nel layout Copertina o sopra un video a schermo intero, il clic mostra o nasconde comunque i controlli.</string>
+    <string name="d_override_mouse_actions_work_info">Dove funzionano clic, doppi clic e clic destri della copertina. Ovunque: anche nello spazio intorno a pulsanti e barre, e sui controlli sotto i testi aperti. Ovunque tranne sui testi: intorno a pulsanti e barre, ma non mentre i testi sono aperti. Pulsanti e barre tengono i loro clic, e scorrere i testi resta solo uno scorrimento.</string>
+    <string name="d_override_lyrics_cover_plays_info">Con i testi aperti, un clic sulla copertina piccola riproduce o mette in pausa e un clic destro chiude i testi. Disattivato: un clic chiude i testi.</string>
+    <string name="d_override_hover_add_info">Mostra un pulsante rapido Aggiungi alla coda passando il mouse su un brano.</string>
+    <string name="d_override_mouse_and_scroll">Mouse e scorrimento</string>
+    <string name="d_override_about_data_info">I tuoi dati restano qui: Prism non ha un server. Cronologia e impostazioni esistono solo su questo computer.</string>
+    <string name="d_override_keeps_audio_log">Tiene su questo computer un registro di cosa fa l'audio. Non viene inviato nulla da nessuna parte, a meno che tu non lo condivida.</string>
+    <string name="d_override_support_prism_info">Il sostegno paga i dispositivi di prova e gli strumenti con cui è fatto Prism. Ogni funzione resta gratuita, che tu lo sostenga o no. Apre Ko-fi nel browser.</string>
+    <string name="d_override_lossless_info">Riproduce sempre il miglior audio disponibile e mantiene l'hi-res alla piena risoluzione.</string>
+    <string name="d_override_volume_leveling_info">Ogni brano viene misurato su questo computer e portato allo stesso livello: quelli forti abbassati, quelli bassi alzati, con un limiter perché nulla distorca.</string>
+    <string name="d_override_artist_link_info">Con più di un artista sotto il titolo, ogni nome può aprire la propria pagina con un clic. Un clic tra i nomi, o su un nome che non è stato possibile distinguere, chiede comunque quale artista.</string>
+    <string name="d_override_one_click_asks">Un clic chiede quale</string>
+    <string name="d_override_visualizer_info">Ascolta il suono di Prism (nessun microfono) e funziona solo mentre il player è aperto e in riproduzione. Su un computer più vecchio, No rende il player più leggero.</string>
+    <string name="d_override_player_bg_white_info">Cosa c'è dietro il player. Bianco è un player bianco con testo e controlli scuri, da abbinare al tema chiaro; con i testi o la coda aperti diventa la copertina sfocata scura, come Rete di colori.</string>
+    <string name="d_override_right_hand_time_info">Il tempo a destra della barra di avanzamento. Anche cliccarlo sul player cambia questa impostazione.</string>
+    <string name="d_override_explicit_songs_info">I brani che YouTube Music segna come espliciti (E). Mostrali: come ora. Saltali: restano negli elenchi con la loro E, ma non vengono mai riprodotti: radio, riproduzione automatica e mix li escludono, e la coda salta quelli che vi sono entrati. Nascondili: esclusi anche dalla ricerca, dalla Home e dagli elenchi di brani. Un brano conta solo dopo che YouTube Music lo ha segnato; i brani tenuti in locale senza il segno vengono comunque riprodotti.</string>
+    <string name="d_override_music_videos_info">Video ovunque: un video musicale viene riprodotto come video. Brani nelle radio: la riproduzione automatica e le radio riproducono invece il brano del video. Brani ovunque: ogni video musicale che clicchi viene riprodotto come brano, e il pulsante Video mostra comunque il video.</string>
+    <string name="d_override_pause_fade_info">La pausa sfuma il suono in un quarto di secondo, e il play lo riporta su allo stesso modo. Le pause del sistema (cuffie scollegate) si fermano comunque subito.</string>
+    <string name="d_override_keep_shuffle_info">Se l'ultima coda era in ordine casuale, il brano che clicchi in un elenco parte per primo e il resto dell'elenco viene mescolato. Radio, singoli brani e video restano come sono.</string>
+    <string name="d_override_shuffle_button_info">Casuale e Casuale intelligente: ogni clic passa da disattivato a Casuale, a Casuale intelligente e di nuovo a disattivato. Solo Casuale: il pulsante attiva e disattiva solo Casuale.</string>
+    <string name="d_override_played_click_title">Clic su un brano già ascoltato in casuale</string>
+    <string name="d_override_queue_click_skips_title">Cliccando più avanti si saltano i brani sopra</string>
+    <string name="d_override_queue_click_skips_info">In casuale, cliccando un brano più in basso in «Prossimi da» lo riproduci e prosegui l'elenco da lì. I brani sopra contano come saltati e tornano in «Ascoltato», invece di suonare dopo.</string>
+    <string name="d_override_click_song_title">Quando clicchi un brano in un elenco</string>
+    <string name="d_override_glass_blur_info">Quanto si spandono i colori dietro il vetro. Le cose piccole, come il testo, mantengono un contorno tenue dietro il Vetro liquido per quanto si alzi questo valore; il Vetro smerigliato le scioglie anche. 100% è il valore di Prism. Oltre, è più lavoro per un computer lento.</string>
+    <string name="d_override_glass_kinds_info">Vetro smerigliato: una sfocatura morbida dietro le barre e i controlli. Vetro liquido: piegano ciò che hanno dietro come un vero vetro. Normale spande i colori dietro e li attenua; Trasparente lascia i colori così come sono. Con entrambi, il testo dietro una barra non si può leggere.</string>
+    <string name="d_override_glass_more_detail">Schede, chip e pulsanti rotondi</string>
+    <string name="d_override_theme_info">Sistema segue la modalità scura di Windows. Nero è Scuro su nero puro: qualunque sfondo tu abbia scelto, i suoi colori e motivi restano, più tenui, sul nero. Sistema e Chiaro mantengono l'ultimo nero che hai scelto: scegli Nero, poi Sistema, per pagine nere di notte.</string>
+    <string name="d_override_hist_info">Cosa tiene Prism su questo computer di ciò che ascolti e cerchi, e cosa comunica alla tua cronologia di YouTube Music quando hai effettuato l'accesso.</string>
+    <string name="d_override_tune_familiar_new_info">Si basa sulla tua cronologia su questo computer, quindi è esatto: brani che hai ascoltato contro brani che non hai ascoltato. Verso Familiare, anche la tua musica entra nella radio.</string>
+    <string name="d_override_tune_radios_info">Per ogni radio e per la riproduzione automatica. Al centro, una radio suona così com'è. Ogni cursore si basa solo su ciò che Prism sa di un brano, e un brano di cui non sa nulla non viene spostato.</string>
+    <string name="d_override_artist_show_info">Tu e questo artista: il tuo primo ascolto, ascolti, tempo e brano più ascoltato, contati su questo computer. Essenziali per te: i loro brani migliori, ordinati in base a cosa ascolti. I brani che ti piacciono: i loro brani che hai messo tra i preferiti, quando ce ne sono. Biografia da Wikipedia: una breve biografia nella tua lingua, quando Prism è sicuro che si tratti di loro.</string>
+    <string name="d_override_drag_section_info">Trascina la maniglia di una sezione per spostarla; cliccala per mostrarla o nasconderla.</string>
+    <string name="d_override_speed_dial_ytm_info">La Selezione rapida parte dai riquadri di YouTube Music e si completa con ciò che ascolti di più su questo computer. Se attivo, resta solo quella di YouTube Music. Quando YouTube Music non ne ha (senza accesso o offline), i tuoi compaiono comunque.</string>
+    <string name="d_override_speed_dial_plays_first_info">YouTube invia a Prism i riquadri del suo sito, che non sono quelli della sua app e non sempre seguono ciò che ascolti. Se è attivo, prima appare ciò che hai ascoltato di più su questo computer negli ultimi tre mesi, poi quelli di YouTube riempiono il resto.</string>
+    <string name="d_override_pick_plays_similar">Cliccando una scelta la riproduci, poi brani simili</string>
+    <string name="d_override_pick_plays_quick_picks">Cliccando una scelta riproduci le Scelte rapide in ordine da quella</string>
+    <string name="d_override_last_album_info">L'ultimo album che stavi ascoltando (o il tuo Rewind, a dicembre), sotto il saluto della Home. Cliccalo per aprirlo.</string>
+    <string name="d_override_sidebar_items_info">Spunta fino a %1$s voci e trascinane una per spostarla; clicca il nome di una voce per rinominarla. Tieni Home, Raccolta o Impostazioni, così le Impostazioni sono sempre raggiungibili.</string>
+    <string name="d_override_romanize_info">Coreano, giapponese, russo e greco vengono traslitterati su questo computer (parola per parola con il karaoke); gli altri alfabeti da Google Traduttore, a cui viene inviato solo il testo.</string>
+    <string name="d_override_lyrics_offset_info">Sposta i testi di ogni brano un po' prima o un po' dopo, oltre alla sincronizzazione del brano stesso. Per altoparlanti o cuffie che riproducono il suono in ritardo, così le parole tornano ad accendersi insieme alla voce. Cambia subito, anche per il brano in riproduzione.</string>
+    <string name="d_override_lyrics_source_button_info">Un pulsante che mostra da dove vengono i testi; cliccalo per scegliere un'altra fonte.</string>
+    <string name="d_override_system_language">Lingua di Windows</string>
+    <string name="d_override_text_size_info">In aggiunta alla dimensione del testo di Windows.</string>
+    <string name="d_override_controls_style_info">Quelli di Prism, illuminati dalla tua luce, oppure quelli di Prism 1.6: controlli classici nel tuo colore d'accento.</string>
+    <string name="d_override_video_crop_info">Le immagini dei video di YouTube sono larghe, con bande nere sopra e sotto. Se attivo, Prism taglia le bande e usa il centro dell'immagine come copertina quadrata: nel player e negli elenchi.</string>
+    <string name="d_override_sound_output_not_responding">Le tue cuffie o il tuo altoparlante non rispondono. Prova a ricollegarli o scegli un altro dispositivo di uscita</string>
+
+    <!-- Tray, window chrome, theme menu & mini player -->
+    <string name="d_open_prism">Apri Prism</string>
+    <string name="d_mini_player">Mini player</string>
+    <string name="d_quit">Esci</string>
+    <string name="d_forward">Avanti</string>
+    <string name="d_switch_to_light">Passa al tema chiaro</string>
+    <string name="d_switch_to_dark">Passa al tema scuro</string>
+    <string name="d_minimize">Riduci a icona</string>
+    <string name="d_maximize">Ingrandisci</string>
+    <string name="d_same_as_windows">Come Windows</string>
+    <string name="d_reset_look">Ripristina aspetto</string>
+    <string name="d_apply">Applica</string>
+    <string name="d_theme_and_looks">Tema e Look</string>
+    <string name="d_album_cover">Copertina dell'album</string>
+    <string name="d_cover">Copertina</string>
+    <string name="d_pick_a_song_to_play">Scegli un brano da riprodurre</string>
+    <string name="d_repeat_state">Ripeti: %1$s</string>
+    <string name="d_prism_mini_player">Mini player di Prism</string>
+    <string name="d_close_mini_player">Chiudi il mini player</string>
+    <string name="d_close_player">Chiudi il player</string>
+
+    <!-- Update banner (UpdateStrings) -->
+    <string name="d_update_is_out">È uscito Prism %1$s</string>
+    <string name="d_update_downloading">Download di Prism %1$s…</string>
+    <string name="d_update_downloading_percent">Download di Prism %1$s… %2$d%%</string>
+    <string name="d_update_installing">Apertura del programma di installazione. Prism si chiude per potersi aggiornare.</string>
+
+    <!-- About page (AboutStrings) -->
+    <string name="d_about_prism">Informazioni su Prism</string>
+    <string name="d_about_version">Versione %1$s</string>
+    <string name="d_about_version_preview">Versione %1$s (anteprima)</string>
+    <string name="d_about_free_software">Prism è software libero con licenza GNU General Public License, versione 3 o successiva. Puoi usarlo, studiarlo, condividerlo e modificarlo; le copie e le versioni modificate devono restare sotto la stessa licenza, con il loro codice sorgente.</string>
+    <string name="d_about_source_code">Codice sorgente</string>
+    <string name="d_about_gpl_3">GNU GPL 3.0</string>
+    <string name="d_about_prisms_license">Licenza di Prism</string>
+    <string name="d_about_built_with">Realizzato con</string>
+    <string name="d_about_click_one">Cliccane uno per leggerne la licenza.</string>
+    <string name="d_about_project_page">Pagina del progetto</string>
+
+    <!-- Sign-in & Prism Connect (SignInStrings) -->
+    <string name="d_signin_title">Porta il tuo YouTube Music</string>
+    <string name="d_signin_intro">I tuoi Mi piace, le playlist e la cronologia. L'accesso resta su questo computer, protetto per il tuo account Windows; Prism non ha un server.</string>
+    <string name="d_signin_from_phone">Dal telefono</string>
+    <string name="d_signin_from_phone_how_2">Inquadra questo con la fotocamera del telefono e aprilo in Prism. Associa questo computer per la sincronizzazione e lo fa accedere se il telefono ha effettuato l\'accesso.</string>
+    <string name="d_signin_or_enter">Codice %1$s</string>
+    <string name="d_signin_link">Oppure apri questo link sul telefono:</string>
+    <string name="d_signin_phone_version">Sul telefono serve una versione di Prism che possa inviare il suo accesso a un computer.</string>
+    <string name="d_signin_no_network">Questo computer non è su una rete raggiungibile dal telefono. Usa invece un file di backup.</string>
+    <string name="d_signin_port_busy">Prism non è riuscito a mettersi in ascolto del telefono. Usa invece un file di backup.</string>
+    <string name="d_signin_waiting">In attesa del tuo telefono…</string>
+    <string name="d_signin_paired_with">Associato a %1$s. In attesa dell'accesso…</string>
+    <string name="d_signin_paired_sync">Associato a %1$s per la sincronizzazione. Per accedere anche, scansiona il codice QR con un telefono che ha effettuato l\'accesso.</string>
+    <string name="d_signin_from_backup">Da un file di backup</string>
+    <string name="d_signin_from_backup_how">Scegli un backup creato sul telefono (Impostazioni › Backup e informazioni, con Account spuntato). Viene usato solo il suo accesso.</string>
+    <string name="d_signin_choose_file">Scegli file</string>
+    <string name="d_signin_pick_title">Scegli un backup di Prism</string>
+    <string name="d_signin_no_sign_in">Questo backup non contiene nessun accesso</string>
+    <string name="d_signin_not_a_backup">Quello non è un backup di Prism</string>
+    <string name="d_signin_could_not_save">Prism non è riuscito a conservare l'accesso su questo computer</string>
+    <string name="d_signin_signed_in">Accesso eseguito</string>
+    <string name="d_signin_signed_in_as">Accesso eseguito come %1$s</string>
+    <string name="d_signin_sign_out_note">Uscendo, l'accesso viene rimosso da questo computer.</string>
+    <string name="d_signin_sign_out_and_forget">Esci e dimentica i telefoni</string>
+    <string name="d_signin_sign_out_failed">Prism non è riuscito a eliminare il file di accesso, quindi la prossima volta risulterai di nuovo connesso. Riavvia Prism ed esci di nuovo.</string>
+    <string name="d_signin_link_stopped">Prism ha smesso di ascoltare il telefono. Riapri Accedi o usa un file di backup.</string>
+    <string name="d_signin_paired_phones">Telefoni associati</string>
+    <string name="d_signin_paired_phones_note">Questi telefoni possono inviare qui il loro accesso mentre questa pagina è aperta. Dimentica quelli che non usi più.</string>
+    <string name="d_signin_forget">Dimentica</string>
+    <string name="d_signin_switch_title">Cambiare account?</string>
+    <string name="d_signin_switch_ask">%1$s vuole accedere su questo computer come %2$s invece che come %3$s.</string>
+    <string name="d_signin_switch_no">Tieni quello attuale</string>
+    <string name="d_signin_another_account">un altro account</string>
+    <string name="d_signin_phone_too_old">Per accedere su questo computer, aggiorna prima Prism sul telefono</string>
+    <string name="d_signin_only_sign_in">Questo computer accetta solo un accesso</string>
+    <string name="d_signin_not_pairing">%1$s non sta associando ora: apri Accedi sul computer</string>
+    <string name="d_signin_too_many_tries">Troppi tentativi di associazione. Aspetta un minuto</string>
+    <string name="d_signin_code_didnt_match">Il codice non corrisponde. Riprova</string>
+    <string name="d_signin_not_paired_any_more">%1$s non è più associato a %2$s</string>
+    <string name="d_signin_signed_in_from">Accesso eseguito da %1$s</string>
+    <string name="d_signin_only_phone">Solo un telefono può far accedere questo computer</string>
+    <string name="d_signin_pairing_busy">Si sta associando un altro telefono. Riprova tra un attimo</string>
+    <string name="d_signin_switch_declined">Questo computer ha tenuto l'account con cui è connesso</string>
+
+    <!-- Bring library & startup notices (BringLibraryStrings) -->
+    <string name="d_bring_title">Porta la tua raccolta dal telefono</string>
+    <string name="d_bring_how">Ascolti, Mi piace e playlist di Prism da un backup del telefono. Sul telefono: Impostazioni › Backup e informazioni, con «Cronologia degli ascolti e Replay» spuntato. Il tuo account YouTube Music non viene modificato.</string>
+    <string name="d_bring_choose">Scegli un file di backup</string>
+    <string name="d_bring_working">Trasferimento della raccolta…</string>
+    <string name="d_bring_done">Fatto: ora qui ci sono %1$s e %2$s.</string>
+    <string name="d_bring_kept">La raccolta precedente di questo computer è stata conservata in %1$s.</string>
+    <string name="d_bring_ask_title">Sostituire la raccolta di questo computer?</string>
+    <string name="d_bring_ask_text">Questo computer ha già ascolti o Mi piace suoi. La raccolta del telefono prende il loro posto; di quella del computer viene conservata una copia, quindi non si perde nulla.</string>
+    <string name="d_bring_replace">Sostituisci</string>
+    <string name="d_bring_no_library">Quel backup non contiene una raccolta. Crealo di nuovo con «Cronologia degli ascolti e Replay» spuntato.</string>
+    <string name="d_bring_failed">Impossibile trasferire la raccolta. Non è stato cambiato nulla.</string>
+    <string name="d_bring_no_database">Al momento Prism non può conservare una raccolta, quindi non c'è dove trasferirla.</string>
+    <string name="d_bring_too_new">La raccolta su questo computer viene da un Prism più recente. Aggiorna Prism per aprirla. Fino ad allora Prism riproduce come al solito ma non conserva nulla di nuovo; la raccolta resta esattamente com'è.</string>
+    <string name="d_bring_unreadable">Prism non è riuscito ad aprire la raccolta su questo computer, quindi per ora non conserva nulla di nuovo. Il file resta com'è.</string>
+
+    <!-- Library actions & song/playlist menus -->
+    <string name="d_lib_couldnt_sync_like">Impossibile sincronizzare il Mi piace: %1$s</string>
+    <plurals name="d_lib_not_on_youtube">
+        <item quantity="one">%1$d Mi piace non è ancora su YouTube Music. In Prism resta.</item>
+        <item quantity="many">%1$d Mi piace non sono ancora su YouTube Music. In Prism restano.</item>
+        <item quantity="other">%1$d Mi piace non sono ancora su YouTube Music. In Prism restano.</item>
+    </plurals>
+    <string name="d_lib_added_to_playlist">Aggiunto alla playlist</string>
+    <string name="d_lib_already_in_playlist">Già nella playlist</string>
+    <string name="d_lib_couldnt_add_to_playlist">Impossibile aggiungere alla playlist</string>
+    <string name="d_lib_enter_playlist_name">Inserisci un nome per la playlist</string>
+    <string name="d_lib_playlist_created">Playlist creata</string>
+    <string name="d_lib_couldnt_create_playlist">Impossibile creare la playlist</string>
+    <string name="d_lib_removed_from_playlist">Rimosso dalla playlist</string>
+    <string name="d_lib_couldnt_remove_from_playlist">Impossibile rimuovere dalla playlist</string>
+    <string name="d_lib_playlist_renamed">Playlist rinominata</string>
+    <string name="d_lib_couldnt_rename_playlist">Impossibile rinominare la playlist</string>
+    <string name="d_lib_playlist_deleted">Playlist eliminata</string>
+    <string name="d_lib_couldnt_delete_playlist">Impossibile eliminare la playlist</string>
+    <string name="d_song_menu_more_options">Altre opzioni per %1$s</string>
+    <string name="d_song_menu_add_to_playlist_ellipsis">Aggiungi a playlist…</string>
+    <string name="d_song_menu_sign_in_to_add">Accedi per aggiungere a una playlist</string>
+    <string name="d_song_menu_remove_from_playlist">Rimuovi da questa playlist</string>
+    <string name="d_song_menu_sign_in_to_remove">Accedi per rimuovere</string>
+    <string name="d_playlist_no_playlists_yet">Ancora nessuna playlist.</string>
+    <string name="d_playlist_name_label">Nome della playlist</string>
+    <string name="d_playlist_adds_song">Aggiunge \"%1$s\"</string>
+    <string name="d_playlist_rename_title">Rinomina playlist</string>
+    <string name="d_playlist_delete_confirm">Eliminare \"%1$s\" dalla tua raccolta di YouTube Music? Non si può annullare.</string>
+    <string name="d_playlist_options">Opzioni playlist</string>
+    <string name="d_playlist_sign_in_to_rename">Accedi per rinominare</string>
+    <string name="d_playlist_sign_in_to_delete">Accedi per eliminare</string>
+
+    <!-- Common & desktop screens -->
+    <string name="d_ok">OK</string>
+    <string name="d_retry">Riprova</string>
+    <string name="d_related">Correlati</string>
+    <string name="d_loading">Caricamento…</string>
+    <string name="d_loading_named">Caricamento di %1$s…</string>
+    <string name="d_replay_subtitle">Statistiche di ascolto su tutti i tuoi dispositivi</string>
+    <string name="d_home_shortcuts_hint">Spazio riproduci/pausa · Ctrl → successivo · Ctrl L testi</string>
+    <string name="d_home_loading">Caricamento della Home…</string>
+    <string name="d_home_error">Impossibile caricare la Home</string>
+    <string name="d_home_empty_title">Ancora niente nella Home</string>
+    <string name="d_home_empty_subtitle">Prova Esplora o Cerca per trovare musica.</string>
+    <string name="d_coming_soon_search">In arrivo. Intanto usa Cerca (Ctrl K) per trovare brani e metterli in coda.</string>
+    <string name="d_explore_loading">Caricamento di Esplora…</string>
+    <string name="d_explore_error">Impossibile caricare Esplora</string>
+    <string name="d_explore_empty_title">Niente da esplorare al momento</string>
+    <string name="d_explore_empty_subtitle">Riprova tra un attimo.</string>
+    <string name="d_explore_category_error">Impossibile caricare la categoria</string>
+    <string name="d_library_sign_in_title">Accedi per vedere la tua raccolta</string>
+    <string name="d_library_sign_in_subtitle">Playlist, album, artisti e brani che ti piacciono compaiono qui dopo l'accesso.</string>
+    <string name="d_library_loading">Caricamento della raccolta…</string>
+    <string name="d_library_error">Impossibile caricare la raccolta</string>
+    <string name="d_library_empty_title">La tua raccolta è vuota</string>
+    <string name="d_library_empty_subtitle">Metti Mi piace ai brani o salva album e playlist per vederli qui.</string>
+    <string name="d_library_tab_empty">Niente in %1$s</string>
+    <string name="d_artist_loading">Caricamento dell'artista…</string>
+    <string name="d_artist_error">Impossibile caricare l'artista</string>
+    <string name="d_artist_not_found">Artista non trovato</string>
+    <string name="d_artist_empty">Niente in elenco per questo artista</string>
+    <string name="d_collection_album_error">Impossibile caricare l'album</string>
+    <string name="d_collection_playlist_error">Impossibile caricare la playlist</string>
+    <string name="d_collection_album_not_found">Album non trovato</string>
+    <string name="d_collection_playlist_empty">La playlist è vuota</string>
+    <string name="d_collection_album_no_tracks">Nessuna traccia in elenco</string>
+    <string name="d_collection_playlist_no_tracks">Nessuna traccia in questa playlist</string>
+    <string name="d_mix_fallback">mix</string>
+    <string name="d_mix_gone_title">Questo mix non c'è più</string>
+    <string name="d_mix_gone_subtitle">Creati per te prepara nuovi mix ogni giorno.</string>
+    <string name="d_search_results_for">Risultati per \"%1$s\"</string>
+    <string name="d_search_hint">Scrivi nella casella di ricerca della barra laterale (Ctrl K) per cercare brani, album, artisti e playlist.</string>
+    <string name="d_search_searching">Ricerca su YouTube Music…</string>
+    <string name="d_search_failed">Ricerca non riuscita</string>
+    <string name="d_search_no_results">Nessun risultato.</string>
+    <string name="d_search_unreachable">Impossibile raggiungere YouTube Music</string>
+    <string name="d_player_queue_hint">Metti in coda un brano dalla ricerca</string>
+    <string name="d_player_up_next_count">A SEGUIRE · %1$d</string>
+    <string name="d_player_related_none">Nessun brano correlato trovato per questa canzone</string>
+    <string name="d_player_no_track">Nessun brano selezionato.</string>
+    <string name="d_player_queue_empty">La coda è vuota</string>
+    <string name="d_player_drag_reorder">Trascina per riordinare</string>
+    <string name="d_player_remove_from_queue">Rimuovi dalla coda</string>
+    <string name="d_lyrics_loading">Caricamento dei testi...</string>
+    <string name="d_lyrics_none">Nessun testo per questo brano</string>
+    <string name="d_lyrics_romanize">Romanizza</string>
+    <string name="d_lyrics_word_synced">Parola per parola</string>
+    <string name="d_lyrics_synced">Sincronizzato</string>
+    <string name="d_lyrics_plain">Solo testo</string>
+    <string name="d_lyrics_embedded">Incorporato</string>
+    <string name="d_lyrics_synced_by_you">Sincronizzato da te</string>
+    <string name="d_eq_correction_info">Ogni dispositivo audio mantiene la propria correzione, usata ogni volta che Windows riproduce Prism attraverso di esso. Le correzioni vengono dal progetto AutoEq (Jaakko Pasanen, licenza MIT), da misurazioni di oratory1990, crinacle e altri. Viene cercato solo il nome delle cuffie, su GitHub.</string>
+    <!-- desktop/extras1 -->
+    <string name="d_lastfm">Last.fm</string>
+    <string name="d_lastfm_waiting">Consenti a Prism sulla pagina di Last.fm nel tuo browser… Clicca per smettere di aspettare.</string>
+    <string name="d_lastfm_failed">Last.fm non si è connesso. Clicca per riprovare.</string>
+    <string name="d_discord_no_app">In attesa dell\'app Discord</string>
+    <string name="d_discord_info">Il tuo profilo Discord mostra il brano e a che punto è, tramite l\'app Discord aperta su questo computer. In Prism non c\'è alcun accesso a Discord. Quando è attivo, i titoli dei brani e gli artisti vanno a Discord mentre ascolti.</string>
+    <!-- desktop/replay -->
+    <string name="d_rewind_ready_text">Il tuo anno in musica: i tuoi brani e artisti più ascoltati e altro, creato su questo computer.</string>
+    <string name="d_share_save">Salva come immagine…</string>
+    <string name="d_share_copy">Copia l\'immagine</string>
+    <string name="d_share_saved">Salvata: %1$s</string>
+    <string name="d_share_copied">Immagine copiata</string>
+    <string name="d_share_failed">Impossibile creare l\'immagine</string>
+    <string name="d_story_keys">Clicca o premi → per il prossimo, ← per tornare indietro, Spazio per mettere in pausa, Esc per chiudere</string>
+    <!-- desktop/backup -->
+    <string name="d_backup_library_detail">I tuoi tag, le playlist di Prism, cartelle e fissati, artisti con la stella, le tue copertine e i Blend</string>
+    <string name="d_restore_it_holds">Contiene: %1$s. Su questo computer vengono sostituiti con quelli del backup; il resto resta com\'è. Poi Prism si riavvia.</string>
+    <string name="d_restore_open_again">Prism si chiude ora. Aprilo di nuovo per finire il ripristino.</string>
+    <string name="d_restore_undone">Non è stato possibile applicare il tuo backup, quindi non è cambiato nulla.</string>
+    <string name="d_imp_subtitle">Da Spotify e YouTube Music, letti su questo computer</string>
+    <string name="d_imp_row_detail">Da Spotify o YouTube Music</string>
+    <string name="d_imp_group_info">Porta i tuoi ascolti dal download dei dati di Spotify, o la tua cronologia di YouTube Music da Google Takeout. Vengono letti su questo computer e tenuti separati dagli ascolti di Prism.</string>
+    <string name="d_imp_bring_from_info">Spotify: su spotify.com, Account → Privacy → Scarica i tuoi dati. I dati dell\'account arrivano in pochi giorni (un anno di ascolti); la cronologia di streaming estesa arriva entro 30 giorni (ogni ascolto da quando ti sei iscritto). Scegli lo zip ricevuto, o i file al suo interno.\n\nYouTube Music: su takeout.google.com, scegli YouTube e YouTube Music, solo la cronologia, in JSON. Scegli lo zip o watch-history.json.\n\nNon viene inviato nulla da nessuna parte. Per trovare ogni brano, Prism lo cerca come fa la sua ricerca.</string>
+    <string name="d_imp_spotify_detail">Il suo download dei dati: i tuoi ascolti</string>
+    <string name="d_imp_brought">Portati %1$s ascolti di %2$s brani. Prism li sta abbinando ora.</string>
+    <string name="d_imp_library_on_phone">I suoi Mi piace, playlist, album e artisti non vengono ancora portati sul computer. Per quelli, porta questo download sul telefono.</string>
+    <string name="d_imp_remove_text">I suoi ascolti spariscono da Replay, Rewind e dai tuoi mix.</string>
+    <string name="d_imp_matching_now">Abbinamento in corso: %1$s di %2$s</string>
+    <!-- desktop/lyric-tools -->
+    <!-- Sync these lyrics on a computer (B32): the keys, under the line count. -->
+    <string name="d_sync_keys">Premi Spazio o Invio all\'inizio di ogni riga. ↑ ↓ sceglie una riga, ← → la sposta (Maiusc: di più), Alt + ← → le sposta tutte, Backspace annulla, P riproduce o mette in pausa, Ctrl + S salva. Clicca su una riga per riprodurre da lì.</string>
+    <!-- When another song is playing than the one being synced. -->
+    <string name="d_sync_play_this_song">Riproduci di nuovo questo brano per marcarne le righe.</string>
+    <string name="d_lrclib_saved_note">Salvato su questo computer. Vuoi condividere questo testo sincronizzato su LRCLIB così lo avranno anche altri?</string>
+    <string name="d_lrclib_failed_kept">Il tuo testo sincronizzato resta comunque salvato su questo computer.</string>
+    <!-- Picked lyric lines copied as text (B33). -->
+    <string name="d_lyric_lines_copied">Righe copiate</string>
+    <!-- desktop/finish-m4 -->
+    <!-- Self-test, diagnostics and crash log (B47). -->
+    <string name="d_override_selftest_info">Alcuni controlli rapidi, uno dopo l\'altro, e cosa fare quando uno fallisce. Interrogano solo YouTube e un servizio di testi, come quando riproduci un brano. Il risultato resta su questo computer, a meno che tu non lo copi.</string>
+    <string name="d_override_selftest_fix_online">Connetti questo computer a Internet, poi controlla di nuovo.</string>
+    <string name="d_override_selftest_fix_solver">Prism non è riuscito a eseguire lo script del player di YouTube su questo computer. Controlla se c\'è un aggiornamento di Prism, poi controlla di nuovo.</string>
+    <string name="d_selftest_copy">Copia il risultato</string>
+    <!-- The last crash's row: %1$s is its date and time. -->
+    <string name="d_last_crash_copy">%1$s · clicca per copiare i dettagli</string>
+    <string name="d_crash_info">Prism si è chiuso inaspettatamente. Cosa è andato storto resta su questo computer (solo gli ultimi arresti anomali). Condividerlo, per esempio tramite GitHub, aiuta a risolvere il problema. Non viene inviato nulla a meno che tu non lo condivida.</string>
+    <string name="d_copy_diagnostics">Copia diagnostica</string>
+    <string name="d_copy_diagnostics_info">Il registro, gli ultimi arresti anomali e le impostazioni audio, come testo. Incollali dove segnali un problema.</string>
+    <string name="d_open_diagnostics_folder">Apri la cartella</string>
+    <string name="d_open_diagnostics_folder_info">Dove vengono conservati il registro e gli arresti anomali su questo computer</string>
+    <!-- Customize Home's "Add a section": how to pin an album, playlist or artist on the desktop. -->
+    <string name="d_override_to_pin_section">Per fissare un album o una playlist come sezione: apri la sua pagina e clicca su \"Fissa nella Home\".</string>
+    <!-- desktop/spotify-uploads -->
+    <!-- Spotify with your own developer app (B6): the page's words where the phone's say phone or tap. -->
+    <string name="d_spot_about">La Web API ufficiale di Spotify, tramite un\'app sviluppatore che crei per te nella dashboard di Spotify. Spotify consente a un\'app sviluppatore in Development Mode fino a 5 utenti e richiede che il suo proprietario abbia Spotify Premium; la tua è solo per te. Accedi sulla pagina di Spotify nel tuo browser, quindi Prism non vede mai la tua password, e conserva l\'accesso solo su questo computer, protetto per il tuo account Windows, mai nei backup. Non va niente da nessuna parte se non a Spotify e, per trovare ogni brano, alla ricerca di YouTube Music.</string>
+    <string name="d_spot_step_2">2. Clicca su Create app. Dalle un nome e una descrizione qualsiasi (per esempio \"My Prism\"). Il campo sito web può restare vuoto.</string>
+    <string name="d_spot_step_3">3. In Redirect URIs, aggiungi esattamente questo indirizzo (clicca su Copia), poi clicca su Add. Se la tua app funziona già con Prism sul telefono, c\'è già: la stessa app e lo stesso indirizzo funzionano su entrambi.</string>
+    <string name="d_spot_step_4">4. In \"Which API/SDKs are you planning to use?\", seleziona Web API. Accetta i termini di Spotify e clicca su Save.</string>
+    <string name="d_spot_step_6">6. Incolla qui il Client ID e clicca su Collega. Spotify ti chiede di acconsentire nel browser; poi puoi chiudere quella scheda.</string>
+    <string name="d_spot_browser_done">Spotify ha risposto. Puoi chiudere questa scheda e tornare su Prism.</string>
+    <string name="d_spot_no_browser">Prism non è riuscito ad aprire il browser. Riprova.</string>
+    <string name="d_spot_keep_in_step_sub">Rilette all\'apertura e una volta al giorno</string>
+    <string name="d_spot_keep_in_step_info">Quando ne apri una, Prism chiede a Spotify se è cambiata e, se sì, la rilegge. In ogni caso, vengono rilette tutte una volta al giorno mentre Prism è aperto.</string>
+    <!-- Under the switches: what the phone has that this computer doesn't yet. -->
+    <string name="d_spot_later">Brani che ti piacciono in entrambe le direzioni, Ascolti recenti e Brani e artisti top funzionano sul telefono. Arriveranno sul computer più avanti.</string>
+    <!-- Uploads (B9): the page's drop line. -->
+    <string name="d_uploads_drop">Oppure trascina qui un file musicale: MP3, M4A, WMA, FLAC o OGG</string>
+    <!-- desktop/podcasts-smart -->
+    <string name="d_podcasts_loading">Caricamento podcast…</string>
+    <string name="d_podcasts_error">Impossibile caricare i podcast</string>
+    <string name="d_podcasts_searching">Ricerca podcast…</string>
+    <string name="d_episode_mark_played">Segna come ascoltato</string>
+    <string name="d_episode_mark_unplayed">Segna come non ascoltato</string>
+    <string name="d_episode_forget_progress">Azzera avanzamento</string>
+    <string name="d_smart_unmeasured_note">%1$d brani non hanno ancora tempo, tonalità o energia salvati (la scansione audio arriverà più avanti).</string>
+    <string name="d_smart_days">Giorni</string>
+    <string name="d_tag_delete_confirm">Rimuovere il tag \"%1$s\" da tutti i brani?</string>
+    <!-- desktop/finish-m9 -->
+    <string name="d_open_files_not_ready">Per ora non è possibile aprire i file musicali locali.</string>
+    <string name="d_link_opening">Apertura del link…</string>
+    <string name="d_link_invalid">Impossibile aprire quel link.</string>
+    <string name="d_blend_subtitle">Una playlist di due gusti. Fai scansionare il tuo codice QR a un amico dal suo telefono, oppure incolla qui il suo codice.</string>
+    <string name="d_blend_copy_code">Copia il mio codice</string>
+    <string name="d_blend_paste_hint">Incolla un codice PRISMBLEND1:</string>
+    <string name="d_tour_step_search">Cerca qualsiasi brano, oppure premi Ctrl+K in qualsiasi momento.</string>
+    <string name="d_tour_step_player">Clicca sulla barra del player per aprire i testi a schermo intero e la tua coda.</string>
+    <string name="d_tour_step_library">Apri Raccolta per i brani che ti piacciono, le playlist, i podcast e i Blend.</string>
+    <string name="d_tour_step_settings">Apri Impostazioni per scegliere un Look, regolare l\'audio o leggere la Guida.</string>
+    <string name="d_guide_playing_body">Premi Spazio per riprodurre o mettere in pausa, Ctrl+Sinistra/Destra per saltare, Ctrl+Su/Giù per il volume e Ctrl+M per il mini player.</string>
+    <string name="d_guide_lyrics_body">Premi Ctrl+L per i testi a tutta finestra e la tua coda, oppure Ctrl+Maiusc+A per la schermata Ambiente da scrivania, più calma (Esc la chiude).</string>
+    <string name="d_guide_library_body">I brani che ti piacciono e le tue playlist restano sincronizzati con YouTube Music. Usa Blend in Raccolta per unire i gusti con un amico tramite codice QR o codice incollato.</string>
+    <string name="d_guide_looks_body">Personalizza colori, vetro, sfondi e caratteri in Impostazioni → Look, oppure incolla un codice Look dal tuo telefono.</string>
+    <string name="d_guide_links_title">Link e file</string>
+    <string name="d_guide_links_body">Incolla o trascina su Prism un link di YouTube Music, YouTube o prism:// per aprirlo subito.</string>
+    <string name="d_whats_new_intro">Ecco le novità di Prism Desktop %1$s.</string>
+    <string name="d_whats_new_ambient">Schermata Ambiente da scrivania: copertina grande, orologio e testi in tempo reale dal menu del player o con Ctrl+Maiusc+A.</string>
+    <string name="d_whats_new_links">Apri i link di YouTube Music e prism:// incollandoli in Cerca o trascinandoli sulla finestra.</string>
+    <string name="d_whats_new_blend">Blend: condividi i tuoi gusti come codice QR per il telefono di un amico, oppure incolla il suo codice in Raccolta → Blend.</string>
+    <!-- desktop/sing -->
+    <string name="d_mb_download_mb_on_this_computer">Download di %1$s MB, %2$s MB su questo computer</string>
+    <string name="d_sing_separates_each_song_s_voice">Canta separa la voce di ogni brano dalla sua musica su questo computer, senza server. Serve un download una tantum: %1$s.</string>
+    <string name="d_sing_quick_slow">Questo computer è troppo lento per la separazione completa, quindi Canta usa il metodo rapido: toglie ciò che sta al centro del mix, dove di solito c\'è la voce. È meno pulito, e un brano mono resta com\'è.</string>
+    <string name="d_on_this_computer_click_to_remove">Su questo computer, %1$s · clicca per rimuovere</string>
+    <string name="d_takes_the_singer_s_voice_out">Toglie la voce del cantante dai brani, su questo computer, per il karaoke. Scaricato una sola volta.</string>
+    <string name="d_the_playing_song_and_the_next">Il brano in riproduzione e il successivo vengono separati in background anche con Canta disattivato. Usa più processore mentre la musica suona.</string>
+    <string name="d_mic_blocked">Windows impedisce alle app di usare il microfono. Attiva \"Consenti alle app desktop di accedere al microfono\" nelle impostazioni della privacy di Windows, poi riprova.</string>
+    <string name="d_mic_busy">Un\'altra app sta usando il microfono. Chiudila e riprova.</string>
+    <string name="d_mic_silent">Prism sente solo silenzio. Windows potrebbe impedire alle app di usare il microfono: controlla \"Consenti alle app desktop di accedere al microfono\" nelle impostazioni della privacy di Windows.</string>
+    <string name="d_open_mic_settings">Apri le impostazioni del microfono</string>
+    <string name="d_recognize_kept">Verrà cercato la prossima volta che Prism sarà online. Lo troverai in Riconosciuti.</string>
+    <string name="d_recognize_hint">Riconosci un brano che suona vicino a te</string>
+    <!-- desktop/devices -->
+    <string name="d_this_computer">Questo computer</string>
+    <string name="d_remote_search_no_answer">La ricerca non ha risposto. Riprova.</string>
+    <string name="d_connect_sign_in_there">Per accedere su questo computer, apri Accedi su di esso ed esegui l\'abbinamento da lì.</string>
+    <string name="d_find_devices">Trova altoparlanti, TV e Prism</string>
+    <string name="d_find_devices_info">Cerca nella tua rete domestica altoparlanti, TV, Chromecast e altri dispositivi con Prism. Windows potrebbe chiederti una volta se Prism può usare la rete.</string>
+    <string name="d_move_to">Sposta su %1$s</string>
+    <string name="d_type_the_code_shown">Digita il codice di sei cifre che mostra.</string>
+    <string name="d_prism_tv">Prism TV</string>
+    <!-- desktop/spotify-web -->
+    <string name="d_spot_signin_no_browser">Per accedere servono Microsoft Edge o Google Chrome su questo computer.</string>
+    <string name="d_spot_signin_window">La pagina di accesso di Spotify si apre in una finestra tutta sua. Si chiude da sola quando hai effettuato l\'accesso.</string>
+    <string name="d_spot_signin_waiting">Accedi a Spotify nella finestra che si è aperta…</string>
+    <string name="d_spot_signin_on_computer">Il tuo accesso resta su questo computer, protetto per il tuo account Windows, mai nei backup.</string>
+    <string name="d_spot_session_about">Hai effettuato l\'accesso sulla pagina di Spotify. L\'accesso resta solo su questo computer, protetto per il tuo account Windows, mai nei backup. Prism legge solo i brani che ti piacciono e le playlist. Su Spotify non viene mai modificato nulla.</string>
+    <string name="d_spot_session_playlists_info">Le tue playlist di Spotify compaiono in Raccolta con il contrassegno Spotify e si riproducono tramite i brani corrispondenti di YouTube Music, nell\'ordine di Spotify. I brani vengono abbinati una volta e ricordati. Disattivandolo, escono da Raccolta.</string>
+    <string name="d_spot_session_likes_info">I tuoi Brani preferiti di Spotify compaiono in Raccolta come playlist con il contrassegno Spotify, riprodotta tramite i brani corrispondenti di YouTube Music. Su Spotify non viene scritto nulla, e i tuoi \"mi piace\" in Prism restano come sono.</string>
+    <string name="d_spot_session_followed_info">Attivo: le playlist che segui su Spotify entrano da sole in Raccolta, le prime 50, e restano aggiornate. Disattivo: entrano solo le tue playlist.</string>
+    <string name="d_spot_session_later">Ascolti recenti e Brani e artisti più ascoltati richiedono una tua app per sviluppatori: Spotify non li fornisce a questo accesso.</string>
+    <string name="d_spot_session_subtitle">Accesso sulla pagina di Spotify · sola lettura</string>
+    <string name="d_imp_library_comes">I suoi Brani preferiti (%1$s nuovi) e le playlist (%2$s nuove) entrano in Raccolta come liste Spotify, riempite man mano che si trovano i brani. Album e artisti non vengono ancora importati sul computer.</string>
+    <string name="d_spot_download_subtitle">Dal download dei tuoi dati di Spotify</string>
+    <!-- desktop/offline -->
+    <string name="d_offline_out_of_space">Questo computer ha finito lo spazio</string>
+    <string name="d_offline_was_offline">Questo computer era offline</string>
+    <string name="d_offline_saved_in">Salvato in %1$s</string>
+    <string name="d_offline_downloads_empty">I brani che scarichi si riproducono qui senza internet.</string>
+    <string name="d_offline_pick_folder">Scegli una cartella per i download</string>
+    <string name="d_offline_tile_downloads">Brani su questo computer</string>
+    <string name="d_offline_smart_info">Un unico spazio per la musica su questo computer: i brani caricati in anticipo restano, e quelli che probabilmente ascolterai dopo vengono scaricati in anticipo, a poco a poco. Quando è pieno, i brani che hai meno probabilità di riascoltare lasciano spazio. Impara su questo computer da ciò che ascolti, finisci, salti e ti piace.</string>
+    <string name="d_offline_space_info">Spazio per circa %1$s brani · %2$s usati · %3$s liberi su questo computer</string>
+    <string name="d_offline_not_here">Sei offline, e questo non è su questo computer</string>
+    <string name="d_offline_own_files_info">I brani che hai come file MP3, AAC (.m4a) o Ogg/Opus nelle tue cartelle musicali (Raccolta → File locali) si riproducono dal tuo file invece che dallo streaming. Prism usa un file solo se è sicuro che sia lo stesso brano (stesso titolo, artista e durata), e solo se non è peggiore dello streaming: sotto i 128 kbps (96 per Opus) o i 44,1 kHz, si riproduce lo streaming. Un file lossless dello stesso brano ha la precedenza. I tuoi file non vengono mai modificati, spostati o eliminati.</string>
+    <string name="d_offline_lossless_files">Riproduci i tuoi file lossless</string>
+    <string name="d_offline_lossless_files_info">I file FLAC, ALAC e WAV corrispondenti nelle tue cartelle musicali (Raccolta → File locali) si riproducono al posto dello streaming, alla massima risoluzione.</string>
+    <string name="d_offline_tile_local">Brani nelle tue cartelle</string>
+    <string name="d_offline_pick_music_folder">Scegli una cartella con la tua musica</string>
+    <string name="d_offline_add_folder">Aggiungi una cartella</string>
+    <string name="d_offline_remove_folder">Rimuovi questa cartella (i file restano)</string>
+    <string name="d_offline_local_empty">Aggiungi una cartella con la tua musica: i brani compaiono qui e si riproducono da questo computer.</string>
+    <string name="d_offline_nothing_to_play">Prism non riesce a riprodurre quei file</string>
+    <string name="d_offline_lyrics_not_saved">Impossibile salvare i testi in questo file. Potrebbe essere in riproduzione o aperto in un altro programma.</string>
+    <string name="d_offline_size_gb">%1$s GB</string>
+    <string name="d_offline_size_mb">%1$s MB</string>
+    <!-- /desktop/offline -->
+    <!-- desktop/sound -->
+    <string name="d_sound_seconds">%1$s s</string>
+    <!-- /desktop/sound -->
+    <!-- Phone/desktop sync (plan-sync.md, section Q) -->
+    <string name="d_sync_bringing">Arriva il tuo Prism…</string>
+    <string name="d_sync_here">Playlist, Look e Replay del telefono sono qui</string>
+    <string name="d_sync_failed">Impossibile portare il tuo Prism: %1$s</string>
+    <string name="d_sync_scan">Scansiona questo codice QR con la fotocamera del telefono</string>
+    <string name="d_sync_typed">Non riesci a scansionarlo? Sul telefono, tocca %1$s e inserisci %2$s e %3$s.</string>
+    <string name="d_whats_new_sync_2">Scansiona qui il codice QR con la fotocamera del telefono: Prism porta playlist, Look e Replay, e sulla stessa Wi-Fi restano sincronizzati. Lo trovi in %1$s.</string>
+    <string name="d_sync_too_long">Ci è voluto troppo. Controlla che il telefono sia sulla stessa Wi-Fi con Prism aperto.</string>
+    <string name="d_sync_not_pairing">%1$s non sta associando per la sincronizzazione ora. Apri %2$s lì, poi riprova.</string>
+    <string name="d_sync_sign_in_first">%1$s non ha effettuato l\'accesso. Scansiona invece il suo codice QR: così accede e si associa.</string>
+    <string name="d_sync_scan_signed_out_2">Accesso non effettuato qui: scansiona il codice QR con la fotocamera del telefono. Associa questo computer per la sincronizzazione e lo fa accedere se il telefono ha effettuato l\'accesso.</string>
+    <string name="d_sync_waiting">In attesa del telefono. Se non si sincronizza a breve, scansiona di nuovo il codice QR.</string>
+    <string name="d_sync_mark_failed">Accesso effettuato su %1$s, ma non è stato possibile salvare l\'associazione per la sincronizzazione. Scansiona di nuovo il suo codice QR.</string>
+    <string name="d_sync_firewall">Windows potrebbe chiedere se Prism può usare la tua rete. Scegli Consenti. La tua Wi-Fi di casa dovrebbe essere impostata su Rete privata nelle impostazioni di Windows.</string>
+</resources>

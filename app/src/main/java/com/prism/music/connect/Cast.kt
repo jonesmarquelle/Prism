@@ -440,6 +440,7 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
             _state.value = CastState.Casting(r, s.volume)
             Log.i(TAG, "casting to ${r.name} (${r.manufacturer} ${r.model}) from $host:${server.port}, plays ${sink.sorted()}")
             com.prism.music.playback.AudioDiagnostics.log("cast", "casting to ${r.manufacturer} ${r.model} from $host:${server.port}, plays ${sink.sorted()}")
+            groupLine(r, ProtocolInfo.choose(sink, null))?.let { com.prism.music.playback.AudioDiagnostics.log("cast", it) }
             holdNetwork()
             // Sing is the phone's own sound: switched on while casting, it goes back off.
             singJob = scope.launch {
@@ -830,7 +831,8 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
             s.current = loaded
             s.lastCommandAt = loaded.loadedAt
             Log.i(TAG, "sent ${song.id} as ${loaded.format} (${loaded.durationMs} ms), play=$play")
-            com.prism.music.playback.AudioDiagnostics.log("cast", "sent ${song.id} as ${loaded.format}, play=$play")
+            com.prism.music.playback.AudioDiagnostics.log("cast", "sent ${song.id} as ${loaded.format}, play=$play" +
+                if (s.renderer.isCastGroup) " (cast to a group: ${loaded.media.mime})" else "")
             // Paused when it was sent: it starts (and goes to the phone's place) when play is pressed.
             if (!play) publish(s, loading = false)
         }
@@ -1323,6 +1325,15 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
         } catch (e: Exception) {
             false
         }
+
+        /**
+         * 1.8.9.6 I269 (#793): the playback log's line when [r] is a Google speaker group, with the format streamed songs
+         * go to it as ([streamed]: what [ProtocolInfo.choose] picks with no file, so decoded WAV or L16). Some groups
+         * play that on one speaker only, so a report's log shows it. Null for anything that isn't a group.
+         */
+        internal fun groupLine(r: Renderer, streamed: Pair<CastFormat, String>): String? =
+            if (!r.isCastGroup) null
+            else "cast to a group (${r.model}): streamed songs go as ${streamed.first} (${streamed.second}), own files as the original where it takes them"
 
         /** #641: prefer IPv4 for a discovered speaker, then non-link-local IPv6, and link-local only as a last resort. */
         internal fun pickSpeakerAddress(addresses: List<InetAddress>): String? =

@@ -46,11 +46,15 @@ fun HandoffDialogs() {
     bringing?.let { b -> TvBringProgress(b, onTryAgain = { handoff.dismissBringing(); handoff.askBring(b.device) }, onClose = { handoff.dismissBringing() }) }
     // A pairing link (a TV's QR code, or any page or app that opens one): nothing happens until the listener says yes.
     val linkPair by handoff.linkPair.collectAsState()
+    val settings by LocalContainer.current.settings.flow.collectAsState()
     linkPair?.let { ask ->
         AlertDialog(
             onDismissRequest = { handoff.answerLinkPair(false) },
-            title = { Text(tr(R.string.pair_with_2, ask.name)) },
-            text = { Text(tr(R.string.tv_link_pair_note, ask.name, ask.shownAddress)) },
+            // Phone/desktop sync's QR says what pairing gives the computer, in plain words, before the yes.
+            title = { Text(if (ask.sync) tr(R.string.device_sync_pair_title, ask.name) else tr(R.string.pair_with_2, ask.name)) },
+            text = {
+                Text(linkPairBody(ask, settings.isLoggedIn))
+            },
             confirmButton = { PrismTextButton(onClick = { handoff.answerLinkPair(true) }, Modifier.testTag("linkPair/yes")) { Text(tr(R.string.pair)) } },
             dismissButton = { PrismTextButton(onClick = { handoff.answerLinkPair(false) }) { Text(tr(R.string.cancel)) } },
         )
@@ -97,4 +101,20 @@ fun HandoffDialogs() {
             confirmButton = { PrismTextButton(onClick = { handoff.hideCode() }) { Text(tr(R.string.not_now)) } },
         )
     }
+}
+
+/**
+ * What the pairing ask says. A sync QR (a computer's) says what the computer gets; when its QR also asks for a sign-in
+ * (the computer is signed out), whether one follows: only a phone signed in has one to give, so a signed-out phone
+ * says it only pairs for sync. Then where the code points, a computer's or a TV's.
+ */
+internal fun linkPairBody(ask: com.prism.music.connect.Handoff.LinkPair, loggedIn: Boolean): String {
+    if (!ask.sync) return tr(R.string.tv_link_pair_note, ask.name, ask.shownAddress)
+    val signIn = when {
+        !ask.signIn -> null
+        loggedIn -> tr(R.string.device_sync_pair_then_sign_in, ask.name)
+        else -> tr(R.string.device_sync_pair_signed_out, ask.name)
+    }
+    return listOfNotNull(tr(R.string.device_sync_pair_body), signIn, tr(R.string.device_sync_pair_note, ask.name, ask.shownAddress))
+        .joinToString("\n\n")
 }

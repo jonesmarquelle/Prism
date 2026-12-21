@@ -151,11 +151,13 @@ internal fun previewVeil(show: Float): Float {
 @Composable
 fun MiniPlayerScreen(c: ThemeColors, song: Song?) {
     val s = LocalAppSettings.current
+    val dark = androidx.compose.foundation.isSystemInDarkTheme()
     val palette = rememberArtPalette(song?.thumbnail)
     val hues = palette?.let { listOf(it.dominant, it.vibrant) } ?: standIns[0]
     val light = Brush.horizontalGradient(*c.run.toTypedArray())
     Box(Modifier.fillMaxSize().background(Color.Black)) {
-        when (s.player.background) {
+        val bgPick = s.player.background.resolve(dark)
+        when (bgPick) {
             PlayerBackground.MESH -> Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(hues[0].copy(alpha = 0.85f), hues[1].copy(alpha = 0.55f), Color.Black))))
             PlayerBackground.BLUR -> {
                 StandIn(song, Modifier.fillMaxSize().blur(60.dp), RoundedCornerShape(0.dp), hues)
@@ -166,7 +168,7 @@ fun MiniPlayerScreen(c: ThemeColors, song: Song?) {
                 Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = previewVeil(s.player.backdropShow))))
             }
             PlayerBackground.THEME -> Box(Modifier.fillMaxSize().background(c.scheme.background))
-            PlayerBackground.BLACK -> {}
+            PlayerBackground.BLACK, PlayerBackground.FOLLOW_PHONE -> {}
             PlayerBackground.WHITE -> Box(Modifier.fillMaxSize().background(com.prism.music.ui.player.PlayerWhiteBackdrop))
             PlayerBackground.GRADIENT -> com.prism.music.ui.player.CoverGradientBackdrop(
                 com.prism.music.ui.player.rememberCoverGradient(song?.thumbnail)
@@ -231,7 +233,7 @@ fun MiniPlayerScreen(c: ThemeColors, song: Song?) {
                 }
             } else StandIn(song, Modifier.padding(horizontal = side.coerceAtLeast(0.dp)).fillMaxWidth().aspectRatio(1f), coverShape, hues)
             // #320: the title and controls dark over the White background, as the player draws them.
-            val inked = with(com.prism.music.ui.player.PlayerInk) { Modifier.inked { s.player.background == PlayerBackground.WHITE } }
+            val inked = with(com.prism.music.ui.player.PlayerInk) { Modifier.inked { s.player.background.resolve(dark) == PlayerBackground.WHITE } }
             Column(Modifier.padding(horizontal = 28.dp).padding(top = 28.dp).then(inked)) {
                 title()
                 when (layout) {

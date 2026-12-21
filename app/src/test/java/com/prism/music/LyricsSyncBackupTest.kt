@@ -108,7 +108,7 @@ class LyricsSyncBackupTest {
         val choices = app.getSharedPreferences("lyrics_choice", Context.MODE_PRIVATE)
         val store = UserLyricsStore(File(files, UserLyricsStore.DIR))
         val repoBefore = LyricsRepository(http, fakeDao(), YouTubeMusic(InnerTube(http, { settings })), { settings }).apply {
-            this.choices = choices
+            this.choices = choices.asStore()
             this.userLyrics = store
         }
         assertNotNull(repoBefore.saveUserLyrics(ytSong, ytLrc))

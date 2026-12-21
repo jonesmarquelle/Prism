@@ -215,9 +215,11 @@ fun LookUndoBar(modifier: Modifier = Modifier, overPlayer: Boolean = false) {
                 Text(n.label, Modifier.weight(1f, fill = false), style = MaterialTheme.typography.bodyMedium, color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Spacer(Modifier.width(8.dp))
                 PrismTextButton({ note = null; n.undo?.invoke() ?: c.looks.undo() }) {
-                    Icon(PrismIcons.Undo, null, Modifier.size(16.dp), tint = action)
-                    Spacer(Modifier.width(6.dp))
-                    Text(tr(R.string.undo), color = action)
+                    if (n.actionLabel == null) {
+                        Icon(PrismIcons.Undo, null, Modifier.size(16.dp), tint = action)
+                        Spacer(Modifier.width(6.dp))
+                    }
+                    Text(n.actionLabel ?: tr(R.string.undo), color = action)
                 }
             }
         }

@@ -70,6 +70,11 @@ class LocalMusic(
 
     fun track(id: String): Track? = byId[id]
 
+    internal fun setTracksForTest(list: List<Track>) {
+        _tracks.value = list
+        byId = list.associateBy { it.song.id }
+    }
+
     /** Scans now, then again whenever Android's music files change. */
     fun start() {
         scope.launch { scan() }

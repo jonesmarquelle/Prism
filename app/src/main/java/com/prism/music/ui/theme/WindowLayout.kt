@@ -33,8 +33,22 @@ data class WindowLayout(
         else -> WidthClass.COMPACT
     }
 
-    /** Short and wide: a real phone on its side, not a small near-square cover screen (I178 #719). */
-    val shortLandscape: Boolean get() = landscape && heightDp < 480 && widthDp >= 480 && widthDp * 3 >= heightDp * 4
+    /**
+     * Short and wide: a real phone on its side, not a small near-square cover screen (I178 #719). By the window's shape,
+     * not the orientation flag (I324: a 480 to 840 dp wide window the system reported as upright got the phone's column in
+     * under 480 dp, the title squeezed to nothing and drawn over the artist).
+     */
+    val shortLandscape: Boolean get() = heightDp < 480 && widthDp >= 480 && widthDp * 3 >= heightDp * 4
+
+    /**
+     * A small window the player's normal column doesn't fit: a Razr's 400 × 400 dp cover screen, an app made smaller to
+     * clear the cameras, a short cover screen (I291, #809). Not about orientation: 1.8.9.5's [shortLandscape] leaves
+     * these upright near-square screens alone.
+     */
+    val compact: Boolean get() = heightDp < 420 && widthDp < 480
+
+    /** [compact] and so short that the optional lines (the current lyric, the lyrics' buttons) go too. */
+    val compactTight: Boolean get() = compact && heightDp < 340
 
     /** Tabs down the side (a navigation rail) instead of along the bottom. */
     val rail: Boolean get() = width != WidthClass.COMPACT

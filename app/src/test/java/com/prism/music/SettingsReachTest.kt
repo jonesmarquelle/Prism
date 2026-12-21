@@ -117,12 +117,14 @@ class SettingsReachTest {
         Allowed("queue_locked", Why.ELSEWHERE, "the queue's state: the lock button in the queue's header", "PlayerQueue.kt" to "setQueueLocked"),
         Allowed("dj_flow", Why.ELSEWHERE, "picked where DJ mode is switched on: the DJ chips in the queue", "PlayerQueue.kt" to "setDjFlow"),
         Allowed("library_folders_last", Why.ELSEWHERE, "folders first or last: Library's Playlists sort menu", "LibraryScreen.kt" to "setLibraryFoldersLast"),
+        Allowed("library_last_tab", Why.ELSEWHERE, "the last Library tab opened: remembered as you switch tabs (1.8.9.6, I285)", "LibraryScreen.kt" to "setLibraryLastTab"),
         Allowed("floating_lyrics_place", Why.ELSEWHERE, "where the floating lyrics bubble was left: set by dragging the bubble (1.8.9.5, L2)", "FloatingLyrics.kt" to "setFloatingLyricsPlace"),
         // Prism TV's own settings pages (the phone's map leaves the TV's screens alone, plan §2.2).
         Allowed("tv_ambient_minutes", Why.TV, "TV pages: Settings on the TV", "TvSettingsPages.kt" to "setTvAmbientMinutes"),
         Allowed("tv_ambient_black", Why.TV, "TV pages: Settings on the TV", "TvSettingsPages.kt" to "setTvAmbientBlack"),
         Allowed("tv_lyrics_scale", Why.TV, "TV pages: Settings on the TV", "TvSettingsPages.kt" to "setTvLyricsScale"),
         Allowed("tv_backdrop_dim", Why.TV, "TV pages: Settings on the TV", "TvSettingsPages.kt" to "setTvBackdropDim"),
+        Allowed("tv_backdrop_style", Why.TV, "TV pages: Settings on the TV", "TvSettingsPages.kt" to "setTvBackdropStyle"),
         Allowed("tv_home_layout", Why.TV, "TV pages: the TV Home's editor", "TvHomeEditor.kt" to "setTvHomeLayout"),
         // Dead keys: stored, never written by the app any more (left as they are; taking them out is a later clean-up).
         Allowed("nerd_stats", Why.DEAD, "the stats panel opens from the ⋯ menu; nothing reads or writes the stored switch"),
@@ -382,7 +384,7 @@ class SettingsReachTest {
         // What the plan allow-lists by name (§2.11) is here, so that nobody "fixes" one of them by deleting its line.
         val keys = allowed.map { it.key }.toSet()
         assertTrue(keys.containsAll(listOf("local_sort", "app_volume", "queue_locked", "dj_flow", "nerd_stats", "cast_mark", "lyrics_everywhere", "cache_size_mb", "smart_download_gb")))
-        assertEquals(setOf("tv_ambient_minutes", "tv_ambient_black", "tv_lyrics_scale", "tv_backdrop_dim", "tv_home_layout"), allowed.filter { it.why == Why.TV }.map { it.key }.toSet())
+        assertEquals(setOf("tv_ambient_minutes", "tv_ambient_black", "tv_lyrics_scale", "tv_backdrop_dim", "tv_backdrop_style", "tv_home_layout"), allowed.filter { it.why == Why.TV }.map { it.key }.toSet())
     }
 
     /** Player keeps a list of its settings in the code ([playerSettings]): the reading of its files agrees with it. */

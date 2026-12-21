@@ -1,0 +1,473 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Desktop settings words (DesktopWords) -->
+    <string name="d_sidebar_player_bar">Thanh bên và thanh phát</string>
+    <string name="d_keys_mouse">Phím và chuột</string>
+    <string name="d_sidebar">Thanh bên</string>
+    <string name="d_player_bar">Thanh phát</string>
+    <string name="d_sidebar_style">Kiểu thanh bên</string>
+    <string name="d_sidebar_labels">Nhãn thanh bên</string>
+    <string name="d_sidebar_items">Mục trên thanh bên</string>
+    <string name="d_sidebar_size">Kích thước thanh bên</string>
+    <string name="d_sidebar_fill">Nền thanh bên</string>
+    <string name="d_sidebar_tint">Thanh bên theo màu nhấn</string>
+    <string name="d_sidebar_icon_color">Màu biểu tượng thanh bên</string>
+    <string name="d_sidebar_mark_hidden">Ẩn dấu bên cạnh trang đang mở</string>
+    <string name="d_joined">Gộp thanh bên và thanh phát làm một</string>
+    <string name="d_player_bar_style">Kiểu thanh phát</string>
+    <string name="d_player_bar_buttons">Nút trên thanh phát</string>
+    <string name="d_player_bar_progress">Tiến trình trên thanh phát</string>
+    <string name="d_player_bar_cover">Ảnh bìa lớn hơn trên thanh phát</string>
+    <string name="d_cover_click">Nhấp vào ảnh bìa</string>
+    <string name="d_cover_double_click">Nhấp đúp vào ảnh bìa</string>
+    <string name="d_cover_right_click">Nhấp chuột phải vào ảnh bìa</string>
+    <string name="d_scroll_on_cover">Cuộn trên ảnh bìa</string>
+    <string name="d_side_scroll_left">Cuộn sang trái trên ảnh bìa</string>
+    <string name="d_side_scroll_right">Cuộn sang phải trên ảnh bìa</string>
+    <string name="d_bar_scroll_left">Cuộn sang trái trên thanh phát</string>
+    <string name="d_bar_scroll_right">Cuộn sang phải trên thanh phát</string>
+    <string name="d_bar_scroll_up">Cuộn lên trên thanh phát</string>
+    <string name="d_bar_scroll_down">Cuộn xuống trên thanh phát</string>
+    <string name="d_media_buttons">Nút ở khay hệ thống và trình phát thu nhỏ</string>
+    <string name="d_hover_add">Nút Thêm vào danh sách chờ khi rê chuột</string>
+    <string name="d_whole_player">Thao tác chuột của ảnh bìa trên toàn trình phát</string>
+    <string name="d_cover_beside_lyrics">Nhấp ảnh bìa nhỏ cạnh lời bài hát để phát hoặc tạm dừng</string>
+    <string name="d_keep_playing_in_tray">Tiếp tục phát trong khay hệ thống</string>
+    <string name="d_keep_playing_in_tray_info">Bật: đóng cửa sổ thì Prism vẫn phát trong khay hệ thống thay vì thoát.</string>
+    <string name="d_pause_on_mute">Tạm dừng khi Windows tắt tiếng</string>
+    <string name="d_windows_notification">Thông báo Windows khi có bản phát hành mới</string>
+    <string name="d_full_window_view">Chế độ toàn cửa sổ</string>
+    <string name="d_keep_screen_on">Giữ màn hình sáng khi toàn cửa sổ</string>
+    <string name="d_lyrics_window">Lời bài hát trong cửa sổ luôn ở trên</string>
+    <string name="d_copy_look_code">Sao chép mã Phong cách</string>
+    <string name="d_item_names">Tên trên thanh bên</string>
+    <string name="d_player_bar_progress_color">Màu tiến trình trên thanh phát</string>
+    <string name="d_every_tab">Mọi thẻ</string>
+    <string name="d_always_on_top_lyrics_info">Một cửa sổ nhỏ hiện câu đang hát, luôn nằm trên các cửa sổ khác.</string>
+    <string name="d_hue">Sắc độ</string>
+    <string name="d_lightness">Độ sáng</string>
+
+    <!-- Desktop wording overrides for phone-only strings -->
+    <string name="d_override_big_cover_click">Ảnh bìa lớn; nhấp vào để hiện nút điều khiển</string>
+    <string name="d_override_bars_come_back">Như hiện tại: chúng hiện lại khi bạn nhấp hoặc ngừng cuộn</string>
+    <string name="d_override_immersive_controls">Lời bài hát và danh sách chờ chiếm cả cửa sổ; nhấp để hiện nút điều khiển</string>
+    <string name="d_override_lyrics_synced_here">Lời bạn đã đồng bộ trên máy tính này</string>
+    <string name="d_override_system_volume">Âm lượng Windows</string>
+    <string name="d_override_perf_mode_subtitle">Cho máy tính chậm hơn: nhẹ hơn, ít hiệu ứng hơn</string>
+    <string name="d_override_double_click_seeks">Nhấp đúp để tua</string>
+    <string name="d_override_look_keeps">Một Phong cách gom màu sắc, kiểu chữ, biểu tượng, hình nền, giao diện trình phát và lời bài hát lại với nhau. Chọn một và mọi thứ đổi cùng lúc.</string>
+    <string name="d_override_look_step_go_back">%1$s · nhấp để quay lại trước bước này</string>
+    <string name="d_override_look_step_undo">%1$s · nhấp để hoàn tác</string>
+    <string name="d_override_click_still_changes">Một cú nhấp vẫn đổi bài</string>
+    <string name="d_override_cover_click_info">Việc xảy ra khi nhấp một lần vào ảnh bìa của trình phát. Ở bố cục Ảnh bìa hoặc trên video toàn màn hình, nhấp vẫn hiện hoặc ẩn nút điều khiển.</string>
+    <string name="d_override_mouse_actions_work_info">Nơi thao tác nhấp, nhấp đúp và nhấp chuột phải của ảnh bìa hoạt động. Mọi nơi: cả ở khoảng trống quanh các nút và thanh, và trên các nút điều khiển bên dưới lời bài hát đang mở. Mọi nơi trừ lời bài hát: quanh các nút và thanh, nhưng không khi lời bài hát đang mở. Các nút và thanh vẫn giữ thao tác nhấp của riêng chúng, và cuộn lời bài hát vẫn chỉ là cuộn.</string>
+    <string name="d_override_lyrics_cover_plays_info">Khi đang mở lời bài hát, nhấp vào ảnh bìa nhỏ sẽ phát hoặc tạm dừng, nhấp chuột phải sẽ đóng lời bài hát. Tắt: nhấp sẽ đóng lời bài hát.</string>
+    <string name="d_override_hover_add_info">Hiện nút Thêm vào danh sách chờ khi rê chuột lên một dòng bài hát.</string>
+    <string name="d_override_mouse_and_scroll">Chuột và cuộn</string>
+    <string name="d_override_about_data_info">Dữ liệu của bạn ở lại đây: Prism không có máy chủ. Lịch sử và cài đặt của bạn chỉ nằm trên máy tính này.</string>
+    <string name="d_override_keeps_audio_log">Lưu trên máy tính này nhật ký hoạt động của âm thanh. Không gửi đi đâu trừ khi bạn chia sẻ.</string>
+    <string name="d_override_support_prism_info">Khoản ủng hộ giúp trang trải thiết bị thử nghiệm và công cụ để làm ra Prism. Mọi tính năng vẫn miễn phí, dù bạn có ủng hộ hay không. Mở Ko-fi trong trình duyệt của bạn.</string>
+    <string name="d_override_lossless_info">Luôn phát âm thanh tốt nhất hiện có và giữ nguyên độ phân giải của nhạc hi-res.</string>
+    <string name="d_override_volume_leveling_info">Mỗi bài hát được đo trên máy tính này và đưa về cùng một mức: bài to giảm xuống, bài nhỏ tăng lên, có bộ giới hạn để không bị vỡ tiếng.</string>
+    <string name="d_override_artist_link_info">Khi dưới tiêu đề có nhiều nghệ sĩ, mỗi tên có thể mở trang riêng khi nhấp. Nhấp vào giữa các tên, hoặc vào một tên không phân biệt được, vẫn sẽ hỏi bạn chọn nghệ sĩ nào.</string>
+    <string name="d_override_one_click_asks">Một cú nhấp sẽ hỏi chọn ai</string>
+    <string name="d_override_visualizer_info">Nó nghe âm thanh của chính Prism (không dùng micrô) và chỉ chạy khi trình phát đang mở và đang phát. Trên máy tính cũ, Tắt giúp trình phát nhẹ nhất.</string>
+    <string name="d_override_player_bg_white_info">Thứ nằm phía sau trình phát. Trắng là trình phát màu trắng với chữ và nút điều khiển tối màu, hợp với giao diện sáng; khi mở lời bài hát hoặc danh sách chờ, nó chuyển sang ảnh bìa làm mờ tối màu, như Lưới màu.</string>
+    <string name="d_override_right_hand_time_info">Thời gian ở bên phải thanh tiến trình. Nhấp vào nó trên trình phát cũng thay đổi mục này.</string>
+    <string name="d_override_explicit_songs_info">Những bài YouTube Music đánh dấu là có nội dung tục tĩu (E). Hiện: như hiện nay. Bỏ qua: chúng vẫn ở trong danh sách với chữ E nhưng không bao giờ phát; radio, tự động phát và mix bỏ chúng ra, còn danh sách chờ sẽ bỏ qua những bài lọt vào. Ẩn: cũng bị bỏ khỏi tìm kiếm, Trang chủ và danh sách bài hát. Một bài chỉ được tính khi YouTube Music đã đánh dấu nó; những bài lưu trên máy không có dấu vẫn phát.</string>
+    <string name="d_override_music_videos_info">Video ở mọi nơi: video nhạc phát dưới dạng video. Bài hát trong đài phát: tự động phát và đài phát sẽ phát bài hát của video đó. Bài hát ở mọi nơi: video nhạc nào bạn nhấp cũng phát dưới dạng bài hát, và nút Video vẫn hiện video.</string>
+    <string name="d_override_pause_fade_info">Tạm dừng làm âm thanh nhỏ dần trong một phần tư giây, và phát lại thì to dần như vậy. Tạm dừng do hệ thống (rút tai nghe) vẫn dừng ngay.</string>
+    <string name="d_override_keep_shuffle_info">Khi danh sách chờ trước đang phát ngẫu nhiên, bài bạn nhấp trong một danh sách sẽ phát trước và phần còn lại của danh sách đó được trộn. Radio, bài lẻ và video giữ nguyên.</string>
+    <string name="d_override_shuffle_button_info">Phát ngẫu nhiên và Trộn bài thông minh: mỗi lần nhấp chuyển từ tắt sang Phát ngẫu nhiên, sang Trộn bài thông minh rồi trở về tắt. Chỉ Phát ngẫu nhiên: nút chỉ bật và tắt Phát ngẫu nhiên.</string>
+    <string name="d_override_played_click_title">Nhấp vào bài đã phát khi đang phát ngẫu nhiên</string>
+    <string name="d_override_queue_click_skips_title">Nhấp bài phía sau sẽ bỏ qua các bài phía trên</string>
+    <string name="d_override_queue_click_skips_info">Khi đang phát ngẫu nhiên, nhấp một bài ở xa hơn trong Tiếp theo từ sẽ phát bài đó và tiếp tục xuống danh sách từ đấy. Các bài phía trên tính là đã bỏ qua và quay về Đã phát, thay vì phát sau nó.</string>
+    <string name="d_override_click_song_title">Nhấp vào một bài trong danh sách</string>
+    <string name="d_override_glass_blur_info">Màu phía sau kính lan ra xa đến đâu. Những thứ nhỏ như chữ vẫn giữ đường viền mờ nhạt sau Kính lỏng dù tăng bao nhiêu; Kính mờ thì làm tan cả chúng. 100% là mức của riêng Prism. Cao hơn thế, máy tính chậm sẽ phải làm việc vất vả hơn.</string>
+    <string name="d_override_glass_kinds_info">Kính mờ: làm mờ nhẹ phía sau các thanh và nút điều khiển. Kính lỏng: chúng bẻ cong những gì phía sau như kính thật. Thường trải màu phía sau và làm dịu đi; Trong giữ nguyên màu. Với cả hai, chữ nằm sau thanh đều không đọc được.</string>
+    <string name="d_override_glass_more_detail">Thẻ, nhãn và nút tròn</string>
+    <string name="d_override_theme_info">Hệ thống theo chế độ tối của Windows. Đen là Tối trên nền đen tuyền: dù bạn chọn hình nền nào, màu và họa tiết của nó vẫn giữ, dịu hơn, trên nền đen. Hệ thống và Sáng giữ màu đen bạn chọn lần cuối: hãy chọn Đen rồi Hệ thống để có trang màu đen vào ban đêm.</string>
+    <string name="d_override_hist_info">Những gì Prism lưu trên máy tính này về những gì bạn phát và tìm kiếm, và những gì nó báo cho lịch sử YouTube Music của bạn khi bạn đã đăng nhập.</string>
+    <string name="d_override_tune_familiar_new_info">Dựa vào lịch sử của chính bạn trên máy tính này, nên rất chính xác: bài bạn đã nghe so với bài chưa nghe. Càng về phía Quen thuộc, nhạc của chính bạn cũng được đưa vào đài.</string>
+    <string name="d_override_tune_radios_info">Cho mọi đài và cho tự động phát. Ở giữa, đài phát đúng như nó đến. Mỗi thanh trượt chỉ dựa vào những gì Prism biết về một bài hát, và bài hát mà nó không biết gì thì không bị dịch chuyển.</string>
+    <string name="d_override_artist_show_info">Bạn và nghệ sĩ này: lần nghe đầu tiên, số lượt nghe, thời gian và bài nghe nhiều nhất của bạn, tính trên máy tính này. Tinh tuyển dành cho bạn: các bài nổi bật của họ, điều chỉnh theo những gì bạn nghe. Bài hát bạn đã thích: những bài của họ mà bạn đã thích, khi có. Tiểu sử từ Wikipedia: tiểu sử ngắn bằng ngôn ngữ của bạn, khi Prism chắc chắn đúng là họ.</string>
+    <string name="d_override_drag_section_info">Kéo tay nắm của một mục để di chuyển; nhấp để hiện hoặc ẩn.</string>
+    <string name="d_override_speed_dial_ytm_info">Quay số nhanh bắt đầu bằng các ô của chính YouTube Music và thêm vào những gì bạn nghe nhiều nhất trên máy tính này. Khi bật, nó chỉ giữ các ô của YouTube Music. Khi YouTube Music không có ô nào (chưa đăng nhập, hoặc ngoại tuyến), ô của bạn vẫn hiện.</string>
+    <string name="d_override_speed_dial_plays_first_info">YouTube gửi cho Prism các ô của trang web, không phải các ô trong ứng dụng và không phải lúc nào cũng theo những gì bạn phát. Khi bật, những gì bạn phát nhiều nhất trên máy tính này trong ba tháng qua sẽ xuất hiện trước, các ô của YouTube lấp phần còn lại.</string>
+    <string name="d_override_pick_plays_similar">Nhấp một bài sẽ phát bài đó, rồi các bài tương tự</string>
+    <string name="d_override_pick_plays_quick_picks">Nhấp một bài sẽ phát Chọn nhanh theo thứ tự từ bài đó</string>
+    <string name="d_override_last_album_info">Album bạn nghe gần nhất (hoặc Rewind của bạn, vào tháng 12), dưới lời chào của Trang chủ. Nhấp để mở.</string>
+    <string name="d_override_sidebar_items_info">Đánh dấu tối đa %1$s mục và kéo một mục để di chuyển; nhấp tên mục để đổi tên. Giữ Trang chủ, Thư viện hoặc Cài đặt, để luôn vào được Cài đặt.</string>
+    <string name="d_override_romanize_info">Tiếng Hàn, Nhật, Nga và Hy Lạp được phiên âm ngay trên máy tính này (theo từng từ với karaoke); các hệ chữ khác qua Google Dịch, chỉ nhận văn bản lời bài hát.</string>
+    <string name="d_override_lyrics_offset_info">Dời lời của mọi bài hát sớm hơn hoặc muộn hơn một chút, cộng thêm vào thời gian riêng của từng bài. Dành cho loa hoặc tai nghe phát âm thanh bị trễ, để chữ lại sáng lên đúng với giọng hát. Thay đổi ngay, cả với bài đang phát.</string>
+    <string name="d_override_lyrics_source_button_info">Một nút cho biết lời bài hát lấy từ đâu; nhấp vào để chọn nguồn khác.</string>
+    <string name="d_override_system_language">Ngôn ngữ Windows</string>
+    <string name="d_override_text_size_info">Cộng thêm vào cỡ chữ của Windows.</string>
+    <string name="d_override_controls_style_info">Kiểu riêng của Prism, thắp bằng dải sáng của bạn, hoặc kiểu Prism 1.6: nút điều khiển cổ điển theo màu nhấn của bạn.</string>
+    <string name="d_override_video_crop_info">Ảnh video của YouTube có tỷ lệ ngang, với viền đen phía trên và dưới. Khi bật, Prism cắt bỏ viền và dùng phần giữa ảnh làm ảnh bìa vuông: trên trình phát và trong danh sách.</string>
+    <string name="d_override_sound_output_not_responding">Tai nghe hoặc loa của bạn không phản hồi. Hãy thử kết nối lại hoặc chọn thiết bị đầu ra khác</string>
+
+    <!-- Tray, window chrome, theme menu & mini player -->
+    <string name="d_open_prism">Mở Prism</string>
+    <string name="d_mini_player">Trình phát thu nhỏ</string>
+    <string name="d_quit">Thoát</string>
+    <string name="d_forward">Tiến</string>
+    <string name="d_switch_to_light">Chuyển sang giao diện sáng</string>
+    <string name="d_switch_to_dark">Chuyển sang giao diện tối</string>
+    <string name="d_minimize">Thu nhỏ</string>
+    <string name="d_maximize">Phóng to</string>
+    <string name="d_same_as_windows">Giống Windows</string>
+    <string name="d_reset_look">Đặt lại Phong cách</string>
+    <string name="d_apply">Áp dụng</string>
+    <string name="d_theme_and_looks">Chủ đề và Phong cách</string>
+    <string name="d_album_cover">Ảnh bìa album</string>
+    <string name="d_cover">Ảnh bìa</string>
+    <string name="d_pick_a_song_to_play">Chọn một bài để phát</string>
+    <string name="d_repeat_state">Lặp lại: %1$s</string>
+    <string name="d_prism_mini_player">Trình phát thu nhỏ Prism</string>
+    <string name="d_close_mini_player">Đóng trình phát thu nhỏ</string>
+    <string name="d_close_player">Đóng trình phát</string>
+
+    <!-- Update banner (UpdateStrings) -->
+    <string name="d_update_is_out">Đã có Prism %1$s</string>
+    <string name="d_update_downloading">Đang tải Prism %1$s…</string>
+    <string name="d_update_downloading_percent">Đang tải Prism %1$s… %2$d%%</string>
+    <string name="d_update_installing">Đang mở trình cài đặt. Prism sẽ đóng để cập nhật.</string>
+
+    <!-- About page (AboutStrings) -->
+    <string name="d_about_prism">Giới thiệu về Prism</string>
+    <string name="d_about_version">Phiên bản %1$s</string>
+    <string name="d_about_version_preview">Phiên bản %1$s (bản xem trước)</string>
+    <string name="d_about_free_software">Prism là phần mềm tự do theo Giấy phép Công cộng GNU (GNU General Public License), phiên bản 3 trở lên. Bạn có thể dùng, nghiên cứu, chia sẻ và thay đổi nó; các bản sao và bản sửa đổi phải giữ cùng giấy phép, kèm mã nguồn.</string>
+    <string name="d_about_source_code">Mã nguồn</string>
+    <string name="d_about_gpl_3">GNU GPL 3.0</string>
+    <string name="d_about_prisms_license">Giấy phép của Prism</string>
+    <string name="d_about_built_with">Được xây dựng với</string>
+    <string name="d_about_click_one">Nhấp vào một mục để đọc giấy phép.</string>
+    <string name="d_about_project_page">Trang dự án</string>
+
+    <!-- Sign-in & Prism Connect (SignInStrings) -->
+    <string name="d_signin_title">Mang YouTube Music của bạn sang</string>
+    <string name="d_signin_intro">Lượt thích, danh sách phát và lịch sử của bạn. Thông tin đăng nhập ở lại trên máy tính này, được mã hóa riêng cho tài khoản Windows của bạn; Prism không có máy chủ.</string>
+    <string name="d_signin_from_phone">Từ điện thoại</string>
+    <string name="d_signin_from_phone_how_2">Quét mã này bằng camera điện thoại và mở trong Prism. Việc này ghép nối máy tính này để đồng bộ, và đăng nhập nó nếu điện thoại của bạn đã đăng nhập.</string>
+    <string name="d_signin_or_enter">Mã %1$s</string>
+    <string name="d_signin_link">Hoặc mở liên kết này trên điện thoại:</string>
+    <string name="d_signin_phone_version">Điện thoại cần phiên bản Prism có thể gửi thông tin đăng nhập sang máy tính.</string>
+    <string name="d_signin_no_network">Máy tính này không ở trong mạng mà điện thoại truy cập được. Hãy dùng tệp sao lưu.</string>
+    <string name="d_signin_port_busy">Prism không thể chờ điện thoại kết nối ở đây. Hãy dùng tệp sao lưu.</string>
+    <string name="d_signin_waiting">Đang chờ điện thoại của bạn…</string>
+    <string name="d_signin_paired_with">Đã ghép nối với %1$s. Đang chờ thông tin đăng nhập…</string>
+    <string name="d_signin_paired_sync">Đã ghép nối với %1$s để đồng bộ. Để đăng nhập luôn, hãy quét mã QR bằng điện thoại đã đăng nhập.</string>
+    <string name="d_signin_from_backup">Từ tệp sao lưu</string>
+    <string name="d_signin_from_backup_how">Chọn bản sao lưu tạo trên điện thoại (Cài đặt › Sao lưu &amp; giới thiệu, có đánh dấu Tài khoản). Chỉ dùng phần đăng nhập.</string>
+    <string name="d_signin_choose_file">Chọn tệp</string>
+    <string name="d_signin_pick_title">Chọn bản sao lưu Prism</string>
+    <string name="d_signin_no_sign_in">Bản sao lưu này không có thông tin đăng nhập</string>
+    <string name="d_signin_not_a_backup">Đó không phải bản sao lưu Prism</string>
+    <string name="d_signin_could_not_save">Prism không lưu được thông tin đăng nhập trên máy tính này</string>
+    <string name="d_signin_signed_in">Đã đăng nhập</string>
+    <string name="d_signin_signed_in_as">Đã đăng nhập là %1$s</string>
+    <string name="d_signin_sign_out_note">Đăng xuất sẽ xóa thông tin đăng nhập khỏi máy tính này.</string>
+    <string name="d_signin_sign_out_and_forget">Đăng xuất và quên các điện thoại</string>
+    <string name="d_signin_sign_out_failed">Prism không xóa được tệp đăng nhập nên lần sau sẽ đăng nhập lại. Hãy khởi động lại Prism rồi đăng xuất lần nữa.</string>
+    <string name="d_signin_link_stopped">Prism đã ngừng chờ điện thoại. Hãy mở lại Đăng nhập, hoặc dùng tệp sao lưu.</string>
+    <string name="d_signin_paired_phones">Điện thoại đã ghép nối</string>
+    <string name="d_signin_paired_phones_note">Các điện thoại này có thể gửi thông tin đăng nhập đến đây khi trang này đang mở. Hãy quên máy bạn không dùng nữa.</string>
+    <string name="d_signin_forget">Quên</string>
+    <string name="d_signin_switch_title">Chuyển tài khoản?</string>
+    <string name="d_signin_switch_ask">%1$s muốn đăng nhập máy tính này bằng %2$s thay cho %3$s.</string>
+    <string name="d_signin_switch_no">Giữ tài khoản hiện tại</string>
+    <string name="d_signin_another_account">tài khoản khác</string>
+    <string name="d_signin_phone_too_old">Để đăng nhập máy tính này, trước hết hãy cập nhật Prism trên điện thoại</string>
+    <string name="d_signin_only_sign_in">Máy tính này chỉ nhận thông tin đăng nhập</string>
+    <string name="d_signin_not_pairing">%1$s hiện không ghép nối: hãy mở Đăng nhập trên máy tính</string>
+    <string name="d_signin_too_many_tries">Thử ghép nối quá nhiều lần. Hãy chờ một phút</string>
+    <string name="d_signin_code_didnt_match">Mã không khớp. Hãy thử lại</string>
+    <string name="d_signin_not_paired_any_more">%1$s không còn ghép nối với %2$s</string>
+    <string name="d_signin_signed_in_from">Đã đăng nhập từ %1$s</string>
+    <string name="d_signin_only_phone">Chỉ điện thoại mới đăng nhập được cho máy tính này</string>
+    <string name="d_signin_pairing_busy">Một điện thoại khác đang ghép nối. Hãy thử lại sau giây lát</string>
+    <string name="d_signin_switch_declined">Máy tính này đã giữ tài khoản đang đăng nhập</string>
+
+    <!-- Bring library & startup notices (BringLibraryStrings) -->
+    <string name="d_bring_title">Mang thư viện từ điện thoại sang</string>
+    <string name="d_bring_how">Lượt phát, lượt thích và danh sách phát riêng của Prism từ bản sao lưu điện thoại. Trên điện thoại: Cài đặt › Sao lưu &amp; giới thiệu, có đánh dấu \"Lịch sử nghe &amp; Replay\". Tài khoản YouTube Music của bạn không bị thay đổi.</string>
+    <string name="d_bring_choose">Chọn tệp sao lưu</string>
+    <string name="d_bring_working">Đang mang thư viện sang…</string>
+    <string name="d_bring_done">Xong: giờ ở đây có %1$s và %2$s.</string>
+    <string name="d_bring_kept">Thư viện trước đó của máy tính này được giữ trong %1$s.</string>
+    <string name="d_bring_ask_title">Thay thư viện của máy tính này?</string>
+    <string name="d_bring_ask_text">Máy tính này đã có lượt phát hoặc lượt thích riêng. Thư viện của điện thoại sẽ thay vào; một bản sao của máy tính được giữ lại nên không mất gì.</string>
+    <string name="d_bring_replace">Thay thế</string>
+    <string name="d_bring_no_library">Bản sao lưu đó không có thư viện. Hãy tạo lại và đánh dấu \"Lịch sử nghe &amp; Replay\".</string>
+    <string name="d_bring_failed">Không mang được thư viện sang. Không có gì thay đổi.</string>
+    <string name="d_bring_no_database">Hiện Prism không lưu được thư viện nên không có chỗ để mang sang.</string>
+    <string name="d_bring_too_new">Thư viện trên máy tính này đến từ bản Prism mới hơn. Hãy cập nhật Prism để mở. Trong lúc đó Prism vẫn phát như thường nhưng không lưu gì mới; thư viện được giữ nguyên.</string>
+    <string name="d_bring_unreadable">Prism không mở được thư viện trên máy tính này nên tạm thời không lưu gì mới. Tệp của bạn được giữ nguyên.</string>
+
+    <!-- Library actions & song/playlist menus -->
+    <string name="d_lib_couldnt_sync_like">Không đồng bộ được lượt thích: %1$s</string>
+    <plurals name="d_lib_not_on_youtube">
+        <item quantity="other">%1$d lượt thích vẫn chưa có trên YouTube Music. Chúng vẫn được thích trong Prism.</item>
+    </plurals>
+    <string name="d_lib_added_to_playlist">Đã thêm vào danh sách phát</string>
+    <string name="d_lib_already_in_playlist">Đã có trong danh sách phát</string>
+    <string name="d_lib_couldnt_add_to_playlist">Không thêm được vào danh sách phát</string>
+    <string name="d_lib_enter_playlist_name">Nhập tên danh sách phát</string>
+    <string name="d_lib_playlist_created">Đã tạo danh sách phát</string>
+    <string name="d_lib_couldnt_create_playlist">Không tạo được danh sách phát</string>
+    <string name="d_lib_removed_from_playlist">Đã xóa khỏi danh sách phát</string>
+    <string name="d_lib_couldnt_remove_from_playlist">Không xóa được khỏi danh sách phát</string>
+    <string name="d_lib_playlist_renamed">Đã đổi tên danh sách phát</string>
+    <string name="d_lib_couldnt_rename_playlist">Không đổi tên được danh sách phát</string>
+    <string name="d_lib_playlist_deleted">Đã xóa danh sách phát</string>
+    <string name="d_lib_couldnt_delete_playlist">Không xóa được danh sách phát</string>
+    <string name="d_song_menu_more_options">Tùy chọn khác cho %1$s</string>
+    <string name="d_song_menu_add_to_playlist_ellipsis">Thêm vào danh sách phát…</string>
+    <string name="d_song_menu_sign_in_to_add">Đăng nhập để thêm vào danh sách phát</string>
+    <string name="d_song_menu_remove_from_playlist">Xóa khỏi danh sách phát này</string>
+    <string name="d_song_menu_sign_in_to_remove">Đăng nhập để xóa</string>
+    <string name="d_playlist_no_playlists_yet">Chưa có danh sách phát nào.</string>
+    <string name="d_playlist_name_label">Tên danh sách phát</string>
+    <string name="d_playlist_adds_song">Thêm \"%1$s\"</string>
+    <string name="d_playlist_rename_title">Đổi tên danh sách phát</string>
+    <string name="d_playlist_delete_confirm">Xóa \"%1$s\" khỏi thư viện YouTube Music của bạn? Không thể hoàn tác.</string>
+    <string name="d_playlist_options">Tùy chọn danh sách phát</string>
+    <string name="d_playlist_sign_in_to_rename">Đăng nhập để đổi tên</string>
+    <string name="d_playlist_sign_in_to_delete">Đăng nhập để xóa</string>
+
+    <!-- Common & desktop screens -->
+    <string name="d_ok">OK</string>
+    <string name="d_retry">Thử lại</string>
+    <string name="d_related">Liên quan</string>
+    <string name="d_loading">Đang tải…</string>
+    <string name="d_loading_named">Đang tải %1$s…</string>
+    <string name="d_replay_subtitle">Thống kê nghe nhạc trên các thiết bị của bạn</string>
+    <string name="d_home_shortcuts_hint">Space phát/tạm dừng · Ctrl → bài tiếp · Ctrl L lời bài hát</string>
+    <string name="d_home_loading">Đang tải Trang chủ…</string>
+    <string name="d_home_error">Không tải được Trang chủ</string>
+    <string name="d_home_empty_title">Trang chủ chưa có gì</string>
+    <string name="d_home_empty_subtitle">Hãy thử Khám phá hoặc Tìm kiếm để tìm nhạc.</string>
+    <string name="d_coming_soon_search">Sắp ra mắt. Hiện hãy dùng Tìm kiếm (Ctrl K) để tìm bài và thêm vào danh sách chờ.</string>
+    <string name="d_explore_loading">Đang tải Khám phá…</string>
+    <string name="d_explore_error">Không tải được Khám phá</string>
+    <string name="d_explore_empty_title">Hiện chưa có gì để khám phá</string>
+    <string name="d_explore_empty_subtitle">Hãy thử lại sau giây lát.</string>
+    <string name="d_explore_category_error">Không tải được danh mục</string>
+    <string name="d_library_sign_in_title">Đăng nhập để xem thư viện</string>
+    <string name="d_library_sign_in_subtitle">Danh sách phát, album, nghệ sĩ và bài hát đã thích sẽ hiện ở đây sau khi bạn đăng nhập.</string>
+    <string name="d_library_loading">Đang tải thư viện…</string>
+    <string name="d_library_error">Không tải được thư viện</string>
+    <string name="d_library_empty_title">Thư viện của bạn đang trống</string>
+    <string name="d_library_empty_subtitle">Thích bài hát hoặc lưu album và danh sách phát để thấy chúng ở đây.</string>
+    <string name="d_library_tab_empty">Không có gì trong %1$s</string>
+    <string name="d_artist_loading">Đang tải nghệ sĩ…</string>
+    <string name="d_artist_error">Không tải được nghệ sĩ</string>
+    <string name="d_artist_not_found">Không tìm thấy nghệ sĩ</string>
+    <string name="d_artist_empty">Không có gì cho nghệ sĩ này</string>
+    <string name="d_collection_album_error">Không tải được album</string>
+    <string name="d_collection_playlist_error">Không tải được danh sách phát</string>
+    <string name="d_collection_album_not_found">Không tìm thấy album</string>
+    <string name="d_collection_playlist_empty">Danh sách phát trống</string>
+    <string name="d_collection_album_no_tracks">Không có bài nào được liệt kê</string>
+    <string name="d_collection_playlist_no_tracks">Danh sách phát này không có bài nào</string>
+    <string name="d_mix_fallback">mix</string>
+    <string name="d_mix_gone_title">Mix này không còn ở đây</string>
+    <string name="d_mix_gone_subtitle">Dành riêng cho bạn tạo các mix mới mỗi ngày.</string>
+    <string name="d_search_results_for">Kết quả cho \"%1$s\"</string>
+    <string name="d_search_hint">Nhập vào ô tìm kiếm trên thanh bên (Ctrl K) để tìm bài hát, album, nghệ sĩ và danh sách phát.</string>
+    <string name="d_search_searching">Đang tìm trên YouTube Music…</string>
+    <string name="d_search_failed">Tìm kiếm thất bại</string>
+    <string name="d_search_no_results">Không tìm thấy kết quả.</string>
+    <string name="d_search_unreachable">Không kết nối được với YouTube Music</string>
+    <string name="d_player_queue_hint">Thêm một bài từ Tìm kiếm vào danh sách chờ</string>
+    <string name="d_player_up_next_count">TIẾP THEO · %1$d</string>
+    <string name="d_player_related_none">Không tìm thấy nội dung liên quan cho bài hát này</string>
+    <string name="d_player_no_track">Chưa chọn bài nào.</string>
+    <string name="d_player_queue_empty">Danh sách chờ trống</string>
+    <string name="d_player_drag_reorder">Kéo để sắp xếp lại</string>
+    <string name="d_player_remove_from_queue">Xóa khỏi danh sách chờ</string>
+    <string name="d_lyrics_loading">Đang tải lời bài hát...</string>
+    <string name="d_lyrics_none">Bài này không có lời</string>
+    <string name="d_lyrics_romanize">Phiên âm Latinh</string>
+    <string name="d_lyrics_word_synced">Đồng bộ từng từ</string>
+    <string name="d_lyrics_synced">Đã đồng bộ</string>
+    <string name="d_lyrics_plain">Văn bản thường</string>
+    <string name="d_lyrics_embedded">Nhúng sẵn</string>
+    <string name="d_lyrics_synced_by_you">Bạn đã đồng bộ</string>
+    <string name="d_eq_correction_info">Mỗi thiết bị âm thanh giữ hiệu chỉnh riêng, được dùng mỗi khi Windows phát Prism qua thiết bị đó. Hiệu chỉnh lấy từ dự án AutoEq (Jaakko Pasanen, giấy phép MIT), dựa trên số đo của oratory1990, crinacle và những người khác. Chỉ tên tai nghe được tra cứu, trên GitHub.</string>
+    <!-- desktop/extras1 -->
+    <string name="d_lastfm">Last.fm</string>
+    <string name="d_lastfm_waiting">Hãy cho phép Prism trên trang Last.fm trong trình duyệt của bạn… Nhấp để ngừng chờ.</string>
+    <string name="d_lastfm_failed">Last.fm chưa kết nối được. Nhấp để thử lại.</string>
+    <string name="d_discord_no_app">Đang chờ ứng dụng Discord</string>
+    <string name="d_discord_info">Hồ sơ Discord của bạn hiện bài hát và đã phát đến đâu, qua ứng dụng Discord đang mở trên máy tính này. Prism không có đăng nhập Discord. Khi bật, tên bài hát và nghệ sĩ được gửi đến Discord khi bạn nghe.</string>
+    <!-- desktop/replay -->
+    <string name="d_rewind_ready_text">Năm của bạn trong âm nhạc: những bài hát, nghệ sĩ nghe nhiều nhất và hơn thế nữa, được tạo trên máy tính này.</string>
+    <string name="d_share_save">Lưu thành ảnh…</string>
+    <string name="d_share_copy">Sao chép ảnh</string>
+    <string name="d_share_saved">Đã lưu: %1$s</string>
+    <string name="d_share_copied">Đã sao chép ảnh</string>
+    <string name="d_share_failed">Không tạo được ảnh</string>
+    <string name="d_story_keys">Nhấp hoặc nhấn → để sang tiếp, ← để quay lại, Space để tạm dừng, Esc để đóng</string>
+    <!-- desktop/backup -->
+    <string name="d_backup_library_detail">Thẻ, danh sách phát Prism, thư mục và mục đã ghim, nghệ sĩ gắn sao, ảnh bìa và Blend của bạn</string>
+    <string name="d_restore_it_holds">Gồm có: %1$s. Những thứ này sẽ được thay bằng bản trong bản sao lưu trên máy tính này; phần còn lại giữ nguyên. Sau đó Prism khởi động lại.</string>
+    <string name="d_restore_open_again">Prism đóng ngay bây giờ. Hãy mở lại để hoàn tất khôi phục.</string>
+    <string name="d_restore_undone">Không đặt được bản sao lưu của bạn vào, nên không có gì thay đổi.</string>
+    <string name="d_imp_subtitle">Từ Spotify và YouTube Music, đọc ngay trên máy tính này</string>
+    <string name="d_imp_row_detail">Từ Spotify hoặc YouTube Music</string>
+    <string name="d_imp_group_info">Đưa lượt phát của bạn từ bản tải dữ liệu của Spotify, hoặc lịch sử YouTube Music từ Google Takeout. Chúng được đọc trên máy tính này và giữ riêng với lượt phát của chính Prism.</string>
+    <string name="d_imp_bring_from_info">Spotify: trên spotify.com, vào Tài khoản → Quyền riêng tư → Tải dữ liệu của bạn. Dữ liệu tài khoản đến sau vài ngày (một năm lượt phát); Lịch sử phát trực tuyến mở rộng đến trong tối đa 30 ngày (mọi lượt phát từ khi bạn tham gia). Chọn tệp zip nhận được, hoặc các tệp bên trong.\n\nYouTube Music: trên takeout.google.com, chọn YouTube và YouTube Music, chỉ lịch sử, dạng JSON. Chọn tệp zip hoặc watch-history.json.\n\nKhông có gì được gửi đi đâu cả. Để tìm từng bài hát, Prism tìm bài đó giống như cách tìm kiếm của nó.</string>
+    <string name="d_imp_spotify_detail">Bản tải dữ liệu của nó: lượt phát của bạn</string>
+    <string name="d_imp_brought">Đã đưa vào %1$s lượt phát của %2$s bài hát. Prism đang khớp chúng ngay bây giờ.</string>
+    <string name="d_imp_library_on_phone">Bài hát đã thích, danh sách phát, album và nghệ sĩ của nó chưa được đưa vào trên máy tính. Hãy đưa bản tải này vào trên điện thoại cho những mục đó.</string>
+    <string name="d_imp_remove_text">Lượt phát của nó sẽ rời khỏi Replay, Rewind và các bản mix của bạn.</string>
+    <string name="d_imp_matching_now">Đang khớp: %1$s trên %2$s</string>
+    <!-- desktop/lyric-tools -->
+    <!-- Sync these lyrics on a computer (B32): the keys, under the line count. -->
+    <string name="d_sync_keys">Nhấn Space hoặc Enter khi mỗi dòng bắt đầu. ↑ ↓ chọn dòng, ← → dịch dòng (Shift: xa hơn), Alt + ← → dịch tất cả, Backspace hoàn tác, P phát hoặc tạm dừng, Ctrl + S lưu. Nhấp vào một dòng để phát từ đó.</string>
+    <!-- When another song is playing than the one being synced. -->
+    <string name="d_sync_play_this_song">Phát lại bài hát này để đánh dấu các dòng lời của nó.</string>
+    <string name="d_lrclib_saved_note">Đã lưu trên máy tính này. Chia sẻ lời đồng bộ này lên LRCLIB để người khác cũng có?</string>
+    <string name="d_lrclib_failed_kept">Lời đồng bộ của bạn vẫn được lưu trên máy tính này.</string>
+    <!-- Picked lyric lines copied as text (B33). -->
+    <string name="d_lyric_lines_copied">Đã sao chép các dòng</string>
+    <!-- desktop/finish-m4 -->
+    <!-- Self-test, diagnostics and crash log (B47). -->
+    <string name="d_override_selftest_info">Vài bước kiểm tra nhanh, lần lượt từng bước, và việc cần làm khi có bước thất bại. Chúng chỉ hỏi YouTube và một dịch vụ lời bài hát, như khi phát một bài. Kết quả nằm trên máy tính này trừ khi bạn sao chép.</string>
+    <string name="d_override_selftest_fix_online">Kết nối máy tính này với internet, rồi kiểm tra lại.</string>
+    <string name="d_override_selftest_fix_solver">Prism không thể chạy tập lệnh trình phát của YouTube trên máy tính này. Kiểm tra bản cập nhật Prism, rồi thử lại.</string>
+    <string name="d_selftest_copy">Sao chép kết quả</string>
+    <!-- The last crash's row: %1$s is its date and time. -->
+    <string name="d_last_crash_copy">%1$s · nhấp để sao chép chi tiết</string>
+    <string name="d_crash_info">Prism đã đóng đột ngột. Thông tin lỗi được giữ trên máy tính này (chỉ vài sự cố gần nhất). Chia sẻ nó, chẳng hạn qua GitHub, sẽ giúp sửa lỗi. Không gì được gửi đi trừ khi bạn chia sẻ.</string>
+    <string name="d_copy_diagnostics">Sao chép chẩn đoán</string>
+    <string name="d_copy_diagnostics_info">Nhật ký, các sự cố gần nhất và cài đặt âm thanh, dạng văn bản. Dán chúng vào nơi bạn báo lỗi.</string>
+    <string name="d_open_diagnostics_folder">Mở thư mục</string>
+    <string name="d_open_diagnostics_folder_info">Nơi lưu nhật ký và các sự cố trên máy tính này</string>
+    <!-- Customize Home's "Add a section": how to pin an album, playlist or artist on the desktop. -->
+    <string name="d_override_to_pin_section">Để ghim một album hoặc danh sách phát thành một mục: mở trang của nó và nhấp \"Ghim vào Trang chủ\".</string>
+    <!-- desktop/spotify-uploads -->
+    <!-- Spotify with your own developer app (B6): the page's words where the phone's say phone or tap. -->
+    <string name="d_spot_about">Web API chính thức của Spotify, qua một ứng dụng nhà phát triển bạn tự tạo cho mình trong bảng điều khiển của Spotify. Spotify cho phép một ứng dụng nhà phát triển ở Development Mode có tối đa 5 người dùng và yêu cầu chủ sở hữu có Spotify Premium; ứng dụng của bạn chỉ dành cho bạn. Bạn đăng nhập trên trang của chính Spotify trong trình duyệt, nên Prism không bao giờ thấy mật khẩu của bạn, và nó chỉ giữ quyền truy cập trên máy tính này, được bảo vệ riêng cho tài khoản Windows của bạn, không bao giờ trong bản sao lưu. Không có gì được gửi đi đâu ngoài Spotify và, để tìm từng bài, tính năng tìm kiếm của YouTube Music.</string>
+    <string name="d_spot_step_2">2. Nhấp vào Create app. Đặt tên và mô tả bất kỳ (ví dụ \"My Prism\"). Trang web có thể để trống.</string>
+    <string name="d_spot_step_3">3. Trong Redirect URIs, thêm chính xác địa chỉ này (nhấp Sao chép), rồi nhấp Add. Nếu ứng dụng của bạn đã hoạt động với Prism trên điện thoại thì địa chỉ này đã có sẵn ở đó: cùng một ứng dụng và địa chỉ dùng được cho cả hai.</string>
+    <string name="d_spot_step_4">4. Trong \"Which API/SDKs are you planning to use?\", đánh dấu Web API. Đồng ý với điều khoản của Spotify và nhấp Save.</string>
+    <string name="d_spot_step_6">6. Dán Client ID vào đây và nhấp Kết nối. Spotify sẽ hỏi bạn đồng ý trong trình duyệt; sau đó bạn có thể đóng thẻ đó.</string>
+    <string name="d_spot_browser_done">Spotify đã phản hồi. Bạn có thể đóng thẻ này và quay lại Prism.</string>
+    <string name="d_spot_no_browser">Prism không thể mở trình duyệt của bạn. Hãy thử lại.</string>
+    <string name="d_spot_keep_in_step_sub">Đọc lại khi mở, và mỗi ngày một lần</string>
+    <string name="d_spot_keep_in_step_info">Khi bạn mở một danh sách, Prism hỏi Spotify xem nó có thay đổi không và đọc lại nếu có. Dù sao thì tất cả cũng được đọc lại mỗi ngày một lần khi Prism đang mở.</string>
+    <!-- Under the switches: what the phone has that this computer doesn't yet. -->
+    <string name="d_spot_later">Bài hát đã thích hai chiều, Lượt nghe gần đây và Bài hát và nghệ sĩ hàng đầu hoạt động trên điện thoại của bạn. Chúng sẽ có trên máy tính sau.</string>
+    <!-- Uploads (B9): the page's drop line. -->
+    <string name="d_uploads_drop">Hoặc thả tệp nhạc vào đây: MP3, M4A, WMA, FLAC hoặc OGG</string>
+    <!-- desktop/podcasts-smart -->
+    <string name="d_podcasts_loading">Đang tải podcast…</string>
+    <string name="d_podcasts_error">Không thể tải podcast</string>
+    <string name="d_podcasts_searching">Đang tìm podcast…</string>
+    <string name="d_episode_mark_played">Đánh dấu đã phát</string>
+    <string name="d_episode_mark_unplayed">Đánh dấu chưa phát</string>
+    <string name="d_episode_forget_progress">Đặt lại tiến độ</string>
+    <string name="d_smart_unmeasured_note">%1$d bài hát chưa có nhịp độ, giọng hoặc độ sôi động được lưu (tính năng quét âm thanh sẽ có sau).</string>
+    <string name="d_smart_days">Ngày</string>
+    <string name="d_tag_delete_confirm">Xóa thẻ \"%1$s\" khỏi mọi bài hát?</string>
+    <!-- desktop/finish-m9 -->
+    <string name="d_open_files_not_ready">Chưa thể mở tệp nhạc trên máy.</string>
+    <string name="d_link_opening">Đang mở liên kết…</string>
+    <string name="d_link_invalid">Không thể mở liên kết đó.</string>
+    <string name="d_blend_subtitle">Danh sách phát của hai gu nhạc. Hãy để bạn bè quét mã QR của bạn trên điện thoại, hoặc dán mã của họ vào đây.</string>
+    <string name="d_blend_copy_code">Sao chép mã của tôi</string>
+    <string name="d_blend_paste_hint">Dán mã PRISMBLEND1:</string>
+    <string name="d_tour_step_search">Tìm bất kỳ bài hát nào, hoặc nhấn Ctrl+K bất cứ lúc nào.</string>
+    <string name="d_tour_step_player">Nhấp vào thanh trình phát để mở toàn bộ lời bài hát và danh sách chờ.</string>
+    <string name="d_tour_step_library">Mở Thư viện để xem bài hát đã thích, danh sách phát, podcast và Blend.</string>
+    <string name="d_tour_step_settings">Mở Cài đặt để chọn một Phong cách, chỉnh âm thanh hoặc đọc Hướng dẫn.</string>
+    <string name="d_guide_playing_body">Nhấn Space để phát hoặc tạm dừng, Ctrl+Trái/Phải để chuyển bài, Ctrl+Lên/Xuống để chỉnh âm lượng và Ctrl+M để mở trình phát thu nhỏ.</string>
+    <string name="d_guide_lyrics_body">Nhấn Ctrl+L để xem lời bài hát toàn cửa sổ và danh sách chờ, hoặc Ctrl+Shift+A để mở màn hình thư giãn yên tĩnh (nhấn Esc để đóng).</string>
+    <string name="d_guide_library_body">Bài hát đã thích và danh sách phát của bạn luôn đồng bộ với YouTube Music. Dùng Blend trong Thư viện để trộn gu nhạc với bạn bè qua mã QR hoặc mã đã dán.</string>
+    <string name="d_guide_looks_body">Tùy chỉnh màu sắc, hiệu ứng kính, hình nền và phông chữ trong Cài đặt → Phong cách, hoặc dán mã Phong cách từ điện thoại của bạn.</string>
+    <string name="d_guide_links_title">Liên kết và tệp</string>
+    <string name="d_guide_links_body">Dán hoặc kéo thả bất kỳ liên kết YouTube Music, YouTube hay prism:// nào vào Prism để mở ngay.</string>
+    <string name="d_whats_new_intro">Có gì mới trong Prism Desktop %1$s.</string>
+    <string name="d_whats_new_ambient">Màn hình thư giãn: ảnh bìa lớn, đồng hồ và lời bài hát trực tiếp, mở từ menu trình phát hoặc bằng Ctrl+Shift+A.</string>
+    <string name="d_whats_new_links">Mở liên kết YouTube Music và prism:// bằng cách dán vào Tìm kiếm hoặc kéo thả vào cửa sổ.</string>
+    <string name="d_whats_new_blend">Blend: chia sẻ gu nhạc của bạn dưới dạng mã QR cho điện thoại của bạn bè, hoặc dán mã của họ vào Thư viện → Blend.</string>
+    <!-- desktop/sing -->
+    <string name="d_mb_download_mb_on_this_computer">Tải xuống %1$s MB, chiếm %2$s MB trên máy tính này</string>
+    <string name="d_sing_separates_each_song_s_voice">Hát cùng tách giọng hát của từng bài khỏi phần nhạc ngay trên máy tính này, không cần máy chủ. Cần tải xuống một lần: %1$s.</string>
+    <string name="d_sing_quick_slow">Máy tính này quá chậm để tách đầy đủ, nên Hát cùng dùng cách nhanh: loại bỏ phần ở giữa bản phối, nơi thường có giọng hát. Kết quả kém sạch hơn, và bài hát mono vẫn giữ nguyên.</string>
+    <string name="d_on_this_computer_click_to_remove">Trên máy tính này, %1$s · nhấp để xóa</string>
+    <string name="d_takes_the_singer_s_voice_out">Loại bỏ giọng ca sĩ khỏi bài hát, ngay trên máy tính này, để hát karaoke. Chỉ tải xuống một lần.</string>
+    <string name="d_the_playing_song_and_the_next">Bài đang phát và bài kế tiếp được tách ngầm, ngay cả khi tắt Hát cùng. Việc này dùng nhiều bộ xử lý hơn khi đang phát nhạc.</string>
+    <string name="d_mic_blocked">Windows đang chặn ứng dụng dùng micrô. Hãy bật \"Cho phép ứng dụng trên máy tính để bàn truy cập micrô của bạn\" trong cài đặt quyền riêng tư của Windows, rồi thử lại.</string>
+    <string name="d_mic_busy">Một ứng dụng khác đang dùng micrô. Hãy đóng nó rồi thử lại.</string>
+    <string name="d_mic_silent">Prism chỉ nghe thấy im lặng. Có thể Windows đang chặn ứng dụng dùng micrô: hãy kiểm tra \"Cho phép ứng dụng trên máy tính để bàn truy cập micrô của bạn\" trong cài đặt quyền riêng tư của Windows.</string>
+    <string name="d_open_mic_settings">Mở cài đặt micrô</string>
+    <string name="d_recognize_kept">Bài này sẽ được tra cứu vào lần tới khi Prism trực tuyến. Bạn sẽ thấy nó trong mục Đã nhận dạng.</string>
+    <string name="d_recognize_hint">Nhận dạng bài hát đang phát gần bạn</string>
+    <!-- desktop/devices -->
+    <string name="d_this_computer">Máy tính này</string>
+    <string name="d_remote_search_no_answer">Tìm kiếm không phản hồi. Hãy thử lại.</string>
+    <string name="d_connect_sign_in_there">Để đăng nhập trên máy tính này, hãy mở Đăng nhập trên thiết bị kia và ghép nối từ đó.</string>
+    <string name="d_find_devices">Tìm loa, TV và Prism</string>
+    <string name="d_find_devices_info">Tìm trong mạng gia đình loa, TV, Chromecast và các thiết bị khác có Prism. Windows có thể hỏi một lần xem Prism có được dùng mạng không.</string>
+    <string name="d_move_to">Chuyển sang %1$s</string>
+    <string name="d_type_the_code_shown">Nhập mã sáu chữ số hiển thị ở đó.</string>
+    <string name="d_prism_tv">Prism TV</string>
+    <!-- desktop/spotify-web -->
+    <string name="d_spot_signin_no_browser">Đăng nhập cần Microsoft Edge hoặc Google Chrome trên máy tính này.</string>
+    <string name="d_spot_signin_window">Trang đăng nhập của Spotify mở trong một cửa sổ nhỏ riêng. Cửa sổ tự đóng khi bạn đăng nhập xong.</string>
+    <string name="d_spot_signin_waiting">Hãy đăng nhập Spotify trong cửa sổ vừa mở…</string>
+    <string name="d_spot_signin_on_computer">Phiên đăng nhập của bạn chỉ ở trên máy tính này, được niêm phong cho tài khoản Windows của bạn và không bao giờ nằm trong bản sao lưu.</string>
+    <string name="d_spot_session_about">Bạn đã đăng nhập trên trang riêng của Spotify. Phiên đăng nhập chỉ ở trên máy tính này, được niêm phong cho tài khoản Windows của bạn và không bao giờ nằm trong bản sao lưu. Prism chỉ đọc bài hát đã thích và danh sách phát của bạn. Không có gì bị thay đổi trên Spotify.</string>
+    <string name="d_spot_session_playlists_info">Danh sách phát Spotify của bạn hiện trong Thư viện với nhãn Spotify và phát qua các bài khớp trên YouTube Music, theo thứ tự của Spotify. Bài hát chỉ được ghép một lần và được ghi nhớ. Tắt tính năng này sẽ gỡ chúng khỏi Thư viện.</string>
+    <string name="d_spot_session_likes_info">Bài hát đã thích trên Spotify hiện trong Thư viện dưới dạng danh sách phát có nhãn Spotify, phát qua các bài khớp trên YouTube Music. Không có gì được ghi vào Spotify, và lượt thích của bạn trong Prism giữ nguyên.</string>
+    <string name="d_spot_session_followed_info">Bật: các danh sách phát bạn theo dõi trên Spotify tự vào Thư viện, 50 danh sách đầu tiên, và luôn được cập nhật. Tắt: chỉ danh sách phát của chính bạn được đưa vào.</string>
+    <string name="d_spot_session_later">Lượt phát gần đây và Bài hát và nghệ sĩ hàng đầu cần ứng dụng nhà phát triển của riêng bạn: Spotify không cung cấp chúng cho phiên đăng nhập này.</string>
+    <string name="d_spot_session_subtitle">Đăng nhập trên trang riêng của Spotify · chỉ đọc</string>
+    <string name="d_imp_library_comes">Bài hát đã thích (%1$s mới) và danh sách phát (%2$s mới) vào Thư viện dưới dạng danh sách Spotify, được điền dần khi tìm thấy bài hát. Album và nghệ sĩ chưa được đưa về máy tính.</string>
+    <string name="d_spot_download_subtitle">Từ dữ liệu Spotify bạn đã tải về</string>
+    <!-- desktop/offline -->
+    <string name="d_offline_out_of_space">Máy tính này hết dung lượng</string>
+    <string name="d_offline_was_offline">Máy tính này đã ngoại tuyến</string>
+    <string name="d_offline_saved_in">Đã lưu trong %1$s</string>
+    <string name="d_offline_downloads_empty">Bài hát bạn tải xuống sẽ phát ở đây mà không cần internet.</string>
+    <string name="d_offline_pick_folder">Chọn thư mục để tải xuống</string>
+    <string name="d_offline_tile_downloads">Bài hát trên máy tính này</string>
+    <string name="d_offline_smart_info">Một nơi chung cho nhạc trên máy tính này: bài hát đã tải trước được giữ lại, và những bài bạn nhiều khả năng phát tiếp theo được tải trước, từng chút một. Khi đầy, những bài bạn ít khả năng quay lại nhất sẽ nhường chỗ. Học ngay trên máy tính này từ những gì bạn phát, nghe hết, bỏ qua và thích.</string>
+    <string name="d_offline_space_info">Đủ chỗ cho khoảng %1$s bài hát · đã dùng %2$s · còn trống %3$s trên máy tính này</string>
+    <string name="d_offline_not_here">Bạn đang ngoại tuyến, và bài này không có trên máy tính này</string>
+    <string name="d_offline_own_files_info">Bài hát bạn có dưới dạng tệp MP3, AAC (.m4a) hoặc Ogg/Opus trong các thư mục nhạc của bạn (Thư viện → Tệp trên máy) sẽ phát từ tệp của bạn thay vì luồng. Prism chỉ dùng tệp khi chắc chắn đó là cùng một bài (cùng tên, nghệ sĩ và độ dài), và chỉ khi nó không kém hơn luồng: dưới 128 kbps (96 với Opus) hoặc 44,1 kHz thì phát luồng. Tệp lossless của cùng bài sẽ được ưu tiên. Tệp của bạn không bao giờ bị sửa, di chuyển hay xóa.</string>
+    <string name="d_offline_lossless_files">Phát tệp lossless của bạn</string>
+    <string name="d_offline_lossless_files_info">Các tệp FLAC, ALAC và WAV khớp trong thư mục nhạc của bạn (Thư viện → Tệp trên máy) sẽ phát thay cho luồng, ở độ phân giải đầy đủ.</string>
+    <string name="d_offline_tile_local">Bài hát trong thư mục của bạn</string>
+    <string name="d_offline_pick_music_folder">Chọn thư mục chứa nhạc của bạn</string>
+    <string name="d_offline_add_folder">Thêm thư mục</string>
+    <string name="d_offline_remove_folder">Gỡ thư mục này (tệp vẫn còn)</string>
+    <string name="d_offline_local_empty">Thêm thư mục chứa nhạc của bạn: bài hát sẽ hiện ở đây và phát từ máy tính này.</string>
+    <string name="d_offline_nothing_to_play">Prism không thể phát các tệp đó</string>
+    <string name="d_offline_lyrics_not_saved">Không thể lưu lời bài hát vào tệp này. Có thể tệp đang phát hoặc đang mở trong chương trình khác.</string>
+    <string name="d_offline_size_gb">%1$s GB</string>
+    <string name="d_offline_size_mb">%1$s MB</string>
+    <!-- /desktop/offline -->
+    <!-- desktop/sound -->
+    <string name="d_sound_seconds">%1$s s</string>
+    <!-- /desktop/sound -->
+    <!-- Phone/desktop sync (plan-sync.md, section Q) -->
+    <string name="d_sync_bringing">Đang mang Prism của bạn sang…</string>
+    <string name="d_sync_here">Danh sách phát, Look và Replay của điện thoại đã ở đây</string>
+    <string name="d_sync_failed">Không mang Prism của bạn sang được: %1$s</string>
+    <string name="d_sync_scan">Quét mã QR này bằng camera điện thoại</string>
+    <string name="d_sync_typed">Không quét được? Trên điện thoại, chạm %1$s rồi nhập %2$s và %3$s.</string>
+    <string name="d_whats_new_sync_2">Quét mã QR ở đây bằng camera điện thoại: Prism mang danh sách phát, Look và Replay của bạn sang, và trên cùng Wi-Fi chúng luôn đồng bộ. Có trong %1$s.</string>
+    <string name="d_sync_too_long">Mất quá lâu. Hãy kiểm tra điện thoại đang cùng Wi-Fi và Prism đang mở.</string>
+    <string name="d_sync_not_pairing">%1$s hiện không ghép nối để đồng bộ. Mở %2$s trên đó rồi thử lại.</string>
+    <string name="d_sync_sign_in_first">%1$s chưa đăng nhập. Hãy quét mã QR của nó: việc này sẽ đăng nhập và ghép nối.</string>
+    <string name="d_sync_scan_signed_out_2">Đã đăng xuất ở đây: quét mã QR bằng camera điện thoại. Việc này ghép nối máy tính này để đồng bộ, và đăng nhập nó nếu điện thoại của bạn đã đăng nhập.</string>
+    <string name="d_sync_waiting">Đang chờ điện thoại. Nếu chưa đồng bộ sớm, hãy quét lại mã QR.</string>
+    <string name="d_sync_mark_failed">Đã đăng nhập trên %1$s nhưng không lưu được ghép nối để đồng bộ. Hãy quét lại mã QR của nó.</string>
+    <string name="d_sync_firewall">Windows có thể hỏi liệu Prism có được dùng mạng của bạn không. Hãy chọn Cho phép. Wi-Fi ở nhà của bạn nên được đặt là Riêng tư trong cài đặt Windows.</string>
+</resources>

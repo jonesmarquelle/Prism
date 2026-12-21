@@ -67,13 +67,15 @@ enum class SettingsPageId(
     DOWNLOADS_DATA("downloads_data", SettingsRootGroup.YOUR_MUSIC, tr(R.string.root_downloads_data), PrismIcons.DownloadCircle, tr(R.string.downloads_storage_data)),
     RECOMMENDATIONS_HISTORY(
         "recommendations_history", SettingsRootGroup.YOUR_MUSIC, tr(R.string.root_recommendations_history), PrismIcons.History,
-        tr(R.string.recommendations_replay),
+        // "History" stays a search word: the page was named "Recommendations & history" until 1.8.9.6.
+        tr(R.string.recommendations_replay) + " " + tr(R.string.history),
     ),
     CAR("car", SettingsRootGroup.CONNECTIONS, tr(R.string.root_car), PrismIcons.Car, tr(R.string.devices_connections), tr(R.string.android_auto)),
     SPEAKERS_TVS_BROWSER(
         "speakers_tvs_browser", SettingsRootGroup.CONNECTIONS, tr(R.string.speakers_tvs_browser), PrismIcons.Cast,
         // And what people call casting ("chromecast", "dlna", "sonos"…).
-        tr(R.string.devices_connections), tr(R.string.prism_connect_cast_remote_handoff) + " " + tr(R.string.cast_casting_google_cast_google_tv),
+        // "Browser" stays a search word: the page was named "Speakers, TVs & browser" until 1.8.9.6.
+        tr(R.string.devices_connections), tr(R.string.prism_connect_cast_remote_handoff) + " " + tr(R.string.cast_casting_google_cast_google_tv) + " " + tr(R.string.cn_browser_remote),
     ),
     ACCOUNTS_SHARING(
         "accounts_sharing", SettingsRootGroup.CONNECTIONS, tr(R.string.root_accounts_sharing), PrismIcons.Groups,

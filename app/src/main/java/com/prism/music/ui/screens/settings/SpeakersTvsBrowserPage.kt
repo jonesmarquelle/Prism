@@ -44,6 +44,7 @@ import com.prism.music.connect.PairedBrowser
 import com.prism.music.connect.ShownCode
 import com.prism.music.connect.TvInstall
 import com.prism.music.data.prefs.AppSettings
+import com.prism.music.sync.control.SyncState
 import com.prism.music.tr
 import com.prism.music.ui.components.tickWhileShown
 import com.prism.music.ui.screens.SettingEntry
@@ -74,7 +75,7 @@ internal object ConnectTags {
 }
 
 /**
- * Settings → Speakers, TVs & browser (1.8.4's map, plan §2.3), built with the kit: Prism on a TV, the browser remote
+ * Settings → Speakers & TVs (1.8.4's map, plan §2.3), built with the kit: Prism on a TV, the browser remote
  * and handoff. This file is the only place for the page: its composable, its lines in Settings' search
  * ([speakersTvsBrowserIndex]), its "Reset this page" keys ([speakersTvsBrowserLookKeys]), its line on the root
  * ([speakersTvsBrowserValue]) and the old group names it answers to ([speakersTvsBrowserOldGroups]).
@@ -92,6 +93,7 @@ fun SpeakersTvsBrowserPage(bottomPadding: Dp, find: String? = null, showBack: Bo
     val onOff: (Boolean) -> String = { ListeningResets.onOff(it) }
     val remoteChanged = reset.add(tr(R.string.control_from_a_browser), s.webRemote, d.webRemote, onOff) { c.settings.setWebRemote(it) }
     val handoffChanged = reset.add(tr(R.string.available_for_handoff), s.handoffAvailable, d.handoffAvailable, onOff) { c.settings.setHandoffAvailable(it) }
+    val syncLookChanged = reset.add(tr(R.string.device_sync_look), s.behavior.syncLookSettings, d.behavior.syncLookSettings, onOff) { c.settings.setSyncLookSettings(it) }
     // Held by the page, not by its group: the list is lazy, and sharing mustn't stop because a card scrolled away.
     val tv = rememberTvShare()
 
@@ -111,7 +113,114 @@ fun SpeakersTvsBrowserPage(bottomPadding: Dp, find: String? = null, showBack: Bo
             val paired by c.handoff.pairedDevices.collectAsState()
             if (shown != null || paired.isNotEmpty()) PairedDevicesRow(shown, paired) { c.handoff.forget(it) }
         }
+        // Phone/desktop sync (plan-sync.md section Q): a group on this page, not a page of its own (a new page needs the
+        // owner's word).
+        group(tr(R.string.device_sync)) {
+            SyncRows()
+            SwitchRow(
+                tr(R.string.device_sync_look), s.behavior.syncLookSettings, info = tr(R.string.device_sync_look_info), changed = syncLookChanged,
+            ) { c.settings.setSyncLookSettings(it) }
+        }
     }
+}
+
+// ---------------------------------------------------------------------------- Sync
+
+/** "Last synced 14 Dec 2026, 18:05", or "Not synced yet". */
+internal fun lastSyncedLine(at: Long?, zone: java.time.ZoneId = java.time.ZoneId.systemDefault()): String =
+    if (at == null || at <= 0) tr(R.string.device_sync_not_yet)
+    else tr(
+        R.string.device_sync_last,
+        java.time.format.DateTimeFormatter.ofLocalizedDateTime(java.time.format.FormatStyle.MEDIUM, java.time.format.FormatStyle.SHORT)
+            .format(java.time.Instant.ofEpochMilli(at).atZone(zone)),
+    )
+
+/** What "Sync now" says: syncing, why the last one failed, or when the newest sync with any device was. */
+internal fun syncNowValue(state: SyncState, newest: Long?): String = when (state) {
+    is SyncState.Syncing -> tr(R.string.syncing)
+    is SyncState.Failed -> tr(R.string.device_sync_failed, state.reason)
+    else -> lastSyncedLine(newest)
+}
+
+/** "Settings → Speakers & TVs → Sync → Pair a device", in this language: where the computer's QR is. */
+internal fun syncWhereOnComputer(): String =
+    tr(R.string.device_sync_where, tr(R.string.settings), page.title, tr(R.string.device_sync), tr(R.string.device_sync_pair))
+
+/**
+ * The Sync group's rows above its switch: the computers this phone syncs with (a sheet with each one's last sync and
+ * "Forget this device"), Sync now, and Pair a device (a sheet: scan the computer's QR with the camera, or type its
+ * address and code). The devices and Sync now show only once there is one.
+ */
+@Composable
+private fun SyncRows() {
+    val c = LocalContainer.current
+    val control = c.sync
+    val peers by control.pairedPeers.collectAsState()
+    val state by control.state.collectAsState()
+    // Synced with another YouTube account: still listed, with what to do, until paired again.
+    val suspended by c.handoff.syncPairings.suspended.collectAsState()
+    if (peers.isNotEmpty()) {
+        val title = tr(R.string.device_sync_devices)
+        var open by rememberSaveable(title, "sync-devices") { mutableStateOf(false) }
+        val names = peers.joinToString(", ") { it.name }
+        PickRow(title, if (peers.any { it.id in suspended }) "$names · ${tr(R.string.device_sync_suspended)}" else names) { open = true }
+        if (open) RowsSheet(title, { open = false }) {
+            val now by control.pairedPeers.collectAsState()
+            if (now.isEmpty()) ConnectSheetText(tr(R.string.none))
+            now.forEach { p ->
+                val last = remember(p, state) { control.lastSynced(p) }
+                ConnectSheetLine(p.name, if (p.id in suspended) tr(R.string.device_sync_suspended) else lastSyncedLine(last))
+                LinkRow(tr(R.string.device_sync_forget), value = tr(R.string.device_sync_forget_detail, p.name), action = true) { control.forget(p) }
+            }
+        }
+        val newest = remember(peers, state) { peers.mapNotNull { control.lastSynced(it) }.maxOrNull() }
+        LinkRow(
+            tr(R.string.device_sync_now), value = syncNowValue(state, newest), info = tr(R.string.device_sync_now_info),
+            enabled = state !is SyncState.Syncing, action = true,
+        ) { control.syncNow() }
+    }
+    val pairTitle = tr(R.string.device_sync_pair)
+    var pairing by rememberSaveable(pairTitle, "sync-pair") { mutableStateOf(false) }
+    var typing by rememberSaveable(pairTitle, "sync-type") { mutableStateOf(false) }
+    LinkRow(pairTitle, modifier = com.prism.music.ui.tour.TourAnchor.SYNC.mark, value = tr(R.string.device_sync_scan), action = true) { pairing = true }
+    if (pairing) RowsSheet(pairTitle, { pairing = false }) {
+        ConnectSheetText(tr(R.string.device_sync_scan))
+        ConnectSheetText(syncWhereOnComputer())
+        LinkRow(tr(R.string.device_sync_type), action = true) { pairing = false; typing = true }
+    }
+    if (typing) TypeCodeDialog({ typing = false }) { address, code -> c.handoff.pairForSync(address, code) }
+}
+
+/** The computer's address and six-digit code, typed when the camera can't read its QR. [pair]: null when it started. */
+@Composable
+private fun TypeCodeDialog(onDismiss: () -> Unit, pair: (address: String, code: String) -> String?) {
+    var address by rememberSaveable { mutableStateOf("") }
+    var code by rememberSaveable { mutableStateOf("") }
+    var problem by remember { mutableStateOf<String?>(null) }
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(tr(R.string.device_sync_type)) },
+        text = {
+            Column {
+                androidx.compose.material3.OutlinedTextField(
+                    address, { address = it.trim().take(60) }, label = { Text(tr(R.string.address)) }, singleLine = true,
+                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Uri),
+                )
+                androidx.compose.material3.OutlinedTextField(
+                    code, { v -> code = v.filter { it.isDigit() }.take(6) }, label = { Text(tr(R.string.pairing_code)) }, singleLine = true,
+                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.NumberPassword),
+                )
+                problem?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
+            }
+        },
+        confirmButton = {
+            androidx.compose.material3.TextButton({
+                problem = pair(address, code)
+                if (problem == null) onDismiss()
+            }, enabled = address.isNotBlank() && code.length == 6) { Text(tr(R.string.pair)) }
+        },
+        dismissButton = { androidx.compose.material3.TextButton(onDismiss) { Text(tr(R.string.cancel)) } },
+    )
 }
 
 // ---------------------------------------------------------------------------- Prism on a TV
@@ -336,7 +445,7 @@ internal fun ConnectSheetText(text: String) {
 // ---------------------------------------------------------------------------- The page's other parts
 
 /**
- * The root's line for Speakers, TVs & browser: what's on of the browser remote and handoff, or what the page is for
+ * The root's line for Speakers & TVs: what's on of the browser remote and handoff, or what the page is for
  * when neither is.
  */
 fun speakersTvsBrowserValue(s: AppSettings, dark: Boolean): String =
@@ -357,6 +466,8 @@ val speakersTvsBrowserIndex: List<SettingEntry> by lazy {
     val tvGroup = tr(R.string.prism_on_a_tv)
     val browser = tr(R.string.cn_browser_remote)
     val handoff = tr(R.string.handoff)
+    val sync = tr(R.string.device_sync)
+    val syncWords = tr(R.string.device_sync_keywords)
     with(SettingNeeds) {
         listOf(
             SettingEntry(page, tvGroup, tr(R.string.share_prism_with_a_tv), tr(R.string.tv_install_keywords) + " " + tr(R.string.from_this_phone_over_your_wi_fi)),
@@ -379,6 +490,14 @@ val speakersTvsBrowserIndex: List<SettingEntry> by lazy {
             ),
             SettingEntry(page, handoff, tr(R.string.pairing_code), tr(R.string.handoff_pair_code), shown = tr(R.string.handoff_pairing_code)),
             SettingEntry(page, handoff, tr(R.string.cn_paired_devices), tr(R.string.cn_paired_keywords)),
+            // Phone/desktop sync: the devices and Sync now show once a computer is paired; their lines still find the group.
+            SettingEntry(page, sync, tr(R.string.device_sync_devices), syncWords),
+            SettingEntry(page, sync, tr(R.string.device_sync_now), syncWords + " " + tr(R.string.device_sync_now_info)),
+            SettingEntry(page, sync, tr(R.string.device_sync_pair), syncWords + " " + tr(R.string.device_sync_scan)),
+            // In the devices' sheet, and in Pair a device's sheet.
+            SettingEntry(page, sync, tr(R.string.device_sync_forget), syncWords + " " + tr(R.string.cn_paired_keywords)),
+            SettingEntry(page, sync, tr(R.string.device_sync_type), syncWords + " " + tr(R.string.address) + " " + tr(R.string.pairing_code)),
+            SettingEntry(page, sync, tr(R.string.device_sync_look), syncWords + " " + tr(R.string.device_sync_look_info)),
         )
     }
 }

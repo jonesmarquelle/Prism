@@ -124,6 +124,9 @@ object CastWire {
 object GoogleCastDevices {
     const val SERVICE = "_googlecast._tcp"
 
+    /** The model ("md") a speaker group made in Google Home announces. */
+    const val GROUP_MODEL = "Google Cast Group"
+
     /**
      * The device a service describes: "fn" is the name people gave it ("Living Room TV"), "md" its model ("Google TV
      * Streamer", "Chromecast", "Google Cast Group"), "id" its stable id. Null without an address.

@@ -79,7 +79,7 @@ class LiveProbe(private val c: AppContainer, private val context: Context = c.ap
 
     override suspend fun solver() = withContext(Dispatchers.IO) {
         // A solver of its own, let go at once: the player's is left as it is.
-        val solver = PlayerJsSolver(context, c.http)
+        val solver = PlayerJsSolver(c.http, com.prism.music.data.stream.AndroidJsEngine(context))
         try {
             val (id, _) = try {
                 solver.currentPlayer()

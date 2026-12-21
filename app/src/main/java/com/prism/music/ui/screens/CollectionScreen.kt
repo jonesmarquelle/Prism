@@ -1,5 +1,6 @@
 package com.prism.music.ui.screens
 
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.runningFold
 import com.prism.music.R
 import com.prism.music.tr
@@ -352,6 +353,29 @@ class LiveCollection(
                 token = chunk.next
             }
             loadingMore.value = false
+        }
+    }
+
+    /**
+     * I342 (#831): Play on a long playlist came before its pages had all loaded and queued only the first one (99 of 100
+     * songs). [queued] is what Play started with; the returned lambda gives the pages that arrive after it, a batch each
+     * time it's asked (waiting for the next page while there are more), and null when the playlist is all in. Null when
+     * there's nothing more to wait for. Fed to the player as `rest`, so they join the queue behind the song playing.
+     */
+    fun restAfter(queued: List<Song>, keep: (List<Song>) -> List<Song> = { it }): (suspend () -> List<Song>?)? {
+        if (!loadingMore.value) return null
+        val seen = (songs.value + queued).mapTo(HashSet()) { it.id }
+        return {
+            var batch: List<Song>? = null
+            var over = false
+            while (!over) {
+                val (now, more) = kotlinx.coroutines.flow.combine(songs, loadingMore) { s, l -> s to l }
+                    .first { (s, l) -> !l || s.any { it.id !in seen } }
+                val fresh = keep(now.filter { seen.add(it.id) })
+                if (fresh.isNotEmpty()) { batch = fresh; over = true }
+                else if (!more) over = true
+            }
+            batch
         }
     }
 }
@@ -927,6 +951,9 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
     ArtworkAccent(palette) {
         Box(Modifier.fillMaxSize().onSizeChanged { with(density) { pageHeight = it.height.toDp(); pageWidth = it.width.toDp() } }) {
             FrostedBackdrop(frost, palette, heroHeight, heroScroll, parallax = if (hero) 0.5f else 0.35f, bleed = true)
+            val headerPlayableCount = remember(loadingMore, songs) {
+                if (!loadingMore && songs.isNotEmpty()) playableCollectionSongs(songs, ready = null).size else null
+            }
             val header: @Composable () -> Unit = {
                 if (emptyDownloads) {
                     Column(
@@ -946,14 +973,16 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
                         shown, centred = !hero, privacy = privacy,
                         saved = if (localAlbum) savedHere else saved.takeIf { savableId != null },
                         onSaved = if (localAlbum) toggleSavedHere else toggleSaved,
+                        playableCount = headerPlayableCount,
                     )
                 }
             }
             val playRow: @Composable () -> Unit = {
                 PlayShufflePills(
                     enabled = playable.isNotEmpty(),
-                    onPlay = { c.player.playQueue(playable, 0, source) },
-                    onShuffle = { c.player.playQueue(playable, 0, source, shuffle = true) },
+                    // I342: the pages still loading follow behind the songs playing.
+                    onPlay = { c.player.playQueue(playable, 0, source, rest = live.restAfter(playable) { playableCollectionSongs(it, ready) }) },
+                    onShuffle = { c.player.playQueue(playable, 0, source, shuffle = true, rest = live.restAfter(playable) { playableCollectionSongs(it, ready) }) },
                 )
             }
             // Under Play and Shuffle: above them, a long description pushed Play behind the mini player. The same with an
@@ -1111,7 +1140,11 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
                             songs.forEachIndexed { i, s -> if (s.id !in firstRows) firstRows[s.id] = from + i }
                             itemsIndexed(songs, key = { i, s -> "g:$g:${s.id}:$i" }) { gi, s ->
                                 com.prism.music.ui.components.SwipeToQueue(s, Modifier.locatePulse(locate, s.id)) {
-                                    SongRow(s, dim(s), playing = playingRowId == s.id, trailingInfo = null, extraActions = removeAction(s) + skipAction(s), showAlbum = showAlbums, position = gi) {
+                                    SongRow(
+                                        s, dim(s), playing = playingRowId == s.id,
+                                        trailingInfo = if (type != CollectionType.DOWNLOADS) listOfNotNull(formatDuration(s.durationSec).takeIf { it.isNotEmpty() }, s.album?.title?.takeIf { showAlbums }).joinToString(" · ").ifEmpty { null } else null,
+                                        extraActions = removeAction(s) + skipAction(s), showAlbum = showAlbums, position = gi,
+                                    ) {
                                         playFrom(songs, s, source.copy(title = "$title · $g"))
                                     }
                                 }
@@ -1134,6 +1167,11 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
                                 trailingInfo = if (skippedCount > 0 && type != CollectionType.DOWNLOADS && com.prism.music.download.PlaylistDownloads.isSkipped(s.id, skipped, standIns)) tr(R.string.skipped_in_downloads)
                                 else if (type == CollectionType.ALBUM) formatDuration(s.durationSec)
                                 else if (type == CollectionType.DOWNLOADS && downloads[s.id]?.ownFile != null) tr(R.string.x_from_your_file, downloads[s.id]?.ownFile)
+                                else if (type != CollectionType.DOWNLOADS) listOfNotNull(
+                                    formatDuration(s.durationSec).takeIf { it.isNotEmpty() },
+                                    s.album?.title?.takeIf { showAlbums },
+                                    genreVersion.let { genres[s.id] }?.takeIf { sort == SortMode.GENRE || genreFilter == null && showGenres }?.let { com.prism.music.data.meta.Genres.shown(it) },
+                                ).joinToString(" · ").ifEmpty { null }
                                 else genreVersion.let { genres[s.id] }?.takeIf { sort == SortMode.GENRE || genreFilter == null && showGenres }?.let { g -> listOfNotNull(s.album?.title?.takeIf { showAlbums }, com.prism.music.data.meta.Genres.shown(g)).joinToString(" • ") },
                                 extraActions = removeAction(s) + skipAction(s) + transitionAction(i),
                                 showAlbum = showAlbums,
@@ -1365,6 +1403,41 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
     if (sharing) ShareSheet(shareTarget()) { sharing = false }
 }
 
+private val daysLengthRegex = Regex(
+    """(\d+)\s+days?(?:,\s*(\d+)\s+hours?)?(?:,\s*(\d+)\s+minutes?)?""",
+    RegexOption.IGNORE_CASE,
+)
+
+private val playlistCountPartRegex = Regex("""^([\d,.\s]+)\s+(?:songs?|tracks?|videos?)$""", RegexOption.IGNORE_CASE)
+
+/**
+ * Formats a playlist header's `secondSubtitle` length line according to [format] (I318, #659, #750) and replaces
+ * YouTube's song count with Prism's [playableCount] once the full list is loaded and differs (I309, #823).
+ */
+internal fun formatPlaylistLength(
+    secondSubtitle: String,
+    format: com.prism.music.data.prefs.PlaylistLengthFormat,
+    playableCount: Int? = null,
+): String {
+    val normalized = secondSubtitle.replace(" • ", " · ")
+    if (normalized.isBlank()) return normalized
+    val withCount = if (playableCount == null) normalized else {
+        normalized.split(" · ").joinToString(" · ") { part ->
+            val m = playlistCountPartRegex.matchEntire(part.trim()) ?: return@joinToString part
+            val ytCount = m.groupValues[1].filter { it.isDigit() }.toIntOrNull() ?: return@joinToString part
+            if (ytCount != playableCount) com.prism.music.data.model.songCount(playableCount) else part
+        }
+    }
+    if (format != com.prism.music.data.prefs.PlaylistLengthFormat.HOURS_AND_MINUTES) return withCount
+    return daysLengthRegex.replace(withCount) { m ->
+        val days = m.groupValues[1].toIntOrNull() ?: return@replace m.value
+        val hours = m.groupValues[2].toIntOrNull() ?: 0
+        val minutes = m.groupValues[3].toIntOrNull() ?: 0
+        val totalHours = days * 24 + hours
+        if (minutes > 0) tr(R.string.hr_min, totalHours, minutes) else tr(R.string.hr, totalHours)
+    }
+}
+
 private fun durationText(sec: Int): String {
     val h = sec / 3600
     val m = (sec % 3600) / 60
@@ -1519,7 +1592,7 @@ private fun Header(type: CollectionType, page: CollectionPage, art: String?, cov
  * (release type and year, explicit, visibility), the library bookmark, and the description.
  */
 @Composable
-internal fun HeaderDetails(page: CollectionPage, centred: Boolean, privacy: String?, saved: Boolean?, onSaved: () -> Unit) {
+internal fun HeaderDetails(page: CollectionPage, centred: Boolean, privacy: String?, saved: Boolean?, onSaved: () -> Unit, playableCount: Int? = null) {
     val scheme = MaterialTheme.colorScheme
     val align = if (centred) TextAlign.Center else TextAlign.Start
     val nav = LocalNavigator.current
@@ -1562,7 +1635,8 @@ internal fun HeaderDetails(page: CollectionPage, centred: Boolean, privacy: Stri
         }
         // A playlist's length ("3 days, 1 hour, 16 minutes") has its own line and wraps whole: it never shares a
         // line that cuts it short (#750, #659).
-        val length = if (page.kind == CollectionKind.ALBUM) "" else page.secondSubtitle.replace(" • ", " · ")
+        val lengthFormat = LocalAppSettings.current.library.playlistLength
+        val length = if (page.kind == CollectionKind.ALBUM) "" else formatPlaylistLength(page.secondSubtitle, lengthFormat, playableCount)
         if (facts.isNotEmpty() || privacyLabel != null) Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 2.dp)) {
             if (privacyLabel != null) {
                 Icon(if (privacy == "PUBLIC") PrismIcons.Globe else if (privacy == "UNLISTED") PrismIcons.Link else PrismIcons.Lock, null, Modifier.size(14.dp), tint = scheme.onSurfaceVariant)

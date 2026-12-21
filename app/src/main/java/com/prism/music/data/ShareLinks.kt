@@ -46,6 +46,20 @@ object ShareLinks {
     }
 
     /**
+     * `watch?v=X&list=RDAMVMX` (or bare `RDAMVM` / `RDX`) is just that song's default autoplay radio, not a playlist
+     * or temporary queue (I326).
+     */
+    fun isSingleSongRadio(videoId: String, listId: String): Boolean {
+        val id = listId.removePrefix("VL")
+        return id == "RDAMVM" || id == "RDAMVM$videoId" || id == "RD$videoId"
+    }
+
+    /** Comma-separated video ids from a `watch_videos?video_ids=…` link, or empty if this isn't one (I326). */
+    fun watchVideoIds(path: List<String>, rawVideoIds: String?): List<String> =
+        if (path.firstOrNull() != "watch_videos") emptyList()
+        else rawVideoIds.orEmpty().split(',').map { it.trim() }.filter { it.isNotBlank() }.distinct()
+
+    /**
      * The first YouTube or YouTube Music link in [text] (what other apps put in a share), as the
      * music.youtube.com address Prism opens. youtu.be and youtube.com watch links count too.
      */
@@ -61,10 +75,15 @@ object ShareLinks {
         }.toMap()
         val v = query["v"]?.takeIf { it.isNotBlank() }
         val list = query["list"]?.takeIf { it.isNotBlank() }
+        val videoIds = query["video_ids"]?.takeIf { it.isNotBlank() }
         return when {
-            host == "youtu.be" -> path.firstOrNull()?.let(::song)
+            host == "youtu.be" -> path.firstOrNull()?.let { id ->
+                if (list != null) "$BASE/watch?v=$id&list=$list" else song(id)
+            }
             host == "music.youtube.com" -> raw
             !host.endsWith("youtube.com") -> null
+            path.firstOrNull() == "watch_videos" && videoIds != null -> "$BASE/watch_videos?video_ids=$videoIds"
+            v != null && list != null -> "$BASE/watch?v=$v&list=$list"
             v != null -> song(v)
             path.firstOrNull() == "shorts" && path.size > 1 -> song(path[1])
             list != null -> playlist(list)

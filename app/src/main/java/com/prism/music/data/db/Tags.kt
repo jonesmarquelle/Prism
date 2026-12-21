@@ -81,6 +81,10 @@ abstract class TagDao {
     @Query("SELECT t.tag AS tag, t.addedAt AS addedAt, s.* FROM song_tags t JOIN songs s ON s.id = t.songId ORDER BY t.addedAt")
     abstract suspend fun allWithSongs(): List<TaggedRow>
 
+    /** Every tag row, its song known here or not (sync compares them all). */
+    @Query("SELECT * FROM song_tags ORDER BY addedAt")
+    abstract suspend fun allRows(): List<SongTagEntity>
+
     @Query("DELETE FROM song_tags")
     protected abstract suspend fun clear()
 

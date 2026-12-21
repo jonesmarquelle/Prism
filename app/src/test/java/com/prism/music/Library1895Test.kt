@@ -17,6 +17,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.unit.dp
 import com.prism.music.data.LibraryRepository
@@ -31,6 +32,7 @@ import com.prism.music.ui.Navigator
 import com.prism.music.ui.screens.FolderScreen
 import com.prism.music.ui.screens.LibTab
 import com.prism.music.ui.screens.LibraryScreen
+import com.prism.music.ui.screens.LibraryScrollMemory
 import com.prism.music.ui.screens.SongsFromSheet
 import com.prism.music.ui.screens.songsFromLabel
 import com.prism.music.ui.screens.artistSortKey
@@ -71,7 +73,10 @@ class Library1895Test {
 
     private val made = lazy { AppContainer(RuntimeEnvironment.getApplication()) }
     private val c by made
-    @After fun close() = made.closeAfterTest()
+    @After fun close() {
+        LibraryScrollMemory.clear()
+        made.closeAfterTest()
+    }
 
     private fun song(id: String, title: String) = Song(id, title, listOf(ArtistRef("Artist")), durationSec = 180)
 
@@ -427,5 +432,104 @@ class Library1895Test {
             "Summary must not still say '1 playlist' when nothing is picked",
             compose.onAllNodesWithText(trp(R.plurals.n_playlists, 1)).fetchSemanticsNodes().isEmpty(),
         )
+    }
+
+    // ---------------------------------------------------------------- I319 (#736)
+
+    @Test fun songsFromSelectNoneClearsShownAndSavedSelection() {
+        val p1 = c.prismLibrary.create("Road")
+        c.prismLibrary.add(p1, listOf(song("r1", "Highway Star")))
+        c.library.setSort(SongsFrom.KEY, SongsFrom(liked = false, playlists = listOf(p1)).encode())
+        val s = AppSettings().let { it.copy(library = it.library.copy(startTab = "SONGS")) }
+        compose.setContent {
+            val nav = Navigator(androidx.navigation.compose.rememberNavController(), openPlayer = {})
+            PrismTheme(s, artworkColor = null) {
+                CompositionLocalProvider(LocalContainer provides c, LocalNavigator provides nav) {
+                    LibraryScreen(bottomPadding = 0.dp)
+                }
+            }
+        }
+        compose.waitUntil(5_000) { compose.onAllNodesWithText("Highway Star").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("songsFrom").performClick()
+        compose.waitUntil(5_000) { compose.onAllNodes(hasTestTag("fromSelectNone")).fetchSemanticsNodes().isNotEmpty() }
+
+        compose.onNodeWithTag("fromSelectNone").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText(tr(R.string.cancel)).performClick()
+        compose.waitForIdle()
+
+        assertEquals("saved From choice cleared", null, c.library.sortOf(SongsFrom.KEY))
+        assertTrue(
+            "cleared playlist's song is no longer shown",
+            compose.onAllNodesWithText("Highway Star").fetchSemanticsNodes().isEmpty(),
+        )
+        compose.onNodeWithTag("songsFrom").performClick()
+        compose.waitUntil(5_000) { compose.onAllNodes(hasTestTag("from:$p1")).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("from:$p1").assertIsOff()
+    }
+
+    // ---------------------------------------------------------------- I285 (#799)
+
+    @Test fun libraryStartPageResolvesLastUsedAndFallsBackWhenHidden() {
+        val all = visibleLibraryTabs(emptySet(), hasTags = false)
+        assertEquals(all.indexOf(LibTab.ALBUMS), libraryStartPage(all, "LAST", last = "ALBUMS"))
+        assertEquals(all.indexOf(LibTab.HISTORY), libraryStartPage(all, "LAST", last = "HISTORY"))
+
+        val withoutAlbums = visibleLibraryTabs(setOf("ALBUMS"), hasTags = false)
+        assertEquals(0, libraryStartPage(withoutAlbums, "LAST", last = "ALBUMS"))
+        assertEquals(0, libraryStartPage(all, "LAST", last = "UNKNOWN"))
+    }
+
+    @Test fun libraryKeepsScrollPositionWhenReopened() {
+        LibraryScrollMemory.clear()
+        repeat(60) { i -> c.prismLibrary.create("List %02d".format(i)) }
+        var showLibrary by androidx.compose.runtime.mutableStateOf(true)
+        val s = AppSettings().let { it.copy(library = it.library.copy(tiles = emptyList())) }
+        compose.setContent {
+            val nav = Navigator(androidx.navigation.compose.rememberNavController(), openPlayer = {})
+            PrismTheme(s, artworkColor = null) {
+                CompositionLocalProvider(LocalContainer provides c, LocalNavigator provides nav) {
+                    if (showLibrary) LibraryScreen(bottomPadding = 0.dp)
+                }
+            }
+        }
+        compose.waitUntil(5_000) { compose.onAllNodesWithText("List 59").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("libraryGrid:PLAYLISTS").performScrollToIndex(45)
+        compose.waitUntil(5_000) { compose.onAllNodesWithText("List 15").fetchSemanticsNodes().isNotEmpty() }
+        assertTrue("List 59 scrolled off", compose.onAllNodesWithText("List 59").fetchSemanticsNodes().isEmpty())
+
+        // Leave Library and come back in the same process: scroll position stays.
+        showLibrary = false
+        compose.waitForIdle()
+        showLibrary = true
+        compose.waitForIdle()
+        compose.waitUntil(5_000) { compose.onAllNodesWithText("List 15").fetchSemanticsNodes().isNotEmpty() }
+        assertTrue("List 59 stays scrolled off after returning", compose.onAllNodesWithText("List 59").fetchSemanticsNodes().isEmpty())
+    }
+
+    // ---------------------------------------------------------------- I167 rest (3.9)
+
+    @Test fun hiddenLibraryButtonsAreGoneFromPlaylistChipRow() {
+        var s by androidx.compose.runtime.mutableStateOf(AppSettings().let { it.copy(library = it.library.copy(tiles = emptyList())) })
+        compose.setContent {
+            val nav = Navigator(androidx.navigation.compose.rememberNavController(), openPlayer = {})
+            PrismTheme(s, artworkColor = null) {
+                CompositionLocalProvider(LocalContainer provides c, LocalNavigator provides nav) {
+                    LibraryScreen(bottomPadding = 0.dp)
+                }
+            }
+        }
+        compose.waitForIdle()
+        // Default shows all three buttons.
+        assertTrue(compose.onAllNodesWithText(tr(R.string.open_a_link)).fetchSemanticsNodes().isNotEmpty())
+        assertTrue(compose.onAllNodesWithText(tr(R.string.new_folder)).fetchSemanticsNodes().isNotEmpty())
+        assertTrue(compose.onAllNodesWithText(tr(R.string.smart_playlist)).fetchSemanticsNodes().isNotEmpty())
+
+        // With all three hidden, the chip row has none of them.
+        s = s.copy(library = s.library.copy(hideButtons = setOf("LINK", "FOLDER", "SMART")))
+        compose.waitForIdle()
+        assertTrue(compose.onAllNodesWithText(tr(R.string.open_a_link)).fetchSemanticsNodes().isEmpty())
+        assertTrue(compose.onAllNodesWithText(tr(R.string.new_folder)).fetchSemanticsNodes().isEmpty())
+        assertTrue(compose.onAllNodesWithText(tr(R.string.smart_playlist)).fetchSemanticsNodes().isEmpty())
     }
 }

@@ -650,8 +650,9 @@ internal fun meshHeldBy(s: com.prism.music.data.prefs.AppSettings, context: andr
 private val SAMPLE_GRADIENT = com.prism.music.ui.player.CoverGradient(0xFF8A6BFF.toInt(), 0xFFFF7A59.toInt())
 
 @Composable
-internal fun PlayerBackgroundSample(bg: com.prism.music.data.prefs.PlayerBackground, art: String?) {
+internal fun PlayerBackgroundSample(pick: com.prism.music.data.prefs.PlayerBackground, art: String?) {
     val s = LocalAppSettings.current
+    val bg = pick.resolve(androidx.compose.foundation.isSystemInDarkTheme())
     val scheme = MaterialTheme.colorScheme
     val standIn = Brush.linearGradient(listOf(Color(SAMPLE_GRADIENT.lead), Color(SAMPLE_GRADIENT.second)))
     Box(Modifier.fillMaxWidth().aspectRatio(0.66f).clip(RoundedCornerShape(10.dp)).background(com.prism.music.ui.player.PlayerFallbackBackdrop)) {
@@ -670,7 +671,7 @@ internal fun PlayerBackgroundSample(bg: com.prism.music.data.prefs.PlayerBackgro
                 com.prism.music.ui.theme.BackdropLayer(style, photo, dim = 0.5f, motion = false, modifier = Modifier.fillMaxSize())
             }
             com.prism.music.data.prefs.PlayerBackground.THEME -> Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(scheme.primary.copy(alpha = 0.55f), Color.Black))))
-            com.prism.music.data.prefs.PlayerBackground.BLACK -> Box(Modifier.fillMaxSize().background(Color.Black))
+            com.prism.music.data.prefs.PlayerBackground.BLACK, com.prism.music.data.prefs.PlayerBackground.FOLLOW_PHONE -> Box(Modifier.fillMaxSize().background(Color.Black))
             com.prism.music.data.prefs.PlayerBackground.WHITE -> Box(Modifier.fillMaxSize().background(com.prism.music.ui.player.PlayerWhiteBackdrop))
             com.prism.music.data.prefs.PlayerBackground.GRADIENT -> com.prism.music.ui.player.CoverGradientBackdrop(
                 com.prism.music.ui.player.rememberCoverGradient(art) ?: SAMPLE_GRADIENT, s.view.gradientDepth,

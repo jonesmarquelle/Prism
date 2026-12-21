@@ -180,6 +180,7 @@ class FloatingLyrics internal constructor(
 
     private var enabled = false
     private var storedPlace = ""
+    private var textScale = 1f
     private var played = false
     private var pausedSince = 0L
     private var screenOn = true
@@ -203,6 +204,10 @@ class FloatingLyrics internal constructor(
     /** What the bubble says now (for tests). */
     internal val shownText: FloatingLyricsRules.Shown? get() = bubble?.shown
 
+    /** The bubble's current text sizes in px (for tests). */
+    internal val bubbleLineTextSizePx: Float? get() = bubble?.lineTextSizePx
+    internal val bubbleNextTextSizePx: Float? get() = bubble?.nextTextSizePx
+
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(c: Context, intent: Intent) {
             when (intent.action) {
@@ -218,9 +223,11 @@ class FloatingLyrics internal constructor(
     fun start() {
         player.addListener(this)
         settingsJob = scope.launch(Dispatchers.Main) {
-            settings.map { it.lyrics.floating to it.lyrics.floatingPlace }.distinctUntilChanged().collect { (on, place) ->
+            settings.map { Triple(it.lyrics.floating, it.lyrics.floatingPlace, it.lyrics.floatingSize) }.distinctUntilChanged().collect { (on, place, size) ->
                 enabled = on
                 storedPlace = place
+                textScale = size
+                bubble?.setTextScale(size)
                 update()
             }
         }
@@ -335,6 +342,7 @@ class FloatingLyrics internal constructor(
             onMovedEnd = { placed() },
             onOpen = openPrism,
             onClose = { closed = true; update() },
+            textScale = textScale,
         )
         val start = FloatingLyricsRules.placeOf(storedPlace) ?: startPlace()
         val lp = WindowManager.LayoutParams(

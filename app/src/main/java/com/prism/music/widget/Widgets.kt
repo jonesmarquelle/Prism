@@ -226,8 +226,12 @@ object Widgets {
      * Button size scale factor for a widget resized to [widthDp] × [heightDp] (#645).
      * Stays 1f at or below the style's base size (or when the launcher reports 0), and grows smoothly up to 1.65f as the
      * widget gets larger so buttons don't look tiny on tall or wide widgets.
+     *
+     * [WidgetStyle.PRISM] stays at 1f (#828): its play button is already 52 dp inside a five-column row, so scaling it
+     * up on tall 4×2 launcher cells (e.g. HyperOS) makes it oversized and clips its sides against its column.
      */
     internal fun buttonScale(style: WidgetStyle, widthDp: Int, heightDp: Int): Float {
+        if (style == WidgetStyle.PRISM) return 1f
         if (widthDp <= 0 && heightDp <= 0) return 1f
         val baseW = when (style) {
             WidgetStyle.COVER, WidgetStyle.DISC -> 110f
@@ -266,14 +270,8 @@ object Widgets {
             pad(id, padDp)
         }
         when (style) {
-            WidgetStyle.PRISM -> {
-                v.setViewLayoutHeight(R.id.widget_controls, 54f * scale, unit)
-                square(R.id.widget_play, 52f, 15f)
-                tall(R.id.widget_prev, 40f, 7f)
-                tall(R.id.widget_next, 40f, 7f)
-                tall(R.id.widget_like, 40f, 9f)
-                tall(R.id.widget_logo, 40f, 9f)
-            }
+            // #828: Prism's default 4×2 widget keeps its 52 dp play button and 40 dp controls at design size.
+            WidgetStyle.PRISM -> Unit
             WidgetStyle.APPLE -> {
                 v.setViewLayoutHeight(R.id.widget_controls, 40f * scale, unit)
                 tall(R.id.widget_play, 40f, 5f)

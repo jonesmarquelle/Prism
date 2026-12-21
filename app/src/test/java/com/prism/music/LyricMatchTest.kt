@@ -228,7 +228,7 @@ class LyricMatchTest {
         val st = AppSettings(lyrics = com.prism.music.data.prefs.LyricsPrefs(order = listOf(LyricsSource.APPLE, LyricsSource.LRCLIB)), preferSynced = true)
         val prefs = ApplicationProvider.getApplicationContext<Context>().getSharedPreferences("lyrics_other_words_test", Context.MODE_PRIVATE)
         prefs.edit().clear().commit()
-        val r = LyricsRepository(OkHttpClient(), dao, YouTubeMusic(InnerTube(OkHttpClient(), { st })), { st }).apply { wordShifts = prefs }
+        val r = LyricsRepository(OkHttpClient(), dao, YouTubeMusic(InnerTube(OkHttpClient(), { st })), { st }).apply { wordShifts = prefs.asStore() }
         val got = r.auto(track)!!
         assertEquals("the line-timed lyrics show, not the other song's words", LyricsSource.LRCLIB, got.source)
         assertNull(r.fetch(track, LyricsSource.APPLE))

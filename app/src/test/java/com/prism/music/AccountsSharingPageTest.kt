@@ -255,8 +255,9 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
     @Test fun fiveGroupsWithinTheBudgets() {
         show()
         assertBudgets("defaults")
-        // Accounts 4 (Bring your history is the last) · Last.fm 1 · Spotify 1 · Discord 1 · Sharing and links 2.
-        assertEquals(listOf(4, 1, 1, 1, 2), groupSizes())
+        // Accounts 5 (Bring your history is the last; sync 1b's "Keep Prism's playlists in your YouTube account" after
+        // YouTube Music) · Last.fm 1 · Spotify 1 · Discord 1 · Sharing and links 2.
+        assertEquals(listOf(5, 1, 1, 1, 2), groupSizes())
         assertEquals(0, changedRows())
         // Last.fm, Spotify and Discord have no title of their own over their cards (their first row names them, §2.7),
         // but one heading over the three (W46, 1.8.7.6).
@@ -311,7 +312,7 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
 
         assertEquals(t(R.string.on_discord_as, "tester"), value(discord))
         assertTrue("signed in: Sign out shows", hasTitled(discordSignOut))
-        assertEquals(listOf(4, 1, 1, 2, 2), groupSizes())
+        assertEquals(listOf(5, 1, 1, 2, 2), groupSizes())
         tap(discord)
         until("discord_presence") { !it.discordPresence }
         assertEquals(t(R.string.cn_signed_in_as, "tester"), value(discord))
@@ -407,7 +408,7 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
         assertBudgets("Spotify connected")
         assertEquals(listOf(accounts, otherServices, spotify, sharing), headings())
         // Recent plays, Top songs and artists, Your playlists, Liked Songs both ways, Also on mobile data (I55), Disconnect Spotify.
-        assertEquals(listOf(4, 1, 6, 1, 2), groupSizes())
+        assertEquals(listOf(5, 1, 6, 1, 2), groupSizes())
         for (id in listOf(R.string.spot_recent, R.string.spot_top, R.string.spot_playlists, R.string.spot_likes)) assertEquals(t(id), SettingsTags.ROW_SWITCH, type(t(id)))
         // "Keep in step" only shows with the playlists on.
         assertFalse(hasTitled(t(R.string.spot_keep_in_step)))
@@ -470,7 +471,7 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
         assertBudgets("Spotify signed in")
         assertEquals(listOf(accounts, otherServices, spotify, sharing), headings())
         // Your playlists, Liked Songs, Followed artists (#696), Also on mobile data (I55), Disconnect Spotify.
-        assertEquals(listOf(4, 1, 5, 1, 2), groupSizes())
+        assertEquals(listOf(5, 1, 5, 1, 2), groupSizes())
         assertEquals(SettingsTags.ROW_SWITCH, type(t(R.string.spot_playlists)))
         assertEquals(SettingsTags.ROW_SWITCH, type(t(R.string.spot_session_likes)))
         assertEquals(SettingsTags.ROW_LINK, type(t(R.string.imp_artists)))
@@ -559,7 +560,8 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
         val bring = t(R.string.imp_title)
         val titles = rows().mapNotNull { it.config.getOrNull(SemanticsProperties.Text)?.firstOrNull()?.text }
         assertEquals(titles.indexOf(history) + 1, titles.indexOf(bring))
-        assertEquals(titles.indexOf(prismAccount) + 3, titles.indexOf(bring))
+        // Prism Account, YouTube Music, sync 1b's playlists switch, YouTube history, then Bring your history.
+        assertEquals(titles.indexOf(prismAccount) + 4, titles.indexOf(bring))
         assertEquals(SettingsTags.ROW_LINK, type(bring))
         assertEquals(t(R.string.imp_row_detail), value(bring))
         val nc = navController!!

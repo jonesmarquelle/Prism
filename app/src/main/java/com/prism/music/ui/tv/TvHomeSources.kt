@@ -262,7 +262,7 @@ internal fun rememberTvOwnRows(
                     else PlaylistItem(pin.id, live?.title ?: pin.title, tr(R.string.playlist), c.covers.art(pin.id, live?.thumbnail ?: pin.thumbnail))
                 }
                 val albums = recent.filter { it.album?.id != null }.distinctBy { it.album!!.id }.take(settings.home.recentTiles)
-                    .map { s -> AlbumItem(s.album!!.id!!, s.album.title, s.primaryArtist, s.thumbnail) }
+                    .map { s -> AlbumItem(s.album!!.id!!, s.album!!.title, s.primaryArtist, s.thumbnail) }
                 tvTilesRow(
                     tvRowTitle(phone, HomeSections.GREETING), likedList, songCount(likedList?.songs?.size ?: 0),
                     dlList, songCount(dlList?.songs?.size ?: 0), pinned, albums,

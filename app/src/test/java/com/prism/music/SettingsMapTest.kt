@@ -75,13 +75,23 @@ class SettingsMapTest {
         assertEquals(listOf("Make it yours", "Listening", "Your music", "Connections", "App"), SettingsMap.groups.map { it.first.title })
         assertEquals(listOf("Looks", "Theme & colors", "Text & icons", "Player", "Lyrics & Sing", "Home & Library", "Tabs & mini player"), names(SettingsRootGroup.MAKE_IT_YOURS))
         assertEquals(listOf("Playback", "Sound & quality", "Gestures & buttons"), names(SettingsRootGroup.LISTENING))
-        assertEquals(listOf("Downloads & data", "Recommendations & history"), names(SettingsRootGroup.YOUR_MUSIC))
-        assertEquals(listOf("Car", "Speakers, TVs & browser", "Accounts & sharing"), names(SettingsRootGroup.CONNECTIONS))
+        assertEquals(listOf("Downloads & data", "Recommendations"), names(SettingsRootGroup.YOUR_MUSIC))
+        assertEquals(listOf("Car", "Speakers & TVs", "Accounts & sharing"), names(SettingsRootGroup.CONNECTIONS))
         assertEquals(listOf("Language & region", "Backup & about"), names(SettingsRootGroup.APP))
         assertEquals(17, pages.size)
         assertEquals("every page is in a group, once", pages.toSet(), SettingsMap.groups.flatMap { it.second }.toSet())
         // Budget (plan §2.1.7): at most 7 rows a group.
         assertTrue(SettingsMap.groups.all { it.second.size <= 7 })
+    }
+
+    /** 1.8.9.6 (S4): three names were shortened so they don't wrap; search still finds them by their old words. */
+    @Test fun shortenedNamesAreStillFoundByTheirOldWords() {
+        fun pageHits(q: String) = SettingsIndex.search(q).filter { it.isPage }.mapNotNull { it.page }
+        assertTrue(SettingsPageId.SPEAKERS_TVS_BROWSER in pageHits("browser"))
+        assertTrue(SettingsPageId.RECOMMENDATIONS_HISTORY in pageHits("history"))
+        assertTrue(SettingsPageId.RECOMMENDATIONS_HISTORY in pageHits("recommendations history"))
+        assertTrue(SettingsIndex.search("playing on discord").any { it.title == tr(R.string.cn_discord_show) })
+        assertEquals("Discord status", tr(R.string.cn_discord_show))
     }
 
     @Test fun noTwoRootEntriesShareANameOrAKey() {
@@ -272,7 +282,9 @@ class SettingsMapTest {
             assertEquals(e.title, SettingsTarget(page, e.group.ifBlank { null }), SettingsMap.resolve(key, find))
         }
         // The root's own are found in place; every page is found by its name.
-        assertTrue(SettingsIndex.entries.filter { it.page == null }.all { it.opens == null })
+        // (1.8.9.6: but the Guide's line opens the Guide, a screen of its own.)
+        assertTrue(SettingsIndex.entries.filter { it.page == null && it.route == null }.all { it.opens == null })
+        assertEquals(listOf(Routes.GUIDE), SettingsIndex.entries.filter { it.page == null && it.route != null }.map { it.route })
         for (p in pages) assertEquals(p.title, 1, SettingsIndex.entries.count { it.isPage && it.page == p })
     }
 
@@ -351,6 +363,26 @@ class SettingsMapTest {
         assertEquals(0, compose.onAllNodes(androidx.compose.ui.test.hasTestTag(SettingsTags.JUMP_CHIPS)).fetchSemanticsNodes().size)
     }
 
+    /** 1.8.9.6 (S6): the Guide is a row of the root's App group, one tap, and opens the Guide's route. */
+    @Test fun theGuideIsARowOfTheRoot() {
+        val routed = ArrayList<String>()
+        compose.setContent {
+            PrismTheme(AppSettings(), artworkColor = null) {
+                SettingsRootContent(
+                    0.dp, AppSettings(), dark = true, showBack = false, selected = null,
+                    account = {}, onPerformance = {}, onOpen = { _, _ -> }, onRoute = { routed += it },
+                )
+            }
+        }
+        compose.waitForIdle()
+        compose.onNodeWithTag(SettingsTags.PAGE_LIST).performScrollToNode(SemanticsMatcher.expectValue(SettingsRootEntry, "guide"))
+        val row = compose.onNode(entry("guide"), useUnmergedTree = true)
+        assertEquals(SettingsTags.ROW_LINK, row.fetchSemanticsNode().config[SemanticsProperties.TestTag])
+        row.performClick()
+        compose.waitForIdle()
+        assertEquals(listOf(Routes.GUIDE), routed)
+    }
+
     /**
      * 1.8.4 (seen on the A16, 392 dp wide): every page's line on the root fits one line, with Prism as it comes and with
      * every live state its line can say on, and names no group that's gone (Speakers, TVs & browser said "Speakers & TVs").
@@ -364,8 +396,7 @@ class SettingsMapTest {
         // Group names of before 1.8.4 that no page draws any more (an old link's name for a group, not a group now), and
         // that aren't a setting's own name either ("Crossfade" was a group and is what Playback's line says while it's on).
         val now = SettingsIndex.entries.flatMap { listOf(it.group, it.title, it.shown) }.toSet() + tr(R.string.crossfade)
-        val gone = (pages.flatMap { it.oldGroups.keys } + tr(R.string.speakers_tvs)).filter { it !in now }.toSet()
-        assertTrue(tr(R.string.speakers_tvs) in gone)
+        val gone = pages.flatMap { it.oldGroups.keys }.filter { it !in now }.toSet()
         var s by mutableStateOf(fresh)
         compose.setContent {
             PrismTheme(AppSettings(), artworkColor = null) {

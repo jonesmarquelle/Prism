@@ -261,6 +261,21 @@ class OfflineArtistAppTest {
         compose.seeText("Not Here Song")
     }
 
+    /**
+     * 1.9.0 check: the playback service reads Prism's download list as it starts, and Bluetooth's media browser can
+     * start it before the test does (after the last test's airplane mode). [Fixture.downloaded] written after that
+     * read still counts (theirAlbumFromThePhoneOpens and withNoCopyAPageIsMadeFromThePhone timed out on it every time).
+     */
+    @Test fun aDownloadWrittenAfterPrismsListWasReadCounts() {
+        Fixture.ready()
+        InstrumentationRegistry.getInstrumentation().runOnMainSync { c.downloads } // as PlaybackService does at its start
+        Thread.sleep(1_000) // its first read of the (empty) index is done
+        Fixture.downloaded(listOf(kept))
+        Fixture.launch()
+        waitForApp()
+        waitForDownload(kept)
+    }
+
     @Test fun theCarListsOnlyWhatPlays() {
         Fixture.ready()
         Fixture.downloaded(listOf(kept))

@@ -509,6 +509,21 @@ internal fun DrawScope.drawStillMesh(mesh: ArtworkMesh) {
     drawRect(Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.08f), 0.55f to Color.Black.copy(alpha = 0.22f), 1f to Color.Black.copy(alpha = 0.42f)))
 }
 
+/**
+ * The blurred cover as the TV's player and lyrics show it, for [com.prism.music.ui.tv.TvBaked] to make once into a
+ * picture (I293, #807): [FullArtworkBlurBackdrop]'s cover (filling the screen, a little enlarged) under its scrim.
+ */
+internal fun DrawScope.drawStillBlur(img: ImageBitmap) {
+    drawRect(PlayerFallbackBackdrop)
+    val fill = maxOf(size.width / img.width, size.height / img.height) * 1.15f
+    val w = (img.width * fill).roundToInt(); val h = (img.height * fill).roundToInt()
+    drawImage(
+        img, IntOffset.Zero, IntSize(img.width, img.height),
+        IntOffset(((size.width - w) / 2f).roundToInt(), ((size.height - h) / 2f).roundToInt()), IntSize(w, h), filterQuality = FilterQuality.Low,
+    )
+    drawRect(Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.34f), 0.55f to Color.Black.copy(alpha = 0.48f), 1f to Color.Black.copy(alpha = 0.64f)))
+}
+
 private fun DrawScope.drawMesh(
     mesh: ArtworkMesh, seamY: Float, alpha: Float, tone: androidx.compose.ui.graphics.ColorFilter? = null,
     area: androidx.compose.ui.geometry.Size = size,
@@ -626,14 +641,14 @@ private fun meshOf(src: Bitmap, seed: Int): ArtworkMesh? {
  * 1.7.4) makes it softer or clearer than 1, as before.
  */
 @Composable
-fun rememberFullArtworkBlur(url: String?, strength: Float = 1f): ImageBitmap? {
+fun rememberFullArtworkBlur(url: String?, strength: Float = 1f, sharp: Boolean = false): ImageBitmap? {
     val context = LocalContext.current
     val step = blurStep(strength)
-    val key = url?.let { blurKey(it, step) }
+    val key = url?.let { sharpBlurKey(it, step, sharp) }
     var image by remember(key) { mutableStateOf(key?.let(blurCache::get)) }
     LaunchedEffect(key) {
         if (url == null || key == null || image != null) return@LaunchedEffect
-        val blurred = buildBlur(context, url, step) ?: return@LaunchedEffect
+        val blurred = (if (sharp) buildSharp(context, url) else buildBlur(context, url, step)) ?: return@LaunchedEffect
         blurCache[key] = blurred
         image = blurred
     }
@@ -643,11 +658,24 @@ fun rememberFullArtworkBlur(url: String?, strength: Float = 1f): ImageBitmap? {
 private fun blurStep(strength: Float) = (strength.coerceIn(0.4f, 1.8f) * 10).roundToInt()
 private fun blurKey(url: String, step: Int) = if (step == 10) url else "$url@$step"
 
+/** I302 (#815): the sharp cover is kept under its own key, next to the blurred one. */
+internal fun sharpBlurKey(url: String, step: Int, sharp: Boolean) = if (sharp) "$url@sharp" else blurKey(url, step)
+
 private suspend fun buildBlur(context: android.content.Context, url: String, step: Int): ImageBitmap? {
     val bmp = runCatching { decodeSmall(context, url, 128) }.getOrNull() ?: return null
     return withContext(Dispatchers.Default) {
         capLuminance(boxBlur(bmp, 3, ((minOf(bmp.width, bmp.height) / 12f) * step / 10f).roundToInt().coerceAtLeast(1)), BLUR_CEILING)
     }.asImageBitmap()
+}
+
+/**
+ * I302 (#815): the same picture as [buildBlur] makes, with nothing blurred: one 512 px copy (about 1 MB, made once and kept
+ * like the blurred one), only as light as the blurred cover is, so the sharp background costs no more than the blurred one.
+ */
+private suspend fun buildSharp(context: android.content.Context, url: String): ImageBitmap? {
+    val bmp = runCatching { decodeSmall(context, url, 512) }.getOrNull() ?: return null
+    // A copy: the decoded picture may be the image cache's own, which isn't darkened in place.
+    return withContext(Dispatchers.Default) { capLuminance(bmp.copy(Bitmap.Config.ARGB_8888, true), BLUR_CEILING) }.asImageBitmap()
 }
 
 @Composable

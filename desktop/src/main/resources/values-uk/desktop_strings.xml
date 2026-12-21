@@ -1,0 +1,476 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Desktop settings words (DesktopWords) -->
+    <string name="d_sidebar_player_bar">Бічна панель і панель плеєра</string>
+    <string name="d_keys_mouse">Клавіші й миша</string>
+    <string name="d_sidebar">Бічна панель</string>
+    <string name="d_player_bar">Панель плеєра</string>
+    <string name="d_sidebar_style">Стиль бічної панелі</string>
+    <string name="d_sidebar_labels">Підписи бічної панелі</string>
+    <string name="d_sidebar_items">Пункти бічної панелі</string>
+    <string name="d_sidebar_size">Розмір бічної панелі</string>
+    <string name="d_sidebar_fill">Заливка бічної панелі</string>
+    <string name="d_sidebar_tint">Бічна панель в акцентному кольорі</string>
+    <string name="d_sidebar_icon_color">Колір значків бічної панелі</string>
+    <string name="d_sidebar_mark_hidden">Сховати позначку біля відкритої сторінки</string>
+    <string name="d_joined">Бічна панель і панель плеєра як одне ціле</string>
+    <string name="d_player_bar_style">Стиль панелі плеєра</string>
+    <string name="d_player_bar_buttons">Кнопки панелі плеєра</string>
+    <string name="d_player_bar_progress">Прогрес на панелі плеєра</string>
+    <string name="d_player_bar_cover">Більша обкладинка на панелі плеєра</string>
+    <string name="d_cover_click">Клацання по обкладинці</string>
+    <string name="d_cover_double_click">Подвійне клацання по обкладинці</string>
+    <string name="d_cover_right_click">Клацання правою кнопкою по обкладинці</string>
+    <string name="d_scroll_on_cover">Прокручування над обкладинкою</string>
+    <string name="d_side_scroll_left">Прокручування вліво над обкладинкою</string>
+    <string name="d_side_scroll_right">Прокручування вправо над обкладинкою</string>
+    <string name="d_bar_scroll_left">Прокручування вліво над панеллю плеєра</string>
+    <string name="d_bar_scroll_right">Прокручування вправо над панеллю плеєра</string>
+    <string name="d_bar_scroll_up">Прокручування вгору над панеллю плеєра</string>
+    <string name="d_bar_scroll_down">Прокручування вниз над панеллю плеєра</string>
+    <string name="d_media_buttons">Кнопки в треї та мініплеєрі</string>
+    <string name="d_hover_add">Кнопка «Додати в чергу» при наведенні</string>
+    <string name="d_whole_player">Дії миші з обкладинки на весь плеєр</string>
+    <string name="d_cover_beside_lyrics">Клацання по маленькій обкладинці біля тексту — відтворення або пауза</string>
+    <string name="d_keep_playing_in_tray">Грати далі в треї</string>
+    <string name="d_keep_playing_in_tray_info">Увімкнено: після закриття вікна Prism не виходить, а грає далі в треї.</string>
+    <string name="d_pause_on_mute">Пауза, коли звук Windows вимкнено</string>
+    <string name="d_windows_notification">Сповіщення Windows про нові релізи</string>
+    <string name="d_full_window_view">Вигляд на все вікно</string>
+    <string name="d_keep_screen_on">Не гасити екран у режимі на все вікно</string>
+    <string name="d_lyrics_window">Текст у вікні поверх інших</string>
+    <string name="d_copy_look_code">Копіювати код Стилю</string>
+    <string name="d_item_names">Назви на бічній панелі</string>
+    <string name="d_player_bar_progress_color">Колір прогресу на панелі плеєра</string>
+    <string name="d_every_tab">Кожна вкладка</string>
+    <string name="d_always_on_top_lyrics_info">Маленьке вікно з рядком, який зараз співають, поверх інших вікон.</string>
+    <string name="d_hue">Відтінок</string>
+    <string name="d_lightness">Яскравість</string>
+
+    <!-- Desktop wording overrides for phone-only strings -->
+    <string name="d_override_big_cover_click">Велика обкладинка; клацни її для керування</string>
+    <string name="d_override_bars_come_back">Як зараз: повертаються, коли клацаєш чи перестаєш прокручувати</string>
+    <string name="d_override_immersive_controls">Текст і черга займають усе вікно; клацни, щоб побачити керування</string>
+    <string name="d_override_lyrics_synced_here">Тексти, які ти синхронізував на цьому комп\'ютері</string>
+    <string name="d_override_system_volume">Гучність Windows</string>
+    <string name="d_override_perf_mode_subtitle">Для повільніших комп\'ютерів: легше, менше ефектів</string>
+    <string name="d_override_double_click_seeks">Подвійне клацання перемотує</string>
+    <string name="d_override_look_keeps">Стиль поєднує кольори, шрифт, значки, фони, вигляд плеєра й тексту пісень. Обери один, і все зміниться одразу.</string>
+    <string name="d_override_look_step_go_back">%1$s · клацни, щоб повернутися до того, що було перед цим</string>
+    <string name="d_override_look_step_undo">%1$s · клацни, щоб скасувати</string>
+    <string name="d_override_click_still_changes">Клацання все одно перемикає пісні</string>
+    <string name="d_override_cover_click_info">Що робить одне клацання по обкладинці в плеєрі. У макеті «Обкладинка» або поверх відео на весь екран клацання, як і раніше, показує чи ховає керування.</string>
+    <string name="d_override_mouse_actions_work_info">Де працюють клацання, подвійні клацання та клацання правою кнопкою з обкладинки. Будь-де: також у просторі довкола кнопок і смуг, і на кнопках під відкритим текстом. Будь-де, крім тексту: довкола кнопок і смуг, але не коли відкрито текст. Кнопки й смуги реагують на власні клацання, а гортання тексту лишається просто гортанням.</string>
+    <string name="d_override_lyrics_cover_plays_info">Коли текст відкрито, клацання по маленькій обкладинці вмикає відтворення або паузу, а права кнопка закриває текст. Вимкнено: клацання закриває текст.</string>
+    <string name="d_override_hover_add_info">Показувати швидку кнопку «Додати в чергу», коли наводиш на рядок пісні.</string>
+    <string name="d_override_mouse_and_scroll">Миша й прокручування</string>
+    <string name="d_override_about_data_info">Твої дані залишаються тут: у Prism немає сервера. Історія та налаштування зберігаються лише на цьому комп\'ютері.</string>
+    <string name="d_override_keeps_audio_log">Веде на цьому комп\'ютері журнал того, що відбувається зі звуком. Нічого нікуди не надсилається, доки ти сам цим не поділишся.</string>
+    <string name="d_override_support_prism_info">Підтримка покриває тестові пристрої й інструменти, з якими створюють Prism. Усі функції лишаються безкоштовними, підтримаєш ти чи ні. Відкриває Ko-fi у браузері.</string>
+    <string name="d_override_lossless_info">Завжди відтворює найкращий доступний звук і зберігає hi-res у повній роздільності.</string>
+    <string name="d_override_volume_leveling_info">Кожна пісня вимірюється на цьому комп\'ютері й доводиться до одного рівня: гучні — тихіше, тихі — голосніше, з лімітером, щоб нічого не перевантажувалося.</string>
+    <string name="d_override_artist_link_info">Коли під назвою кілька виконавців, клацання по кожному імені може відкривати його сторінку. Клацання між іменами або по імені, яке не вдалося розпізнати окремо, як і раніше питає, який виконавець.</string>
+    <string name="d_override_one_click_asks">Клацання питає, який саме</string>
+    <string name="d_override_visualizer_info">Він слухає власний звук Prism (без мікрофона) і працює, лише поки плеєр відкритий і грає. На старішому комп\'ютері «Вимкнено» робить плеєр найлегшим.</string>
+    <string name="d_override_player_bg_white_info">Що за плеєром. Білий — це білий плеєр із темним текстом і кнопками, у парі зі світлою темою; коли відкрито тексти пісень або чергу, він стає темною розмитою обкладинкою, як Кольоровий градієнт.</string>
+    <string name="d_override_right_hand_time_info">Час праворуч від смуги прогресу. Клацання по ньому в плеєрі теж змінює це налаштування.</string>
+    <string name="d_override_explicit_songs_info">Пісні, які YouTube Music позначає як відверті (E). Показувати: як зараз. Пропускати: вони лишаються в списках зі своєю E, але ніколи не грають: радіо, автовідтворення й мікси їх оминають, а черга пропускає ті, що в неї потрапили. Приховувати: їх також немає в пошуку, на Головній і в списках пісень. Пісня враховується, лише коли YouTube Music її позначив; локально збережені пісні без позначки все одно грають.</string>
+    <string name="d_override_music_videos_info">Відео всюди: музичне відео грає як відео. Пісні в радіо: автовідтворення й радіо вмикають замість відео його пісню. Пісні всюди: будь-яке музичне відео, по якому ти клацнеш, грає як пісня, а кнопка «Відео» і далі показує відео.</string>
+    <string name="d_override_pause_fade_info">Пауза плавно приглушує звук за чверть секунди, а відтворення так само його повертає. Системні паузи (від\'єднані навушники) однаково зупиняють одразу.</string>
+    <string name="d_override_keep_shuffle_info">Якщо минула черга була перемішана, пісня, по якій ти клацаєш у списку, грає першою, а решта списку перемішується. Радіо, окремі пісні й відео лишаються як є.</string>
+    <string name="d_override_shuffle_button_info">Перемішати й розумне перемішування: кожне клацання перемикає з вимк. на «Перемішати», далі на «Розумне перемішування» й знову на вимк. Лише перемішати: кнопка просто вмикає й вимикає перемішування.</string>
+    <string name="d_override_played_click_title">Клацання по зіграній пісні під час перемішування</string>
+    <string name="d_override_queue_click_skips_title">Клацання далі по списку пропускає пісні вище</string>
+    <string name="d_override_queue_click_skips_info">Під час перемішування клацання по пісні нижче в розділі «Далі з» вмикає її та продовжує вниз по списку. Пісні вище вважаються пропущеними й повертаються в «Прослухано», а не грають після неї.</string>
+    <string name="d_override_click_song_title">Клацання по пісні в списку</string>
+    <string name="d_override_glass_blur_info">Наскільки далеко розпливаються кольори за склом. Дрібні деталі, як-от текст, зберігають слабкий контур за Рідким склом за будь-якого значення; Матове скло розчиняє й їх. 100% — штатне значення Prism. Вище за нього повільнішому комп\'ютеру працювати важче.</string>
+    <string name="d_override_glass_kinds_info">Матове скло: м\'яке розмиття за панелями та кнопками. Рідке скло: вони заломлюють те, що за ними, як справжнє скло. Звичайне розмазує кольори з-під нього й затемнює їх; Прозоре лишає кольори як є. З будь-яким із них текст за панеллю не прочитати.</string>
+    <string name="d_override_glass_more_detail">Картки, чипи та круглі кнопки</string>
+    <string name="d_override_theme_info">«Системна» стежить за темним режимом Windows. «Чорна» — це темна тема на чистому чорному: хоч який фон ти вибрав, його кольори й візерунки лишаються, лише тихіші, поверх чорного. «Системна» і «Світла» зберігають останній вибраний чорний: вибери «Чорна», потім «Системна», і вночі сторінки будуть чорними.</string>
+    <string name="d_override_hist_info">Що Prism зберігає на цьому комп\'ютері з того, що ти слухаєш і шукаєш, і що він передає в твою історію YouTube Music після входу.</string>
+    <string name="d_override_tune_familiar_new_info">Спирається на твою історію на цьому комп\'ютері, тож точно: пісні, які ти слухав, проти тих, які не слухав. Ближче до «Знайомого» в радіо додається й твоя власна музика.</string>
+    <string name="d_override_tune_radios_info">Для кожного радіо й для автовідтворення. Посередині радіо грає як є. Кожен повзунок враховує лише те, що Prism знає про пісню, і пісня, про яку він нічого не знає, не зсувається.</string>
+    <string name="d_override_artist_show_info">Ти й цей виконавець: твоє перше прослуховування, прослуховування, час і головна пісня, пораховано на цьому комп\'ютері. Головне для тебе: його найкращі пісні з урахуванням того, що ти слухаєш. Пісні, що тобі сподобалися: його пісні, які тобі сподобалися, якщо такі є. Біографія з Вікіпедії: коротка біографія твоєю мовою, коли Prism певен, що це саме він.</string>
+    <string name="d_override_drag_section_info">Тягни розділ за ручку, щоб перемістити; клацни, щоб показати чи сховати.</string>
+    <string name="d_override_speed_dial_ytm_info">«Швидкий набір» починається з плиток YouTube Music і доповнюється тим, що ти найчастіше слухаєш на цьому комп\'ютері. Коли ввімкнено, залишаються лише плитки YouTube Music. Якщо в YouTube Music їх немає (ти не ввійшов або офлайн), твої все одно показуються.</string>
+    <string name="d_override_speed_dial_plays_first_info">YouTube надсилає в Prism плитки зі свого сайту. Вони відрізняються від плиток у застосунку й не завжди відповідають тому, що ти слухаєш. Якщо ввімкнено, спершу йде те, що ти найчастіше слухав на цьому комп\'ютері за останні три місяці, а решту заповнюють плитки YouTube.</string>
+    <string name="d_override_pick_plays_similar">Клацання відтворює пісню, а потім схожі на неї</string>
+    <string name="d_override_pick_plays_quick_picks">Клацання відтворює «Швидкий вибір» по порядку, починаючи з неї</string>
+    <string name="d_override_last_album_info">Альбом, який ти слухав останнім (або твій Rewind у грудні), під привітанням Головної. Клацни, щоб відкрити.</string>
+    <string name="d_override_sidebar_items_info">Познач до %1$s пунктів і перетягуй, щоб перемістити; клацни по назві, щоб перейменувати. Залиш Головну, Бібліотеку або Налаштування, щоб Налаштування завжди були доступні.</string>
+    <string name="d_override_romanize_info">Корейська, японська, російська й грецька записуються латиницею на цьому комп\'ютері (слово за словом у караоке); інші системи письма — через Google Translate, куди надсилається лише текст пісні.</string>
+    <string name="d_override_lyrics_offset_info">Зсуває текст усіх пісень трохи раніше або пізніше, понад власну синхронізацію пісні. Для колонок чи навушників, що видають звук із затримкою, щоб слова знову спалахували разом із голосом. Змінюється одразу, і для пісні, що грає.</string>
+    <string name="d_override_lyrics_source_button_info">Кнопка, що показує, звідки взято текст; клацни, щоб вибрати інше джерело.</string>
+    <string name="d_override_system_language">Мова Windows</string>
+    <string name="d_override_text_size_info">Поверх розміру тексту, заданого в Windows.</string>
+    <string name="d_override_controls_style_info">Власні Prism, підсвічені твоїм світлом, або як у Prism 1.6: класичні елементи у твоєму акценті.</string>
+    <string name="d_override_video_crop_info">Зображення відео з YouTube широкі, з чорними смугами згори й знизу. Коли ввімкнено, Prism обрізає смуги й використовує середину зображення як квадратну обкладинку: у плеєрі та списках.</string>
+    <string name="d_override_sound_output_not_responding">Навушники чи колонка не відповідають. Спробуй підключити їх знову або вибери інший пристрій виведення</string>
+
+    <!-- Tray, window chrome, theme menu & mini player -->
+    <string name="d_open_prism">Відкрити Prism</string>
+    <string name="d_mini_player">Мініплеєр</string>
+    <string name="d_quit">Вийти</string>
+    <string name="d_forward">Вперед</string>
+    <string name="d_switch_to_light">Увімкнути світлу тему</string>
+    <string name="d_switch_to_dark">Увімкнути темну тему</string>
+    <string name="d_minimize">Згорнути</string>
+    <string name="d_maximize">Розгорнути</string>
+    <string name="d_same_as_windows">Як у Windows</string>
+    <string name="d_reset_look">Скинути вигляд</string>
+    <string name="d_apply">Застосувати</string>
+    <string name="d_theme_and_looks">Тема і Стилі</string>
+    <string name="d_album_cover">Обкладинка альбому</string>
+    <string name="d_cover">Обкладинка</string>
+    <string name="d_pick_a_song_to_play">Вибери пісню</string>
+    <string name="d_repeat_state">Повтор: %1$s</string>
+    <string name="d_prism_mini_player">Мініплеєр Prism</string>
+    <string name="d_close_mini_player">Закрити мініплеєр</string>
+    <string name="d_close_player">Закрити плеєр</string>
+
+    <!-- Update banner (UpdateStrings) -->
+    <string name="d_update_is_out">Вийшов Prism %1$s</string>
+    <string name="d_update_downloading">Завантаження Prism %1$s…</string>
+    <string name="d_update_downloading_percent">Завантаження Prism %1$s… %2$d%%</string>
+    <string name="d_update_installing">Відкриваємо інсталятор. Prism закриється, щоб оновитися.</string>
+
+    <!-- About page (AboutStrings) -->
+    <string name="d_about_prism">Про Prism</string>
+    <string name="d_about_version">Версія %1$s</string>
+    <string name="d_about_version_preview">Версія %1$s (попередня)</string>
+    <string name="d_about_free_software">Prism — вільне програмне забезпечення за ліцензією GNU General Public License версії 3 або новішої. Ти можеш використовувати, вивчати, поширювати й змінювати його; копії та змінені версії мають залишатися під тією самою ліцензією, разом із вихідним кодом.</string>
+    <string name="d_about_source_code">Вихідний код</string>
+    <string name="d_about_gpl_3">GNU GPL 3.0</string>
+    <string name="d_about_prisms_license">Ліцензія Prism</string>
+    <string name="d_about_built_with">Створено з</string>
+    <string name="d_about_click_one">Клацни будь-який, щоб прочитати ліцензію.</string>
+    <string name="d_about_project_page">Сторінка проєкту</string>
+
+    <!-- Sign-in & Prism Connect (SignInStrings) -->
+    <string name="d_signin_title">Перенеси свій YouTube Music</string>
+    <string name="d_signin_intro">Твої вподобання, плейлисти й історія. Вхід залишається на цьому комп\'ютері, захищений для твого облікового запису Windows; у Prism немає сервера.</string>
+    <string name="d_signin_from_phone">З телефона</string>
+    <string name="d_signin_from_phone_how_2">Відскануй це камерою телефона й відкрий у Prism. Так цей комп’ютер під’єднається для синхронізації, а вхід на ньому виконається, якщо на твоєму телефоні виконано вхід.</string>
+    <string name="d_signin_or_enter">Код %1$s</string>
+    <string name="d_signin_link">Або відкрий це посилання на телефоні:</string>
+    <string name="d_signin_phone_version">На телефоні потрібна версія Prism, яка вміє надсилати вхід на комп\'ютер.</string>
+    <string name="d_signin_no_network">Цей комп\'ютер не в мережі, доступній телефону. Скористайся файлом резервної копії.</string>
+    <string name="d_signin_port_busy">Prism не зміг тут чекати на телефон. Скористайся файлом резервної копії.</string>
+    <string name="d_signin_waiting">Очікування телефона…</string>
+    <string name="d_signin_paired_with">Підключено до %1$s. Чекаємо на вхід…</string>
+    <string name="d_signin_paired_sync">Під’єднано до %1$s для синхронізації. Щоб теж увійти, відскануйте QR-код телефоном, на якому виконано вхід.</string>
+    <string name="d_signin_from_backup">З файлу резервної копії</string>
+    <string name="d_signin_from_backup_how">Вибери резервну копію, зроблену на телефоні (Налаштування › Резервна копія й про застосунок, із позначеними Акаунтами). З неї береться лише вхід.</string>
+    <string name="d_signin_choose_file">Вибрати файл</string>
+    <string name="d_signin_pick_title">Вибери резервну копію Prism</string>
+    <string name="d_signin_no_sign_in">У цій резервній копії немає входу</string>
+    <string name="d_signin_not_a_backup">Це не резервна копія Prism</string>
+    <string name="d_signin_could_not_save">Prism не зміг зберегти вхід на цьому комп\'ютері</string>
+    <string name="d_signin_signed_in">Вхід виконано</string>
+    <string name="d_signin_signed_in_as">Вхід виконано як %1$s</string>
+    <string name="d_signin_sign_out_note">Вихід видаляє вхід із цього комп\'ютера.</string>
+    <string name="d_signin_sign_out_and_forget">Вийти й забути телефони</string>
+    <string name="d_signin_sign_out_failed">Prism не зміг видалити файл входу, тому наступного разу вхід знову буде виконано. Перезапусти Prism і вийди ще раз.</string>
+    <string name="d_signin_link_stopped">Prism перестав чекати на телефон. Відкрий «Увійти» знову або скористайся файлом резервної копії.</string>
+    <string name="d_signin_paired_phones">Підключені телефони</string>
+    <string name="d_signin_paired_phones_note">Ці телефони можуть надіслати сюди свій вхід, поки ця сторінка відкрита. Забудь ті, якими більше не користуєшся.</string>
+    <string name="d_signin_forget">Забути</string>
+    <string name="d_signin_switch_title">Змінити акаунт?</string>
+    <string name="d_signin_switch_ask">%1$s хоче увійти на цьому комп\'ютері як %2$s замість %3$s.</string>
+    <string name="d_signin_switch_no">Залишити поточний</string>
+    <string name="d_signin_another_account">інший акаунт</string>
+    <string name="d_signin_phone_too_old">Щоб увійти на цьому комп\'ютері, спершу онови Prism на телефоні</string>
+    <string name="d_signin_only_sign_in">Цей комп\'ютер приймає лише вхід</string>
+    <string name="d_signin_not_pairing">%1$s зараз не підключає: відкрий «Увійти» на комп\'ютері</string>
+    <string name="d_signin_too_many_tries">Забагато спроб підключення. Зачекай хвилину</string>
+    <string name="d_signin_code_didnt_match">Код не збігся. Спробуй ще раз</string>
+    <string name="d_signin_not_paired_any_more">%1$s більше не підключено до %2$s</string>
+    <string name="d_signin_signed_in_from">Вхід виконано з %1$s</string>
+    <string name="d_signin_only_phone">Увійти на цьому комп\'ютері можна лише з телефона</string>
+    <string name="d_signin_pairing_busy">Зараз підключається інший телефон. Спробуй за мить</string>
+    <string name="d_signin_switch_declined">Цей комп\'ютер залишив акаунт, у який уже виконано вхід</string>
+
+    <!-- Bring library & startup notices (BringLibraryStrings) -->
+    <string name="d_bring_title">Перенеси бібліотеку з телефона</string>
+    <string name="d_bring_how">Твої прослуховування, вподобання й власні плейлисти Prism із резервної копії телефона. На телефоні: Налаштування › Резервна копія й про застосунок, із позначеним пунктом «Історія слухання й Replay». Твій акаунт YouTube Music не змінюється.</string>
+    <string name="d_bring_choose">Вибрати файл резервної копії</string>
+    <string name="d_bring_working">Переносимо бібліотеку…</string>
+    <string name="d_bring_done">Готово: %1$s і %2$s тепер тут.</string>
+    <string name="d_bring_kept">Попередню бібліотеку цього комп\'ютера збережено в %1$s.</string>
+    <string name="d_bring_ask_title">Замінити бібліотеку на цьому комп\'ютері?</string>
+    <string name="d_bring_ask_text">На цьому комп\'ютері вже є власні прослуховування чи вподобання. Їх замінить бібліотека телефона; копія бібліотеки комп\'ютера збережеться, тож нічого не втратиться.</string>
+    <string name="d_bring_replace">Замінити</string>
+    <string name="d_bring_no_library">У цій резервній копії немає бібліотеки. Зроби її знову з позначеним пунктом «Історія слухання й Replay».</string>
+    <string name="d_bring_failed">Не вдалося перенести бібліотеку. Нічого не змінилося.</string>
+    <string name="d_bring_no_database">Зараз Prism не може зберігати бібліотеку, тож переносити її нікуди.</string>
+    <string name="d_bring_too_new">Твоя бібліотека на цьому комп\'ютері — з новішої версії Prism. Онови Prism, щоб відкрити її. До того часу Prism грає як зазвичай, але нічого нового не зберігає; бібліотека лишається як є.</string>
+    <string name="d_bring_unreadable">Prism не зміг відкрити твою бібліотеку на цьому комп\'ютері, тож поки нічого нового не зберігає. Твій файл лишається як є.</string>
+
+    <!-- Library actions & song/playlist menus -->
+    <string name="d_lib_couldnt_sync_like">Не вдалося синхронізувати вподобання: %1$s</string>
+    <plurals name="d_lib_not_on_youtube">
+        <item quantity="one">%1$d вподобання ще не в YouTube Music. У Prism воно лишається.</item>
+        <item quantity="few">%1$d вподобання ще не в YouTube Music. У Prism вони лишаються.</item>
+        <item quantity="many">%1$d вподобань ще не в YouTube Music. У Prism вони лишаються.</item>
+        <item quantity="other">%1$d вподобання ще не в YouTube Music. У Prism вони лишаються.</item>
+    </plurals>
+    <string name="d_lib_added_to_playlist">Додано до плейлиста</string>
+    <string name="d_lib_already_in_playlist">Уже є в плейлисті</string>
+    <string name="d_lib_couldnt_add_to_playlist">Не вдалося додати до плейлиста</string>
+    <string name="d_lib_enter_playlist_name">Введи назву плейлиста</string>
+    <string name="d_lib_playlist_created">Плейлист створено</string>
+    <string name="d_lib_couldnt_create_playlist">Не вдалося створити плейлист</string>
+    <string name="d_lib_removed_from_playlist">Видалено з плейлиста</string>
+    <string name="d_lib_couldnt_remove_from_playlist">Не вдалося видалити з плейлиста</string>
+    <string name="d_lib_playlist_renamed">Плейлист перейменовано</string>
+    <string name="d_lib_couldnt_rename_playlist">Не вдалося перейменувати плейлист</string>
+    <string name="d_lib_playlist_deleted">Плейлист видалено</string>
+    <string name="d_lib_couldnt_delete_playlist">Не вдалося видалити плейлист</string>
+    <string name="d_song_menu_more_options">Інші дії: %1$s</string>
+    <string name="d_song_menu_add_to_playlist_ellipsis">Додати до плейлиста…</string>
+    <string name="d_song_menu_sign_in_to_add">Увійди, щоб додати до плейлиста</string>
+    <string name="d_song_menu_remove_from_playlist">Видалити з цього плейлиста</string>
+    <string name="d_song_menu_sign_in_to_remove">Увійди, щоб видалити</string>
+    <string name="d_playlist_no_playlists_yet">Плейлистів поки немає.</string>
+    <string name="d_playlist_name_label">Назва плейлиста</string>
+    <string name="d_playlist_adds_song">Додасть «%1$s»</string>
+    <string name="d_playlist_rename_title">Перейменувати плейлист</string>
+    <string name="d_playlist_delete_confirm">Видалити «%1$s» з бібліотеки YouTube Music? Це не можна скасувати.</string>
+    <string name="d_playlist_options">Дії з плейлистом</string>
+    <string name="d_playlist_sign_in_to_rename">Увійди, щоб перейменувати</string>
+    <string name="d_playlist_sign_in_to_delete">Увійди, щоб видалити</string>
+
+    <!-- Common & desktop screens -->
+    <string name="d_ok">ОК</string>
+    <string name="d_retry">Повторити</string>
+    <string name="d_related">Схоже</string>
+    <string name="d_loading">Завантаження…</string>
+    <string name="d_loading_named">Завантаження: %1$s…</string>
+    <string name="d_replay_subtitle">Статистика слухання з усіх твоїх пристроїв</string>
+    <string name="d_home_shortcuts_hint">Пробіл — грати/пауза · Ctrl → наступна · Ctrl L текст</string>
+    <string name="d_home_loading">Завантажуємо Головну…</string>
+    <string name="d_home_error">Не вдалося завантажити Головну</string>
+    <string name="d_home_empty_title">На Головній поки нічого немає</string>
+    <string name="d_home_empty_subtitle">Знайди музику в «Огляді» або «Пошуку».</string>
+    <string name="d_coming_soon_search">Незабаром. А поки шукай пісні й додавай їх у чергу через «Пошук» (Ctrl K).</string>
+    <string name="d_explore_loading">Завантажуємо Огляд…</string>
+    <string name="d_explore_error">Не вдалося завантажити Огляд</string>
+    <string name="d_explore_empty_title">Зараз нічого переглянути</string>
+    <string name="d_explore_empty_subtitle">Спробуй ще раз за мить.</string>
+    <string name="d_explore_category_error">Не вдалося завантажити категорію</string>
+    <string name="d_library_sign_in_title">Увійди, щоб побачити бібліотеку</string>
+    <string name="d_library_sign_in_subtitle">Після входу тут з\'являться твої плейлисти, альбоми, виконавці та вподобані пісні.</string>
+    <string name="d_library_loading">Завантажуємо бібліотеку…</string>
+    <string name="d_library_error">Не вдалося завантажити бібліотеку</string>
+    <string name="d_library_empty_title">Твоя бібліотека порожня</string>
+    <string name="d_library_empty_subtitle">Вподобай пісні або збережи альбоми та плейлисти, щоб бачити їх тут.</string>
+    <string name="d_library_tab_empty">У розділі «%1$s» порожньо</string>
+    <string name="d_artist_loading">Завантажуємо виконавця…</string>
+    <string name="d_artist_error">Не вдалося завантажити виконавця</string>
+    <string name="d_artist_not_found">Виконавця не знайдено</string>
+    <string name="d_artist_empty">Для цього виконавця нічого немає</string>
+    <string name="d_collection_album_error">Не вдалося завантажити альбом</string>
+    <string name="d_collection_playlist_error">Не вдалося завантажити плейлист</string>
+    <string name="d_collection_album_not_found">Альбом не знайдено</string>
+    <string name="d_collection_playlist_empty">Плейлист порожній</string>
+    <string name="d_collection_album_no_tracks">Треки не вказано</string>
+    <string name="d_collection_playlist_no_tracks">У цьому плейлисті немає треків</string>
+    <string name="d_mix_fallback">мікс</string>
+    <string name="d_mix_gone_title">Цього міксу вже немає</string>
+    <string name="d_mix_gone_subtitle">«Створено для тебе» щодня збирає нові мікси.</string>
+    <string name="d_search_results_for">Результати для «%1$s»</string>
+    <string name="d_search_hint">Пиши в полі пошуку на бічній панелі (Ctrl K), щоб шукати пісні, альбоми, виконавців і плейлисти.</string>
+    <string name="d_search_searching">Шукаємо в YouTube Music…</string>
+    <string name="d_search_failed">Пошук не вдався</string>
+    <string name="d_search_no_results">Нічого не знайдено.</string>
+    <string name="d_search_unreachable">Не вдалося з\'єднатися з YouTube Music</string>
+    <string name="d_player_queue_hint">Додай пісню в чергу з «Пошуку»</string>
+    <string name="d_player_up_next_count">ДАЛІ В ЧЕРЗІ · %1$d</string>
+    <string name="d_player_related_none">Нічого схожого на цю пісню не знайдено</string>
+    <string name="d_player_no_track">Трек не вибрано.</string>
+    <string name="d_player_queue_empty">Черга порожня</string>
+    <string name="d_player_drag_reorder">Перетягни, щоб змінити порядок</string>
+    <string name="d_player_remove_from_queue">Видалити з черги</string>
+    <string name="d_lyrics_loading">Завантажуємо текст...</string>
+    <string name="d_lyrics_none">Для цієї пісні немає тексту</string>
+    <string name="d_lyrics_romanize">Латиницею</string>
+    <string name="d_lyrics_word_synced">По словах</string>
+    <string name="d_lyrics_synced">Синхронізований</string>
+    <string name="d_lyrics_plain">Звичайний</string>
+    <string name="d_lyrics_embedded">Вбудований</string>
+    <string name="d_lyrics_synced_by_you">Синхронізовано тобою</string>
+    <string name="d_eq_correction_info">Кожен звуковий пристрій має власну корекцію, яка діє щоразу, коли Windows відтворює Prism через нього. Корекції взято з проєкту AutoEq (Jaakko Pasanen, ліцензія MIT) за вимірюваннями oratory1990, crinacle та інших. На GitHub шукається лише назва навушників.</string>
+    <!-- desktop/extras1 -->
+    <string name="d_lastfm">Last.fm</string>
+    <string name="d_lastfm_waiting">Дозволь Prism на сторінці Last.fm у браузері… Натисни, щоб більше не чекати.</string>
+    <string name="d_lastfm_failed">Last.fm не підключився. Натисни, щоб спробувати ще раз.</string>
+    <string name="d_discord_no_app">Чекаємо на застосунок Discord</string>
+    <string name="d_discord_info">Твій профіль у Discord показує пісню і скільки вона вже грає, через застосунок Discord, відкритий на цьому комп\'ютері. У Prism немає входу в Discord. Поки це ввімкнено, назви пісень і виконавці йдуть до Discord, поки ти слухаєш.</string>
+    <!-- desktop/replay -->
+    <string name="d_rewind_ready_text">Твій рік у музиці: твої найкращі пісні, виконавці та інше, зроблено на цьому комп\'ютері.</string>
+    <string name="d_share_save">Зберегти як зображення…</string>
+    <string name="d_share_copy">Копіювати зображення</string>
+    <string name="d_share_saved">Збережено: %1$s</string>
+    <string name="d_share_copied">Зображення скопійовано</string>
+    <string name="d_share_failed">Не вдалося створити зображення</string>
+    <string name="d_story_keys">Клацни або натисни →, щоб перейти далі, ← назад, пробіл — пауза, Esc — закрити</string>
+    <!-- desktop/backup -->
+    <string name="d_backup_library_detail">Твої теги, плейлисти Prism, папки й закріплені, виконавці із зірочкою, твої обкладинки та Blend</string>
+    <string name="d_restore_it_holds">Містить: %1$s. На цьому комп\'ютері це буде замінено даними з резервної копії, решта лишиться як є. Потім Prism перезапуститься.</string>
+    <string name="d_restore_open_again">Prism зараз закриється. Відкрий його знову, щоб завершити відновлення.</string>
+    <string name="d_restore_undone">Твою резервну копію не вдалося застосувати, тому нічого не змінилося.</string>
+    <string name="d_imp_subtitle">Зі Spotify і YouTube Music, читається на цьому комп\'ютері</string>
+    <string name="d_imp_row_detail">Зі Spotify або YouTube Music</string>
+    <string name="d_imp_group_info">Перенеси свої прослуховування з вивантаження даних Spotify або історію YouTube Music із Google Takeout. Вони читаються на цьому комп\'ютері й зберігаються окремо від власних прослуховувань Prism.</string>
+    <string name="d_imp_bring_from_info">Spotify: на spotify.com відкрий Обліковий запис → Конфіденційність → Завантажити свої дані. Дані облікового запису приходять за кілька днів (рік прослуховувань), розширена історія стримінгу — до 30 днів (усі прослуховування від початку). Вибери zip, що прийшов, або файли з нього.\n\nYouTube Music: на takeout.google.com вибери YouTube і YouTube Music, тільки історію, у форматі JSON. Вибери zip або watch-history.json.\n\nНічого нікуди не надсилається. Щоб знайти кожну пісню, Prism шукає її так само, як його пошук.</string>
+    <string name="d_imp_spotify_detail">Його вивантаження даних: твої прослуховування</string>
+    <string name="d_imp_brought">Перенесено прослуховувань: %1$s, пісень: %2$s. Prism зіставляє їх зараз.</string>
+    <string name="d_imp_library_on_phone">Його вподобані пісні, плейлисти, альбоми й виконавці поки не переносяться на комп\'ютер. Для них перенеси це вивантаження на телефоні.</string>
+    <string name="d_imp_remove_text">Його прослуховування зникнуть із Replay, Rewind і твоїх міксів.</string>
+    <string name="d_imp_matching_now">Зіставлення: %1$s із %2$s</string>
+    <!-- desktop/lyric-tools -->
+    <!-- Sync these lyrics on a computer (B32): the keys, under the line count. -->
+    <string name="d_sync_keys">Натискай пробіл або Enter на початку кожного рядка. ↑ ↓ — вибір рядка, ← → — зсув (Shift — далі), Alt + ← → — зсув усіх рядків, Backspace — скасувати, P — відтворити чи пауза, Ctrl + S — зберегти. Клацни рядок, щоб увімкнути з нього.</string>
+    <!-- When another song is playing than the one being synced. -->
+    <string name="d_sync_play_this_song">Увімкни цю пісню знову, щоб розставити її рядки.</string>
+    <string name="d_lrclib_saved_note">Збережено на цьому комп\'ютері. Поділитися синхронізованим текстом у LRCLIB, щоб він дістався й іншим?</string>
+    <string name="d_lrclib_failed_kept">Твій синхронізований текст усе одно збережено на цьому комп\'ютері.</string>
+    <!-- Picked lyric lines copied as text (B33). -->
+    <string name="d_lyric_lines_copied">Рядки скопійовано</string>
+    <!-- desktop/finish-m4 -->
+    <!-- Self-test, diagnostics and crash log (B47). -->
+    <string name="d_override_selftest_info">Кілька швидких перевірок одна за одною та підказка, що робити, якщо одна не пройшла. Вони звертаються лише до YouTube і одного сервісу текстів, як і саме відтворення пісні. Результат лишається на цьому комп\'ютері, доки ти його не скопіюєш.</string>
+    <string name="d_override_selftest_fix_online">Підключи цей комп\'ютер до інтернету й перевір знову.</string>
+    <string name="d_override_selftest_fix_solver">Prism не зміг виконати скрипт програвача YouTube на цьому комп\'ютері. Перевір оновлення Prism і спробуй знову.</string>
+    <string name="d_selftest_copy">Копіювати результат</string>
+    <!-- The last crash's row: %1$s is its date and time. -->
+    <string name="d_last_crash_copy">%1$s · клацни, щоб скопіювати подробиці</string>
+    <string name="d_crash_info">Prism неочікувано закрився. Що пішло не так, зберігається на цьому комп\'ютері (лише кілька останніх збоїв). Якщо поділишся цим, наприклад через GitHub, це допоможе виправити. Нічого нікуди не надсилається, якщо ти сам не поділишся.</string>
+    <string name="d_copy_diagnostics">Копіювати діагностику</string>
+    <string name="d_copy_diagnostics_info">Журнал, останні збої та налаштування звуку як текст. Встав їх туди, де повідомляєш про проблему.</string>
+    <string name="d_open_diagnostics_folder">Відкрити теку</string>
+    <string name="d_open_diagnostics_folder_info">Де на цьому комп\'ютері зберігаються журнал і звіти про збої</string>
+    <!-- Customize Home's "Add a section": how to pin an album, playlist or artist on the desktop. -->
+    <string name="d_override_to_pin_section">Щоб закріпити альбом або плейлист як розділ: відкрий його сторінку й клацни «Закріпити на Головній».</string>
+    <!-- desktop/spotify-uploads -->
+    <!-- Spotify with your own developer app (B6): the page's words where the phone's say phone or tap. -->
+    <string name="d_spot_about">Офіційний Web API Spotify через застосунок розробника, який ти створюєш для себе в панелі Spotify. Spotify дозволяє застосунку розробника в Development Mode до 5 користувачів і вимагає, щоб його власник мав Spotify Premium; твій — лише для тебе. Ти входиш на власній сторінці Spotify у браузері, тож Prism ніколи не бачить твого пароля, а доступ зберігає лише на цьому комп\'ютері, зашифрованим для твого облікового запису Windows, ніколи в резервних копіях. Ніщо нікуди не йде, крім Spotify і, щоб знайти кожну пісню, пошуку YouTube Music.</string>
+    <string name="d_spot_step_2">2. Клацни Create app. Дай йому будь-яку назву й опис (наприклад, \"My Prism\"). Вебсайт можна лишити порожнім.</string>
+    <string name="d_spot_step_3">3. У розділі Redirect URIs додай точно цю адресу (клацни Копіювати), потім клацни Add. Якщо твій застосунок уже працює з Prism на телефоні, адреса вже там є: той самий застосунок і адреса працюють на обох пристроях.</string>
+    <string name="d_spot_step_4">4. У розділі \"Which API/SDKs are you planning to use?\" познач Web API. Погодься з умовами Spotify і клацни Save.</string>
+    <string name="d_spot_step_6">6. Встав Client ID сюди й клацни Підключити. Spotify попросить погодитися в браузері; після цього вкладку можна закрити.</string>
+    <string name="d_spot_browser_done">Spotify відповів. Можеш закрити цю вкладку й повернутися в Prism.</string>
+    <string name="d_spot_no_browser">Prism не зміг відкрити браузер. Спробуй ще раз.</string>
+    <string name="d_spot_keep_in_step_sub">Перечитуються під час відкриття й раз на день</string>
+    <string name="d_spot_keep_in_step_info">Коли ти відкриваєш один із них, Prism питає Spotify, чи він змінився, і якщо так, читає його знову. У будь-якому разі всі вони перечитуються раз на день, доки Prism відкритий.</string>
+    <!-- Under the switches: what the phone has that this computer doesn't yet. -->
+    <string name="d_spot_later">Улюблені треки в обидва боки, Недавні прослуховування та Топ пісень і виконавців працюють на телефоні. На комп\'ютері вони з\'являться пізніше.</string>
+    <!-- Uploads (B9): the page's drop line. -->
+    <string name="d_uploads_drop">Або перетягни сюди музичний файл: MP3, M4A, WMA, FLAC чи OGG</string>
+    <!-- desktop/podcasts-smart -->
+    <string name="d_podcasts_loading">Завантаження подкастів…</string>
+    <string name="d_podcasts_error">Не вдалося завантажити подкасти</string>
+    <string name="d_podcasts_searching">Пошук подкастів…</string>
+    <string name="d_episode_mark_played">Позначити як прослуханий</string>
+    <string name="d_episode_mark_unplayed">Позначити як непрослуханий</string>
+    <string name="d_episode_forget_progress">Скинути прогрес</string>
+    <string name="d_smart_unmeasured_note">У %1$d пісень ще не збережено темп, тональність або енергійність (аналіз звуку з\'явиться пізніше).</string>
+    <string name="d_smart_days">Дні</string>
+    <string name="d_tag_delete_confirm">Видалити тег «%1$s» з усіх пісень?</string>
+    <!-- desktop/finish-m9 -->
+    <string name="d_open_files_not_ready">Локальні музичні файли поки що не можна відкрити.</string>
+    <string name="d_link_opening">Відкриваю посилання…</string>
+    <string name="d_link_invalid">Не вдалося відкрити це посилання.</string>
+    <string name="d_blend_subtitle">Плейлист із двох смаків. Нехай друг відскануює твій QR-код на телефоні або встав сюди його код.</string>
+    <string name="d_blend_copy_code">Скопіювати мій код</string>
+    <string name="d_blend_paste_hint">Встав код PRISMBLEND1:</string>
+    <string name="d_tour_step_search">Шукай будь-яку пісню або натисни Ctrl+K будь-коли.</string>
+    <string name="d_tour_step_player">Натисни на панель плеєра, щоб відкрити повний текст пісні та чергу.</string>
+    <string name="d_tour_step_library">Відкрий «Бібліотеку»: там пісні, що сподобалися, плейлисти, подкасти та Blend.</string>
+    <string name="d_tour_step_settings">Відкрий «Налаштування», щоб вибрати стиль, налаштувати звук або прочитати посібник.</string>
+    <string name="d_guide_playing_body">Пробіл — відтворення й пауза, Ctrl+Вліво/Вправо — перемикання пісень, Ctrl+Вгору/Вниз — гучність, Ctrl+M — мініплеєр.</string>
+    <string name="d_guide_lyrics_body">Ctrl+L відкриває текст на весь екран і чергу, а Ctrl+Shift+A — спокійний фоновий екран (Esc закриває його).</string>
+    <string name="d_guide_library_body">Пісні, що сподобалися, і плейлисти синхронізуються з YouTube Music. У «Бібліотеці» використовуй Blend, щоб змішати смаки з другом через QR-код або вставлений код.</string>
+    <string name="d_guide_looks_body">Налаштовуй кольори, скло, фони й шрифти в «Налаштування» → «Стилі» або встав код стилю з телефона.</string>
+    <string name="d_guide_links_title">Посилання та файли</string>
+    <string name="d_guide_links_body">Встав або перетягни в Prism будь-яке посилання YouTube Music, YouTube чи prism://, і воно одразу відкриється.</string>
+    <string name="d_whats_new_intro">Що нового в Prism Desktop %1$s.</string>
+    <string name="d_whats_new_ambient">Фоновий екран: велика обкладинка, годинник і текст пісні наживо. Відкривається з меню плеєра або за Ctrl+Shift+A.</string>
+    <string name="d_whats_new_links">Посилання YouTube Music і prism:// відкриваються, якщо вставити їх у пошук або перетягнути на вікно.</string>
+    <string name="d_whats_new_blend">Blend: поділися своїм смаком як QR-кодом для телефона друга або встав його код у «Бібліотека» → Blend.</string>
+    <!-- desktop/sing -->
+    <string name="d_mb_download_mb_on_this_computer">Завантаження %1$s МБ, на цьому комп\'ютері %2$s МБ</string>
+    <string name="d_sing_separates_each_song_s_voice">«Спів» відокремлює голос кожної пісні від музики просто на цьому комп\'ютері, без сервера. Потрібне одноразове завантаження: %1$s.</string>
+    <string name="d_sing_quick_slow">Цей комп\'ютер надто повільний для повного розділення, тому «Спів» використовує швидкий спосіб: прибирає те, що звучить посередині міксу, де зазвичай голос. Виходить не так чисто, а моно-пісня залишається як є.</string>
+    <string name="d_on_this_computer_click_to_remove">На цьому комп\'ютері, %1$s · натисни, щоб видалити</string>
+    <string name="d_takes_the_singer_s_voice_out">Прибирає голос співака з пісень на цьому комп\'ютері, для караоке. Завантажується один раз.</string>
+    <string name="d_the_playing_song_and_the_next">Пісня, що грає, і наступна розділяються у фоні, навіть коли «Спів» вимкнено. Поки грає музика, процесор навантажується сильніше.</string>
+    <string name="d_mic_blocked">Windows не пускає програми до мікрофона. Увімкни «Дозволити класичним програмам доступ до мікрофона» в параметрах конфіденційності Windows і спробуй ще раз.</string>
+    <string name="d_mic_busy">Мікрофон зайнятий іншою програмою. Закрий її й спробуй ще раз.</string>
+    <string name="d_mic_silent">Prism чує лише тишу. Можливо, Windows не пускає програми до мікрофона: перевір «Дозволити класичним програмам доступ до мікрофона» в параметрах конфіденційності Windows.</string>
+    <string name="d_open_mic_settings">Відкрити налаштування мікрофона</string>
+    <string name="d_recognize_kept">Її знайдуть, коли Prism наступного разу вийде в мережу. Вона з\'явиться в розділі «Розпізнане».</string>
+    <string name="d_recognize_hint">Розпізнати пісню, що грає поруч</string>
+    <!-- desktop/devices -->
+    <string name="d_this_computer">Цей комп\'ютер</string>
+    <string name="d_remote_search_no_answer">Пошук не відповів. Спробуй ще раз.</string>
+    <string name="d_connect_sign_in_there">Щоб увійти на цьому комп\'ютері, відкрий на іншому пристрої «Увійти» і виконай з\'єднання звідти.</string>
+    <string name="d_find_devices">Знайти колонки, телевізори й інші Prism</string>
+    <string name="d_find_devices_info">Шукає в домашній мережі колонки, телевізори, Chromecast та інші пристрої з Prism. Windows може один раз запитати, чи можна Prism користуватися мережею.</string>
+    <string name="d_move_to">Перенести на %1$s</string>
+    <string name="d_type_the_code_shown">Введи шестизначний код, який там показано.</string>
+    <string name="d_prism_tv">Prism TV</string>
+    <!-- desktop/spotify-web -->
+    <string name="d_spot_signin_no_browser">Для входу потрібен Microsoft Edge або Google Chrome на цьому комп\'ютері.</string>
+    <string name="d_spot_signin_window">Сторінка входу Spotify відкривається в окремому маленькому вікні. Воно закриється саме, щойно ти ввійдеш.</string>
+    <string name="d_spot_signin_waiting">Увійди в Spotify у вікні, що відкрилося…</string>
+    <string name="d_spot_signin_on_computer">Твій вхід зберігається лише на цьому комп\'ютері, захищений для твого облікового запису Windows, і ніколи не потрапляє в резервні копії.</string>
+    <string name="d_spot_session_about">Ти ввійшов на сторінці самого Spotify. Вхід зберігається лише на цьому комп\'ютері, захищений для твого облікового запису Windows, і ніколи не потрапляє в резервні копії. Prism читає тільки твої пісні, що сподобалися, і плейлисти. У Spotify нічого не змінюється.</string>
+    <string name="d_spot_session_playlists_info">Твої плейлисти Spotify з\'являються в «Бібліотеці» з позначкою Spotify і грають через знайдені відповідники в YouTube Music, у порядку Spotify. Пісні зіставляються один раз і запам\'ятовуються. Якщо вимкнути, вони зникнуть із «Бібліотеки».</string>
+    <string name="d_spot_session_likes_info">Твої пісні, що сподобалися, зі Spotify з\'являються в «Бібліотеці» як плейлист із позначкою Spotify і грають через відповідники в YouTube Music. У Spotify нічого не записується, а твої вподобання в Prism залишаються як є.</string>
+    <string name="d_spot_session_followed_info">Увімк.: плейлисти, на які ти підписаний у Spotify, самі потрапляють у «Бібліотеку» (перші 50) і оновлюються. Вимк.: потрапляють лише твої власні плейлисти.</string>
+    <string name="d_spot_session_later">Для нещодавніх прослуховувань і топу пісень та виконавців потрібна твоя власна програма розробника: Spotify не віддає їх за такого входу.</string>
+    <string name="d_spot_session_subtitle">Вхід на сторінці самого Spotify · лише читання</string>
+    <string name="d_imp_library_comes">Пісні, що сподобалися (нових: %1$s), і плейлисти (нових: %2$s) зі Spotify потрапляють у «Бібліотеку» як списки Spotify і заповнюються в міру пошуку пісень. Альбоми й виконавці поки що не переносяться на комп\'ютер.</string>
+    <string name="d_spot_download_subtitle">З архіву твоїх даних Spotify</string>
+    <!-- desktop/offline -->
+    <string name="d_offline_out_of_space">На цьому комп\'ютері закінчилося місце</string>
+    <string name="d_offline_was_offline">Цей комп\'ютер був не в мережі</string>
+    <string name="d_offline_saved_in">Збережено в %1$s</string>
+    <string name="d_offline_downloads_empty">Завантажені пісні грають тут без інтернету.</string>
+    <string name="d_offline_pick_folder">Вибери папку для завантажень</string>
+    <string name="d_offline_tile_downloads">Пісні на цьому комп\'ютері</string>
+    <string name="d_offline_smart_info">Єдине місце для музики на цьому комп\'ютері: пісні, завантажені наперед, залишаються, а ті, які ти, найімовірніше, увімкнеш далі, завантажуються заздалегідь потроху. Коли місце закінчується, його звільняють пісні, до яких ти повернешся найрідше. Усе запам\'ятовується на цьому комп\'ютері за тим, що ти слухаєш, дослуховуєш, пропускаєш і вподобуєш.</string>
+    <string name="d_offline_space_info">Місця приблизно на %1$s пісень · зайнято %2$s · вільно %3$s на цьому комп\'ютері</string>
+    <string name="d_offline_not_here">Ти не в мережі, а цього немає на цьому комп\'ютері</string>
+    <string name="d_offline_own_files_info">Пісні, які в тебе є як файли MP3, AAC (.m4a) або Ogg/Opus у твоїх папках із музикою («Бібліотека» → «Локальні файли»), грають із твого файла, а не з потоку. Prism використовує файл, лише якщо певен, що це та сама пісня (та сама назва, виконавець і тривалість), і лише якщо він не гірший за потік: за бітрейту нижче 128 кбіт/с (96 для Opus) або частоти нижче 44,1 кГц грає потік. Файл без втрат тієї самої пісні має пріоритет. Твої файли ніколи не змінюються, не переміщуються й не видаляються.</string>
+    <string name="d_offline_lossless_files">Грати твої файли без втрат</string>
+    <string name="d_offline_lossless_files_info">Відповідні файли FLAC, ALAC і WAV у твоїх папках із музикою («Бібліотека» → «Локальні файли») грають замість потоку, у повній якості.</string>
+    <string name="d_offline_tile_local">Пісні у твоїх папках</string>
+    <string name="d_offline_pick_music_folder">Вибери папку з музикою</string>
+    <string name="d_offline_add_folder">Додати папку</string>
+    <string name="d_offline_remove_folder">Прибрати цю папку (файли залишаться)</string>
+    <string name="d_offline_local_empty">Додай папку з музикою: її пісні з\'являться тут і гратимуть із цього комп\'ютера.</string>
+    <string name="d_offline_nothing_to_play">Prism не може відтворити ці файли</string>
+    <string name="d_offline_lyrics_not_saved">Не вдалося зберегти текст у цей файл. Можливо, він відтворюється або відкритий в іншій програмі.</string>
+    <string name="d_offline_size_gb">%1$s GB</string>
+    <string name="d_offline_size_mb">%1$s MB</string>
+    <!-- /desktop/offline -->
+    <!-- desktop/sound -->
+    <string name="d_sound_seconds">%1$s s</string>
+    <!-- /desktop/sound -->
+    <!-- Phone/desktop sync (plan-sync.md, section Q) -->
+    <string name="d_sync_bringing">Переносимо ваш Prism…</string>
+    <string name="d_sync_here">Плейлисти, оформлення й Replay з телефона вже тут</string>
+    <string name="d_sync_failed">Не вдалося перенести ваш Prism: %1$s</string>
+    <string name="d_sync_scan">Відскануйте цей QR-код камерою телефона</string>
+    <string name="d_sync_typed">Не вдається відсканувати? На телефоні натисніть «%1$s» і введіть %2$s та %3$s.</string>
+    <string name="d_whats_new_sync_2">Відскануйте тут QR-код камерою телефона: Prism перенесе ваші плейлисти, оформлення й Replay, а в одній мережі Wi-Fi вони лишаються синхронними. Це в розділі %1$s.</string>
+    <string name="d_sync_too_long">Це тривало надто довго. Перевірте, що телефон у тій самій мережі Wi-Fi і Prism відкритий.</string>
+    <string name="d_sync_not_pairing">%1$s зараз не з’єднується для синхронізації. Відкрийте на ньому «%2$s» і спробуйте ще раз.</string>
+    <string name="d_sync_sign_in_first">На %1$s не виконано вхід. Натомість відскануйте його QR-код: так він увійде й з’єднається.</string>
+    <string name="d_sync_scan_signed_out_2">Тут не виконано вхід: відскануйте QR-код камерою телефона. Так цей комп’ютер під’єднається для синхронізації, а вхід на ньому виконається, якщо на вашому телефоні виконано вхід.</string>
+    <string name="d_sync_waiting">Очікуємо телефон. Якщо синхронізація скоро не почнеться, відскануйте QR-код знову.</string>
+    <string name="d_sync_mark_failed">Вхід на %1$s виконано, але з’єднання для синхронізації не вдалося зберегти. Відскануйте його QR-код знову.</string>
+    <string name="d_sync_firewall">Windows може запитати, чи може Prism користуватися вашою мережею. Виберіть «Дозволити». Ваша домашня мережа Wi-Fi має мати тип «Приватна мережа» в налаштуваннях Windows.</string>
+</resources>

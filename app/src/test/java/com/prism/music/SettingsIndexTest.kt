@@ -207,4 +207,12 @@ class SettingsIndexTest {
         assertTrue(SettingsIndex.search("eq").any { it.title == "Equalizer" })
         assertTrue(SettingsIndex.search("zzzz").isEmpty())
     }
+
+    /** 1.9.0 settings walk: "AI artists" (what the ⓘ calls them) found nothing but Last.fm's "First artist only". */
+    @Test
+    fun aiArtistsFindsSkipAiMadeSongs() {
+        for (q in listOf("ai artists", "ai channels", "ai list")) {
+            assertTrue(q, SettingsIndex.search(q).any { it.title == "Skip AI-made songs" })
+        }
+    }
 }

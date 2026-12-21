@@ -49,6 +49,8 @@ object Routes {
     const val UPLOADS = "uploads"
     const val SAVED = "saved_while_playing"
     const val EXPLORE = "explore"
+    /** 1.9.0: the swipe feed (preview), full screen, from the card at the top of Explore. */
+    const val FEED = "feed"
     /** Release Radar's page: new albums, singles and EPs from the listener's artists. */
     const val NEW_RELEASES = "new_releases"
     /** "Pick artists you like" (after the welcome screen, or Settings → Home screen → Your artists). */
@@ -77,7 +79,7 @@ object Routes {
     const val DESIGN_GALLERY = "design_gallery"
     /** 1.8.7.6: the people who supported Prism (from Settings → Backup & about → About). */
     const val SUPPORTERS = "supporters"
-    /** 1.8.8: the Guide, every tour card by topic (from Settings → Backup & about, and What's new's "more things"). */
+    /** 1.8.8: the Guide, every tour card by topic (a row of the Settings root, and What's new's "more things"). */
     const val GUIDE = "guide"
     /** One of the Guide's topics ([com.prism.music.ui.tour.TourTopic], by its name in lower case). */
     fun guideTopic(topic: String) = "guide/$topic"

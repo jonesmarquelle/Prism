@@ -1,0 +1,474 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Desktop settings words (DesktopWords) -->
+    <string name="d_sidebar_player_bar">Sidebar at player bar</string>
+    <string name="d_keys_mouse">Mga key at mouse</string>
+    <string name="d_sidebar">Sidebar</string>
+    <string name="d_player_bar">Player bar</string>
+    <string name="d_sidebar_style">Estilo ng sidebar</string>
+    <string name="d_sidebar_labels">Mga label sa sidebar</string>
+    <string name="d_sidebar_items">Mga item sa sidebar</string>
+    <string name="d_sidebar_size">Laki ng sidebar</string>
+    <string name="d_sidebar_fill">Fill ng sidebar</string>
+    <string name="d_sidebar_tint">Sidebar sa kulay ng accent</string>
+    <string name="d_sidebar_icon_color">Kulay ng icon sa sidebar</string>
+    <string name="d_sidebar_mark_hidden">Itago ang marka sa tabi ng nakabukas na page</string>
+    <string name="d_joined">Pagsamahin ang sidebar at player bar</string>
+    <string name="d_player_bar_style">Estilo ng player bar</string>
+    <string name="d_player_bar_buttons">Mga button ng player bar</string>
+    <string name="d_player_bar_progress">Progress sa player bar</string>
+    <string name="d_player_bar_cover">Mas malaking cover sa player bar</string>
+    <string name="d_cover_click">Click sa cover</string>
+    <string name="d_cover_double_click">Double-click sa cover</string>
+    <string name="d_cover_right_click">Right-click sa cover</string>
+    <string name="d_scroll_on_cover">Pag-scroll sa cover</string>
+    <string name="d_side_scroll_left">Pag-scroll pakaliwa sa cover</string>
+    <string name="d_side_scroll_right">Pag-scroll pakanan sa cover</string>
+    <string name="d_bar_scroll_left">Pag-scroll pakaliwa sa player bar</string>
+    <string name="d_bar_scroll_right">Pag-scroll pakanan sa player bar</string>
+    <string name="d_bar_scroll_up">Pag-scroll pataas sa player bar</string>
+    <string name="d_bar_scroll_down">Pag-scroll pababa sa player bar</string>
+    <string name="d_media_buttons">Mga button sa tray at mini player</string>
+    <string name="d_hover_add">Button na Idagdag sa queue kapag nakatapat ang mouse</string>
+    <string name="d_whole_player">Mga mouse action ng cover sa buong player</string>
+    <string name="d_cover_beside_lyrics">I-click ang maliit na cover sa tabi ng lyrics para mag-play o mag-pause</string>
+    <string name="d_keep_playing_in_tray">Ituloy ang tugtog sa tray</string>
+    <string name="d_keep_playing_in_tray_info">Naka-on: kapag isinara ang window, patuloy na tumutugtog ang Prism sa tray sa halip na mag-quit.</string>
+    <string name="d_pause_on_mute">Mag-pause kapag naka-mute ang Windows</string>
+    <string name="d_windows_notification">Mga notification ng Windows para sa mga bagong release</string>
+    <string name="d_full_window_view">Buong-window na view</string>
+    <string name="d_keep_screen_on">Panatilihing bukas ang screen sa full window</string>
+    <string name="d_lyrics_window">Lyrics sa window na nasa ibabaw</string>
+    <string name="d_copy_look_code">Kopyahin ang Look code</string>
+    <string name="d_item_names">Mga pangalan sa sidebar</string>
+    <string name="d_player_bar_progress_color">Kulay ng progress sa player bar</string>
+    <string name="d_every_tab">Bawat tab</string>
+    <string name="d_always_on_top_lyrics_info">Maliit na window na may linyang kinakanta, laging nasa ibabaw ng iba mong window.</string>
+    <string name="d_hue">Hue</string>
+    <string name="d_lightness">Pagkaliwanag</string>
+
+    <!-- Desktop wording overrides for phone-only strings -->
+    <string name="d_override_big_cover_click">Malaking cover; i-click ito para sa mga kontrol</string>
+    <string name="d_override_bars_come_back">Gaya ngayon: bumabalik sila kapag nag-click ka o huminto sa pag-scroll</string>
+    <string name="d_override_immersive_controls">Nasa buong window ang lyrics at queue; mag-click para sa mga kontrol</string>
+    <string name="d_override_lyrics_synced_here">Lyrics na na-sync mo sa computer na ito</string>
+    <string name="d_override_system_volume">Volume ng Windows</string>
+    <string name="d_override_perf_mode_subtitle">Para sa mas mabagal na computer: mas magaan, mas kaunting effect</string>
+    <string name="d_override_double_click_seeks">Nagse-seek ang double-click</string>
+    <string name="d_override_look_keeps">Pinagsasama ng isang Look ang mga kulay, font, icon, background, at itsura ng player at lyrics. Pumili ng isa at sabay-sabay na magbabago ang lahat.</string>
+    <string name="d_override_look_step_go_back">%1$s · i-click para bumalik sa bago nito</string>
+    <string name="d_override_look_step_undo">%1$s · i-click para i-undo</string>
+    <string name="d_override_click_still_changes">Nagpapalit pa rin ng kanta ang isang click</string>
+    <string name="d_override_cover_click_info">Ang ginagawa ng isang click sa cover ng player. Sa Cover layout o sa ibabaw ng full-screen na video, ipinapakita o itinatago pa rin ng click ang mga kontrol.</string>
+    <string name="d_override_mouse_actions_work_info">Kung saan gumagana ang click, double-click at right-click ng cover. Kahit saan: pati sa espasyo sa paligid ng mga button at bar, at sa mga control sa ilalim ng nakabukas na lyrics. Kahit saan maliban sa lyrics: sa paligid ng mga button at bar, pero hindi habang nakabukas ang lyrics. Sariling click pa rin ng mga button at bar, at ang pag-scroll sa lyrics ay pag-scroll lang.</string>
+    <string name="d_override_lyrics_cover_plays_info">Kapag bukas ang lyrics, ang pag-click sa maliit na cover ay magpe-play o magpa-pause, at ang right-click ay magsasara ng lyrics. Naka-off: ang pag-click ay magsasara ng lyrics.</string>
+    <string name="d_override_hover_add_info">Magpakita ng mabilis na button na Idagdag sa queue kapag itinapat ang mouse sa hanay ng kanta.</string>
+    <string name="d_override_mouse_and_scroll">Mouse at pag-scroll</string>
+    <string name="d_override_about_data_info">Dito lang ang data mo: walang server ang Prism. Ang history at mga setting mo ay nasa computer na ito lang.</string>
+    <string name="d_override_keeps_audio_log">Nagtatabi sa computer na ito ng log ng ginagawa ng audio. Walang ipinapadala kahit saan maliban kung i-share mo.</string>
+    <string name="d_override_support_prism_info">Ang suporta ang pambayad sa mga test device at tool na ginagamit sa paggawa ng Prism. Libre pa rin ang lahat ng feature, suportahan mo man ito o hindi. Binubuksan ang Ko-fi sa browser mo.</string>
+    <string name="d_override_lossless_info">Laging pine-play ang pinakamagandang audio na mayroon at pinananatili ang hi-res sa buong resolution.</string>
+    <string name="d_override_volume_leveling_info">Sinusukat ang bawat kanta sa computer na ito at dinadala sa parehong level: hinihinaan ang malalakas, nilalakasan ang mahihina, may limiter para walang ma-clip.</string>
+    <string name="d_override_artist_link_info">Kapag higit sa isa ang artist sa ilalim ng title, mabubuksan ng bawat pangalan ang sarili nitong page kapag na-click. Ang click sa pagitan ng mga pangalan, o sa pangalang hindi matukoy, ay nagtatanong pa rin kung aling artist.</string>
+    <string name="d_override_one_click_asks">Isang click, tatanungin kung alin</string>
+    <string name="d_override_visualizer_info">Pinakikinggan nito ang sariling tunog ng Prism (walang mikropono) at tumatakbo lang habang bukas at nagpe-play ang player. Sa mas lumang computer, Off ang pinakamagaan para sa player.</string>
+    <string name="d_override_player_bg_white_info">Kung ano ang nasa likod ng player. Ang Puti ay isang puting player na may madilim na text at mga control, para bumagay sa light theme; kapag bukas ang lyrics o ang queue, nagiging madilim at malabong cover ito, gaya ng Color mesh.</string>
+    <string name="d_override_right_hand_time_info">Ang oras sa kanan ng progress bar. Binabago rin ito ng pag-click dito sa player.</string>
+    <string name="d_override_explicit_songs_info">Mga kantang minamarkahan ng YouTube Music bilang explicit (E). Ipakita: gaya ngayon. Laktawan: nananatili sila sa mga listahan na may E, pero hindi kailanman tumutugtog: hindi sila isinasama ng mga radio, autoplay at mix, at nilalampasan ng queue ang anumang nakapasok. Itago: hindi rin sila isinasama sa search, Home at mga listahan ng kanta. Binibilang lang ang kanta kapag namarkahan na ito ng YouTube Music; tumutugtog pa rin ang mga kantang nakatabi sa computer nang walang marka.</string>
+    <string name="d_override_music_videos_info">Video saanman: nagpe-play ang music video bilang video. Kanta sa mga radio: ang kanta ng video ang ipinapatugtog ng autoplay at mga radio. Kanta saanman: anumang music video na i-click mo ay nagpe-play bilang kanta nito, at ipinapakita pa rin ng button na Video ang video.</string>
+    <string name="d_override_pause_fade_info">Ang pag-pause ay unti-unting nagpapahina ng tunog sa loob ng isang-kapat na segundo, at ang pag-play ay nagpapalakas nito sa parehong paraan. Ang mga pause mula sa system (tinanggal na headphone) ay biglang humihinto pa rin.</string>
+    <string name="d_override_keep_shuffle_info">Kapag naka-shuffle ang huling queue, ang kantang kini-click mo sa isang listahan ang unang tutugtog at isa-shuffle ang natitira sa listahang iyon. Hindi ginagalaw ang mga radio, solong kanta at video.</string>
+    <string name="d_override_shuffle_button_info">Shuffle at Smart Shuffle: bawat click ay mula off papuntang Shuffle, papuntang Smart Shuffle at balik sa off. Shuffle lang: ino-on at ino-off lang ng button ang Shuffle.</string>
+    <string name="d_override_played_click_title">Pag-click sa natugtog nang kanta habang naka-shuffle</string>
+    <string name="d_override_queue_click_skips_title">Ang pag-click sa unahan ay lumalaktaw sa mga kantang nasa itaas</string>
+    <string name="d_override_queue_click_skips_info">Habang naka-shuffle, ang pag-click sa kantang mas nasa ibaba ng Susunod mula sa ay ipe-play ito at itutuloy ang listahan mula roon. Itinuturing na nilaktawan ang mga kantang nasa itaas at bumabalik sa Napakinggan na, sa halip na tumugtog pagkatapos nito.</string>
+    <string name="d_override_click_song_title">Pag-click ng kanta sa listahan</string>
+    <string name="d_override_glass_blur_info">Kung gaano kalayo kumakalat ang mga kulay sa likod ng glass. Ang maliliit na bagay tulad ng text ay may mahinang balangkas sa likod ng Liquid Glass gaano man kataas ito; tinutunaw din sila ng Frosted Glass. Ang 100% ang sariling default ng Prism. Higit pa roon, mas mabigat ito para sa mas mabagal na computer.</string>
+    <string name="d_override_glass_kinds_info">Frosted Glass: banayad na blur sa likod ng mga bar at control. Liquid Glass: binabaluktot nito ang nasa likod nila na parang totoong salamin. Ang Regular ay nagpapalaganap ng mga kulay sa likod nito at nagdidilim sa mga ito; iniiwan naman ng Clear ang mga kulay kung ano sila. Alinman sa dalawa, hindi mababasa ang text sa likod ng bar.</string>
+    <string name="d_override_glass_more_detail">Mga card, chip at bilog na button</string>
+    <string name="d_override_theme_info">Sinusunod ng System ang dark mode ng Windows. Ang Itim ay Madilim sa tunay na itim: anumang background ang pinili mo, nananatili ang mga kulay at pattern nito, mas mahina, sa ibabaw ng itim. Tinatandaan ng System at Maliwanag ang itim na huli mong pinili: piliin ang Itim, saka System, para sa itim na mga page sa gabi.</string>
+    <string name="d_override_hist_info">Kung ano ang itinatabi ng Prism sa mga pine-play at sine-search mo, sa computer na ito, at kung ano ang sinasabi nito sa YouTube Music history mo kapag naka-sign in ka.</string>
+    <string name="d_override_tune_familiar_new_info">Sumusunod sa sarili mong history sa computer na ito, kaya eksakto: mga kantang napakinggan mo laban sa hindi pa. Papunta sa Pamilyar, sumasali rin sa radyo ang sarili mong musika.</string>
+    <string name="d_override_tune_radios_info">Para sa bawat radyo at para sa autoplay. Sa gitna, tumutugtog ang radyo ayon sa dating. Ang bawat slider ay sumusunod lang sa alam ng Prism tungkol sa isang kanta, at hindi ginagalaw ang kantang wala itong alam.</string>
+    <string name="d_override_artist_show_info">Ikaw at ang artist na ito: ang una mong play, mga play, oras at top na kanta, binilang sa computer na ito. Mga essential para sa iyo: ang mga top na kanta nila, inayos ayon sa pinapakinggan mo. Mga nagustuhan mong kanta: ang mga kanta nila na nagustuhan mo, kung mayroon. Bio mula sa Wikipedia: maikling bio sa wika mo, kapag sigurado ang Prism na sila nga.</string>
+    <string name="d_override_drag_section_info">I-drag ang grip ng seksyon para ilipat; i-click ito para ipakita o itago.</string>
+    <string name="d_override_speed_dial_ytm_info">Nagsisimula ang Speed dial sa sariling mga tile ng YouTube Music at pinupunan ng mga pinakamadalas mong pinapakinggan sa computer na ito. Kapag naka-on, sa YouTube Music lang ito. Kapag walang ibinibigay ang YouTube Music (naka-sign out, o offline), lalabas pa rin ang sa iyo.</string>
+    <string name="d_override_speed_dial_plays_first_info">Ang ipinapadala ng YouTube sa Prism ay ang mga tile ng website nito, na hindi katulad ng nasa app nito at hindi laging sumusunod sa pinapatugtog mo. Kapag naka-on, mauuna ang pinakamadalas mong pinatugtog sa computer na ito sa nakaraang tatlong buwan, at pupunuin ng sa YouTube ang natitira.</string>
+    <string name="d_override_pick_plays_similar">Ang pag-click sa isang pinili ay ipe-play ito, tapos mga kantang katulad nito</string>
+    <string name="d_override_pick_plays_quick_picks">Ang pag-click sa isang pinili ay ipe-play ang Mga mabilisang pinili nang sunud-sunod mula roon</string>
+    <string name="d_override_last_album_info">Ang album na huli mong pinapakinggan (o ang Rewind mo, sa Disyembre), sa ilalim ng pagbati ng Home. I-click ito para buksan.</string>
+    <string name="d_override_sidebar_items_info">I-tsek ang hanggang %1$s item at i-drag ang isa para ilipat; i-click ang pangalan ng item para palitan ito. Panatilihin ang Home, Library o Mga Setting, para laging maabot ang Mga Setting.</string>
+    <string name="d_override_romanize_info">Binabaybay sa computer na ito ang Korean, Japanese, Ruso at Greek (bawat salita kapag karaoke); ang ibang sulat ay sa Google Translate, na text lang ng lyrics ang ipinapadala.</string>
+    <string name="d_override_lyrics_offset_info">Inililipat nang kaunti nang mas maaga o mas huli ang lyrics ng bawat kanta, dagdag sa sariling timing ng kanta. Para sa speaker o headphones na huli magpatunog, para muling sumabay ang mga salita sa boses. Agad itong nagbabago, pati sa tumutugtog na kanta.</string>
+    <string name="d_override_lyrics_source_button_info">Isang button na nagpapakita kung saan galing ang lyrics; i-click ito para pumili ng ibang source.</string>
+    <string name="d_override_system_language">Wika ng Windows</string>
+    <string name="d_override_text_size_info">Dagdag sa sariling laki ng text ng Windows.</string>
+    <string name="d_override_controls_style_info">Sariling estilo ng Prism, inilawan ng liwanag mo, o ang sa Prism 1.6: mga classic na kontrol sa accent mo.</string>
+    <string name="d_override_video_crop_info">Malapad ang mga larawan ng video ng YouTube, may itim na bar sa itaas at ibaba. Kapag naka-on, tinatanggal ng Prism ang mga bar at ginagamit ang gitna ng larawan bilang parisukat na cover: sa player at sa mga listahan.</string>
+    <string name="d_override_sound_output_not_responding">Hindi tumutugon ang headphones o speaker mo. Subukang ikonekta ulit o pumili ng ibang output device</string>
+
+    <!-- Tray, window chrome, theme menu & mini player -->
+    <string name="d_open_prism">Buksan ang Prism</string>
+    <string name="d_mini_player">Mini player</string>
+    <string name="d_quit">Mag-quit</string>
+    <string name="d_forward">Sumulong</string>
+    <string name="d_switch_to_light">Lumipat sa maliwanag na theme</string>
+    <string name="d_switch_to_dark">Lumipat sa madilim na theme</string>
+    <string name="d_minimize">I-minimize</string>
+    <string name="d_maximize">I-maximize</string>
+    <string name="d_same_as_windows">Gaya ng sa Windows</string>
+    <string name="d_reset_look">I-reset ang look</string>
+    <string name="d_apply">Ilapat</string>
+    <string name="d_theme_and_looks">Theme at mga Look</string>
+    <string name="d_album_cover">Cover ng album</string>
+    <string name="d_cover">Cover</string>
+    <string name="d_pick_a_song_to_play">Pumili ng kantang patutugtugin</string>
+    <string name="d_repeat_state">Ulit: %1$s</string>
+    <string name="d_prism_mini_player">Prism Mini Player</string>
+    <string name="d_close_mini_player">Isara ang mini player</string>
+    <string name="d_close_player">Isara ang player</string>
+
+    <!-- Update banner (UpdateStrings) -->
+    <string name="d_update_is_out">Labas na ang Prism %1$s</string>
+    <string name="d_update_downloading">Dina-download ang Prism %1$s…</string>
+    <string name="d_update_downloading_percent">Dina-download ang Prism %1$s… %2$d%%</string>
+    <string name="d_update_installing">Binubuksan ang installer. Magsasara ang Prism para makapag-update.</string>
+
+    <!-- About page (AboutStrings) -->
+    <string name="d_about_prism">Tungkol sa Prism</string>
+    <string name="d_about_version">Bersyon %1$s</string>
+    <string name="d_about_version_preview">Bersyon %1$s (preview)</string>
+    <string name="d_about_free_software">Ang Prism ay free software sa ilalim ng GNU General Public License, version 3 o mas bago. Puwede mo itong gamitin, pag-aralan, i-share at baguhin; ang mga kopya at binagong bersyon ay dapat manatili sa parehong lisensya, kasama ang source nila.</string>
+    <string name="d_about_source_code">Source code</string>
+    <string name="d_about_gpl_3">GNU GPL 3.0</string>
+    <string name="d_about_prisms_license">Lisensya ng Prism</string>
+    <string name="d_about_built_with">Ginawa gamit ang</string>
+    <string name="d_about_click_one">I-click ang isa para basahin ang lisensya nito.</string>
+    <string name="d_about_project_page">Page ng project</string>
+
+    <!-- Sign-in & Prism Connect (SignInStrings) -->
+    <string name="d_signin_title">Dalhin ang YouTube Music mo</string>
+    <string name="d_signin_intro">Ang mga like, playlist at history mo. Nananatili ang sign-in sa computer na ito, selyado para sa Windows account mo; walang server ang Prism.</string>
+    <string name="d_signin_from_phone">Mula sa phone mo</string>
+    <string name="d_signin_from_phone_how_2">I-scan ito gamit ang camera ng phone mo at buksan sa Prism. Ipa-pair nito ang computer na ito para mag-sync, at isasa-sign in ito kung naka-sign in ang phone mo.</string>
+    <string name="d_signin_or_enter">Code %1$s</string>
+    <string name="d_signin_link">O buksan ang link na ito sa phone:</string>
+    <string name="d_signin_phone_version">Kailangan ng phone mo ng bersyon ng Prism na kayang magpadala ng sign-in sa computer.</string>
+    <string name="d_signin_no_network">Wala ang computer na ito sa network na maaabot ng phone. Gumamit na lang ng backup file.</string>
+    <string name="d_signin_port_busy">Hindi makapaghintay ng phone ang Prism dito. Gumamit na lang ng backup file.</string>
+    <string name="d_signin_waiting">Hinihintay ang phone mo…</string>
+    <string name="d_signin_paired_with">Naka-pair sa %1$s. Hinihintay ang sign-in…</string>
+    <string name="d_signin_paired_sync">Naka-pair sa %1$s para mag-sync. Para mag-sign in din, i-scan ang QR code gamit ang phone na naka-sign in.</string>
+    <string name="d_signin_from_backup">Mula sa backup file</string>
+    <string name="d_signin_from_backup_how">Pumili ng backup na ginawa sa phone mo (Mga Setting › Backup at tungkol, na may tsek ang Mga account). Ang sign-in lang nito ang gagamitin.</string>
+    <string name="d_signin_choose_file">Pumili ng file</string>
+    <string name="d_signin_pick_title">Pumili ng Prism backup</string>
+    <string name="d_signin_no_sign_in">Walang sign-in sa backup na ito</string>
+    <string name="d_signin_not_a_backup">Hindi iyan Prism backup</string>
+    <string name="d_signin_could_not_save">Hindi naitabi ng Prism ang sign-in sa computer na ito</string>
+    <string name="d_signin_signed_in">Naka-sign in</string>
+    <string name="d_signin_signed_in_as">Naka-sign in bilang %1$s</string>
+    <string name="d_signin_sign_out_note">Inaalis ng pag-sign out ang sign-in sa computer na ito.</string>
+    <string name="d_signin_sign_out_and_forget">Mag-sign out at kalimutan ang mga phone</string>
+    <string name="d_signin_sign_out_failed">Hindi mabura ng Prism ang file ng sign-in, kaya naka-sign in ulit ito sa susunod. I-restart ang Prism at mag-sign out ulit.</string>
+    <string name="d_signin_link_stopped">Huminto na ang Prism sa paghihintay sa phone. Buksan ulit ang Mag-sign in, o gumamit ng backup file.</string>
+    <string name="d_signin_paired_phones">Mga naka-pair na phone</string>
+    <string name="d_signin_paired_phones_note">Puwedeng ipadala ng mga phone na ito ang sign-in nila rito habang bukas ang page na ito. Kalimutan ang hindi mo na ginagamit.</string>
+    <string name="d_signin_forget">Kalimutan</string>
+    <string name="d_signin_switch_title">Lumipat ng account?</string>
+    <string name="d_signin_switch_ask">Gusto ng %1$s na i-sign in ang computer na ito bilang %2$s sa halip na %3$s.</string>
+    <string name="d_signin_switch_no">Panatilihin ang kasalukuyan</string>
+    <string name="d_signin_another_account">ibang account</string>
+    <string name="d_signin_phone_too_old">Para ma-sign in ang computer na ito, i-update muna ang Prism sa phone mo</string>
+    <string name="d_signin_only_sign_in">Sign-in lang ang tinatanggap ng computer na ito</string>
+    <string name="d_signin_not_pairing">Hindi nagpe-pair ang %1$s ngayon: buksan ang Mag-sign in sa computer</string>
+    <string name="d_signin_too_many_tries">Masyadong maraming subok sa pairing. Maghintay nang isang minuto</string>
+    <string name="d_signin_code_didnt_match">Hindi tugma ang code na iyan. Subukan ulit</string>
+    <string name="d_signin_not_paired_any_more">Hindi na naka-pair ang %1$s sa %2$s</string>
+    <string name="d_signin_signed_in_from">Naka-sign in mula sa %1$s</string>
+    <string name="d_signin_only_phone">Phone lang ang puwedeng mag-sign in sa computer na ito</string>
+    <string name="d_signin_pairing_busy">May ibang phone na nagpe-pair ngayon. Subukan ulit mamaya</string>
+    <string name="d_signin_switch_declined">Pinanatili ng computer na ito ang account na naka-sign in</string>
+
+    <!-- Bring library & startup notices (BringLibraryStrings) -->
+    <string name="d_bring_title">Dalhin ang library mo mula sa phone</string>
+    <string name="d_bring_how">Ang mga play, like at sariling playlist ng Prism mula sa backup ng phone. Sa phone mo: Mga Setting › Backup at tungkol, na may tsek ang \"History ng pakikinig at Replay\". Hindi binabago ang YouTube Music account mo.</string>
+    <string name="d_bring_choose">Pumili ng backup file</string>
+    <string name="d_bring_working">Inililipat ang library mo…</string>
+    <string name="d_bring_done">Tapos na: narito na ang %1$s at %2$s.</string>
+    <string name="d_bring_kept">Itinabi ang dating library ng computer na ito sa %1$s.</string>
+    <string name="d_bring_ask_title">Palitan ang library ng computer na ito?</string>
+    <string name="d_bring_ask_text">May sarili nang mga play o like ang computer na ito. Papalitan ang mga iyon ng library ng phone; may itatabing kopya ng sa computer na ito, kaya walang mawawala.</string>
+    <string name="d_bring_replace">Palitan</string>
+    <string name="d_bring_no_library">Walang library sa backup na iyan. Gawin ulit na may tsek ang \"History ng pakikinig at Replay\".</string>
+    <string name="d_bring_failed">Hindi nailipat ang library. Walang binago.</string>
+    <string name="d_bring_no_database">Hindi makapagtabi ng library ang Prism ngayon, kaya walang mapaglilipatan.</string>
+    <string name="d_bring_too_new">Mula sa mas bagong Prism ang library mo sa computer na ito. I-update ang Prism para mabuksan ito. Hanggang doon, tutugtog pa rin ang Prism gaya ng dati pero walang bagong itatabi; hindi gagalawin ang library mo.</string>
+    <string name="d_bring_unreadable">Hindi mabuksan ng Prism ang library mo sa computer na ito, kaya wala muna itong bagong itinatabi. Hindi ginalaw ang file mo.</string>
+
+    <!-- Library actions & song/playlist menus -->
+    <string name="d_lib_couldnt_sync_like">Hindi ma-sync ang like: %1$s</string>
+    <plurals name="d_lib_not_on_youtube">
+        <item quantity="one">%1$d like pa ang wala sa YouTube Music. Naka-like pa rin ito sa Prism.</item>
+        <item quantity="other">%1$d like pa ang wala sa YouTube Music. Naka-like pa rin sila sa Prism.</item>
+    </plurals>
+    <string name="d_lib_added_to_playlist">Naidagdag sa playlist</string>
+    <string name="d_lib_already_in_playlist">Nasa playlist na</string>
+    <string name="d_lib_couldnt_add_to_playlist">Hindi maidagdag sa playlist</string>
+    <string name="d_lib_enter_playlist_name">Maglagay ng pangalan ng playlist</string>
+    <string name="d_lib_playlist_created">Nagawa ang playlist</string>
+    <string name="d_lib_couldnt_create_playlist">Hindi makagawa ng playlist</string>
+    <string name="d_lib_removed_from_playlist">Inalis sa playlist</string>
+    <string name="d_lib_couldnt_remove_from_playlist">Hindi maalis sa playlist</string>
+    <string name="d_lib_playlist_renamed">Napalitan ang pangalan ng playlist</string>
+    <string name="d_lib_couldnt_rename_playlist">Hindi mapalitan ang pangalan ng playlist</string>
+    <string name="d_lib_playlist_deleted">Nabura ang playlist</string>
+    <string name="d_lib_couldnt_delete_playlist">Hindi mabura ang playlist</string>
+    <string name="d_song_menu_more_options">Iba pang opsyon para sa %1$s</string>
+    <string name="d_song_menu_add_to_playlist_ellipsis">Idagdag sa playlist…</string>
+    <string name="d_song_menu_sign_in_to_add">Mag-sign in para magdagdag sa playlist</string>
+    <string name="d_song_menu_remove_from_playlist">Alisin sa playlist na ito</string>
+    <string name="d_song_menu_sign_in_to_remove">Mag-sign in para mag-alis</string>
+    <string name="d_playlist_no_playlists_yet">Wala pang playlist.</string>
+    <string name="d_playlist_name_label">Pangalan ng playlist</string>
+    <string name="d_playlist_adds_song">Idinadagdag ang \"%1$s\"</string>
+    <string name="d_playlist_rename_title">Palitan ang pangalan ng playlist</string>
+    <string name="d_playlist_delete_confirm">Burahin ang \"%1$s\" sa YouTube Music library mo? Hindi na ito maibabalik.</string>
+    <string name="d_playlist_options">Mga opsyon ng playlist</string>
+    <string name="d_playlist_sign_in_to_rename">Mag-sign in para magpalit ng pangalan</string>
+    <string name="d_playlist_sign_in_to_delete">Mag-sign in para magbura</string>
+
+    <!-- Common & desktop screens -->
+    <string name="d_ok">OK</string>
+    <string name="d_retry">Subukan ulit</string>
+    <string name="d_related">Kaugnay</string>
+    <string name="d_loading">Naglo-load…</string>
+    <string name="d_loading_named">Nilo-load ang %1$s…</string>
+    <string name="d_replay_subtitle">Mga stat ng pakikinig sa lahat ng device mo</string>
+    <string name="d_home_shortcuts_hint">Space play/pause · Ctrl → susunod · Ctrl L lyrics</string>
+    <string name="d_home_loading">Nilo-load ang Home…</string>
+    <string name="d_home_error">Hindi ma-load ang Home</string>
+    <string name="d_home_empty_title">Wala pang laman ang Home</string>
+    <string name="d_home_empty_subtitle">Subukan ang Mag-explore o Search para makahanap ng musika.</string>
+    <string name="d_coming_soon_search">Malapit na. Gamitin muna ang Search (Ctrl K) para maghanap at mag-queue ng mga kanta.</string>
+    <string name="d_explore_loading">Nilo-load ang Mag-explore…</string>
+    <string name="d_explore_error">Hindi ma-load ang Mag-explore</string>
+    <string name="d_explore_empty_title">Walang mae-explore sa ngayon</string>
+    <string name="d_explore_empty_subtitle">Subukan ulit mamaya.</string>
+    <string name="d_explore_category_error">Hindi ma-load ang kategorya</string>
+    <string name="d_library_sign_in_title">Mag-sign in para makita ang library mo</string>
+    <string name="d_library_sign_in_subtitle">Lalabas dito ang mga playlist, album, artist at nagustuhang kanta mo kapag naka-sign in ka na.</string>
+    <string name="d_library_loading">Nilo-load ang library mo…</string>
+    <string name="d_library_error">Hindi ma-load ang library</string>
+    <string name="d_library_empty_title">Walang laman ang library mo</string>
+    <string name="d_library_empty_subtitle">Mag-like ng mga kanta o mag-save ng mga album at playlist para makita rito.</string>
+    <string name="d_library_tab_empty">Walang laman ang %1$s</string>
+    <string name="d_artist_loading">Nilo-load ang artist…</string>
+    <string name="d_artist_error">Hindi ma-load ang artist</string>
+    <string name="d_artist_not_found">Hindi nahanap ang artist</string>
+    <string name="d_artist_empty">Walang nakalista para sa artist na ito</string>
+    <string name="d_collection_album_error">Hindi ma-load ang album</string>
+    <string name="d_collection_playlist_error">Hindi ma-load ang playlist</string>
+    <string name="d_collection_album_not_found">Hindi nahanap ang album</string>
+    <string name="d_collection_playlist_empty">Walang laman ang playlist</string>
+    <string name="d_collection_album_no_tracks">Walang nakalistang track</string>
+    <string name="d_collection_playlist_no_tracks">Walang track sa playlist na ito</string>
+    <string name="d_mix_fallback">mix</string>
+    <string name="d_mix_gone_title">Wala na rito ang mix na ito</string>
+    <string name="d_mix_gone_subtitle">Gumagawa ng mga bagong mix araw-araw ang Ginawa para sa iyo.</string>
+    <string name="d_search_results_for">Mga resulta para sa \"%1$s\"</string>
+    <string name="d_search_hint">Mag-type sa search box sa sidebar (Ctrl K) para maghanap ng mga kanta, album, artist at playlist.</string>
+    <string name="d_search_searching">Naghahanap sa YouTube Music…</string>
+    <string name="d_search_failed">Nabigo ang paghahanap</string>
+    <string name="d_search_no_results">Walang nahanap na resulta.</string>
+    <string name="d_search_unreachable">Hindi maabot ang YouTube Music</string>
+    <string name="d_player_queue_hint">Mag-queue ng kanta mula sa Search</string>
+    <string name="d_player_up_next_count">SUSUNOD · %1$d</string>
+    <string name="d_player_related_none">Walang nahanap na kaugnay sa kantang ito</string>
+    <string name="d_player_no_track">Walang napiling track.</string>
+    <string name="d_player_queue_empty">Walang laman ang queue</string>
+    <string name="d_player_drag_reorder">I-drag para ayusin</string>
+    <string name="d_player_remove_from_queue">Alisin sa queue</string>
+    <string name="d_lyrics_loading">Nilo-load ang lyrics...</string>
+    <string name="d_lyrics_none">Walang lyrics para sa kantang ito</string>
+    <string name="d_lyrics_romanize">I-romanize</string>
+    <string name="d_lyrics_word_synced">Naka-sync bawat salita</string>
+    <string name="d_lyrics_synced">Naka-sync</string>
+    <string name="d_lyrics_plain">Simple</string>
+    <string name="d_lyrics_embedded">Nasa file</string>
+    <string name="d_lyrics_synced_by_you">Ikaw ang nag-sync</string>
+    <string name="d_eq_correction_info">May sariling correction ang bawat sound device, at ginagamit ito tuwing doon pinapatugtog ng Windows ang Prism. Galing ang mga correction sa AutoEq project (Jaakko Pasanen, MIT licence), mula sa mga sukat nina oratory1990, crinacle at iba pa. Pangalan lang ng headphone ang hinahanap, sa GitHub.</string>
+    <!-- desktop/extras1 -->
+    <string name="d_lastfm">Last.fm</string>
+    <string name="d_lastfm_waiting">Payagan ang Prism sa page ng Last.fm sa browser mo… I-click para tumigil sa paghihintay.</string>
+    <string name="d_lastfm_failed">Hindi nakakonekta ang Last.fm. I-click para subukan ulit.</string>
+    <string name="d_discord_no_app">Naghihintay sa Discord app</string>
+    <string name="d_discord_info">Ipinapakita ng Discord profile mo ang kanta at kung hanggang saan na, sa pamamagitan ng Discord app na bukas sa computer na ito. Walang Discord sign-in sa Prism. Habang naka-on, napupunta sa Discord ang mga pangalan ng kanta at artist habang nakikinig ka.</string>
+    <!-- desktop/replay -->
+    <string name="d_rewind_ready_text">Ang taon mo sa musika: ang mga top na kanta, artist at iba pa, ginawa sa computer na ito.</string>
+    <string name="d_share_save">I-save bilang larawan…</string>
+    <string name="d_share_copy">Kopyahin ang larawan</string>
+    <string name="d_share_saved">Na-save: %1$s</string>
+    <string name="d_share_copied">Nakopya ang larawan</string>
+    <string name="d_share_failed">Hindi nagawa ang larawan</string>
+    <string name="d_story_keys">I-click o pindutin ang → para sa susunod, ← para bumalik, Space para mag-pause, Esc para isara</string>
+    <!-- desktop/backup -->
+    <string name="d_backup_library_detail">Ang mga tag mo, playlist ng Prism, folder at pin, mga artist na may star, ang mga cover mo at Blends</string>
+    <string name="d_restore_it_holds">Laman nito: %1$s. Papalitan ang mga iyon ng sa backup sa computer na ito; ang iba ay mananatili. Pagkatapos, magre-restart ang Prism.</string>
+    <string name="d_restore_open_again">Magsasara na ang Prism. Buksan ulit para matapos ang pag-restore.</string>
+    <string name="d_restore_undone">Hindi mailagay ang backup mo, kaya walang nabago.</string>
+    <string name="d_imp_subtitle">Mula sa Spotify at YouTube Music, binabasa sa computer na ito</string>
+    <string name="d_imp_row_detail">Mula sa Spotify o YouTube Music</string>
+    <string name="d_imp_group_info">Dalhin ang mga play mo mula sa data download ng Spotify, o ang history mo sa YouTube Music mula sa Google Takeout. Binabasa ang mga ito sa computer na ito at hiwalay sa sariling mga play ng Prism.</string>
+    <string name="d_imp_bring_from_info">Spotify: sa spotify.com, Account → Privacy → I-download ang data mo. Ilang araw dumarating ang Account data (isang taon ng mga play); hanggang 30 araw naman ang Extended streaming history (bawat play mula nang sumali ka). Piliin ang zip na dumating, o ang mga file sa loob nito.\n\nYouTube Music: sa takeout.google.com, piliin ang YouTube at YouTube Music, history lang, bilang JSON. Piliin ang zip o ang watch-history.json.\n\nWalang ipinapadala kahit saan. Para mahanap ang bawat kanta, hinahanap ito ng Prism, gaya ng search nito.</string>
+    <string name="d_imp_spotify_detail">Ang data download nito: ang mga play mo</string>
+    <string name="d_imp_brought">Nadala ang %1$s play ng %2$s kanta. Tinutugma na ito ng Prism ngayon.</string>
+    <string name="d_imp_library_on_phone">Hindi pa nadadala sa computer ang Liked Songs, playlist, album at artist nito. Dalhin ang download na ito sa phone mo para sa mga iyon.</string>
+    <string name="d_imp_remove_text">Mawawala ang mga play nito sa Replay, Rewind at sa mga mix mo.</string>
+    <string name="d_imp_matching_now">Tinutugma na: %1$s sa %2$s</string>
+    <!-- desktop/lyric-tools -->
+    <!-- Sync these lyrics on a computer (B32): the keys, under the line count. -->
+    <string name="d_sync_keys">Pindutin ang Space o Enter kapag nagsimula ang bawat linya. ↑ ↓ pumili ng linya, ← → igalaw ito (Shift: mas malayo), Alt + ← → igalaw lahat, Backspace mag-undo, P mag-play o mag-pause, Ctrl + S mag-save. I-click ang isang linya para mag-play mula rito.</string>
+    <!-- When another song is playing than the one being synced. -->
+    <string name="d_sync_play_this_song">I-play ulit ang kantang ito para markahan ang mga linya nito.</string>
+    <string name="d_lrclib_saved_note">Naka-save sa computer na ito. I-share ang naka-sync na lyrics na ito sa LRCLIB para makuha rin ng iba?</string>
+    <string name="d_lrclib_failed_kept">Naka-save pa rin sa computer na ito ang naka-sync mong lyrics.</string>
+    <!-- Picked lyric lines copied as text (B33). -->
+    <string name="d_lyric_lines_copied">Nakopya na ang mga linya</string>
+    <!-- desktop/finish-m4 -->
+    <!-- Self-test, diagnostics and crash log (B47). -->
+    <string name="d_override_selftest_info">Ilang mabilisang pagsusuri, isa-isa, at kung ano ang dapat gawin kapag may pumalya. YouTube at isang lyrics service lang ang tinatanong nito, tulad ng pagtugtog ng kanta. Nananatili sa computer na ito ang resulta maliban kung kopyahin mo.</string>
+    <string name="d_override_selftest_fix_online">Ikonekta ang computer na ito sa internet, pagkatapos ay suriin ulit.</string>
+    <string name="d_override_selftest_fix_solver">Hindi mapatakbo ng Prism ang player script ng YouTube sa computer na ito. Tingnan kung may update sa Prism, pagkatapos ay suriin ulit.</string>
+    <string name="d_selftest_copy">Kopyahin ang resulta</string>
+    <!-- The last crash's row: %1$s is its date and time. -->
+    <string name="d_last_crash_copy">%1$s · i-click para kopyahin ang mga detalye</string>
+    <string name="d_crash_info">Biglang nagsara ang Prism. Nakatago sa computer na ito ang nangyaring mali (ang huling ilang crash lang). Makakatulong sa pag-ayos ang pag-share nito, sa GitHub halimbawa. Walang ipinapadala kahit saan maliban kung i-share mo.</string>
+    <string name="d_copy_diagnostics">Kopyahin ang diagnostics</string>
+    <string name="d_copy_diagnostics_info">Ang log, mga huling crash at mga setting ng audio, bilang text. I-paste ang mga ito kung saan ka nag-uulat ng problema.</string>
+    <string name="d_open_diagnostics_folder">Buksan ang folder</string>
+    <string name="d_open_diagnostics_folder_info">Kung saan nakatago ang log at mga crash sa computer na ito</string>
+    <!-- Customize Home's "Add a section": how to pin an album, playlist or artist on the desktop. -->
+    <string name="d_override_to_pin_section">Para i-pin ang album o playlist bilang seksyon: buksan ang page nito at i-click ang \"I-pin sa Home\".</string>
+    <!-- desktop/spotify-uploads -->
+    <!-- Spotify with your own developer app (B6): the page's words where the phone's say phone or tap. -->
+    <string name="d_spot_about">Ang opisyal na Web API ng Spotify, sa pamamagitan ng developer app na ginagawa mo para sa sarili mo sa dashboard ng Spotify. Pinapayagan ng Spotify ang hanggang 5 user sa isang developer app na nasa Development Mode at kailangang may Spotify Premium ang may-ari nito; para sa iyo lang ang sa iyo. Nagsa-sign in ka sa mismong page ng Spotify sa browser mo, kaya hindi kailanman nakikita ng Prism ang password mo, at sa computer na ito lang nito itinatabi ang access, selyado para sa Windows account mo, hindi kailanman sa mga backup. Walang napupunta kahit saan maliban sa Spotify at, para mahanap ang bawat kanta, sa search ng YouTube Music.</string>
+    <string name="d_spot_step_2">2. I-click ang Create app. Bigyan ito ng kahit anong pangalan at description (halimbawa, \"My Prism\"). Puwedeng iwanang blangko ang website.</string>
+    <string name="d_spot_step_3">3. Sa ilalim ng Redirect URIs, idagdag nang eksakto ang address na ito (i-click ang Kopyahin), pagkatapos ay i-click ang Add. Kung gumagana na ang app mo sa Prism sa phone mo, nandoon na ito: parehong app at address ang gumagana sa dalawa.</string>
+    <string name="d_spot_step_4">4. Sa ilalim ng \"Which API/SDKs are you planning to use?\", i-check ang Web API. Sumang-ayon sa terms ng Spotify at i-click ang Save.</string>
+    <string name="d_spot_step_6">6. I-paste dito ang Client ID at i-click ang Ikonekta. Hihingin ng Spotify na sumang-ayon ka sa browser mo; pagkatapos ay puwede mo nang isara ang tab na iyon.</string>
+    <string name="d_spot_browser_done">Sumagot ang Spotify. Puwede mo nang isara ang tab na ito at bumalik sa Prism.</string>
+    <string name="d_spot_no_browser">Hindi mabuksan ng Prism ang browser mo. Subukan ulit.</string>
+    <string name="d_spot_keep_in_step_sub">Binabasa ulit kapag binuksan, at isang beses sa isang araw</string>
+    <string name="d_spot_keep_in_step_info">Kapag binuksan mo ang isa sa kanila, tinatanong ng Prism ang Spotify kung nagbago ito at binabasa ulit kung nagbago nga. Binabasa ulit silang lahat isang beses sa isang araw habang nakabukas ang Prism anuman ang mangyari.</string>
+    <!-- Under the switches: what the phone has that this computer doesn't yet. -->
+    <string name="d_spot_later">Gumagana sa phone mo ang Liked Songs sa magkabilang panig, Mga recent play at Mga top na kanta at artist. Darating ang mga ito sa computer sa susunod.</string>
+    <!-- Uploads (B9): the page's drop line. -->
+    <string name="d_uploads_drop">O mag-drop ng music file dito: MP3, M4A, WMA, FLAC o OGG</string>
+    <!-- desktop/podcasts-smart -->
+    <string name="d_podcasts_loading">Nilo-load ang mga podcast…</string>
+    <string name="d_podcasts_error">Hindi ma-load ang mga podcast</string>
+    <string name="d_podcasts_searching">Naghahanap ng mga podcast…</string>
+    <string name="d_episode_mark_played">Markahang napakinggan na</string>
+    <string name="d_episode_mark_unplayed">Markahang hindi pa napapakinggan</string>
+    <string name="d_episode_forget_progress">I-reset ang progreso</string>
+    <string name="d_smart_unmeasured_note">%1$d kanta ang wala pang naka-save na tempo, key, o energy (susunod pa ang audio scanning).</string>
+    <string name="d_smart_days">Mga Araw</string>
+    <string name="d_tag_delete_confirm">Alisin ang tag na \"%1$s\" sa bawat kanta?</string>
+    <!-- desktop/finish-m9 -->
+    <string name="d_open_files_not_ready">Hindi pa mabuksan ang mga lokal na file ng musika.</string>
+    <string name="d_link_opening">Binubuksan ang link…</string>
+    <string name="d_link_invalid">Hindi mabuksan ang link na iyon.</string>
+    <string name="d_blend_subtitle">Isang playlist para sa dalawang panlasa. Ipa-scan sa kaibigan mo ang QR code mo sa kanyang phone, o i-paste dito ang code niya.</string>
+    <string name="d_blend_copy_code">Kopyahin ang code ko</string>
+    <string name="d_blend_paste_hint">Mag-paste ng PRISMBLEND1: code</string>
+    <string name="d_tour_step_search">Maghanap ng kahit anong kanta, o pindutin ang Ctrl+K anumang oras.</string>
+    <string name="d_tour_step_player">I-click ang player bar para buksan ang buong lyrics at ang queue mo.</string>
+    <string name="d_tour_step_library">Buksan ang Library para sa mga nagustuhan mo, playlist, podcast, at Blend.</string>
+    <string name="d_tour_step_settings">Buksan ang Mga Setting para pumili ng Look, ayusin ang tunog, o basahin ang Guide.</string>
+    <string name="d_guide_playing_body">Pindutin ang Space para mag-play o mag-pause, Ctrl+Kaliwa/Kanan para lumaktaw, Ctrl+Taas/Baba para sa volume, at Ctrl+M para sa mini player.</string>
+    <string name="d_guide_lyrics_body">Pindutin ang Ctrl+L para sa lyrics na buong window at ang queue mo, o Ctrl+Shift+A para sa kalmadong Ambient desk screen (isinasara ito ng Esc).</string>
+    <string name="d_guide_library_body">Naka-sync sa YouTube Music ang mga nagustuhan mo at ang mga playlist mo. Gamitin ang Blend sa Library para pagsamahin ang panlasa ninyo ng kaibigan mo gamit ang QR code o na-paste na code.</string>
+    <string name="d_guide_looks_body">I-customize ang mga kulay, glass, background, at font sa Mga Setting → Mga Look, o mag-paste ng Look code mula sa phone mo.</string>
+    <string name="d_guide_links_title">Mga link at file</string>
+    <string name="d_guide_links_body">Mag-paste o mag-drop ng anumang link ng YouTube Music, YouTube, o prism:// sa Prism para agad itong mabuksan.</string>
+    <string name="d_whats_new_intro">Narito ang bago sa Prism Desktop %1$s.</string>
+    <string name="d_whats_new_ambient">Ambient desk screen: malaking cover, orasan, at live na lyrics mula sa menu ng player o Ctrl+Shift+A.</string>
+    <string name="d_whats_new_links">Buksan ang mga link ng YouTube Music at prism:// sa pag-paste sa Search o pag-drop sa window.</string>
+    <string name="d_whats_new_blend">Blend: ibahagi ang panlasa mo bilang QR code para sa phone ng kaibigan, o i-paste ang code niya sa Library → Blend.</string>
+    <!-- desktop/sing -->
+    <string name="d_mb_download_mb_on_this_computer">%1$s MB na download, %2$s MB sa computer na ito</string>
+    <string name="d_sing_separates_each_song_s_voice">Hinihiwalay ng Kumanta ang boses ng bawat kanta sa musika nito sa computer na ito, nang walang server. Kailangan nito ng isang beses na download: %1$s.</string>
+    <string name="d_sing_quick_slow">Masyadong mabagal ang computer na ito para sa buong paghihiwalay, kaya gumagamit ang Kumanta ng mabilis na paraan: inaalis nito ang nasa gitna ng mix, kung saan karaniwang nandoon ang boses. Hindi ito kasinglinis, at mananatiling ganoon ang mono na kanta.</string>
+    <string name="d_on_this_computer_click_to_remove">Sa computer na ito, %1$s · i-click para alisin</string>
+    <string name="d_takes_the_singer_s_voice_out">Inaalis ang boses ng mang-aawit sa mga kanta, sa computer na ito, para sa karaoke. Isang beses lang dina-download.</string>
+    <string name="d_the_playing_song_and_the_next">Ang tumutugtog na kanta at ang susunod ay hinihiwalay sa background kahit naka-off ang Kumanta. Mas marami itong gamit sa processor habang tumutugtog ang musika.</string>
+    <string name="d_mic_blocked">Hindi pinapayagan ng Windows ang mga app na gamitin ang mikropono. I-on ang \"Let desktop apps access your microphone\" sa mga setting ng privacy ng Windows, tapos subukan ulit.</string>
+    <string name="d_mic_busy">May ibang app na gumagamit ng mikropono. Isara ito at subukan ulit.</string>
+    <string name="d_mic_silent">Katahimikan lang ang naririnig ng Prism. Maaaring hindi pinapayagan ng Windows ang mga app na gamitin ang mikropono: tingnan ang \"Let desktop apps access your microphone\" sa mga setting ng privacy ng Windows.</string>
+    <string name="d_open_mic_settings">Buksan ang mga setting ng mikropono</string>
+    <string name="d_recognize_kept">Hahanapin ito sa susunod na online ang Prism. Makikita mo ito sa Nakilala.</string>
+    <string name="d_recognize_hint">Kilalanin ang kantang tumutugtog malapit sa iyo</string>
+    <!-- desktop/devices -->
+    <string name="d_this_computer">Computer na ito</string>
+    <string name="d_remote_search_no_answer">Hindi sumagot ang paghahanap. Subukan ulit.</string>
+    <string name="d_connect_sign_in_there">Para i-sign in ang computer na ito, buksan ang Mag-sign in doon at mag-pair mula roon.</string>
+    <string name="d_find_devices">Maghanap ng mga speaker, TV, at Prism</string>
+    <string name="d_find_devices_info">Naghahanap sa home network mo ng mga speaker, TV, Chromecast, at iba pang device na may Prism. Maaaring magtanong ang Windows nang isang beses kung puwedeng gamitin ng Prism ang network mo.</string>
+    <string name="d_move_to">Ilipat sa %1$s</string>
+    <string name="d_type_the_code_shown">I-type ang anim na digit na code na ipinapakita.</string>
+    <string name="d_prism_tv">Prism TV</string>
+    <!-- desktop/spotify-web -->
+    <string name="d_spot_signin_no_browser">Kailangan ng Microsoft Edge o Google Chrome sa computer na ito para makapag-sign in.</string>
+    <string name="d_spot_signin_window">Bumubukas ang sign-in page ng Spotify sa sarili nitong maliit na window. Kusa itong magsasara kapag naka-sign in ka na.</string>
+    <string name="d_spot_signin_waiting">Mag-sign in sa Spotify sa window na nabuksan…</string>
+    <string name="d_spot_signin_on_computer">Nananatili sa computer na ito ang sign-in mo, naka-seal para sa Windows account mo, at hindi kailanman nasa mga backup.</string>
+    <string name="d_spot_session_about">Nag-sign in ka sa mismong page ng Spotify. Nananatili lang sa computer na ito ang sign-in, naka-seal para sa Windows account mo, at hindi kailanman nasa mga backup. Binabasa lang ng Prism ang mga nagustuhan mong kanta at mga playlist. Walang binabago sa Spotify.</string>
+    <string name="d_spot_session_playlists_info">Lumalabas ang mga Spotify playlist mo sa Library na may markang Spotify, at pinatutugtog sa pamamagitan ng katapat nilang kanta sa YouTube Music, ayon sa pagkakasunod-sunod ng Spotify. Isang beses lang itinutugma ang mga kanta at naaalala. Kapag in-off ito, aalisin ang mga ito sa Library.</string>
+    <string name="d_spot_session_likes_info">Lumalabas ang mga Liked Songs mo sa Spotify sa Library bilang playlist na may markang Spotify, na pinatutugtog sa pamamagitan ng katapat nilang kanta sa YouTube Music. Walang isinusulat sa Spotify, at nananatili ang mga like mo sa Prism.</string>
+    <string name="d_spot_session_followed_info">On: kusang pumapasok sa Library ang mga playlist na fino-follow mo sa Spotify, ang unang 50, at nananatiling updated. Off: ang sarili mo lang na mga playlist ang papasok.</string>
+    <string name="d_spot_session_later">Kailangan ng sarili mong developer app ang Mga kamakailang pinatugtog at Nangungunang mga kanta at artist: hindi ibinibigay ng Spotify ang mga ito sa sign-in na ito.</string>
+    <string name="d_spot_session_subtitle">Naka-sign in sa mismong page ng Spotify · read only</string>
+    <string name="d_imp_library_comes">Papasok sa Library ang Liked Songs nito (%1$s bago) at mga playlist (%2$s bago) bilang mga Spotify list, at pupunuin habang nahahanap ang mga kanta. Hindi pa dinadala sa computer ang mga album at artist.</string>
+    <string name="d_spot_download_subtitle">Mula sa data download mo sa Spotify</string>
+    <!-- desktop/offline -->
+    <string name="d_offline_out_of_space">Naubusan ng espasyo ang computer na ito</string>
+    <string name="d_offline_was_offline">Offline ang computer na ito</string>
+    <string name="d_offline_saved_in">Naka-save sa %1$s</string>
+    <string name="d_offline_downloads_empty">Tumutugtog dito nang walang internet ang mga kantang dina-download mo.</string>
+    <string name="d_offline_pick_folder">Pumili ng folder para sa mga download</string>
+    <string name="d_offline_tile_downloads">Mga kanta sa computer na ito</string>
+    <string name="d_offline_smart_info">Isang espasyo para sa musika sa computer na ito: nananatili ang mga kantang nai-load nang maaga, at dina-download nang maaga, paunti-unti, ang mga kantang malamang na susunod mong patugtugin. Kapag puno na, nagbibigay ng puwang ang mga kantang pinakamalamang na hindi mo na babalikan. Natututo ito sa computer na ito mula sa pinapatugtog, tinatapos, nilalaktawan, at nilalike mo.</string>
+    <string name="d_offline_space_info">May puwang para sa mga %1$s kanta · %2$s ang gamit · %3$s ang libre sa computer na ito</string>
+    <string name="d_offline_not_here">Offline ka, at wala ito sa computer na ito</string>
+    <string name="d_offline_own_files_info">Ang mga kantang mayroon ka bilang MP3, AAC (.m4a), o Ogg/Opus na file sa mga music folder mo (Library → Mga lokal na file) ay tutugtog mula sa file mo sa halip na sa stream. Gumagamit lang ang Prism ng file na sigurado itong iisang kanta (parehong pamagat, artist, at haba), at kapag hindi ito mas mababa kaysa sa stream: kung wala pang 128 kbps (96 para sa Opus) o 44.1 kHz, ang stream ang tutugtog. Mauuna ang lossless na file ng iisang kanta. Hindi kailanman binabago, inililipat, o binubura ang mga file mo.</string>
+    <string name="d_offline_lossless_files">Patugtugin ang mga lossless na file mo</string>
+    <string name="d_offline_lossless_files_info">Ang mga katugmang FLAC, ALAC, at WAV na file sa mga music folder mo (Library → Mga lokal na file) ay tutugtog sa halip na ang stream, nang buong resolution.</string>
+    <string name="d_offline_tile_local">Mga kanta sa mga folder mo</string>
+    <string name="d_offline_pick_music_folder">Pumili ng folder na may musika mo</string>
+    <string name="d_offline_add_folder">Magdagdag ng folder</string>
+    <string name="d_offline_remove_folder">Alisin ang folder na ito (mananatili ang mga file nito)</string>
+    <string name="d_offline_local_empty">Magdagdag ng folder na may musika mo: lalabas dito ang mga kanta nito at tutugtog mula sa computer na ito.</string>
+    <string name="d_offline_nothing_to_play">Hindi mapatugtog ng Prism ang mga file na iyon</string>
+    <string name="d_offline_lyrics_not_saved">Hindi na-save ang lyrics sa file na ito. Maaaring tumutugtog ito o nakabukas sa ibang program.</string>
+    <string name="d_offline_size_gb">%1$s GB</string>
+    <string name="d_offline_size_mb">%1$s MB</string>
+    <!-- /desktop/offline -->
+    <!-- desktop/sound -->
+    <string name="d_sound_seconds">%1$s s</string>
+    <!-- /desktop/sound -->
+    <!-- Phone/desktop sync (plan-sync.md, section Q) -->
+    <string name="d_sync_bringing">Dinadala ang Prism mo…</string>
+    <string name="d_sync_here">Narito na ang mga playlist, Look at Replay ng telepono mo</string>
+    <string name="d_sync_failed">Hindi madala ang Prism mo: %1$s</string>
+    <string name="d_sync_scan">I-scan ang QR code na ito gamit ang camera ng telepono mo</string>
+    <string name="d_sync_typed">Hindi ma-scan? Sa telepono mo, i-tap ang %1$s at ilagay ang %2$s at %3$s.</string>
+    <string name="d_whats_new_sync_2">I-scan dito ang QR code gamit ang camera ng phone mo: dadalhin ng Prism ang mga playlist, Look at Replay mo, at sa parehong Wi-Fi mananatili silang naka-sync. Nasa %1$s ito.</string>
+    <string name="d_sync_too_long">Masyadong natagalan. Tiyaking nasa parehong Wi-Fi ang telepono mo at bukas ang Prism.</string>
+    <string name="d_sync_not_pairing">Hindi nagpapares ang %1$s para sa sync ngayon. Buksan ang %2$s doon, saka subukan ulit.</string>
+    <string name="d_sync_sign_in_first">Hindi naka-sign in ang %1$s. I-scan na lang ang QR code nito: magsa-sign in ito at magpapares.</string>
+    <string name="d_sync_scan_signed_out_2">Naka-sign out dito: i-scan ang QR code gamit ang camera ng phone mo. Ipa-pair nito ang computer na ito para mag-sync, at isasa-sign in ito kung naka-sign in ang phone mo.</string>
+    <string name="d_sync_waiting">Hinihintay ang telepono. Kung hindi pa ito mag-sync agad, i-scan ulit ang QR code.</string>
+    <string name="d_sync_mark_failed">Naka-sign in na sa %1$s, pero hindi na-save ang pagpapares para sa sync. I-scan ulit ang QR code nito.</string>
+    <string name="d_sync_firewall">Maaaring itanong ng Windows kung puwedeng gamitin ng Prism ang network mo. Piliin ang Payagan. Dapat nakatakda sa Pribado ang Wi-Fi mo sa bahay sa mga setting ng Windows.</string>
+</resources>

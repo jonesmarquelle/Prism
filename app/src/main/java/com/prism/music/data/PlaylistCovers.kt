@@ -84,6 +84,7 @@ class PlaylistCovers(private val context: Context) {
         covers[id] = value
         prefs.edit().putString(id, value).apply()
         old?.let(::deleteIfOurs)
+        com.prism.music.sync.SyncSignal.changed()
     }
 
     /** One of the playlist's own songs' covers (a web address). */
@@ -121,6 +122,23 @@ class PlaylistCovers(private val context: Context) {
         val old = covers.remove(id) ?: return
         prefs.edit().remove(id).apply()
         deleteIfOurs(old)
+        com.prism.music.sync.SyncSignal.changed()
+    }
+
+    /**
+     * Phone/desktop sync's view of these covers (only web addresses go; a photo kept on this phone stays here). Other
+     * devices' covers come in through it as if picked here.
+     */
+    val syncBook: com.prism.music.sync.PrefsKinds.CoverBook = object : com.prism.music.sync.PrefsKinds.CoverBook {
+        override fun kept(): Map<String, String> = prefs.all.mapNotNull { (k, v) -> (v as? String)?.let { k to it } }.toMap()
+        override fun applySynced(changed: Map<String, String?>) {
+            for ((k, v) in changed) {
+                // A photo picked on this phone is never replaced or deleted by sync (its file would go with it).
+                val here = covers[k]
+                if (here != null && !here.startsWith("https://")) continue
+                if (v == null) reset(k) else if (here != v) put(k, v)
+            }
+        }
     }
 
     private fun deleteIfOurs(value: String) {

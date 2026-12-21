@@ -429,7 +429,7 @@ private suspend fun songsFor(c: AppContainer, target: Playable, shuffle: Boolean
             // Your own upload has no list of YouTube's to shuffle: their songs, here (playPlayable leaves an artist's order as it comes).
             if (com.prism.music.data.innertube.Parser.isUploadArtist(item.id)) a.shelves.flatMap { it.items }.filterIsInstance<SongItem>().map { it.song }
                 .let { songs -> (if (shuffle) songs.shuffled() else songs) to QueueSource(QueueKind.LIBRARY, a.name) }
-            else if (shuffle && !mix && a.shufflePlaylistId != null) radio(c, a.shuffleVideoId, a.shufflePlaylistId, a.shuffleParams, a.name)
+            else if (shuffle && !mix && a.shufflePlaylistId != null) radio(c, a.shuffleVideoId, a.shufflePlaylistId!!, a.shuffleParams, a.name)
             else radio(c, a.radioVideoId, a.radioPlaylistId ?: throw java.io.IOException(tr(R.string.no_mix)), a.radioParams, tr(R.string.mix, a.name))
         }
         else -> emptyList<Song>() to QueueSource(QueueKind.OTHER, item.title)

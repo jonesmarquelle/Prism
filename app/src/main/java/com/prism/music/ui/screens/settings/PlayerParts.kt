@@ -354,6 +354,8 @@ internal val playerSettings: List<PlayerSetting<*>> by lazy {
         ps(listOf("player_gradient_depth"), g.layout, R.string.gradient_depth, { it.view.gradientDepth }, ::percent) { p, v -> p.setGradientDepth(v) },
         ps(listOf("mesh_speed", "mesh_intensity"), g.layout, R.string.background_movement, { it.meshSpeed to it.meshIntensity }, { movementWords(it.first) }) { p, v -> p.setMeshSpeed(v.first); p.setMeshIntensity(v.second) },
         ps(listOf("player_blur"), g.layout, R.string.softness, { it.player.blur }, ::percent) { p, v -> p.setPlayerBlur(v) },
+        // I302 (#815): not a look, so "Reset this page" puts it back by its setter.
+        ps(listOf("player_cover_sharp"), g.layout, R.string.cover_picture, { it.player.coverSharp }, { if (it) tr(R.string.cover_picture_sharp) else tr(R.string.cover_picture_blurred) }) { p, v -> p.setPlayerCoverSharp(v) },
         ps(listOf("transport_style"), g.layout, R.string.controls, { it.transportStyle }, { it.label }) { p, v -> p.setTransportStyle(v) },
         flag(listOf("play_ring"), g.layout, R.string.ring_on_the_play_button, { it.view.playRing }) { p, v -> p.setPlayRing(v) },
         ps(listOf("player_buttons_pill"), g.layout, R.string.buttons, { it.view.buttonsPill }, { if (it) tr(R.string.in_a_capsule) else tr(R.string.apart) }) { p, v -> p.setButtonsPill(v) },
@@ -397,6 +399,7 @@ internal val playerSettings: List<PlayerSetting<*>> by lazy {
         ps(listOf("canvas_video_first"), g.cover, R.string.canvas_both, { it.behavior.canvas.videoFirst }, ::canvasBothWords, canvasSheet) { p, v -> p.setCanvasVideoFirst(v) },
         flag(listOf("canvas_lighter"), g.cover, R.string.canvas_lighter, { it.behavior.canvas.lighter }, canvasSheet) { p, v -> p.setCanvasLighter(v) },
         ps(listOf("canvas_fills_background"), g.cover, R.string.canvas_where, { it.behavior.canvas.fillsBackground }, ::canvasPlaceWords, canvasSheet) { p, v -> p.setCanvasFillsBackground(v) },
+        flag(listOf("canvas_edge_cover"), g.cover, R.string.canvas_edge_cover, { it.behavior.canvas.edgeCover }, canvasSheet) { p, v -> p.setCanvasEdgeCover(v) },
         ps(listOf("canvas_brightness"), g.cover, R.string.look_canvas_brightness, { it.behavior.canvas.brightness }, ::percent, canvasSheet) { p, v -> p.setCanvasBrightness(v) },
         flag(listOf("canvas_keep_controls"), g.cover, R.string.canvas_keep_controls, { it.behavior.canvas.keepControls }, canvasSheet) { p, v -> p.setCanvasKeepControls(v) },
         flag(listOf("canvas_lyrics"), g.cover, R.string.canvas_lyrics, { it.behavior.canvas.lyrics }, canvasSheet) { p, v -> p.setCanvasLyrics(v) },
@@ -408,6 +411,10 @@ internal val playerSettings: List<PlayerSetting<*>> by lazy {
             g.onIt, R.string.what_s_on_the_player,
             { s -> PlayerPart.entries.filter { !s.shows(it) }.toSet() }, { h -> if (h.isEmpty()) tr(R.string.settings_player_all_shown) else tr(R.string.hidden_s, h.joinToString(", ") { it.label }) },
         ) { p, v -> PlayerPart.entries.forEach { part -> p.setPartShown(part, part !in v) } },
+        flag(
+            listOf("show_playing_from_playlist"), g.onIt, R.string.show_playing_from_playlist,
+            { it.player.showPlayingFromPlaylist }, tr(R.string.what_s_on_the_player),
+        ) { p, v -> p.setShowPlayingFromPlaylist(v) },
         ps(listOf("player_deck"), g.onIt, R.string.under_the_title, { it.player.deck }, { d -> d.joinToString(" · ") { it.label } }) { p, v -> p.setPlayerDeck(v) },
         ps(
             listOf("player_buttons", "show_video_switch"), g.onIt, R.string.buttons_in_the_row,
@@ -463,6 +470,7 @@ internal val playerSettings: List<PlayerSetting<*>> by lazy {
         // 1.8.8.5 (#484, #422): the two screen switches share one "Screen" row, so Modes keeps to seven rows.
         flag(listOf("player_screen_on"), g.modes, R.string.player_screen_on, { it.behavior.playerScreenOn }, screenSheet) { p, v -> p.setPlayerScreenOn(v) },
         flag(listOf("sideways_video_full"), g.modes, R.string.sideways_video_full, { it.behavior.sidewaysVideoFull }, screenSheet) { p, v -> p.setSidewaysVideoFull(v) },
+        flag(listOf("video_fill_fullscreen"), g.modes, R.string.fill_the_screen_with_video, { it.player.videoFillFullscreen }, screenSheet) { p, v -> p.setVideoFillFullscreen(v) },
     )
 }
 

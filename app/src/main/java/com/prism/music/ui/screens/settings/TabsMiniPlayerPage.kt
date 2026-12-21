@@ -196,10 +196,11 @@ internal fun TabsMiniPlayerBarRows() {
     ChoiceRow(tr(R.string.style), NavBarStyle.entries, s.navStyle, { it.label }, changed = s.navStyle != d.navStyle) { prefs.setNavStyle(it) }
     // The Minimal bar has no labels to show. A Pick, not chips: the kit draws four chips as one capsule, which
     // cuts "Words only" short on a 360 dp phone.
-    if (s.navStyle != NavBarStyle.MINIMAL) PickListRow(
+    if (s.navStyle != NavBarStyle.MINIMAL) PickCardsRow(
         tr(R.string.labels), NavLabels.entries, s.navLabels, { it.label }, info = tr(R.string.never_shows_only_the_icons_words),
-        changed = s.navLabels != d.navLabels, searchable = false,
-    ) { prefs.setNavLabels(it) }
+        changed = s.navLabels != d.navLabels, exampleScale = 1f,
+        onPick = { prefs.setNavLabels(it) },
+    ) { NavLabelsSample(it) }
     ChoiceRow(tr(R.string.height), NavBarSize.entries, s.navBarSize, { it.label }, changed = s.navBarSize != d.navBarSize) { prefs.setNavBarSize(it) }
     // I184 (#725, 1.8.9.5): fill and color together in one sheet, keeping Navigation bar at seven rows.
     SheetRow(

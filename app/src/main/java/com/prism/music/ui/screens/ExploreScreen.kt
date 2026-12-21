@@ -1,6 +1,9 @@
 package com.prism.music.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -71,7 +74,10 @@ fun ExploreScreen(bottomPadding: Dp) {
     val open: (BrowseItem) -> Unit = { item -> nav.open(item) { c.player.playTappedSingle(it.song) } }
     val failedBoth = explore.state is Load.Err && charts.state is Load.Err
 
+    val feedOn = com.prism.music.ui.theme.LocalAppSettings.current.behavior.swipeFeed
     SubPage(tr(R.string.explore), bottomPadding, Modifier.testTag("explore")) {
+        // 1.9.0: the swipe feed (preview), when it's turned on: its one way in.
+        if (feedOn) item("feed") { FeedEntryCard { nav.go(Routes.FEED) } }
         if (failedBoth) {
             item("failed") { ErrorState((charts.state as Load.Err).message) { charts.reload(false); explore.reload(false) } }
             return@SubPage
@@ -106,6 +112,29 @@ fun ExploreScreen(bottomPadding: Dp) {
     if (picking) {
         val page = (charts.state as? Load.Ok)?.value
         CountrySheet(page?.countries.orEmpty(), page?.selected?.code, onDismiss = { picking = false }) { country = it.code; picking = false }
+    }
+}
+
+/** The swipe feed's card at the top of Explore (1.9.0 preview, only while its switch is on). */
+@Composable
+internal fun FeedEntryCard(onOpen: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
+            .background(scheme.surfaceContainerHigh)
+            .clickable(onClick = onOpen)
+            .padding(horizontal = 16.dp, vertical = 14.dp)
+            .testTag("feedEntry"),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(PrismIcons.SwapVertical, null, tint = scheme.primary)
+        Spacer(Modifier.width(14.dp))
+        androidx.compose.foundation.layout.Column(Modifier.weight(1f)) {
+            Text(tr(R.string.feed_title), style = MaterialTheme.typography.titleMedium, color = scheme.onSurface)
+            Text(tr(R.string.feed_card_line), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
+        }
+        Icon(PrismIcons.ChevronRight, null, tint = scheme.onSurfaceVariant)
     }
 }
 

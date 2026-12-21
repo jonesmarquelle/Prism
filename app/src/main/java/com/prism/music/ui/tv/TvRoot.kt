@@ -140,7 +140,16 @@ fun TvRoot(link: kotlinx.coroutines.flow.MutableStateFlow<android.net.Uri?> = re
             when (val l = tvLinkFor(uri)) {
                 // On the app's scope: clearing the link above starts this effect again, which cancelled the song's play
                 // halfway (the player said "One moment", then went back).
-                is TvLink.Song -> { nav.go(TvRoute.Player); c.scope.launch(kotlinx.coroutines.Dispatchers.Main) { TvPlay.single(c, l.id) } }
+                is TvLink.Song -> {
+                    nav.go(TvRoute.Player)
+                    c.scope.launch(kotlinx.coroutines.Dispatchers.Main) {
+                        if (l.list != null) TvPlay.watchQueue(c, l.id, l.list) else TvPlay.single(c, l.id)
+                    }
+                }
+                is TvLink.Queue -> {
+                    nav.go(TvRoute.Player)
+                    c.scope.launch(kotlinx.coroutines.Dispatchers.Main) { TvPlay.videoQueue(c, l.videoIds) }
+                }
                 is TvLink.Page -> nav.go(l.route)
                 null -> Unit
             }

@@ -174,7 +174,11 @@ object Genres {
  * every song by them), falling back to the artist's related artists, and
  * finally to whatever the rest of the collection is mostly made of.
  */
-class MetaRepository(private val http: OkHttpClient, private val dao: MetaDao) {
+class MetaRepository(
+    private val http: OkHttpClient,
+    private val dao: MetaDao,
+    private val lastFmKey: String = com.prism.music.BuildConfig.LASTFM_API_KEY,
+) {
     /** Diagnostics hook (tests print it). */
     var trace: ((String) -> Unit)? = null
     /** Deezer allows ~50 requests per 5 s; iTunes only ~20 a minute, so it's a last resort. */
@@ -291,29 +295,55 @@ class MetaRepository(private val http: OkHttpClient, private val dao: MetaDao) {
 
     // ---------------------------------------------------------------- Extra genres
 
-    private val lastFmKey = com.prism.music.BuildConfig.LASTFM_API_KEY
     private val lastFmLock = Mutex()
     private var lastLastFm = 0L
+    /** Until when Last.fm's tags are left alone after error 33 (Pro required); asked again after [LastFm.PRO_RETRY_MS]. */
+    @Volatile private var lastFmProUntil = 0L
+    private val lastFmProRequired get() = System.currentTimeMillis() < lastFmProUntil
+    private var lastFmProChecked = false
 
     private fun extrasKey(name: String) = "artistx1:${key(name)}"
 
     /**
      * Last.fm's tags for an artist as categories, scored 0–100 (its top tag is 100). Null without
-     * an API key or if Last.fm couldn't be reached. Requests are spaced to stay well inside its limits.
+     * an API key, if Last.fm asks for Pro (error 33, remembered so it isn't hammered), or if Last.fm
+     * couldn't be reached. Requests are spaced to stay well inside its limits.
      */
     private suspend fun lastFmArtistTags(name: String): Map<String, Int>? {
-        if (lastFmKey.isBlank()) return null
+        if (lastFmKey.isBlank() || lastFmProRequired) return null
         val res = lastFmLock.withLock {
+            if (lastFmProRequired) return@withLock null
+            if (!lastFmProChecked) {
+                lastFmProChecked = true
+                val marked = dao.genre(LASTFM_PRO_KEY)
+                if (marked?.genre == com.prism.music.data.lastfm.LastFm.keyHash(lastFmKey)) {
+                    lastFmProUntil = marked.fetchedAt + com.prism.music.data.lastfm.LastFm.PRO_RETRY_MS
+                    if (lastFmProRequired) return@withLock null
+                }
+            }
             val wait = 260 - (System.currentTimeMillis() - lastLastFm)
             if (wait > 0) delay(wait)
             lastLastFm = System.currentTimeMillis()
-            getJson(
-                "https://ws.audioscrobbler.com/2.0/".toHttpUrl().newBuilder()
-                    .addQueryParameter("method", "artist.gettoptags").addQueryParameter("artist", name)
-                    .addQueryParameter("autocorrect", "1").addQueryParameter("api_key", lastFmKey).addQueryParameter("format", "json").build()
-            )
+            val url = "https://ws.audioscrobbler.com/2.0/".toHttpUrl().newBuilder()
+                .addQueryParameter("method", "artist.gettoptags").addQueryParameter("artist", name)
+                .addQueryParameter("autocorrect", "1").addQueryParameter("api_key", lastFmKey).addQueryParameter("format", "json").build()
+            http.newCall(Request.Builder().url(url).header("User-Agent", "PrismMusic/1.0").build()).execute().use { r ->
+                val body = r.body.string()
+                val err = com.prism.music.data.lastfm.LastFm.parseError(body)
+                if (err != null) {
+                    if (err.first == com.prism.music.data.lastfm.LastFm.ERROR_PRO_REQUIRED) {
+                        lastFmProUntil = System.currentTimeMillis() + com.prism.music.data.lastfm.LastFm.PRO_RETRY_MS
+                        dao.putGenre(GenreEntity(LASTFM_PRO_KEY, com.prism.music.data.lastfm.LastFm.keyHash(lastFmKey), System.currentTimeMillis()))
+                        val note = "lastfm artist.gettoptags unavailable (error 33, Pro required); falling back to Deezer"
+                        com.prism.music.playback.AudioDiagnostics.log("meta", note)
+                        trace?.invoke(note)
+                    }
+                    return@withLock null
+                }
+                if (!r.isSuccessful) null else InnerTube.json.parseToJsonElement(body)
+            }
         } ?: return null
-        val tags = res.field("toptags").field("tag") as? JsonArray ?: return if (res.field("error") != null) emptyMap() else null
+        val tags = res.field("toptags").field("tag") as? JsonArray ?: return null
         val score = HashMap<String, Int>()
         tags.forEach { t ->
             val tag = t.str("name")?.lowercase() ?: return@forEach
@@ -323,6 +353,10 @@ class MetaRepository(private val http: OkHttpClient, private val dao: MetaDao) {
             score.merge(category, t.str("count")?.toIntOrNull() ?: 0, ::maxOf)
         }
         return score
+    }
+
+    companion object {
+        private const val LASTFM_PRO_KEY = "lastfm:pro_required"
     }
 
     /**

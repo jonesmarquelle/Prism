@@ -74,6 +74,7 @@ class GesturesButtonsPageTest : ListeningPageHarness(SettingsPageId.GESTURES_BUT
     private val coverPlays = t(R.string.gb_lyrics_cover_plays)
     private val buttons = t(R.string.buttons)
     private val notificationLyrics = t(R.string.gb_lyrics_in_notification)
+    private val carHold = t(R.string.gb_car_hold_seeks)
     private val portrait = t(R.string.lock_to_portrait)
     private val pip = t(R.string.picture_in_picture)
 
@@ -144,9 +145,10 @@ class GesturesButtonsPageTest : ListeningPageHarness(SettingsPageId.GESTURES_BUT
     @Test fun fiveGroupsWithinTheBudgets() {
         show()
         budgets("defaults")
-        // The ledger's layout with a fresh install's settings: 7 · 4 · 7 · 2 · 2 (I37 cover tap in On the cover; Gestures work in Swipes and touch).
+        // The ledger's layout with a fresh install's settings: 7 · 4 · 7 · 3 · 2 (I37 cover tap in On the cover; Gestures work in
+        // Swipes and touch; I297's car switch in Notification and car).
         assertEquals(listOf(cover, mini, touch, outside, screen), groupTitles())
-        assertEquals(listOf(7, 4, 7, 2, 2), sizes())
+        assertEquals(listOf(7, 4, 7, 3, 2), sizes())
         assertEquals("nothing differs from how Prism comes", 0, changedRows())
         assertFalse(listNode().config[SettingsRowChanged])
         assertTrue(groupTitles().none { it == SettingsPageId.GESTURES_BUTTONS.title })
@@ -176,7 +178,7 @@ class GesturesButtonsPageTest : ListeningPageHarness(SettingsPageId.GESTURES_BUT
         assertEquals(onCover, valueOf(work))
         assertEquals(SettingsTags.ROW_SLIDER, typeOf(holdSeek))
         assertEquals("10 s", valueOf(holdSeek))
-        for (title in listOf(haptics, queueSwipe, tabSwipe, rowSwipes, coverPlays, notificationLyrics, portrait)) assertEquals(title, SettingsTags.ROW_SWITCH, typeOf(title))
+        for (title in listOf(haptics, queueSwipe, tabSwipe, rowSwipes, coverPlays, notificationLyrics, carHold, portrait)) assertEquals(title, SettingsTags.ROW_SWITCH, typeOf(title))
         assertEquals(SettingsTags.ROW_CHOICE, typeOf(pip))
         assertEquals(PipMode.AUTO.label, valueOf(pip))
         // The buttons stay a list: Prism's own six, in order.
@@ -260,6 +262,9 @@ class GesturesButtonsPageTest : ListeningPageHarness(SettingsPageId.GESTURES_BUT
         // car_lyrics_on_phone
         tap(notificationLyrics)
         until("car_lyrics_on_phone") { it.carLyricsOnPhone }
+        // car_hold_seeks (I297)
+        tap(carHold)
+        until("car_hold_seeks") { it.behavior.carHoldSeeks }
 
         // lock_portrait, pip_mode
         tap(portrait)
@@ -269,15 +274,15 @@ class GesturesButtonsPageTest : ListeningPageHarness(SettingsPageId.GESTURES_BUT
 
         // Every row now differs from how Prism comes, says so, and the page still fits.
         budgets("everything changed")
-        assertEquals(listOf(6, 4, 7, 2, 2), sizes())
-        assertEquals(20, changedRows())
+        assertEquals(listOf(6, 4, 7, 3, 2), sizes())
+        assertEquals(21, changedRows())
         // The root's line is live.
         val line = SettingsPageId.GESTURES_BUTTONS.value(stored)
         assertTrue(line, PlayerGesture.PLAY_PAUSE.label in line && haptics !in line)
 
         // Reset this page lists each of them (the hidden double-tap step too) and puts them all back.
         val lines = resetLines(confirm = true)
-        assertEquals(lines.joinToString("\n"), 22, lines.size)
+        assertEquals(lines.joinToString("\n"), 23, lines.size)
         assertTrue(lines.toString(), lines.any { it.startsWith("$mini · $swipeLeft: ${PlayerGesture.SLEEP.label} → ${d.gestures.miniSwipeLeft.label}") })
         assertTrue(lines.toString(), lines.any { it.startsWith("$work: $notLyrics → $onCover") })
         until("the reset") { it.behavior == d.behavior && it.sessionButtons == d.sessionButtons && it.haptics == d.haptics && it.swipeTabs == d.swipeTabs }
@@ -289,7 +294,7 @@ class GesturesButtonsPageTest : ListeningPageHarness(SettingsPageId.GESTURES_BUT
                 it.carLyricsOnPhone == d.carLyricsOnPhone
         }
         assertEquals(0, changedRows())
-        assertEquals(listOf(7, 4, 7, 2, 2), sizes())
+        assertEquals(listOf(7, 4, 7, 3, 2), sizes())
     }
 
     /**
@@ -407,6 +412,34 @@ class GesturesButtonsPageTest : ListeningPageHarness(SettingsPageId.GESTURES_BUT
         until("lyrics_cover_plays off") { !it.behavior.lyricsCoverPlays }
     }
 
+    /**
+     * I297 (1.8.9.6, #812): "Hold next or previous in the car to seek", a switch in Notification and car, off until switched
+     * on, its words behind the ⓘ (which says a fast double tap can't be told from a hold), found by search.
+     */
+    @Test fun carHoldSeekIsASwitchOffByDefault() {
+        show()
+        assertEquals("Hold next or previous in the car to seek", carHold)
+        assertEquals(SettingsTags.ROW_SWITCH, typeOf(carHold))
+        assertFalse(stored.behavior.carHoldSeeks)
+        assertTrue(rowIn(outside, carHold).fetchSemanticsNode().config[SemanticsProperties.TestTag] == SettingsTags.ROW_SWITCH)
+        val e = SettingsIndex.entries.single { it.title == carHold }
+        assertEquals(SettingsPageId.GESTURES_BUTTONS, e.page)
+        assertEquals(outside, e.group)
+        assertEquals(null, e.needs)
+        assertTrue(SettingsIndex.search("fast forward").any { it.title == carHold })
+        val info = t(R.string.gb_car_hold_seeks_info)
+        assertTrue(info, "double press counts as a hold" in info && "single press still skips" in info)
+        assertEquals(0, compose.onAllNodes(androidx.compose.ui.test.hasText(info)).fetchSemanticsNodes().size)
+        tap(carHold)
+        until("car_hold_seeks") { it.behavior.carHoldSeeks }
+        assertEquals(1, changedRows())
+        // Reset this page lists it and turns it off.
+        val lines = resetLines(confirm = true)
+        assertTrue(lines.toString(), lines.any { it.startsWith(carHold) })
+        until("car_hold_seeks off") { !it.behavior.carHoldSeeks }
+        assertEquals(0, changedRows())
+    }
+
     /** Links written before the rework still land: the old page's groups by their old names. */
     @Test fun oldGroupNamesOpenTheGroupThatHoldsThemNow() {
         val old = SettingsPageId.GESTURES_BUTTONS.oldGroups
@@ -423,7 +456,7 @@ class GesturesButtonsPageTest : ListeningPageHarness(SettingsPageId.GESTURES_BUT
         val mine = SettingsIndex.entries.filter { it.page == SettingsPageId.GESTURES_BUTTONS && !it.isPage }
         val lost = mine.filter { it.group !in drawn }
         assertTrue("search lines in groups the page doesn't have: ${lost.map { it.group + " › " + it.title }}", lost.isEmpty())
-        assertEquals("a line a row (7 + 4 + 7 + 2 + 2)", 22, mine.size)
+        assertEquals("a line a row (7 + 4 + 7 + 3 + 2)", 23, mine.size)
     }
 
     @Test fun atLargeTextNothingIsCutOff() {

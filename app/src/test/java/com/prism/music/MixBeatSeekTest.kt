@@ -36,12 +36,21 @@ class MixBeatSeekTest {
     @Test fun aTailBehindIsntCrossedOverToInATempoMatchedBlend() {
         // Crossing over to a tail 45–250 ms behind plays that much of the ending song again (a doubling): with the beats
         // matched, the blend is put off and the tail set right instead (or there's none).
-        for (d in listOf(-60L, -120L, -250L)) assertTrue("tail $d ms behind", MixEngine.outOfStep(d, tailPlaying = true, beats = true))
+        for (d in listOf(-60L, -120L, -250L)) assertTrue("tail $d ms behind", MixEngine.outOfStep(d, tailPlaying = true))
         // Ahead, crossing over skips a moment rather than repeating one; and a little apart either way is fine.
-        for (d in listOf(-40L, 0L, 40L, 120L, 250L)) assertTrue("tail $d ms off", !MixEngine.outOfStep(d, tailPlaying = true, beats = true))
-        // A plain crossfade (no beats) keeps its slow cross-over, as before.
-        assertTrue(!MixEngine.outOfStep(-120L, tailPlaying = true, beats = false))
-        assertTrue(MixEngine.outOfStep(null, tailPlaying = true, beats = true))
+        for (d in listOf(-40L, 0L, 40L, 120L, 250L)) assertTrue("tail $d ms off", !MixEngine.outOfStep(d, tailPlaying = true))
+        assertTrue(MixEngine.outOfStep(null, tailPlaying = true))
+        assertTrue(MixEngine.outOfStep(0L, tailPlaying = false))
+    }
+
+    @Test fun aTailBehindIsPutOffInAPlainBlendToo() {
+        // I310 (GitHub #825): this used to pin the opposite (a plain crossfade, no beats, kept its slow cross-over to a tail
+        // 45–250 ms behind). On a Bluetooth speaker the tail came in 75–199 ms behind in 10 of 11 plain blends, never put
+        // off, and the 350 ms cross-over replayed that much of the ending song: the listener heard a jump. The rule no
+        // longer asks whether the beats are matched; the old one answered false for every one of these.
+        for (d in listOf(-46L, -75L, -120L, -199L, -250L)) assertTrue("plain blend, tail $d ms behind", MixEngine.outOfStep(d, tailPlaying = true))
+        // Once put off as often as it may be, a plain blend still goes ahead (crossed over slowly), as before.
+        assertEquals(0, MixEngine.postponeMs(8_000, 2, 0.0))
     }
 
     @Test fun aSongPlayedThroughABlendPlaysEachMomentOnce() {

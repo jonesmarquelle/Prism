@@ -7,8 +7,13 @@ internal object LibraryViews {
      * an order saved there would drop the rest, and they have no Done chip to end it. The Rearrange chip and the ⋯ menu's
      * "Rearrange playlists" both follow this (1.8.8.5 check: the menu offered it in Folders and Downloaded).
      */
-    fun mayRearrange(playlists: Int, onlyHidden: Boolean, onlyFolders: Boolean, onlyDownloaded: Boolean): Boolean =
-        playlists > 1 && !onlyHidden && !onlyFolders && !onlyDownloaded
+    fun mayRearrange(
+        playlists: Int,
+        onlyHidden: Boolean,
+        onlyFolders: Boolean,
+        onlyDownloaded: Boolean,
+        filtered: Boolean = false,
+    ): Boolean = playlists > 1 && !onlyHidden && !onlyFolders && !onlyDownloaded && !filtered
 
     /**
      * A view's chip ends when what it shows runs out ([before] items, now [now]): the last hidden playlist shown again,

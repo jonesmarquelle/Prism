@@ -64,22 +64,55 @@ object Fixture {
     /**
      * [songs] as finished downloads, written into Media3's download index before Prism's downloads start (call it
      * before [launch]): pages and Downloads show them as downloaded, with no file behind them.
+     *
+     * 1.9.0 check: Prism's download list may have been read already when this runs. The playback service reads it as it
+     * starts (I203, PlaybackService's `c.downloads.downloads.collect`), and Android can start that service before the
+     * test does: after a test that used airplane mode, Bluetooth comes back on and its media browser (AVRCP) binds to
+     * every music app's service, Prism's too, in the next test's fresh process. A list read before the write never sees
+     * it (OfflineArtistAppTest failed every time on the mid emulator), so the list is told of each one here, as Media3's
+     * download manager tells it of a change, until it counts them.
      */
     @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
     fun downloaded(songs: List<com.prism.music.data.model.Song>) {
         val index = androidx.media3.exoplayer.offline.DefaultDownloadIndex(container.databaseProvider)
         val now = System.currentTimeMillis()
-        for (s in songs) {
+        val written = songs.map { s ->
             val request = androidx.media3.exoplayer.offline.DownloadRequest.Builder(s.id, android.net.Uri.parse("prism://audio/${s.id}"))
                 .setCustomCacheKey(s.id)
                 .setData(com.prism.music.data.innertube.InnerTube.json.encodeToString(com.prism.music.data.model.Song.serializer(), s).toByteArray())
                 .build()
-            index.putDownload(
-                androidx.media3.exoplayer.offline.Download(
-                    request, androidx.media3.exoplayer.offline.Download.STATE_COMPLETED, now, now, 3_000_000L,
-                    androidx.media3.exoplayer.offline.Download.STOP_REASON_NONE, androidx.media3.exoplayer.offline.Download.FAILURE_REASON_NONE,
-                ),
-            )
+            androidx.media3.exoplayer.offline.Download(
+                request, androidx.media3.exoplayer.offline.Download.STATE_COMPLETED, now, now, 3_000_000L,
+                androidx.media3.exoplayer.offline.Download.STOP_REASON_NONE, androidx.media3.exoplayer.offline.Download.FAILURE_REASON_NONE,
+            ).also { index.putDownload(it) }
+        }
+        tellStartedDownloads(written)
+    }
+
+    /**
+     * When Prism's download list already exists ([AppContainer.downloads] made), it hears of [written] through its own
+     * download-manager listener, again until it counts every one: a first read of the index still under way when the
+     * index was written can put back the list it read. Checked on the main thread, where the playback service makes it,
+     * so a list being made there is either made (and told) or made after the write (and reads it).
+     */
+    @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+    private fun tellStartedDownloads(written: List<androidx.media3.exoplayer.offline.Download>) {
+        val made = AppContainer::class.java.getDeclaredField("downloads\$delegate").apply { isAccessible = true }.get(container) as Lazy<*>
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        var started = false
+        instrumentation.runOnMainSync { started = made.isInitialized() }
+        if (!started) return
+        val manager = container.downloads.manager
+        // Media3 keeps its listeners private; a Media3 update that renames the field fails here, loudly.
+        @Suppress("UNCHECKED_CAST")
+        val listeners = androidx.media3.exoplayer.offline.DownloadManager::class.java.getDeclaredField("listeners")
+            .apply { isAccessible = true }.get(manager) as Collection<androidx.media3.exoplayer.offline.DownloadManager.Listener>
+        val end = System.currentTimeMillis() + 10_000
+        while (true) {
+            instrumentation.runOnMainSync { for (l in listeners) for (d in written) l.onDownloadChanged(manager, d, null) }
+            if (written.all { container.downloads.isDownloaded(it.request.id) }) return
+            check(System.currentTimeMillis() < end) { "Prism's download list never counted ${written.map { it.request.id }}" }
+            Thread.sleep(100)
         }
     }
 

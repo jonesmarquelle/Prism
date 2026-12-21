@@ -119,7 +119,7 @@ class WordTimingTest {
         val settings = AppSettings(preferSynced = true, lyrics = LyricsPrefs(order = listOf(LyricsSource.APPLE, LyricsSource.LRCLIB)))
         val prefs = ApplicationProvider.getApplicationContext<Context>().getSharedPreferences("lyrics_word_shift_test", Context.MODE_PRIVATE)
         prefs.edit().clear().commit()
-        return LyricsRepository(OkHttpClient(), dao, YouTubeMusic(InnerTube(OkHttpClient(), { settings })), { settings }).apply { wordShifts = prefs } to prefs
+        return LyricsRepository(OkHttpClient(), dao, YouTubeMusic(InnerTube(OkHttpClient(), { settings })), { settings }).apply { wordShifts = prefs.asStore() } to prefs
     }
 
     @Test fun lateWordsAreLinedUpWithTheLinesOnce() = runBlocking {

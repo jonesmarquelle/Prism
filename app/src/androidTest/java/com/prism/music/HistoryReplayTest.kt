@@ -1,5 +1,12 @@
 package com.prism.music
 
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.compose.ui.test.hasScrollToIndexAction
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
@@ -96,10 +103,10 @@ class HistoryReplayTest {
         listened()
         Fixture.launch()
         compose.tapTab("Replay")
-        compose.clickWhenFound(hasText("This week") and hasClickAction())
+        pickPeriod("This week")
         seeText("Listening by day")
         seeText("Busiest day")
-        compose.clickWhenFound(hasText("Today") and hasClickAction())
+        pickPeriod("Today")
         seeText("Listening by hour")
         seeText("Busiest hour")
     }
@@ -129,6 +136,24 @@ class HistoryReplayTest {
         Fixture.launch()
         seeText(tr(R.string.your_year_in_music))
         assertTrue(compose.onAllNodes(hasText("Last 14 days", substring = true)).fetchSemanticsNodes().isEmpty())
+    }
+
+    /**
+     * Picks a period from the chips at the top. They're a row of their own, opened on the year in December, with "This
+     * week" not built yet: a search of the whole page for it runs to the page's end, past the row (1.9.0's check).
+     */
+    private fun pickPeriod(text: String) {
+        val row = SemanticsMatcher.keyIsDefined(SemanticsProperties.HorizontalScrollAxisRange) and hasScrollToNodeAction()
+        val chip = hasText(text) and hasClickAction()
+        val end = System.currentTimeMillis() + 15_000
+        while (compose.onAllNodes(chip).fetchSemanticsNodes().isEmpty()) {
+            if (System.currentTimeMillis() > end) throw AssertionError("No \"$text\" among Replay's periods")
+            runCatching { compose.onAllNodes(hasScrollToIndexAction())[0].performScrollToIndex(0) }
+            compose.waitForIdle()
+            runCatching { compose.onAllNodes(row)[0].performScrollToNode(chip) }
+            compose.waitForIdle()
+        }
+        compose.onAllNodes(chip)[0].performSemanticsAction(SemanticsActions.OnClick)
     }
 
     /** Waits for [text], scrolling the page's lists to it (as BringHistoryTest's). */

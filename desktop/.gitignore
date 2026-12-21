@@ -1,0 +1,8 @@
+build/
+.gradle/
+.kotlin/
+audio-spike/build/
+audio-spike/.gradle/
+audio-spike/.kotlin/
+audio-spike/media/
+audio-spike/REAL_URLS.txt

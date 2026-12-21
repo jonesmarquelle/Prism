@@ -68,7 +68,7 @@ import kotlin.math.roundToInt
 
 /** The queue, inside the player: now playing, what's next, then autoplay. */
 @Composable
-fun InlineQueue(onRevealPlayer: () -> Unit, onHidePlayer: () -> Unit, modifier: Modifier = Modifier, onClose: (() -> Unit)? = null) {
+fun InlineQueue(onRevealPlayer: () -> Unit, onHidePlayer: () -> Unit, modifier: Modifier = Modifier, onClose: (() -> Unit)? = null, onCollapse: (() -> Unit)? = null) {
     val c = LocalContainer.current
     val pc = c.player
     val queue by pc.queue.collectAsState()
@@ -226,6 +226,24 @@ fun InlineQueue(onRevealPlayer: () -> Unit, onHidePlayer: () -> Unit, modifier: 
             locked = locked, onLock = { c.settings.setQueueLocked(!locked) },
             modifier = pullToClose,
         )
+        // I321 (#622): with "Show where it's playing from", a clickable "Playing from <playlist>" header line.
+        val playlistOrigin = if (!selecting && settings.player.showPlayingFromPlaylist) playingFromPlaylist(source) else null
+        if (playlistOrigin != null) {
+            val nav = com.prism.music.ui.LocalNavigator.current
+            Text(
+                tr(R.string.tv_playing_from, playlistOrigin.title),
+                style = MaterialTheme.typography.bodySmall,
+                color = Color.White.copy(alpha = 0.72f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier
+                    .padding(top = 2.dp)
+                    .clip(RoundedCornerShape(6.dp))
+                    .clickable { onCollapse?.invoke(); nav.go(playlistOrigin.route) }
+                    .padding(vertical = 2.dp)
+                    .testTag("queuePlayingFromPlaylist"),
+            )
+        }
         // Q4 (1.8.8.5, #405): with "Song lengths in the queue", how many songs are still to come and how long they last.
         if (!selecting && settings.view.queueLengths) {
             com.prism.music.playback.QueueEdit.summary((queued + upcoming).map { it.song })?.let {

@@ -107,6 +107,24 @@
                 <data android:scheme="https" />
                 <data android:host="music.youtube.com" />
             </intent-filter>
+            <!-- A public Spotify playlist link opened with Prism (#800): Import playlist loads it. Playlists only: a track or
+                 album link is not offered to Prism. (Shared links of any kind come in through the SEND filter below.) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="open.spotify.com" />
+                <data android:pathPrefix="/playlist/" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="open.spotify.com" />
+                <data android:pathPattern="/intl-.*/playlist/.*" />
+            </intent-filter>
             <!-- YouTube / YouTube Music links shared from other apps ("Play in Prism"). -->
             <intent-filter android:label="@string/open_in_prism">
                 <action android:name="android.intent.action.SEND" />

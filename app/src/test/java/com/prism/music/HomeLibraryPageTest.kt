@@ -61,6 +61,7 @@ class HomeLibraryPageTest : HomePagesHarness() {
     private val columns = t(R.string.covers_across)
     private val details = t(R.string.details_under_each_one)
     private val libraryTabsRow = t(R.string.hl_library_tabs)
+    private val libraryButtonsRow = t(R.string.hl_library_buttons)
     private val opensOn = t(R.string.open_library_on)
     private val songAndVideo = t(R.string.a_song_and_its_video_as)
     private val show = t(R.string.hl_show_in_lists)
@@ -82,7 +83,7 @@ class HomeLibraryPageTest : HomePagesHarness() {
         assertBudgets("defaults")
         // The ledger's layout with a fresh install's settings.
         assertEquals(groups, groupTitles())
-        assertEquals(listOf(5, 2, 2, 7, 4, 1), groupSizes())
+        assertEquals(listOf(5, 2, 2, 7, 6, 1), groupSizes()) // 1.8.9.6 I318: Lists gained "Playlist length"
         assertEquals("nothing differs from how Prism comes", 0, changedRows())
         // No group is named as the page; the jump chips are there (four or more groups).
         assertTrue(groupTitles().none { it == SettingsPageId.HOME_LIBRARY.title })
@@ -180,6 +181,9 @@ class HomeLibraryPageTest : HomePagesHarness() {
         until("library_columns") { it.library.columns == LibraryColumns.THREE }
         tap(details)
         until("library_subtitles") { it.library.subtitles != d.library.subtitles }
+        pick(opensOn, t(R.string.last_used))
+        until("library_start_tab last") { it.library.startTab == "LAST" }
+        assertEquals(t(R.string.last_used), valueOf(opensOn))
         pick(opensOn, t(R.string.albums))
         until("library_start_tab") { it.library.startTab == "ALBUMS" }
         assertEquals(t(R.string.albums), valueOf(opensOn))
@@ -189,6 +193,11 @@ class HomeLibraryPageTest : HomePagesHarness() {
         assertEquals(t(R.string.playlists), valueOf(opensOn))
         chip(t(R.string.albums))
         until("library_hidden_tabs back") { "ALBUMS" !in it.library.hiddenTabs }
+        // library_hide_buttons: hiding and showing one of the three buttons.
+        chip(t(R.string.open_a_link))
+        until("library_hide_buttons") { "LINK" in it.library.hideButtons }
+        chip(t(R.string.open_a_link))
+        until("library_hide_buttons back") { "LINK" !in it.library.hideButtons }
         tap(songAndVideo)
         until("merge_liked_videos") { it.mergeLikedVideos != d.mergeLikedVideos }
         // library_tiles, library_playlists_first: the sheet Library's Edit opens.
@@ -258,31 +267,31 @@ class HomeLibraryPageTest : HomePagesHarness() {
         p.setSearchKeyboard(!d.searchKeyboard); p.setSearchSections(d.searchSections - SearchSection.MOODS)
         p.setReplayCard(ReplayCardStyle.RING.name); p.setReplayGraph(ReplayGraph.DAYS)
         p.setLibraryTiles(d.library.tiles + LibraryTile.HISTORY); p.setLibraryTabView("ALBUMS", LibraryView.GRID); p.setLibraryColumns(LibraryColumns.THREE)
-        p.setLibrarySubtitles(!d.library.subtitles); p.setLibraryHiddenTabs(setOf("HISTORY")); p.setLibraryStartTab("ALBUMS"); p.setMergeLikedVideos(!d.mergeLikedVideos)
+        p.setLibrarySubtitles(!d.library.subtitles); p.setLibraryHiddenTabs(setOf("HISTORY")); p.setLibraryHideButtons(setOf("LINK")); p.setLibraryStartTab("ALBUMS"); p.setMergeLikedVideos(!d.mergeLikedVideos)
         p.setPlaylistGenres(!d.behavior.playlistGenres); p.setFullWidthPictures(FullWidthPictures.ALBUMS_AND_PLAYLISTS); p.setLocatePlaying(true); p.setListRows(ListRows.LINES)
         p.setArtistBio(!d.behavior.artistBio)
         until("everything changed") { it.behavior.artistBio != d.behavior.artistBio && it.home.continueLine != d.home.continueLine && it.home.speedDialRows == 5 }
         showAt(PAGE)
         assertBudgets("everything changed")
-        assertEquals(listOf(5, 2, 2, 7, 4, 1), groupSizes())
+        assertEquals(listOf(5, 2, 2, 7, 6, 1), groupSizes())
         // Every row but the link to Customize Home (a screen of its own) differs, and says so.
-        // 20 since 1.8.9.5: Speed dial rows (I196) and Library tabs (I167) joined.
-        assertEquals(20, changedRows())
+        // 21 since 1.8.9.6: Library's buttons (I167 rest) joined.
+        assertEquals(21, changedRows())
         // The root's line is live and short.
         val line = SettingsPageId.HOME_LIBRARY.value(stored)
         assertTrue(line, t(R.string.hl_view_mixed) in line && line.length <= 30)
         assertTrue(SettingsPageId.HOME_LIBRARY.value(d), LibraryView.LIST.label in SettingsPageId.HOME_LIBRARY.value(d))
 
         val lines = resetLines(confirm = true)
-        // 20 since 1.8.9.5, as above: every changed row has its reset line.
-        assertEquals(lines.joinToString("\n"), 20, lines.size)
+        // 21 since 1.8.9.6, as above: every changed row has its reset line.
+        assertEquals(lines.joinToString("\n"), 21, lines.size)
         assertTrue(lines.toString(), lines.any { it.startsWith("$fullWidth: ${FullWidthPictures.ALBUMS_AND_PLAYLISTS.label} → ${FullWidthPictures.PLAYLISTS.label}") })
         until("the reset") { it.behavior == d.behavior && it.view == d.view }
         until("the reset") {
             it.home.continueLine == d.home.continueLine && it.home.podcastsButton == d.home.podcastsButton && it.home.speedDialRows == d.home.speedDialRows && it.searchKeyboard == d.searchKeyboard &&
                 it.searchSections == d.searchSections && it.replayCard == d.replayCard && it.library.tiles == d.library.tiles &&
                 it.library.views == d.library.views && it.library.columns == d.library.columns && it.library.subtitles == d.library.subtitles &&
-                it.library.hiddenTabs == d.library.hiddenTabs &&
+                it.library.hiddenTabs == d.library.hiddenTabs && it.library.hideButtons == d.library.hideButtons &&
                 it.library.startTab == d.library.startTab && it.mergeLikedVideos == d.mergeLikedVideos && it.playlistHeroCover == d.playlistHeroCover
         }
         assertEquals(0, changedRows())
@@ -310,7 +319,8 @@ class HomeLibraryPageTest : HomePagesHarness() {
         assertEquals(t(R.string.search), at(arrangeSearch))
         assertEquals(t(R.string.library), at(view))
         assertEquals(t(R.string.library), at(libraryTabsRow))
-        assertEquals(t(R.string.library), at(songAndVideo))
+        assertEquals(t(R.string.library), at(libraryButtonsRow))
+        assertEquals(t(R.string.hl_lists), at(songAndVideo))
         assertEquals(t(R.string.hl_lists), at(fullWidth))
         assertEquals(t(R.string.hl_lists), at(locate))
         assertEquals(t(R.string.hl_lists), at(t(R.string.genres_on_playlists)))

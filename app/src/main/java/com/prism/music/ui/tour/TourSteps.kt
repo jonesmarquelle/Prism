@@ -143,6 +143,8 @@ const val V1_8_8_5 = 70
 const val V1_8_9 = 71
 /** Prism 1.8.9.5 (build 72): lyrics, everywhere (on music videos, over other apps, in the car, shared as a picture). */
 const val V1_8_9_5 = 72
+/** Prism 1.9.0 (build 73): Prism, everywhere (a Windows preview, playlists in your YouTube account, the car, TV and speakers). */
+const val V1_9_0 = 73
 
     /**
      * 1.8.8's headline card (`tour_188_mix_*`) is worded from what Mix ships (2026-11-22, in all languages). Its Show me
@@ -158,6 +160,7 @@ const val V1_8_9_5 = 72
         V1_7_7 to "1.7.7", V1_7_8 to "1.7.8", V1_7_9 to "1.7.9", V1_7_9_2 to "1.7.9.2", V1_8_0 to "1.8.0", V1_8_1 to "1.8.1",
         V1_8_2 to "1.8.2", V1_8_3 to "1.8.3", V1_8_4 to "1.8.4", V1_8_5 to "1.8.5", V1_8_6 to "1.8.6", V1_8_7 to "1.8.7",
         V1_8_7_5 to "1.8.7.5", V1_8_7_6 to "1.8.7.6", V1_8_8 to "1.8.8", V1_8_8_5 to "1.8.8.5", V1_8_9 to "1.8.9", V1_8_9_5 to "1.8.9.5",
+        V1_9_0 to "1.9.0",
     )
 
     /**
@@ -948,8 +951,39 @@ const val V1_8_9_5 = 72
             support = true,
             topic = TourTopic.PLAYING,
         ),
+        // Phone/desktop sync's own card (plan-sync.md section Q: tour_sync_*, its coach on TourAnchor.SYNC) isn't shown: 1.9.0
+        // has its two cards (two-card rule). Sync's point is point 3 of the card below (tour_190_everywhere_point_3).
         // 1.8.8, the first release under the two-card rule (plan-tour.md §3 C, D8): the headline, whose Show me uses the
         // coach, then "Also new"; four points each at most.
+        // 1.9.0 "Prism, everywhere": the Windows preview and playlists in the account (headline, Show me on the mirror's
+        // switch in Accounts & sharing), then the previews and the rest.
+        TourStep(
+            V1_9_0, PrismIcons.Globe, tr(R.string.tour_190_everywhere_title),
+            tr(R.string.tour_190_everywhere_about),
+            listOf(
+                tr(R.string.tour_190_everywhere_point_1),
+                tr(R.string.tour_190_everywhere_point_2, tr(R.string.mirror_title)),
+                tr(R.string.tour_190_everywhere_point_3, tr(R.string.device_sync)),
+                tr(R.string.tour_190_everywhere_point_4, tr(R.string.car_folders)),
+            ),
+            listOf(PrismIcons.Sync, PrismIcons.Car),
+            showMe = Routes.settings(SettingsPageId.ACCOUNTS_SHARING.key, find = tr(R.string.accounts)),
+            topic = TourTopic.DEVICES,
+            coach = ShowMeCoach(TourAnchor.PLAYLIST_MIRROR, tr(R.string.tour_190_everywhere_coach, tr(R.string.mirror_title))),
+        ),
+        TourStep(
+            V1_9_0, PrismIcons.Check, tr(R.string.also_new),
+            tr(R.string.tour_189_also_about),
+            listOf(
+                tr(R.string.tour_190_also_feed, tr(R.string.feed_setting_title)),
+                tr(R.string.tour_190_also_sing, tr(R.string.sing_score)),
+                tr(R.string.tour_190_also_playing_from, tr(R.string.show_playing_from_playlist)),
+                tr(R.string.tour_190_also_more),
+            ),
+            listOf(PrismIcons.Mic, PrismIcons.Queue),
+            support = true,
+            topic = TourTopic.PLAYING,
+        ),
         // 1.8.9.5: lyrics everywhere (headline, Show me on "Where lyrics show"), then the rest.
         TourStep(
             V1_8_9_5, PrismIcons.Lyrics, tr(R.string.tour_1895_lyrics_title),
@@ -1046,7 +1080,7 @@ const val V1_8_9_5 = 72
                 tr(R.string.tour_188_mix_point_4),
             ),
             listOf(PrismIcons.Shuffle, PrismIcons.Queue),
-            showMe = Routes.settings(SettingsPageId.PLAYBACK.key, find = tr(R.string.playback_song_to_song)),
+            showMe = Routes.settings(SettingsPageId.PLAYBACK.key, find = tr(R.string.playback_transitions)),
             topic = TourTopic.PLAYING,
             coach = ShowMeCoach(TourAnchor.CROSSFADE, tr(R.string.tour_188_mix_coach)),
         ),

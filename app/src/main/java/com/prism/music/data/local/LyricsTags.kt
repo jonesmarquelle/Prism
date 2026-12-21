@@ -23,19 +23,52 @@ object LyricsTags {
     }
 
     /**
-     * Whether [output] still holds exactly [input]'s audio: for FLAC and MP3 their endings match (the tag is at the
-     * start); for M4A the audio box (mdat) is byte for byte the same, wherever it sits.
+     * Whether [output] still holds exactly [input]'s audio: for FLAC and MP3 the audio after the tag is as long in both
+     * and ends the same (its last megabyte, or all of it); for M4A the audio box (mdat) is byte for byte the same,
+     * wherever it sits.
      */
     fun audioIntact(input: File, output: File, kind: Kind): Boolean = when (kind) {
         Kind.M4A -> runCatching { mdatDigest(input)?.let { it.contentEquals(mdatDigest(output)) } ?: false }.getOrDefault(false)
-        else -> sameEnding(input, output)
+        else -> runCatching { sameAudio(input, output, kind) }.getOrDefault(false)
     }
 
-    private fun sameEnding(a: File, b: File): Boolean {
-        val n = minOf(1L shl 20, a.length(), b.length()).toInt()
-        if (n <= 0) return false
-        fun tail(f: File) = RandomAccessFile(f, "r").use { r -> ByteArray(n).also { r.seek(f.length() - n); r.readFully(it) } }
-        return tail(a).contentEquals(tail(b))
+    /**
+     * Compares only what comes after the tags. Before 1.8.9.6 the whole last megabyte was compared, so in a file under
+     * 1 MB the old tag was compared with the new one and the file was never written.
+     */
+    private fun sameAudio(a: File, b: File, kind: Kind): Boolean =
+        RandomAccessFile(a, "r").use { ra ->
+            RandomAccessFile(b, "r").use { rb ->
+                val sa = audioStart(ra, kind) ?: return false
+                val sb = audioStart(rb, kind) ?: return false
+                val length = ra.length() - sa
+                if (length <= 0 || length != rb.length() - sb) return false
+                val n = minOf(1L shl 20, length).toInt()
+                fun tail(r: RandomAccessFile) = ByteArray(n).also { r.seek(r.length() - n); r.readFully(it) }
+                tail(ra).contentEquals(tail(rb))
+            }
+        }
+
+    /** Where the audio starts: after an ID3v2 tag, and for FLAC after its metadata blocks. Null when malformed. */
+    private fun audioStart(f: RandomAccessFile, kind: Kind): Long? {
+        var start = 0L
+        if (f.length() >= 10) {
+            val head = ByteArray(10).also { f.seek(0); f.readFully(it) }
+            if (String(head, 0, 3, Charsets.ISO_8859_1) == "ID3") {
+                start = 10L + syncsafe(head, 6) + if (head[5].toInt() and 0x10 != 0) 10 else 0
+            }
+        }
+        if (start > f.length()) return null
+        if (kind == Kind.MP3) return start
+        f.seek(start)
+        if (String(ByteArray(4).also { f.readFully(it) }, Charsets.US_ASCII) != "fLaC") return null
+        repeat(1000) {
+            val h = f.readUnsignedByte()
+            val len = (f.readUnsignedByte() shl 16) or (f.readUnsignedByte() shl 8) or f.readUnsignedByte()
+            f.seek(f.filePointer + len)
+            if (h and 0x80 != 0) return f.filePointer.takeIf { it <= f.length() }
+        }
+        return null
     }
 
     /**

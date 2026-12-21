@@ -16,5 +16,6 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "Prism"
+include(":core")
 include(":app")
 include(":baselineprofile")

@@ -642,13 +642,15 @@ fun TransportRow(
     isPlaying: Boolean, isLoading: Boolean, previousEnabled: Boolean, nextEnabled: Boolean, compact: Boolean = false, episode: Boolean = false,
     /** Previous and next on the player: What's on the player can hide them (1.8.0). An episode keeps its back / ahead skips. */
     skips: Boolean = true,
+    /** I291 (#809): a compact window (a Razr's cover screen): smaller still, so the cover and the title keep their room. */
+    snug: Boolean = false,
 ) {
     val pc = LocalContainer.current.player
     val style = LocalAppSettings.current.transportStyle
-    val playSize = if (compact) 58.dp else 74.dp
+    val playSize = if (snug) 50.dp else if (compact) 58.dp else 74.dp
     // With shuffle and repeat beside it, play's touch area gives a little room back (narrow phones).
-    val playTouch = if (compact) 76.dp else if (LocalAppSettings.current.player.shuffleRepeat) 80.dp else 92.dp
-    val skipSize = if (compact) 44.dp else 53.dp
+    val playTouch = if (snug) 58.dp else if (compact) 76.dp else if (LocalAppSettings.current.player.shuffleRepeat) 80.dp else 92.dp
+    val skipSize = if (snug) 38.dp else if (compact) 44.dp else 53.dp
     // Settings → Player: shuffle and repeat either side of the transport.
     val modes = LocalAppSettings.current.player.shuffleRepeat
     val shuffle by pc.shuffle.collectAsState()
@@ -677,7 +679,7 @@ fun TransportRow(
                 TransportGlyph(if (isPlaying) PrismIcons.Pause else PrismIcons.Play, if (isPlaying) tr(R.string.widget_pause) else tr(R.string.widget_play), playSize, playTouch) { pc.togglePlay() }
             }
         } else {
-            PlayDisc(isPlaying, isLoading, filled = style == TransportStyle.BUTTON, size = if (compact) 64.dp else 78.dp) { pc.togglePlay() }
+            PlayDisc(isPlaying, isLoading, filled = style == TransportStyle.BUTTON, size = if (snug) 52.dp else if (compact) 64.dp else 78.dp) { pc.togglePlay() }
         }
         if (skips || episode) {
             if (episode) SkipGlyph(EPISODE_AHEAD_S, ahead = true, touch = 53.dp) { pc.seekBy(EPISODE_AHEAD_S * 1000L) }
@@ -1003,7 +1005,7 @@ fun PlayerActionRow(
 ) {
     val c = LocalContainer.current
     val pc = c.player
-    if (episode) { EpisodeActionRow(queueOpen, onToggleQueue); return }
+    if (episode) { EpisodeActionRow(queueOpen, videoMode, videoAvailable, onToggleQueue, onVideoMode); return }
     val shuffle by pc.shuffle.collectAsState()
     val smart by c.queue.smartShuffle.collectAsState()
     val repeat by pc.repeatMode.collectAsState()
@@ -1116,7 +1118,7 @@ private fun PlayerButtonGlyph(
             BottomGlyph(
                 if (done) PrismIcons.DownloadDone else PrismIcons.Download,
                 when { done -> tr(R.string.downloaded); d != null -> tr(R.string.downloading_2); else -> tr(R.string.download) }, done || d != null,
-                { if (d != null) c.downloads.remove(s.id) else c.downloads.download(s) }, width, enabled = !s.isLocal && !s.isLive,
+                { if (d != null) c.downloads.remove(s.id) else c.downloads.downloadFromTap(s) }, width, enabled = !s.isLocal && !s.isLive,
             )
         }
         PlayerButton.RADIO -> BottomGlyph(PrismIcons.Radio, tr(R.string.start_radio), false, { pc.playRadio(s, announce = true) }, width, enabled = !s.isLocal)
@@ -1156,13 +1158,45 @@ private fun PlayerButtonGlyph(
 }
 
 /**
- * A podcast episode's capsule: no lyrics or music video (episodes have neither), but its playback speed, a tap away
- * (1× → 1.25× → … → 2× → 0.75×), and the queue.
+ * A podcast episode's capsule: no lyrics (episodes have none), but its playback speed, a tap away (1× → 1.25× → … →
+ * 2× → 0.75×), the Video button (a YouTube episode is a video already; I307) and the queue. Video follows the songs'
+ * rules: Settings → Player → "Song / Video switch" off hides it, and it shows only when the episode has a video (an
+ * RSS episode has one only when its feed publishes a video file, I307b; nor is there one on mobile data with videos off).
  */
 @Composable
-private fun EpisodeActionRow(queueOpen: Boolean, onToggleQueue: () -> Unit) {
-    val pc = LocalContainer.current.player
+private fun EpisodeActionRow(
+    queueOpen: Boolean,
+    videoMode: Boolean,
+    videoAvailable: Boolean,
+    onToggleQueue: () -> Unit,
+    onVideoMode: (Boolean) -> Unit,
+) {
+    val c = LocalContainer.current
+    val pc = c.player
     val speed by pc.episodeSpeed.collectAsState()
+    val videoLoading by pc.videoLoading.collectAsState()
+    val switchOn = c.settings.flow.collectAsState().value.showVideoSwitch
+    EpisodeCapsule(
+        queueOpen, speed, episodeVideoShown(switchOn, videoAvailable, videoMode), videoMode, videoLoading,
+        onSpeed = { pc.setEpisodeSpeed(EPISODE_SPEEDS[(EPISODE_SPEEDS.indexOf(speed) + 1).mod(EPISODE_SPEEDS.size)]) },
+        onToggleQueue = onToggleQueue, onVideoMode = onVideoMode,
+    )
+}
+
+/** Whether an episode's capsule has the Video button: the switch is on, and the episode has a video (or is showing it). */
+internal fun episodeVideoShown(switchOn: Boolean, videoAvailable: Boolean, videoMode: Boolean) = switchOn && (videoAvailable || videoMode)
+
+@Composable
+internal fun EpisodeCapsule(
+    queueOpen: Boolean,
+    speed: Float,
+    videoShown: Boolean,
+    videoMode: Boolean,
+    videoLoading: Boolean,
+    onSpeed: () -> Unit,
+    onToggleQueue: () -> Unit,
+    onVideoMode: (Boolean) -> Unit,
+) {
     val haptics = rememberHaptics()
     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         Row(
@@ -1173,15 +1207,17 @@ private fun EpisodeActionRow(queueOpen: Boolean, onToggleQueue: () -> Unit) {
             Box(
                 Modifier.height(BOTTOM_ACTION_SIZE).clip(CircleShape)
                     .background(if (speed != 1f) Color.White.copy(alpha = 0.14f) else Color.Transparent)
-                    .clickable(onClickLabel = tr(R.string.playback_speed, label)) {
-                        haptics.tick()
-                        pc.setEpisodeSpeed(EPISODE_SPEEDS[(EPISODE_SPEEDS.indexOf(speed) + 1).mod(EPISODE_SPEEDS.size)])
-                    }
+                    .clickable(onClickLabel = tr(R.string.playback_speed, label)) { haptics.tick(); onSpeed() }
                     .padding(horizontal = 18.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(label, color = Color.White, style = MaterialTheme.typography.labelLarge)
             }
+            // The songs' toggle: on (marked) plays the video, tapping again goes back to sound.
+            if (videoShown) PillSegment(
+                PrismIcons.Video, if (videoMode) tr(R.string.back_to_the_song) else tr(R.string.music_video_3),
+                videoMode || videoLoading, loading = videoLoading, width = 56.dp,
+            ) { onVideoMode(!(videoMode || videoLoading)) }
             BottomGlyph(PrismIcons.Queue, tr(R.string.up_next), queueOpen, onToggleQueue)
         }
     }
@@ -1632,6 +1668,33 @@ private fun SpeakersAndTvs(castState: com.prism.music.connect.CastState, casting
 /** The address a Cast or DLNA player answers on (its location's host), to tell when it's a TV with Prism on it. */
 internal fun rendererHost(r: com.prism.music.connect.Renderer): String? =
     runCatching { java.net.URI(r.location.replace("googlecast://", "http://")).host }.getOrNull()
+
+/**
+ * I321 (#622): when the queue was started from a playlist (or a Prism mix/blend with its own page), the title and route
+ * for the "Playing from <playlist>" line on the player and in the queue; null for albums, radios, single songs, or
+ * lists without a page to open.
+ */
+internal data class PlayingFromTarget(val title: String, val route: String)
+
+internal fun playingFromPlaylist(source: com.prism.music.playback.QueueSource): PlayingFromTarget? {
+    if (source.kind != com.prism.music.playback.QueueKind.PLAYLIST) return null
+    val title = source.title.trim().takeIf { it.isNotEmpty() } ?: return null
+    val page = source.page
+    if (page is com.prism.music.data.model.PlaylistItem) {
+        if (page.isMix) return null
+        return PlayingFromTarget(title, com.prism.music.ui.Routes.playlist(page.id))
+    }
+    val id = source.originId?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+    val route = when {
+        id.startsWith("blend:") -> com.prism.music.ui.Routes.blend(id.removePrefix("blend:"))
+        id == "liked" -> com.prism.music.ui.Routes.liked()
+        id == "downloads" -> com.prism.music.ui.Routes.DOWNLOADS
+        com.prism.music.data.foryou.ForYou.isMixId(id) || com.prism.music.data.seasonal.HolidayMixes.byId(id) != null -> com.prism.music.ui.Routes.mix(id)
+        com.prism.music.data.PrismLibrary.isMix(id) -> return null
+        else -> com.prism.music.ui.Routes.playlist(id)
+    }
+    return PlayingFromTarget(title, route)
+}
 
 @Composable
 fun PlaybackOriginCaption(text: String, modifier: Modifier = Modifier, onClick: () -> Unit) {

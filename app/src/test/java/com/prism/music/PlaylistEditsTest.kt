@@ -86,6 +86,36 @@ class PlaylistEditsTest {
         assertEquals(50, r.refused)
     }
 
+    /**
+     * Sync 1b (fix round 3): a batch turned down goes song by song and the connection drops after song 20. YouTube
+     * said no only to "bad"; the 30 after the drop were never answered, so they're "unsure", not refused by YouTube.
+     */
+    @Test fun songsAConnectionDropLeftUnansweredAreUnsureNotRefused() = runBlocking {
+        var dropped = false
+        val yt = FakeYouTube { endpoint, body ->
+            if (endpoint != "browse/edit_playlist") return@FakeYouTube 404 to "{}"
+            val ids = (body["actions"] as JsonArray).map { it.jsonObject.str("addedVideoId")!! }
+            if (ids.size > 1) return@FakeYouTube 400 to """{"error":{"code":400,"message":"Request contains an invalid argument."}}"""
+            // From song 20 on, the connection is gone.
+            if (dropped || ids.single().removePrefix("s").toInt() >= 20) { dropped = true; throw java.io.IOException("connection reset") }
+            if (ids.single() == "s3") 400 to """{"error":{"code":400,"message":"Request contains an invalid argument."}}"""
+            else 200 to added(*ids.toTypedArray())
+        }
+        val r = yt.ytm.addSongsToPlaylist("PLmine", (0 until 50).map { "s$it" })
+        assertEquals(19, r.added)
+        assertEquals(31, r.refused)
+        assertEquals((20 until 50).map { "s$it" }, r.unsure)
+        // A server that's busy (429, 5xx) never said no either.
+        val busy = FakeYouTube { endpoint, body ->
+            if (endpoint != "browse/edit_playlist") return@FakeYouTube 404 to "{}"
+            val ids = (body["actions"] as JsonArray).map { it.jsonObject.str("addedVideoId")!! }
+            if ("b50" in ids) 503 to """{"error":{"code":503,"message":"busy"}}""" else 200 to added(*ids.toTypedArray())
+        }
+        val b = busy.ytm.addSongsToPlaylist("PLmine", (0 until 60).map { "b$it" })
+        assertEquals(50, b.added)
+        assertEquals((50 until 60).map { "b$it" }, b.unsure)
+    }
+
     @Test fun theMessageSaysWhatHappened() {
         val ok = com.prism.music.data.innertube.YouTubeMusic.PlaylistAdd(added = 3, alreadyThere = 0)
         assertTrue(com.prism.music.ui.components.addedMessage(ok, "Road trip", many = true).contains("3"))

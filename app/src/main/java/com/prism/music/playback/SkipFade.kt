@@ -32,6 +32,9 @@ class SkipFade(
     /** 1.8.8.5: how loud the main player's sound is now, and the head's (dBFS before their volume; NaN: not known). */
     private val mainDb: () -> Float = { Float.NaN },
     private val headDb: () -> Float = { Float.NaN },
+    /** C14 (1.8.9.5 check): each one's loudest sample lately (linear, before its volume; NaN: not known). */
+    private val mainPeak: () -> Float = { Float.NaN },
+    private val headPeak: () -> Float = { Float.NaN },
     /** Where a song's music starts (its scan), as blends start it. */
     private val firstSoundMs: (String) -> Long,
     /** "Blend when I skip" is on. */
@@ -327,6 +330,8 @@ class SkipFade(
             speed = speed().takeIf { it > 0f } ?: 1f,
             mainDb = runCatching { mainDb() }.getOrDefault(Float.NaN),
             headDb = if (h == null) Float.NaN else runCatching { headDb() }.getOrDefault(Float.NaN),
+            mainPeak = runCatching { mainPeak() }.getOrDefault(Float.NaN),
+            headPeak = if (h == null) Float.NaN else runCatching { headPeak() }.getOrDefault(Float.NaN),
         )
     }
 

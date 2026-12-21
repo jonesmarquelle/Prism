@@ -31,6 +31,10 @@ class FaceDown(
     private val clock: () -> Long = { SystemClock.elapsedRealtime() },
     /** Runs a check later (the five minutes running out while paused). */
     private val later: Later = mainLater(),
+    /** I287 (1.8.9.6): picking the phone up leaves the music paused (off: it plays on, as before). */
+    private val stayPaused: () -> Boolean = { false },
+    /** I287 (1.8.9.6): 0 Low, 1 Medium (the original numbers), 2 High: how long the phone must lie face down. */
+    private val sensitivity: () -> Int = { 1 },
 ) : Player.Listener {
 
     /** A check run later, on the main thread. */
@@ -99,7 +103,7 @@ class FaceDown(
     private fun onSample(x: Float, y: Float, z: Float) {
         if (released) return
         if (controls.blocked) { detector.restart(); return }
-        when (detector.sample(x, y, z, clock(), controls.playing)) {
+        when (detector.sample(x, y, z, clock(), controls.playing, FaceDownDetector.downMs(sensitivity()), stayPaused())) {
             FaceDownDetector.Action.PAUSE -> {
                 expect = false
                 controls.pause()
@@ -179,7 +183,10 @@ class FaceDownDetector {
     private var armed = false
     private var pausedAt = -1L
 
-    fun sample(x: Float, y: Float, z: Float, at: Long, playing: Boolean): Action {
+    fun sample(
+        x: Float, y: Float, z: Float, at: Long, playing: Boolean,
+        downMs: Long = DOWN_MS, stayPaused: Boolean = false,
+    ): Action {
         val down = z < DOWN_Z && hypot(x, y) < FLAT_XY && abs(sqrt(x * x + y * y + z * z) - GRAVITY) < STILL
         if (!down) { downSince = -1; armed = true } else if (downSince < 0) downSince = at
 
@@ -189,13 +196,14 @@ class FaceDownDetector {
                 if (upSince < 0) upSince = at
                 if (at - upSince >= UP_MS) {
                     pausedAt = -1; upSince = -1
-                    return if (playing) Action.NONE else Action.RESUME
+                    return if (playing || stayPaused) Action.NONE else Action.RESUME
                 }
             } else upSince = -1
             return Action.NONE
         }
-        if (down && armed && playing && at - downSince >= DOWN_MS) {
-            pausedAt = at; armed = false; downSince = -1; upSince = -1
+        if (down && armed && playing && at - downSince >= downMs) {
+            // Staying paused needs no resume: nothing waits for a pick-up, so the sensor isn't kept for it (I287).
+            pausedAt = if (stayPaused) -1 else at; armed = false; downSince = -1; upSince = -1
             return Action.PAUSE
         }
         return Action.NONE
@@ -227,6 +235,8 @@ class FaceDownDetector {
         /** Still: the whole pull within this of gravity's (walking, a swinging bag, a hand moving it go past it). */
         const val STILL = 1.2f
         const val DOWN_MS = 1_200L
+        /** How long face down before the pause, by sensitivity: Low 2.5 s, Medium [DOWN_MS], High 0.6 s. */
+        fun downMs(sensitivity: Int): Long = when (sensitivity) { 0 -> 2_500L; 2 -> 600L; else -> DOWN_MS }
         /** Screen up again: the phone held up to look at it, or lying screen-up. */
         const val UP_Z = 3f
         const val UP_MS = 500L

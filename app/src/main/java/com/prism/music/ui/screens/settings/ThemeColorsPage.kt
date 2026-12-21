@@ -174,6 +174,16 @@ private fun backgroundsText(s: AppSettings): String {
 private fun changesInfo(what: String, changes: String, vararg also: String?): String =
     (listOf(tr(R.string.changes, what, changes)) + also.filterNotNull()).joinToString("\n\n")
 
+private fun artworkChangeText(c: ArtworkChange): String = when (c) {
+    ArtworkChange.INSTANT -> tr(R.string.the_new_color_appears_the_moment)
+    ArtworkChange.FADE -> tr(R.string.the_color_fades_to_the_new)
+    ArtworkChange.SLOW -> tr(R.string.a_slow_gentle_fade_of_a)
+    ArtworkChange.ALBUM -> tr(R.string.songs_from_the_same_album_keep)
+}
+
+/** B2 (1.8.9.6): a row's explanation inside its group's one ⓘ, led by the row's name. */
+private fun rowInfo(row: String, text: String): String = "$row: $text"
+
 private fun glassAlsoText(s: AppSettings) =
     glassAlsoToMerged(s.view.glass.more, s.frostedPages).joinToString(" · ") { it.label }.ifBlank { tr(R.string.tl_none) }
 
@@ -264,10 +274,17 @@ fun ThemeColorsPage(bottomPadding: Dp, find: String? = null, showBack: Boolean =
     ) {
         if (s.performanceMode) item("performance") { PerformanceNote() }
 
-        group(tr(R.string.tl_theme_and_motion)) {
+        group(
+            tr(R.string.tl_theme_and_motion),
+            info = listOf(
+                rowInfo(tr(R.string.theme), tr(R.string.tl_theme_info)),
+                rowInfo(tr(R.string.changing_screens), tr(R.string.changing_screens_info)),
+                rowInfo(tr(R.string.reduce_motion), tr(R.string.no_drifting_backgrounds_no_artwork_bounce)),
+            ).joinToString("\n\n"),
+        ) {
             val theme = themeToMerged(s.themeMode, s.pureBlack)
             ChoiceRow(
-                tr(R.string.theme), ThemeChoice.entries, theme, { it.label }, info = tr(R.string.tl_theme_info),
+                tr(R.string.theme), ThemeChoice.entries, theme, { it.label },
                 changed = s.themeMode != d.themeMode || s.pureBlack != d.pureBlack,
             ) { picked ->
                 val (mode, black) = themeToStored(picked, s.themeMode to s.pureBlack)
@@ -276,12 +293,12 @@ fun ThemeColorsPage(bottomPadding: Dp, find: String? = null, showBack: Boolean =
             }
             val change = LookChoices.screenChange(s)
             ChoiceRow(
-                tr(R.string.changing_screens), ScreenChange.entries, change, { it.label }, info = tr(R.string.changing_screens_info),
+                tr(R.string.changing_screens), ScreenChange.entries, change, { it.label },
                 changed = change != LookChoices.screenChange(d),
             ) { LookChoices.setScreenChange(prefs, it) }
             SwitchRow(
                 tr(R.string.reduce_motion), s.reduceMotion, value = tr(R.string.calmer_quicker_animations),
-                info = tr(R.string.no_drifting_backgrounds_no_artwork_bounce), changed = s.reduceMotion != d.reduceMotion,
+                changed = s.reduceMotion != d.reduceMotion,
             ) { prefs.setReduceMotion(it) }
         }
 
@@ -351,6 +368,14 @@ fun ThemeColorsPage(bottomPadding: Dp, find: String? = null, showBack: Boolean =
                 if (s.colorSource == ColorSource.DYNAMIC) tr(R.string.wallpaper_taken_from_your_phone_s_all) else null,
                 // Picture's color takes over the accent on exactly the pages it shows most on.
                 if (s.pageColors) tr(R.string.tl_pages_use_picture) else null,
+                // The rows' own explanations, in the group's one ⓘ (B2, 1.8.9.6).
+                if (s.colorSource == ColorSource.CUSTOM && !isNeutralSeed(s.accent)) rowInfo(tr(R.string.how_it_s_used), tr(R.string.prism_can_soften_it_to_suit)) else null,
+                if (s.colorSource == ColorSource.CUSTOM) rowInfo(tr(R.string.light_mode_accent), tr(R.string.light_pages_get_an_accent_of)) else null,
+                if (s.colorSource == ColorSource.ARTWORK) rowInfo(tr(R.string.which_of_its_colors), tr(R.string.which_of_the_cover_s_colors)) else null,
+                if (s.colorSource == ColorSource.ARTWORK) rowInfo(
+                    tr(R.string.between_songs),
+                    ArtworkChange.entries.joinToString("\n") { it.label + ": " + artworkChangeText(it) },
+                ) else null,
             ),
         ) {
             val sources = ColorSource.entries.filter { it != ColorSource.DYNAMIC || Build.VERSION.SDK_INT >= 31 || it == s.colorSource }
@@ -363,11 +388,11 @@ fun ThemeColorsPage(bottomPadding: Dp, find: String? = null, showBack: Boolean =
                     ) { picking = ThemePicking.Accent }
                     if (!isNeutralSeed(s.accent)) ChoiceRow(
                         tr(R.string.how_it_s_used), listOf(false, true), s.accentExact, ::exactLabel,
-                        info = tr(R.string.prism_can_soften_it_to_suit), changed = s.accentExact != d.accentExact,
+                        changed = s.accentExact != d.accentExact,
                     ) { prefs.setAccentExact(it) }
                     // 0 = the same as the accent; the picker starts from the accent, and "Use the same" in it clears it.
                     PickRow(
-                        tr(R.string.light_mode_accent), lightAccentText(s), info = tr(R.string.light_pages_get_an_accent_of),
+                        tr(R.string.light_mode_accent), lightAccentText(s),
                         changed = s.accentLight != d.accentLight,
                         thumbnail = { Box(Modifier.fillMaxSize().background(Color(if (s.accentLight == 0) s.accent else s.accentLight))) },
                     ) { picking = ThemePicking.LightAccent }
@@ -375,7 +400,7 @@ fun ThemeColorsPage(bottomPadding: Dp, find: String? = null, showBack: Boolean =
                 ColorSource.ARTWORK -> {
                     ChoiceRow(
                         tr(R.string.which_of_its_colors), ArtworkSwatch.entries, s.artworkSwatch, { it.label },
-                        info = tr(R.string.which_of_the_cover_s_colors), changed = s.artworkSwatch != d.artworkSwatch,
+                        changed = s.artworkSwatch != d.artworkSwatch,
                     ) { prefs.setArtworkSwatch(it) }
                     SwitchRow(
                         tr(R.string.always_colorful), s.artworkVivid, value = tr(R.string.grey_or_black_and_white_covers),
@@ -383,12 +408,6 @@ fun ThemeColorsPage(bottomPadding: Dp, find: String? = null, showBack: Boolean =
                     ) { prefs.setArtworkVivid(it) }
                     ChoiceRow(
                         tr(R.string.between_songs), ArtworkChange.entries, s.artworkChange, { it.label },
-                        info = s.artworkChange.label + ": " + when (s.artworkChange) {
-                            ArtworkChange.INSTANT -> tr(R.string.the_new_color_appears_the_moment)
-                            ArtworkChange.FADE -> tr(R.string.the_color_fades_to_the_new)
-                            ArtworkChange.SLOW -> tr(R.string.a_slow_gentle_fade_of_a)
-                            ArtworkChange.ALBUM -> tr(R.string.songs_from_the_same_album_keep)
-                        },
                         changed = s.artworkChange != d.artworkChange,
                     ) { prefs.setArtworkChange(it) }
                 }
@@ -398,18 +417,29 @@ fun ThemeColorsPage(bottomPadding: Dp, find: String? = null, showBack: Boolean =
 
         group(
             tr(R.string.pages),
-            info = changesInfo(tr(R.string.the_background_what_prism_s_own), tr(R.string.the_ambient_frost_behind_home_search_all)),
+            info = run {
+                val home = Backdrop.parse(s.backdrops[BackdropScreen.HOME.name]).first
+                changesInfo(
+                    tr(R.string.the_background_what_prism_s_own), tr(R.string.the_ambient_frost_behind_home_search_all),
+                    // The rows' own explanations, in the group's one ⓘ (B2, 1.8.9.6).
+                    if (home != Backdrop.DEFAULT) rowInfo(tr(R.string.page_background), tr(R.string.tl_home_has_background, home.label)) else null,
+                    if (s.pureBlack) rowInfo(tr(R.string.page_background), tr(R.string.tl_black_keeps_dark)) else null,
+                    rowInfo(tr(R.string.text_contrast), changesInfo(tr(R.string.how_strong_grey_text_and_lines), tr(R.string.secondary_text_artists_times_notes_dividers_all))),
+                    rowInfo(
+                        tr(R.string.tl_page_colors),
+                        changesInfo(
+                            tr(R.string.their_accent_yours_as_everywhere_else), tr(R.string.the_accent_on_artist_album_and_all), tr(R.string.an_artist_s_page_can_also),
+                        ),
+                    ),
+                    rowInfo(tr(R.string.playing_song_in_the_page_s_color), tr(R.string.on_album_playlist_and_artist_pages_the_playing_song)),
+                )
+            },
         ) {
             // In White light, Automatic is already plain grey: Plain would be the same choice twice.
             val tints = SurfaceTint.entries.filter { !(white && it == SurfaceTint.NEUTRAL && s.surfaceTint != SurfaceTint.NEUTRAL) }
-            val home = Backdrop.parse(s.backdrops[BackdropScreen.HOME.name]).first
+            // What hides or changes the choice is said in the group's ⓘ.
             ChoiceRow(
                 tr(R.string.page_background), tints, s.surfaceTint, ::tintLabel,
-                // What hides or changes the choice, said where it's missed.
-                info = listOfNotNull(
-                    if (home != Backdrop.DEFAULT) tr(R.string.tl_home_has_background, home.label) else null,
-                    if (s.pureBlack) tr(R.string.tl_black_keeps_dark) else null,
-                ).joinToString("\n\n").ifBlank { null },
                 changed = s.surfaceTint != d.surfaceTint,
             ) { prefs.setSurfaceTint(it) }
             if (s.surfaceTint == SurfaceTint.CUSTOM) PickRow(
@@ -422,19 +452,15 @@ fun ThemeColorsPage(bottomPadding: Dp, find: String? = null, showBack: Boolean =
             ) { prefs.setSurfaceTintStrength(it) }
             ChoiceRow(
                 tr(R.string.text_contrast), ContrastLevel.entries, s.contrast, { it.label },
-                info = changesInfo(tr(R.string.how_strong_grey_text_and_lines), tr(R.string.secondary_text_artists_times_notes_dividers_all)),
                 changed = s.contrast != d.contrast,
             ) { prefs.setContrast(it) }
             ChoiceRow(
                 tr(R.string.tl_page_colors), listOf(false, true), s.pageColors, ::pageColorsLabel,
-                info = changesInfo(
-                    tr(R.string.their_accent_yours_as_everywhere_else), tr(R.string.the_accent_on_artist_album_and_all), tr(R.string.an_artist_s_page_can_also),
-                ),
                 changed = s.pageColors != d.pageColors,
             ) { prefs.setPageColors(it) }
             SwitchRow(
                 tr(R.string.playing_song_in_the_page_s_color), s.view.playingInPageColor, value = tr(R.string.its_bars_and_title_take_the_album_s_color),
-                info = tr(R.string.on_album_playlist_and_artist_pages_the_playing_song), changed = s.view.playingInPageColor != d.view.playingInPageColor,
+                changed = s.view.playingInPageColor != d.view.playingInPageColor,
             ) { prefs.setPlayingInPageColor(it) }
             LinkRow(
                 tr(R.string.screen_backgrounds), value = backgroundsText(s), icon = PrismIcons.Photo,
@@ -442,25 +468,38 @@ fun ThemeColorsPage(bottomPadding: Dp, find: String? = null, showBack: Boolean =
             ) { nav.go(Routes.BACKGROUNDS) }
         }
 
-        group(tr(R.string.glass)) {
-            val choice = LookChoices.glass(s)
-            val look = s.view.glass
-            // The sliders need Android 12's blur: below it the bars are solid, and the row's ⓘ says so.
-            val blurs = Build.VERSION.SDK_INT >= 31
+        val choice = LookChoices.glass(s)
+        val look = s.view.glass
+        // The sliders need Android 12's blur: below it the bars are solid, and the group's ⓘ says so.
+        val blurs = Build.VERSION.SDK_INT >= 31
+        group(
+            tr(R.string.glass),
+            // The rows' explanations, in the group's one ⓘ (B2, 1.8.9.6).
+            info = listOfNotNull(
+                tr(R.string.glass_kinds_what_differs),
+                if (blurs) null else tr(R.string.glass_needs_android_12),
+                if (choice != GlassChoice.OFF && blurs && choice != GlassChoice.LIQUID_CLEAR) rowInfo(tr(R.string.glass_blur), tr(R.string.glass_blur_info)) else null,
+                if (choice != GlassChoice.OFF && blurs) rowInfo(tr(R.string.glass_frost), tr(R.string.glass_frost_info)) else null,
+                rowInfo(
+                    tr(R.string.tl_glass_also_on),
+                    GlassAlso.MORE.label + ": " + tr(R.string.glass_on_more_of_the_screen_detail) + ". " + tr(R.string.glass_on_more_of_the_screen_info) +
+                        "\n\n" + GlassAlso.PAGES.label + ": " + tr(R.string.artist_album_and_playlist_pages_sit),
+                ),
+            ).joinToString("\n\n"),
+        ) {
             PickCardsRow(
                 tr(R.string.glass), GlassChoice.entries, choice, { it.label },
-                info = listOfNotNull(tr(R.string.glass_kinds_what_differs), if (blurs) null else tr(R.string.glass_needs_android_12)).joinToString("\n\n"),
                 changed = choice != LookChoices.glass(d), exampleScale = 1f,
                 onPick = { LookChoices.setGlass(prefs, it) },
             ) { GlassSample(it) }
             if (choice != GlassChoice.OFF && blurs) {
                 // Not on Clear: it has next to no blur to set.
                 if (choice != GlassChoice.LIQUID_CLEAR) SliderRow(
-                    tr(R.string.glass_blur), look.blur, GlassLook.BLUR_RANGE, ::glassSliderText, info = tr(R.string.glass_blur_info),
+                    tr(R.string.glass_blur), look.blur, GlassLook.BLUR_RANGE, ::glassSliderText,
                     changed = look.blur != d.view.glass.blur,
                 ) { prefs.setGlassBlur(glassSnap(it)) }
                 SliderRow(
-                    tr(R.string.glass_frost), look.frost, GlassLook.FROST_RANGE, ::glassSliderText, info = tr(R.string.glass_frost_info),
+                    tr(R.string.glass_frost), look.frost, GlassLook.FROST_RANGE, ::glassSliderText,
                     changed = look.frost != d.view.glass.frost,
                 ) { prefs.setGlassFrost(glassSnap(it)) }
             }
@@ -472,8 +511,6 @@ fun ThemeColorsPage(bottomPadding: Dp, find: String? = null, showBack: Boolean =
             }
             ShowChipsRow(
                 tr(R.string.tl_glass_also_on), GlassAlso.entries.map { part -> ShowOption(part.label, part in also) { set(part, it) } },
-                info = GlassAlso.MORE.label + ": " + tr(R.string.glass_on_more_of_the_screen_detail) + ". " + tr(R.string.glass_on_more_of_the_screen_info) +
-                    "\n\n" + GlassAlso.PAGES.label + ": " + tr(R.string.artist_album_and_playlist_pages_sit),
                 changed = look.more != d.view.glass.more || s.frostedPages != d.frostedPages,
             )
         }
@@ -586,7 +623,7 @@ internal fun PerformanceNote() {
     SettingsGroup(null) {
         SwitchRow(
             tr(R.string.performance_mode_is_on), true, value = tr(R.string.some_of_these_effects_are_paused),
-            info = tr(R.string.paused_you_can_still_change_them, PERFORMANCE_PAUSES.lowercase()),
+            info = tr(R.string.paused_you_can_still_change_them, PERFORMANCE_PAUSES),
         ) { prefs.setPerformanceMode(it) }
     }
 }

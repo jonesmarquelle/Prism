@@ -138,7 +138,7 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
     private val supporters = t(R.string.supporters)
 
     /** Debug builds (as the tests are) also have the design gallery's row; 1.8.7.6 adds Support Prism's three. */
-    private val aboutRows = if (BuildConfig.DEBUG) 7 else 6
+    private val aboutRows = if (BuildConfig.DEBUG) 6 else 5
 
     private fun groupTitles() = compose.onAllNodes(hasTestTag(SettingsTags.GROUP)).fetchSemanticsNodes()
         .map { g -> g.children.first().config[SemanticsProperties.Text].first().text }
@@ -188,7 +188,7 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
         // Diagnostics is a group like the others: the "More options" fold is gone.
         assertEquals(0, shown(t(R.string.more_options)))
         // Actions and other screens are Link rows; the one setting is a Switch.
-        for (title in listOf(backUp, restore, check, source, tour, licenses)) assertEquals(title, SettingsTags.ROW_LINK, typeOf(title))
+        for (title in listOf(backUp, restore, check, source, licenses)) assertEquals(title, SettingsTags.ROW_LINK, typeOf(title))
         assertEquals(SettingsTags.ROW_SWITCH, typeOf(diagnostics))
         // What each says of itself.
         assertEquals("before any check: the Prism that is installed", installed, valueOf(check))
@@ -446,24 +446,21 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
 
     // ------------------------------------------------------------------ About
 
-    /** Source code opens GitHub, the Guide (1.8.8, "Take the tour" before) its own page, the licenses theirs. */
+    /** Source code opens GitHub, the licenses their screen. The Guide is on the Settings root since 1.8.9.6 (S6). */
     @Test fun aboutsLinksGoWhereTheyDid() {
         showContent()
         tap(source)
         assertEquals(listOf(SOURCE_URL), opened)
         assertEquals("the old name is gone", 0, shown(t(R.string.take_the_tour)))
-        tap(tour)
-        compose.waitForIdle()
-        assertEquals(Routes.GUIDE, navController!!.currentDestination?.route)
-        navController!!.popBackStack()
-        compose.waitForIdle()
+        assertEquals("the Guide is not on this page any more", 0, shown(tour))
         tap(licenses)
         compose.waitForIdle()
         assertEquals("settings/{section}", navController!!.currentDestination?.route)
         assertEquals("licenses", navController!!.currentBackStackEntry?.arguments?.getString("section"))
         assertTrue(SettingsMap.resolve("licenses")!!.licenses)
-        // Search still finds it by its old name.
-        assertTrue(SettingsIndex.entries.any { it.page == SettingsPageId.BACKUP_ABOUT && it.title == tour && t(R.string.take_the_tour) in it.keywords })
+        // Search still finds the Guide by its old name, as a line of the root that opens the Guide itself.
+        assertTrue(SettingsIndex.entries.none { it.page == SettingsPageId.BACKUP_ABOUT && it.title == tour })
+        assertTrue(SettingsIndex.search(t(R.string.take_the_tour)).any { it.page == null && it.title == tour && it.route == Routes.GUIDE })
     }
 
     /**
@@ -538,7 +535,7 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
         assertTrue("search lines in groups the page doesn't have: ${lost.map { it.group + " › " + it.title }}", lost.isEmpty())
         fun line(title: String) = lines.single { it.title == title }
         // Every row of the page with default settings has its line, in the group it is drawn in.
-        for ((group, titles) in listOf(backupGroup to listOf(backUp, restore), updatesGroup to listOf(check), aboutGroup to listOf(support, supported, supporters, source, tour, licenses), diagnosticsGroup to listOf(diagnostics, selfTest))) {
+        for ((group, titles) in listOf(backupGroup to listOf(backUp, restore), updatesGroup to listOf(check), aboutGroup to listOf(support, supported, supporters, source, licenses), diagnosticsGroup to listOf(diagnostics, selfTest))) {
             for (title in titles) assertEquals(title, group, line(title).group)
         }
         // The rows that follow the log say what to turn on, and stop saying it once that's on.

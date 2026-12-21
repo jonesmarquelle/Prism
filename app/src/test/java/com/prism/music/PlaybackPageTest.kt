@@ -55,6 +55,8 @@ class PlaybackPageTest : ListeningPageHarness(SettingsPageId.PLAYBACK) {
     private val videos = t(R.string.music_videos_label)
     private val keepVideos = t(R.string.keep_playing_videos)
     private val explicit = t(R.string.explicit_songs)
+    private val preferExplicit = t(R.string.prefer_explicit_title)
+    private val videoAsSong = t(R.string.video_as_song_title)
     private val shuffleButton = t(R.string.playback_shuffle_button)
     private val keepShuffle = t(R.string.playback_keep_shuffle)
     private val playedTap = t(R.string.played_tap_title)
@@ -82,10 +84,10 @@ class PlaybackPageTest : ListeningPageHarness(SettingsPageId.PLAYBACK) {
         assertBudgets("defaults")
         // The ledger's layout with a fresh install's settings.
         assertEquals(
-            listOf(t(R.string.what_plays_next), t(R.string.playback_queue_and_shuffle), t(R.string.playback_song_to_song), t(R.string.playback_speed_and_pitch), t(R.string.stopping_and_pausing)),
+            listOf(t(R.string.what_plays_next), t(R.string.playback_songs_and_videos), t(R.string.playback_queue_and_shuffle), t(R.string.playback_transitions), t(R.string.speed_pitch_and_fades), t(R.string.playback_face_down_group)),
             groupTitles(),
         )
-        assertEquals(listOf(7, 6, 3, 2, 6), groupSizes())
+        assertEquals(listOf(4, 5, 6, 4, 6, 1), groupSizes())
         assertEquals("nothing differs from how Prism comes", 0, changedRows())
         // No group is named as the page, and none as one of its own rows (§2.7: "Crossfade" was both).
         assertTrue(groupTitles().none { it == SettingsPageId.PLAYBACK.title })
@@ -115,7 +117,7 @@ class PlaybackPageTest : ListeningPageHarness(SettingsPageId.PLAYBACK) {
         until("crossfade on") { it.mix.on && !it.mix.auto }
         show()
         assertBudgets("crossfade on, fixed length")
-        assertEquals(listOf(7, 6, 6, 2, 6), groupSizes())
+        assertEquals(listOf(4, 5, 6, 7, 6, 1), groupSizes())
         assertEquals("6 s", valueOf(length))
     }
 
@@ -153,6 +155,12 @@ class PlaybackPageTest : ListeningPageHarness(SettingsPageId.PLAYBACK) {
         // explicit_content
         choose(explicit, ExplicitContent.SKIP.label)
         until("explicit_content") { it.behavior.explicitContent == ExplicitContent.SKIP }
+        // prefer_explicit (1.8.9.6, I294).
+        tap(preferExplicit)
+        until("prefer_explicit") { it.behavior.preferExplicit }
+        // video_as_song (1.8.9.6, I296).
+        tap(videoAsSong)
+        until("video_as_song") { it.behavior.videoAsSong }
 
         // shuffle_button, keep_shuffle (new in 1.8.4).
         choose(shuffleButton, ShuffleButton.SHUFFLE_ONLY.label)
@@ -221,15 +229,15 @@ class PlaybackPageTest : ListeningPageHarness(SettingsPageId.PLAYBACK) {
 
         // Every row now differs from how Prism comes, says so, and the page still fits.
         assertBudgets("everything changed")
-        assertEquals(listOf(6, 6, 6, 2, 6), groupSizes())
-        assertEquals(24, changedRows())
+        assertEquals(listOf(3, 5, 6, 7, 6, 3), groupSizes())
+        assertEquals(26, changedRows())
         // The root's line is live.
         val line = SettingsPageId.PLAYBACK.value(stored)
         assertTrue(line, tr(R.string.root_crossfade_seconds, 9) in line && noRepeats in line)
 
         // Reset this page lists each of them and puts them all back.
         val lines = resetLines(confirm = true)
-        assertEquals(lines.joinToString("\n"), 25, lines.size)
+        assertEquals(lines.joinToString("\n"), 27, lines.size)
         assertTrue(lines.toString(), lines.any { it.startsWith("$shuffleButton: ${ShuffleButton.SHUFFLE_ONLY.label} → ${ShuffleButton.SHUFFLE_AND_SMART.label}") })
         until("the reset") { it.behavior == d.behavior && it.sound == d.sound }
         until("the reset") {
@@ -238,7 +246,7 @@ class PlaybackPageTest : ListeningPageHarness(SettingsPageId.PLAYBACK) {
                 it.mix.beatMatch == d.mix.beatMatch && it.mix.keepAlbums == d.mix.keepAlbums && it.stopOnSwipeAway == d.stopOnSwipeAway
         }
         assertEquals(0, changedRows())
-        assertEquals(listOf(7, 6, 3, 2, 6), groupSizes())
+        assertEquals(listOf(4, 5, 6, 4, 6, 1), groupSizes())
     }
 
     /** D57 and #416: the two new rows, off (as Prism was) until picked. */
@@ -270,7 +278,7 @@ class PlaybackPageTest : ListeningPageHarness(SettingsPageId.PLAYBACK) {
         assertFalse(stored.behavior.faceDownPause)
         val e = SettingsIndex.entries.single { it.title == faceDown }
         assertEquals(SettingsPageId.PLAYBACK, e.page)
-        assertEquals(t(R.string.stopping_and_pausing), e.group)
+        assertEquals(t(R.string.playback_face_down_group), e.group)
         assertTrue(SettingsIndex.search("face down").any { it.title == faceDown })
         assertTrue(SettingsIndex.search("flip").any { it.title == faceDown })
         assertEquals(
@@ -300,7 +308,7 @@ class PlaybackPageTest : ListeningPageHarness(SettingsPageId.PLAYBACK) {
         assertEquals(skipBlend, rowsUnder(crossfade).firstOrNull())
         val e = SettingsIndex.entries.single { it.title == skipBlend }
         assertEquals(SettingsPageId.PLAYBACK, e.page)
-        assertEquals(t(R.string.playback_song_to_song), e.group)
+        assertEquals(t(R.string.playback_transitions), e.group)
         assertTrue(SettingsIndex.search("skip").any { it.title == skipBlend })
         assertTrue(SettingsIndex.search("blend when").any { it.title == skipBlend })
         // Behind the ⓘ only.
@@ -434,17 +442,18 @@ class PlaybackPageTest : ListeningPageHarness(SettingsPageId.PLAYBACK) {
     /** Links written before the rework still land: the old page's groups by their old names. */
     @Test fun oldGroupNamesOpenTheGroupThatHoldsThemNow() {
         val old = SettingsPageId.PLAYBACK.oldGroups
-        val between = t(R.string.playback_song_to_song)
+        val between = t(R.string.playback_transitions)
         assertEquals(between, old[t(R.string.crossfade)])
         assertEquals(between, old[t(R.string.how_they_cross)])
         assertEquals(SettingsTarget(SettingsPageId.PLAYBACK, between), SettingsMap.resolve("sound", t(R.string.crossfade)))
-        assertEquals(SettingsTarget(SettingsPageId.PLAYBACK, t(R.string.playback_speed_and_pitch)), SettingsMap.resolve("sound", t(R.string.speed_pitch_and_fades)))
-        assertEquals(SettingsTarget(SettingsPageId.PLAYBACK, t(R.string.stopping_and_pausing)), SettingsMap.resolve("sound", t(R.string.stopping_and_pausing)))
+        assertEquals(SettingsTarget(SettingsPageId.PLAYBACK, t(R.string.speed_pitch_and_fades)), SettingsMap.resolve("sound", t(R.string.speed_pitch_and_fades)))
+        assertEquals(SettingsTarget(SettingsPageId.PLAYBACK, t(R.string.speed_pitch_and_fades)), SettingsMap.resolve("sound", t(R.string.stopping_and_pausing)))
         assertEquals(SettingsTarget(SettingsPageId.PLAYBACK, t(R.string.what_plays_next)), SettingsMap.resolve("sound", t(R.string.what_plays_next)))
-        // The fades went to Stopping and pausing (ledger (c)5); search opens them there.
-        for (id in listOf(R.string.sleep_timer_fades_out, R.string.fade_on_pause_and_play)) {
-            assertEquals(t(R.string.stopping_and_pausing), SettingsIndex.entries.single { it.title == t(id) }.group)
-        }
+        // The fades went to Stopping and pausing (ledger (c)5), now one group with Speed and pitch (I294); search opens them there.
+        assertEquals(t(R.string.speed_pitch_and_fades), SettingsIndex.entries.single { it.title == t(R.string.sleep_timer_fades_out) }.group)
+        // 1.9.0 (B4): the pause and play fade is a transition.
+        assertEquals(t(R.string.playback_transitions), SettingsIndex.entries.single { it.title == t(R.string.fade_on_pause_and_play) }.group)
+        assertEquals(t(R.string.playback_transitions), old[t(R.string.playback_song_to_song)])
         // Every line of the page's search names a group the page draws.
         show()
         val drawn = groupTitles().toSet()

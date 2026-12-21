@@ -124,6 +124,99 @@ class FaceDownTest {
         assertEquals(emptyList<Action>(), d.feed(up, t2, 2_000) { false }.first)
     }
 
+    // I287 (1.8.9.6): stay paused when picked up, and the sensitivity.
+
+    @Test fun stayPausedPickUpGivesNoResume() {
+        val d = FaceDownDetector()
+        var playing = true
+        var t = d.feed(inHand, 0, 600) { playing }.second
+        val (a, t2) = d.feed(down, t, 1_600) { playing }
+        assertEquals(listOf(Action.PAUSE), a)
+        playing = false
+        t = d.feed(down, t2, 10_000) { playing }.second
+        val out = ArrayList<Action>()
+        var at = t
+        while (at < t + 2_000) { out += d.sample(up[0], up[1], up[2], at, false, stayPaused = true); at += 200 }
+        assertEquals("picked up, but it stays paused", emptyList<Action>(), out.filter { it != Action.NONE })
+        assertFalse("the claim is dropped", d.waiting(at))
+    }
+
+    @Test fun stayPausedPauseWaitsForNothing() {
+        val d = FaceDownDetector()
+        var t = d.feed(inHand, 0, 600) { true }.second
+        var at = t
+        var pause = false
+        while (at < t + 2_000) { if (d.sample(down[0], down[1], down[2], at, true, stayPaused = true) == Action.PAUSE) pause = true; at += 200 }
+        assertTrue(pause)
+        assertFalse("no resume to wait for", d.waiting(at))
+        assertEquals(null, d.pausedAt())
+    }
+
+    @Test fun wiredStayPausedLetsGoOfTheSensorAndTakesItBackOnPlay() {
+        val r = Rig(on = true)
+        r.stayPaused = true
+        r.player.set(true)
+        r.feed(inHand, 600)
+        r.feed(down, 1_600)
+        assertEquals(1, r.player.pauses)
+        assertFalse("the sensor isn't kept five minutes for a resume that won't come", r.tap.on)
+        r.player.set(true)
+        assertTrue("playing again: listening again", r.tap.on)
+    }
+
+    @Test fun stayPausedOffStillResumes() {
+        val d = FaceDownDetector()
+        var t = d.feed(inHand, 0, 600) { true }.second
+        t = d.feed(down, t, 1_600) { true }.second
+        assertEquals(listOf(Action.RESUME), d.feed(up, t, 800) { false }.first)
+    }
+
+    /** How long a steady face-down hold lasts before it pauses (200 ms samples), or null if it never does within 5 s. */
+    private fun pausesAfter(sensitivity: Int): Long? {
+        val d = FaceDownDetector()
+        val t0 = d.feed(inHand, 0, 600) { true }.second
+        var t = t0
+        while (t < t0 + 5_000) {
+            if (d.sample(down[0], down[1], down[2], t, true, FaceDownDetector.downMs(sensitivity)) == Action.PAUSE) return t - t0
+            t += 200
+        }
+        return null
+    }
+
+    @Test fun sensitivityChangesTheHold() {
+        val low = pausesAfter(0)!!
+        val medium = pausesAfter(1)!!
+        val high = pausesAfter(2)!!
+        assertTrue("High $high < Medium $medium < Low $low", high < medium && medium < low)
+        assertEquals("Medium is today's 1.2 s", FaceDownDetector.DOWN_MS, FaceDownDetector.downMs(1))
+        assertEquals(1_200L, medium)
+        assertEquals(FaceDownDetector.DOWN_MS, FaceDownDetector.downMs(7))
+    }
+
+    @Test fun wiredStayPausedAndHighSensitivity() {
+        val r = Rig(on = true)
+        r.stayPaused = true
+        r.sensitivity = 2
+        r.player.set(true)
+        r.feed(inHand, 600)
+        r.feed(down, 800)
+        assertEquals("High: 0.8 s is enough", 1, r.player.pauses)
+        r.feed(down, 10_000)
+        r.feed(up, 1_000)
+        assertEquals("stays paused", 0, r.player.plays)
+        assertFalse(r.player.playing)
+    }
+
+    @Test fun wiredMediumNeedsTheFullHold() {
+        val r = Rig(on = true)
+        r.player.set(true)
+        r.feed(inHand, 600)
+        r.feed(down, 800)
+        assertEquals("Medium: 0.8 s isn't enough", 0, r.player.pauses)
+        r.feed(down, 800)
+        assertEquals(1, r.player.pauses)
+    }
+
     // ------------------------------------------------------------------ Wired: the fake sensor and player
 
     private class FakeTap : FaceDown.SensorTap {
@@ -155,6 +248,8 @@ class FaceDownTest {
 
     private class Rig(on: Boolean) {
         var setting = on
+        var stayPaused = false
+        var sensitivity = 1
         var now = 0L
         val tap = FakeTap()
         val player = FakePlayer()
@@ -164,7 +259,7 @@ class FaceDownTest {
         val face = FaceDown(tap, { setting }, player, { now }, object : FaceDown.Later {
             override fun run(ms: Long, block: () -> Unit) { pending = now + ms to block }
             override fun cancel() { cancels++ }
-        })
+        }, { stayPaused }, { sensitivity })
         init { player.listener = face }
 
         fun feed(xyz: FloatArray, ms: Long) {

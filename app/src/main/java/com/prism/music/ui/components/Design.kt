@@ -274,7 +274,17 @@ fun <T> ChipRow(
     contentPadding: PaddingValues = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
     onSelect: (T) -> Unit,
 ) {
-    LazyRow(modifier, contentPadding = contentPadding, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    val state = rememberLazyListState()
+    val picked = options.indexOfFirst(selected)
+    androidx.compose.runtime.LaunchedEffect(picked) {
+        if (picked < 0) return@LaunchedEffect
+        val info = state.layoutInfo
+        val item = info.visibleItemsInfo.firstOrNull { it.index == picked }
+        if (item == null || item.offset < info.viewportStartOffset || item.offset + item.size > info.viewportEndOffset) {
+            state.animateScrollToItem(picked)
+        }
+    }
+    LazyRow(modifier, state = state, contentPadding = contentPadding, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         items(options.size) { i -> val o = options[i]; PrismChip(selected(o), { onSelect(o) }, label(o)) }
     }
 }

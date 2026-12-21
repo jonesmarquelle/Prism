@@ -1,0 +1,474 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Desktop settings words (DesktopWords) -->
+    <string name="d_sidebar_player_bar">Πλαϊνή μπάρα &amp; μπάρα αναπαραγωγής</string>
+    <string name="d_keys_mouse">Πλήκτρα &amp; ποντίκι</string>
+    <string name="d_sidebar">Πλαϊνή μπάρα</string>
+    <string name="d_player_bar">Μπάρα αναπαραγωγής</string>
+    <string name="d_sidebar_style">Στυλ πλαϊνής μπάρας</string>
+    <string name="d_sidebar_labels">Ετικέτες πλαϊνής μπάρας</string>
+    <string name="d_sidebar_items">Στοιχεία πλαϊνής μπάρας</string>
+    <string name="d_sidebar_size">Μέγεθος πλαϊνής μπάρας</string>
+    <string name="d_sidebar_fill">Γέμισμα πλαϊνής μπάρας</string>
+    <string name="d_sidebar_tint">Πλαϊνή μπάρα στο χρώμα έμφασης</string>
+    <string name="d_sidebar_icon_color">Χρώμα εικονιδίων πλαϊνής μπάρας</string>
+    <string name="d_sidebar_mark_hidden">Απόκρυψη του σημαδιού δίπλα στην ανοιχτή σελίδα</string>
+    <string name="d_joined">Πλαϊνή μπάρα και μπάρα αναπαραγωγής ως ένα</string>
+    <string name="d_player_bar_style">Στυλ μπάρας αναπαραγωγής</string>
+    <string name="d_player_bar_buttons">Κουμπιά μπάρας αναπαραγωγής</string>
+    <string name="d_player_bar_progress">Πρόοδος στη μπάρα αναπαραγωγής</string>
+    <string name="d_player_bar_cover">Μεγαλύτερο εξώφυλλο στη μπάρα αναπαραγωγής</string>
+    <string name="d_cover_click">Κλικ στο εξώφυλλο</string>
+    <string name="d_cover_double_click">Διπλό κλικ στο εξώφυλλο</string>
+    <string name="d_cover_right_click">Δεξί κλικ στο εξώφυλλο</string>
+    <string name="d_scroll_on_cover">Κύλιση πάνω στο εξώφυλλο</string>
+    <string name="d_side_scroll_left">Κύλιση αριστερά στο εξώφυλλο</string>
+    <string name="d_side_scroll_right">Κύλιση δεξιά στο εξώφυλλο</string>
+    <string name="d_bar_scroll_left">Κύλιση αριστερά στη μπάρα αναπαραγωγής</string>
+    <string name="d_bar_scroll_right">Κύλιση δεξιά στη μπάρα αναπαραγωγής</string>
+    <string name="d_bar_scroll_up">Κύλιση πάνω στη μπάρα αναπαραγωγής</string>
+    <string name="d_bar_scroll_down">Κύλιση κάτω στη μπάρα αναπαραγωγής</string>
+    <string name="d_media_buttons">Κουμπιά περιοχής ειδοποιήσεων και μίνι player</string>
+    <string name="d_hover_add">Κουμπί «Προσθήκη στην ουρά» στο πέρασμα του ποντικιού</string>
+    <string name="d_whole_player">Ενέργειες ποντικιού του εξωφύλλου σε όλη την οθόνη αναπαραγωγής</string>
+    <string name="d_cover_beside_lyrics">Κλικ στο μικρό εξώφυλλο δίπλα στους στίχους για αναπαραγωγή ή παύση</string>
+    <string name="d_keep_playing_in_tray">Συνέχιση αναπαραγωγής στην περιοχή ειδοποιήσεων</string>
+    <string name="d_keep_playing_in_tray_info">Ενεργό: όταν κλείνεις το παράθυρο, το Prism συνεχίζει να παίζει στην περιοχή ειδοποιήσεων αντί να τερματίζεται.</string>
+    <string name="d_pause_on_mute">Παύση όταν γίνεται σίγαση στα Windows</string>
+    <string name="d_windows_notification">Ειδοποιήσεις των Windows για νέες κυκλοφορίες</string>
+    <string name="d_full_window_view">Προβολή σε όλο το παράθυρο</string>
+    <string name="d_keep_screen_on">Η οθόνη μένει αναμμένη στην προβολή όλου του παραθύρου</string>
+    <string name="d_lyrics_window">Στίχοι σε παράθυρο πάνω από τα άλλα</string>
+    <string name="d_copy_look_code">Αντιγραφή κωδικού στυλ</string>
+    <string name="d_item_names">Ονόματα στην πλαϊνή μπάρα</string>
+    <string name="d_player_bar_progress_color">Χρώμα προόδου στη μπάρα αναπαραγωγής</string>
+    <string name="d_every_tab">Κάθε καρτέλα</string>
+    <string name="d_always_on_top_lyrics_info">Ένα μικρό παράθυρο με τον στίχο που ακούγεται, πάνω από τα άλλα παράθυρα.</string>
+    <string name="d_hue">Απόχρωση</string>
+    <string name="d_lightness">Φωτεινότητα</string>
+
+    <!-- Desktop wording overrides for phone-only strings -->
+    <string name="d_override_big_cover_click">Ένα μεγάλο εξώφυλλο· κάνε κλικ για τα χειριστήρια</string>
+    <string name="d_override_bars_come_back">Όπως τώρα: επιστρέφουν όταν κάνεις κλικ ή σταματάς την κύλιση</string>
+    <string name="d_override_immersive_controls">Οι στίχοι και η ουρά παίρνουν όλο το παράθυρο· κάνε κλικ για τα χειριστήρια</string>
+    <string name="d_override_lyrics_synced_here">Στίχοι που συγχρόνισες σε αυτόν τον υπολογιστή</string>
+    <string name="d_override_system_volume">Ένταση των Windows</string>
+    <string name="d_override_perf_mode_subtitle">Για πιο αργούς υπολογιστές: πιο ελαφρύ, λιγότερα εφέ</string>
+    <string name="d_override_double_click_seeks">Το διπλό κλικ μετακινεί</string>
+    <string name="d_override_look_keeps">Ένα στυλ κρατά μαζί χρώματα, γραμματοσειρές, εικονίδια, φόντα, την εμφάνιση της οθόνης αναπαραγωγής και των στίχων. Διάλεξε ένα και όλα αλλάζουν μονομιάς.</string>
+    <string name="d_override_look_step_go_back">%1$s · κάνε κλικ για επιστροφή πριν από αυτό</string>
+    <string name="d_override_look_step_undo">%1$s · κάνε κλικ για αναίρεση</string>
+    <string name="d_override_click_still_changes">Ένα κλικ αλλάζει κανονικά τραγούδι</string>
+    <string name="d_override_cover_click_info">Τι κάνει ένα απλό κλικ στο εξώφυλλο της οθόνης αναπαραγωγής. Στη διάταξη Εξώφυλλο ή πάνω σε βίντεο πλήρους οθόνης, το κλικ εξακολουθεί να εμφανίζει ή να κρύβει τα χειριστήρια.</string>
+    <string name="d_override_mouse_actions_work_info">Πού λειτουργούν το κλικ, το διπλό κλικ και το δεξί κλικ του εξωφύλλου. Παντού: και στον χώρο γύρω από τα κουμπιά και τις μπάρες, και στα χειριστήρια κάτω από τους ανοιχτούς στίχους. Παντού εκτός από τους στίχους: γύρω από τα κουμπιά και τις μπάρες, αλλά όχι όσο οι στίχοι είναι ανοιχτοί. Τα κουμπιά και οι μπάρες κρατούν τα δικά τους κλικ, και η κύλιση των στίχων μένει απλώς κύλιση.</string>
+    <string name="d_override_lyrics_cover_plays_info">Με ανοιχτούς τους στίχους, ένα κλικ στο μικρό εξώφυλλο ξεκινά ή παύει την αναπαραγωγή και το δεξί κλικ κλείνει τους στίχους. Ανενεργό: ένα κλικ κλείνει τους στίχους.</string>
+    <string name="d_override_hover_add_info">Εμφανίζει ένα γρήγορο κουμπί «Προσθήκη στην ουρά» όταν περνάς το ποντίκι πάνω από ένα τραγούδι.</string>
+    <string name="d_override_mouse_and_scroll">Ποντίκι &amp; κύλιση</string>
+    <string name="d_override_about_data_info">Τα δεδομένα σου μένουν εδώ: το Prism δεν έχει διακομιστή. Το ιστορικό και οι ρυθμίσεις σου βρίσκονται μόνο σε αυτόν τον υπολογιστή.</string>
+    <string name="d_override_keeps_audio_log">Κρατά σε αυτόν τον υπολογιστή ένα αρχείο καταγραφής για το τι κάνει ο ήχος. Τίποτα δεν στέλνεται πουθενά αν δεν το μοιραστείς.</string>
+    <string name="d_override_support_prism_info">Η υποστήριξη πληρώνει τις δοκιμαστικές συσκευές και τα εργαλεία με τα οποία φτιάχνεται το Prism. Κάθε λειτουργία μένει δωρεάν, είτε υποστηρίξεις είτε όχι. Ανοίγει το Ko-fi στο πρόγραμμα περιήγησης.</string>
+    <string name="d_override_lossless_info">Παίζει πάντα τον καλύτερο διαθέσιμο ήχο και κρατά το hi-res σε πλήρη ανάλυση.</string>
+    <string name="d_override_volume_leveling_info">Κάθε τραγούδι μετριέται σε αυτόν τον υπολογιστή και φέρνεται στο ίδιο επίπεδο: τα δυνατά χαμηλώνουν, τα σιγανά δυναμώνουν, με limiter ώστε τίποτα να μην παραμορφώνεται.</string>
+    <string name="d_override_artist_link_info">Όταν κάτω από τον τίτλο υπάρχουν περισσότεροι από ένας καλλιτέχνες, κάθε όνομα μπορεί να ανοίξει τη δική του σελίδα με κλικ. Ένα κλικ ανάμεσα στα ονόματα, ή σε όνομα που δεν ξεχώριζε με σιγουριά, ρωτά ακόμα ποιος καλλιτέχνης.</string>
+    <string name="d_override_one_click_asks">Ένα κλικ ρωτά ποιος</string>
+    <string name="d_override_visualizer_info">Ακούει τον ήχο του ίδιου του Prism (χωρίς μικρόφωνο) και λειτουργεί μόνο όσο η οθόνη αναπαραγωγής είναι ανοιχτή και παίζει. Σε παλαιότερο υπολογιστή, το Ανενεργό κρατά την οθόνη αναπαραγωγής πιο ελαφριά.</string>
+    <string name="d_override_player_bg_white_info">Τι υπάρχει πίσω από την οθόνη αναπαραγωγής. Λευκό είναι μια λευκή οθόνη με σκούρα γράμματα και χειριστήρια, για το ανοιχτό θέμα· με ανοιχτούς τους στίχους ή την ουρά γίνεται το σκούρο θολό εξώφυλλο, όπως το Χρωματικό πλέγμα.</string>
+    <string name="d_override_right_hand_time_info">Ο χρόνος στα δεξιά της μπάρας προόδου. Αν κάνεις κλικ πάνω του στην οθόνη αναπαραγωγής, αλλάζει κι αυτό.</string>
+    <string name="d_override_explicit_songs_info">Τραγούδια που το YouTube Music σημειώνει ως ακατάλληλα (E). Εμφάνιση: όπως τώρα. Παράλειψη: μένουν στις λίστες με το E τους, αλλά δεν παίζουν ποτέ: τα ραδιόφωνα, η αυτόματη αναπαραγωγή και οι μίξεις τα αφήνουν έξω, και η ουρά προσπερνά όσα μπήκαν. Απόκρυψη: λείπουν επίσης από την αναζήτηση, την Αρχική και τις λίστες τραγουδιών. Ένα τραγούδι μετράει μόνο αφού το σημειώσει το YouTube Music· τοπικά αποθηκευμένα τραγούδια χωρίς σήμανση παίζουν κανονικά.</string>
+    <string name="d_override_music_videos_info">Βίντεο παντού: ένα μουσικό βίντεο παίζει ως βίντεο. Τραγούδια στα ραδιόφωνα: η αυτόματη αναπαραγωγή και τα ραδιόφωνα παίζουν αντί γι\' αυτό το τραγούδι του βίντεο. Τραγούδια παντού: κάθε μουσικό βίντεο στο οποίο κάνεις κλικ παίζει ως το τραγούδι του, και το κουμπί «Βίντεο» εξακολουθεί να δείχνει το βίντεο.</string>
+    <string name="d_override_pause_fade_info">Η παύση σβήνει τον ήχο μέσα σε ένα τέταρτο του δευτερολέπτου και η αναπαραγωγή τον ανεβάζει με τον ίδιο τρόπο. Οι παύσεις του συστήματος (αποσύνδεση ακουστικών) σταματούν αμέσως.</string>
+    <string name="d_override_keep_shuffle_info">Όταν η προηγούμενη ουρά ήταν ανακατεμένη, το τραγούδι στο οποίο κάνεις κλικ σε μια λίστα παίζει πρώτο και η υπόλοιπη λίστα ανακατεύεται. Τα ραδιόφωνα, τα μεμονωμένα τραγούδια και τα βίντεο μένουν ως έχουν.</string>
+    <string name="d_override_shuffle_button_info">Τυχαία και Έξυπνη τυχαία αναπαραγωγή: κάθε κλικ πηγαίνει από ανενεργό σε Τυχαία αναπαραγωγή, μετά σε Έξυπνη τυχαία αναπαραγωγή και πάλι σε ανενεργό. Μόνο τυχαία αναπαραγωγή: το κουμπί απλώς ενεργοποιεί και απενεργοποιεί την Τυχαία αναπαραγωγή.</string>
+    <string name="d_override_played_click_title">Κλικ σε τραγούδι που έπαιξε, σε τυχαία σειρά</string>
+    <string name="d_override_queue_click_skips_title">Το κλικ πιο κάτω παραλείπει τα από πάνω τραγούδια</string>
+    <string name="d_override_queue_click_skips_info">Σε τυχαία σειρά, ένα κλικ σε τραγούδι πιο κάτω στη λίστα «Επόμενα από» το παίζει και συνεχίζει από εκεί προς τα κάτω. Τα τραγούδια από πάνω του μετράνε ως παραλειμμένα και γυρίζουν στο «Ακούστηκε», αντί να παίξουν μετά από αυτό.</string>
+    <string name="d_override_click_song_title">Κλικ σε τραγούδι σε λίστα</string>
+    <string name="d_override_glass_blur_info">Πόσο απλώνονται τα χρώματα πίσω από το γυαλί. Μικρά πράγματα όπως το κείμενο κρατούν ένα αχνό περίγραμμα πίσω από το Υγρό γυαλί όσο κι αν ανεβεί αυτή η τιμή· το Θαμπό γυαλί τα λιώνει κι αυτά. Το 100% είναι η τιμή του Prism. Πάνω από αυτό, ένας πιο αργός υπολογιστής δουλεύει πιο δύσκολα.</string>
+    <string name="d_override_glass_kinds_info">Θαμπό γυαλί: απαλό θάμπωμα πίσω από τις μπάρες και τα χειριστήρια. Υγρό γυαλί: λυγίζουν ό,τι υπάρχει πίσω τους σαν πραγματικό γυαλί. Το Κανονικό απλώνει τα χρώματα πίσω του και τα σκουραίνει· το Διάφανο αφήνει τα χρώματα όπως είναι. Και με τα δύο, το κείμενο πίσω από μια μπάρα δεν διαβάζεται.</string>
+    <string name="d_override_glass_more_detail">Κάρτες, chips και στρογγυλά κουμπιά</string>
+    <string name="d_override_theme_info">Το Σύστημα ακολουθεί τη σκοτεινή λειτουργία των Windows. Το Μαύρο είναι Σκούρο σε αληθινό μαύρο: όποιο φόντο κι αν διάλεξες, τα χρώματα και τα μοτίβα του μένουν, πιο ήπια, πάνω στο μαύρο. Το Σύστημα και το Ανοιχτό κρατούν το μαύρο που διάλεξες τελευταίο: διάλεξε Μαύρο, μετά Σύστημα, για μαύρες σελίδες τη νύχτα.</string>
+    <string name="d_override_hist_info">Τι κρατά το Prism από όσα παίζεις και αναζητάς, σε αυτόν τον υπολογιστή, και τι λέει στο ιστορικό σου στο YouTube Music όταν έχεις συνδεθεί.</string>
+    <string name="d_override_tune_familiar_new_info">Πηγαίνει με το δικό σου ιστορικό σε αυτόν τον υπολογιστή, άρα είναι ακριβές: τραγούδια που έχεις παίξει απέναντι σε αυτά που δεν έχεις. Προς το Γνώριμο, μπαίνει στο ραδιόφωνο και η δική σου μουσική.</string>
+    <string name="d_override_tune_radios_info">Για κάθε ραδιόφωνο και για την αυτόματη αναπαραγωγή. Στη μέση, το ραδιόφωνο παίζει όπως έρχεται. Κάθε ρυθμιστικό πηγαίνει μόνο με ό,τι γνωρίζει το Prism για ένα τραγούδι, και ένα τραγούδι για το οποίο δεν γνωρίζει τίποτα δεν μετακινείται.</string>
+    <string name="d_override_artist_show_info">Εσύ και αυτός ο καλλιτέχνης: η πρώτη σου αναπαραγωγή, αναπαραγωγές, χρόνος και κορυφαίο τραγούδι, μετρημένα σε αυτόν τον υπολογιστή. Βασικά για εσένα: τα κορυφαία τραγούδια του, ταξινομημένα με βάση όσα ακούς. Τα αγαπημένα σου τραγούδια: τα τραγούδια του που έχεις αγαπήσει, όταν υπάρχουν. Βιογραφικό από τη Wikipedia: σύντομο βιογραφικό στη γλώσσα σου, όταν το Prism είναι σίγουρο ότι πρόκειται γι\' αυτόν.</string>
+    <string name="d_override_drag_section_info">Σύρε τη λαβή μιας ενότητας για να τη μετακινήσεις· κάνε κλικ πάνω της για να την εμφανίσεις ή να την κρύψεις.</string>
+    <string name="d_override_speed_dial_ytm_info">Η Γρήγορη κλήση ξεκινά με τα πλακίδια του YouTube Music και συμπληρώνεται με ό,τι ακούς περισσότερο σε αυτόν τον υπολογιστή. Όταν είναι ενεργό, μένει μόνο σε αυτά του YouTube Music. Όταν το YouTube Music δεν έχει (χωρίς σύνδεση λογαριασμού ή εκτός σύνδεσης), τα δικά σου εμφανίζονται κανονικά.</string>
+    <string name="d_override_speed_dial_plays_first_info">Το YouTube στέλνει στο Prism τα πλακίδια του ιστότοπού του, που δεν είναι ίδια με της εφαρμογής του και δεν ακολουθούν πάντα ό,τι ακούς. Όταν είναι ενεργό, πρώτα εμφανίζεται ό,τι άκουσες περισσότερο σε αυτόν τον υπολογιστή τους τελευταίους τρεις μήνες και ακολουθούν του YouTube.</string>
+    <string name="d_override_pick_plays_similar">Με κλικ σε μια επιλογή, παίζει αυτή και μετά παρόμοια τραγούδια</string>
+    <string name="d_override_pick_plays_quick_picks">Με κλικ σε μια επιλογή, παίζουν οι Γρήγορες επιλογές με τη σειρά από εκεί</string>
+    <string name="d_override_last_album_info">Το άλμπουμ που άκουγες τελευταίο (ή το Rewind σου, τον Δεκέμβριο), κάτω από τον χαιρετισμό της Αρχικής. Κάνε κλικ για να το ανοίξεις.</string>
+    <string name="d_override_sidebar_items_info">Τσέκαρε έως %1$s στοιχεία και σύρε ένα για να το μετακινήσεις· κάνε κλικ στο όνομα ενός στοιχείου για να το μετονομάσεις. Κράτα την Αρχική, τη Βιβλιοθήκη ή τις Ρυθμίσεις, ώστε να μπορείς πάντα να φτάσεις στις Ρυθμίσεις.</string>
+    <string name="d_override_romanize_info">Τα κορεατικά, τα ιαπωνικά, τα ρωσικά και τα ελληνικά μεταγράφονται σε αυτόν τον υπολογιστή (λέξη προς λέξη με καραόκε)· οι άλλες γραφές από το Google Translate, στο οποίο στέλνεται μόνο το κείμενο των στίχων.</string>
+    <string name="d_override_lyrics_offset_info">Μετακινεί τους στίχους κάθε τραγουδιού λίγο νωρίτερα ή αργότερα, πέρα από τον δικό του συγχρονισμό. Για ηχεία ή ακουστικά που παίζουν τον ήχο με καθυστέρηση, ώστε οι λέξεις να φωτίζονται ξανά μαζί με τη φωνή. Αλλάζει αμέσως, και για το τραγούδι που παίζει.</string>
+    <string name="d_override_lyrics_source_button_info">Ένα κουμπί που δείχνει από πού προέρχονται οι στίχοι· κάνε κλικ για να διαλέξεις άλλη πηγή.</string>
+    <string name="d_override_system_language">Γλώσσα των Windows</string>
+    <string name="d_override_text_size_info">Πέρα από το μέγεθος κειμένου των Windows.</string>
+    <string name="d_override_controls_style_info">Του Prism, φωτισμένα με το φως σου, ή του Prism 1.6: κλασικά χειριστήρια στο χρώμα έμφασής σου.</string>
+    <string name="d_override_video_crop_info">Οι εικόνες βίντεο του YouTube είναι φαρδιές, με μαύρες μπάρες πάνω και κάτω. Όταν είναι ενεργό, το Prism κόβει τις μπάρες και χρησιμοποιεί τη μέση της εικόνας ως τετράγωνο εξώφυλλο: στην οθόνη αναπαραγωγής και σε λίστες.</string>
+    <string name="d_override_sound_output_not_responding">Τα ακουστικά ή το ηχείο σου δεν ανταποκρίνονται. Δοκίμασε να τα συνδέσεις ξανά ή διάλεξε άλλη συσκευή εξόδου</string>
+
+    <!-- Tray, window chrome, theme menu & mini player -->
+    <string name="d_open_prism">Άνοιγμα Prism</string>
+    <string name="d_mini_player">Μίνι player</string>
+    <string name="d_quit">Τερματισμός</string>
+    <string name="d_forward">Μπροστά</string>
+    <string name="d_switch_to_light">Αλλαγή σε ανοιχτό θέμα</string>
+    <string name="d_switch_to_dark">Αλλαγή σε σκούρο θέμα</string>
+    <string name="d_minimize">Ελαχιστοποίηση</string>
+    <string name="d_maximize">Μεγιστοποίηση</string>
+    <string name="d_same_as_windows">Όπως στα Windows</string>
+    <string name="d_reset_look">Επαναφορά εμφάνισης</string>
+    <string name="d_apply">Εφαρμογή</string>
+    <string name="d_theme_and_looks">Θέμα και στυλ</string>
+    <string name="d_album_cover">Εξώφυλλο άλμπουμ</string>
+    <string name="d_cover">Εξώφυλλο</string>
+    <string name="d_pick_a_song_to_play">Διάλεξε ένα τραγούδι για αναπαραγωγή</string>
+    <string name="d_repeat_state">Επανάληψη: %1$s</string>
+    <string name="d_prism_mini_player">Μίνι player του Prism</string>
+    <string name="d_close_mini_player">Κλείσιμο μίνι player</string>
+    <string name="d_close_player">Κλείσιμο της οθόνης αναπαραγωγής</string>
+
+    <!-- Update banner (UpdateStrings) -->
+    <string name="d_update_is_out">Κυκλοφόρησε το Prism %1$s</string>
+    <string name="d_update_downloading">Λήψη του Prism %1$s…</string>
+    <string name="d_update_downloading_percent">Λήψη του Prism %1$s… %2$d%%</string>
+    <string name="d_update_installing">Ανοίγει το πρόγραμμα εγκατάστασης. Το Prism κλείνει για να ενημερωθεί.</string>
+
+    <!-- About page (AboutStrings) -->
+    <string name="d_about_prism">Σχετικά με το Prism</string>
+    <string name="d_about_version">Έκδοση %1$s</string>
+    <string name="d_about_version_preview">Έκδοση %1$s (προεπισκόπηση)</string>
+    <string name="d_about_free_software">Το Prism είναι ελεύθερο λογισμικό με την άδεια GNU General Public License, έκδοση 3 ή νεότερη. Μπορείς να το χρησιμοποιείς, να το μελετάς, να το μοιράζεσαι και να το αλλάζεις· τα αντίγραφα και οι τροποποιημένες εκδόσεις πρέπει να μένουν με την ίδια άδεια, μαζί με τον πηγαίο κώδικά τους.</string>
+    <string name="d_about_source_code">Πηγαίος κώδικας</string>
+    <string name="d_about_gpl_3">GNU GPL 3.0</string>
+    <string name="d_about_prisms_license">Η άδεια του Prism</string>
+    <string name="d_about_built_with">Φτιαγμένο με</string>
+    <string name="d_about_click_one">Κάνε κλικ σε ένα για να διαβάσεις την άδειά του.</string>
+    <string name="d_about_project_page">Σελίδα έργου</string>
+
+    <!-- Sign-in & Prism Connect (SignInStrings) -->
+    <string name="d_signin_title">Φέρε το YouTube Music σου</string>
+    <string name="d_signin_intro">Τα αγαπημένα, οι playlist και το ιστορικό σου. Η σύνδεση μένει σε αυτόν τον υπολογιστή, σφραγισμένη για τον λογαριασμό σου στα Windows· το Prism δεν έχει διακομιστή.</string>
+    <string name="d_signin_from_phone">Από το κινητό σου</string>
+    <string name="d_signin_from_phone_how_2">Σκάναρε αυτό με την κάμερα του τηλεφώνου σου και άνοιξέ το στο Prism. Κάνει σύζευξη αυτού του υπολογιστή για συγχρονισμό και τον συνδέει αν το τηλέφωνό σου είναι συνδεδεμένο.</string>
+    <string name="d_signin_or_enter">Κωδικός %1$s</string>
+    <string name="d_signin_link">Ή άνοιξε αυτόν τον σύνδεσμο στο κινητό:</string>
+    <string name="d_signin_phone_version">Το κινητό σου χρειάζεται έκδοση του Prism που μπορεί να στείλει τη σύνδεσή του σε υπολογιστή.</string>
+    <string name="d_signin_no_network">Αυτός ο υπολογιστής δεν είναι σε δίκτυο που φτάνει το κινητό. Χρησιμοποίησε αρχείο αντιγράφου ασφαλείας.</string>
+    <string name="d_signin_port_busy">Το Prism δεν μπόρεσε να περιμένει το κινητό εδώ. Χρησιμοποίησε αρχείο αντιγράφου ασφαλείας.</string>
+    <string name="d_signin_waiting">Αναμονή για το κινητό σου…</string>
+    <string name="d_signin_paired_with">Έγινε σύζευξη με %1$s. Αναμονή για τη σύνδεση…</string>
+    <string name="d_signin_paired_sync">Έγινε σύζευξη με %1$s για συγχρονισμό. Για να συνδεθεί κι αυτός, σαρώστε τον κωδικό QR με ένα τηλέφωνο που είναι συνδεδεμένο.</string>
+    <string name="d_signin_from_backup">Από αρχείο αντιγράφου ασφαλείας</string>
+    <string name="d_signin_from_backup_how">Διάλεξε ένα αντίγραφο ασφαλείας από το κινητό σου (Ρυθμίσεις › Αντίγραφο ασφαλείας &amp; σχετικά, με τσεκαρισμένους τους Λογαριασμούς). Χρησιμοποιείται μόνο η σύνδεσή του.</string>
+    <string name="d_signin_choose_file">Επιλογή αρχείου</string>
+    <string name="d_signin_pick_title">Διάλεξε αντίγραφο ασφαλείας του Prism</string>
+    <string name="d_signin_no_sign_in">Αυτό το αντίγραφο ασφαλείας δεν έχει σύνδεση</string>
+    <string name="d_signin_not_a_backup">Αυτό δεν είναι αντίγραφο ασφαλείας του Prism</string>
+    <string name="d_signin_could_not_save">Το Prism δεν μπόρεσε να κρατήσει τη σύνδεση σε αυτόν τον υπολογιστή</string>
+    <string name="d_signin_signed_in">Έγινε σύνδεση</string>
+    <string name="d_signin_signed_in_as">Σύνδεση ως %1$s</string>
+    <string name="d_signin_sign_out_note">Η αποσύνδεση αφαιρεί τη σύνδεση από αυτόν τον υπολογιστή.</string>
+    <string name="d_signin_sign_out_and_forget">Αποσύνδεση και διαγραφή των κινητών</string>
+    <string name="d_signin_sign_out_failed">Το Prism δεν μπόρεσε να διαγράψει το αρχείο σύνδεσης, οπότε την επόμενη φορά θα είναι πάλι συνδεδεμένο. Επανεκκίνησε το Prism και αποσυνδέσου ξανά.</string>
+    <string name="d_signin_link_stopped">Το Prism σταμάτησε να περιμένει το κινητό. Άνοιξε ξανά τη Σύνδεση ή χρησιμοποίησε αρχείο αντιγράφου ασφαλείας.</string>
+    <string name="d_signin_paired_phones">Συζευγμένα κινητά</string>
+    <string name="d_signin_paired_phones_note">Αυτά τα κινητά μπορούν να στείλουν εδώ τη σύνδεσή τους όσο η σελίδα είναι ανοιχτή. Ξέχνα όποιο δεν χρησιμοποιείς πια.</string>
+    <string name="d_signin_forget">Διαγραφή</string>
+    <string name="d_signin_switch_title">Αλλαγή λογαριασμού;</string>
+    <string name="d_signin_switch_ask">Το %1$s θέλει να συνδέσει αυτόν τον υπολογιστή ως %2$s αντί για %3$s.</string>
+    <string name="d_signin_switch_no">Μένει ο τωρινός</string>
+    <string name="d_signin_another_account">άλλος λογαριασμός</string>
+    <string name="d_signin_phone_too_old">Για να συνδεθεί αυτός ο υπολογιστής, ενημέρωσε πρώτα το Prism στο κινητό σου</string>
+    <string name="d_signin_only_sign_in">Αυτός ο υπολογιστής δέχεται μόνο σύνδεση</string>
+    <string name="d_signin_not_pairing">Το %1$s δεν κάνει σύζευξη τώρα: άνοιξε τη Σύνδεση στον υπολογιστή</string>
+    <string name="d_signin_too_many_tries">Πάρα πολλές προσπάθειες σύζευξης. Περίμενε ένα λεπτό</string>
+    <string name="d_signin_code_didnt_match">Ο κωδικός δεν ταίριαξε. Δοκίμασε ξανά</string>
+    <string name="d_signin_not_paired_any_more">Η συσκευή %1$s δεν είναι πια συζευγμένη με %2$s</string>
+    <string name="d_signin_signed_in_from">Σύνδεση από %1$s</string>
+    <string name="d_signin_only_phone">Μόνο ένα κινητό μπορεί να συνδέσει αυτόν τον υπολογιστή</string>
+    <string name="d_signin_pairing_busy">Ένα άλλο κινητό κάνει σύζευξη τώρα. Δοκίμασε ξανά σε λίγο</string>
+    <string name="d_signin_switch_declined">Αυτός ο υπολογιστής κράτησε τον λογαριασμό με τον οποίο είναι συνδεδεμένος</string>
+
+    <!-- Bring library & startup notices (BringLibraryStrings) -->
+    <string name="d_bring_title">Φέρε τη βιβλιοθήκη σου από το κινητό</string>
+    <string name="d_bring_how">Οι αναπαραγωγές, τα αγαπημένα και οι playlist του Prism από ένα αντίγραφο ασφαλείας του κινητού. Στο κινητό: Ρυθμίσεις › Αντίγραφο ασφαλείας &amp; σχετικά, με τσεκαρισμένο το «Ιστορικό ακρόασης &amp; Replay». Ο λογαριασμός σου στο YouTube Music δεν αλλάζει.</string>
+    <string name="d_bring_choose">Επιλογή αρχείου αντιγράφου ασφαλείας</string>
+    <string name="d_bring_working">Μεταφορά της βιβλιοθήκης σου…</string>
+    <string name="d_bring_done">Έτοιμο: %1$s και %2$s είναι πια εδώ.</string>
+    <string name="d_bring_kept">Η προηγούμενη βιβλιοθήκη αυτού του υπολογιστή κρατήθηκε στο %1$s.</string>
+    <string name="d_bring_ask_title">Αντικατάσταση της βιβλιοθήκης αυτού του υπολογιστή;</string>
+    <string name="d_bring_ask_text">Αυτός ο υπολογιστής έχει ήδη δικές του αναπαραγωγές ή αγαπημένα. Τη θέση τους παίρνει η βιβλιοθήκη του κινητού· κρατιέται αντίγραφο της βιβλιοθήκης του υπολογιστή, οπότε δεν χάνεται τίποτα.</string>
+    <string name="d_bring_replace">Αντικατάσταση</string>
+    <string name="d_bring_no_library">Αυτό το αντίγραφο δεν έχει βιβλιοθήκη. Φτιάξ\' το ξανά με τσεκαρισμένο το «Ιστορικό ακρόασης &amp; Replay».</string>
+    <string name="d_bring_failed">Η μεταφορά της βιβλιοθήκης απέτυχε. Δεν άλλαξε τίποτα.</string>
+    <string name="d_bring_no_database">Το Prism δεν μπορεί να κρατήσει βιβλιοθήκη αυτή τη στιγμή, οπότε δεν υπάρχει πού να μεταφερθεί.</string>
+    <string name="d_bring_too_new">Η βιβλιοθήκη σου σε αυτόν τον υπολογιστή είναι από νεότερο Prism. Ενημέρωσε το Prism για να την ανοίξεις. Ως τότε, το Prism παίζει κανονικά αλλά δεν κρατά τίποτα νέο· η βιβλιοθήκη σου μένει ακριβώς όπως είναι.</string>
+    <string name="d_bring_unreadable">Το Prism δεν μπόρεσε να ανοίξει τη βιβλιοθήκη σου σε αυτόν τον υπολογιστή, οπότε προς το παρόν δεν κρατά τίποτα νέο. Το αρχείο σου μένει όπως είναι.</string>
+
+    <!-- Library actions & song/playlist menus -->
+    <string name="d_lib_couldnt_sync_like">Δεν ήταν δυνατός ο συγχρονισμός του «μου αρέσει»: %1$s</string>
+    <plurals name="d_lib_not_on_youtube">
+        <item quantity="one">%1$d «Μου αρέσει» δεν έχει φτάσει ακόμα στο YouTube Music. Στο Prism μένει αγαπημένο.</item>
+        <item quantity="other">%1$d «Μου αρέσει» δεν έχουν φτάσει ακόμα στο YouTube Music. Στο Prism μένουν αγαπημένα.</item>
+    </plurals>
+    <string name="d_lib_added_to_playlist">Προστέθηκε στην playlist</string>
+    <string name="d_lib_already_in_playlist">Υπάρχει ήδη στην playlist</string>
+    <string name="d_lib_couldnt_add_to_playlist">Δεν ήταν δυνατή η προσθήκη στην playlist</string>
+    <string name="d_lib_enter_playlist_name">Γράψε ένα όνομα για την playlist</string>
+    <string name="d_lib_playlist_created">Η playlist δημιουργήθηκε</string>
+    <string name="d_lib_couldnt_create_playlist">Δεν ήταν δυνατή η δημιουργία playlist</string>
+    <string name="d_lib_removed_from_playlist">Αφαιρέθηκε από την playlist</string>
+    <string name="d_lib_couldnt_remove_from_playlist">Δεν ήταν δυνατή η αφαίρεση από την playlist</string>
+    <string name="d_lib_playlist_renamed">Η playlist μετονομάστηκε</string>
+    <string name="d_lib_couldnt_rename_playlist">Δεν ήταν δυνατή η μετονομασία της playlist</string>
+    <string name="d_lib_playlist_deleted">Η playlist διαγράφηκε</string>
+    <string name="d_lib_couldnt_delete_playlist">Δεν ήταν δυνατή η διαγραφή της playlist</string>
+    <string name="d_song_menu_more_options">Περισσότερες επιλογές για %1$s</string>
+    <string name="d_song_menu_add_to_playlist_ellipsis">Προσθήκη σε playlist…</string>
+    <string name="d_song_menu_sign_in_to_add">Συνδέσου για προσθήκη σε playlist</string>
+    <string name="d_song_menu_remove_from_playlist">Αφαίρεση από αυτή την playlist</string>
+    <string name="d_song_menu_sign_in_to_remove">Συνδέσου για αφαίρεση</string>
+    <string name="d_playlist_no_playlists_yet">Δεν υπάρχουν ακόμα playlist.</string>
+    <string name="d_playlist_name_label">Όνομα playlist</string>
+    <string name="d_playlist_adds_song">Προσθέτει το «%1$s»</string>
+    <string name="d_playlist_rename_title">Μετονομασία playlist</string>
+    <string name="d_playlist_delete_confirm">Διαγραφή του «%1$s» από τη βιβλιοθήκη σου στο YouTube Music; Δεν αναιρείται.</string>
+    <string name="d_playlist_options">Επιλογές playlist</string>
+    <string name="d_playlist_sign_in_to_rename">Συνδέσου για μετονομασία</string>
+    <string name="d_playlist_sign_in_to_delete">Συνδέσου για διαγραφή</string>
+
+    <!-- Common & desktop screens -->
+    <string name="d_ok">OK</string>
+    <string name="d_retry">Δοκιμή ξανά</string>
+    <string name="d_related">Σχετικά</string>
+    <string name="d_loading">Φόρτωση…</string>
+    <string name="d_loading_named">Φόρτωση: %1$s…</string>
+    <string name="d_replay_subtitle">Στατιστικά ακρόασης από όλες τις συσκευές σου</string>
+    <string name="d_home_shortcuts_hint">Space αναπαραγωγή/παύση · Ctrl → επόμενο · Ctrl L στίχοι</string>
+    <string name="d_home_loading">Φόρτωση της Αρχικής…</string>
+    <string name="d_home_error">Δεν ήταν δυνατή η φόρτωση της Αρχικής</string>
+    <string name="d_home_empty_title">Τίποτα ακόμα στην Αρχική</string>
+    <string name="d_home_empty_subtitle">Δοκίμασε την Εξερεύνηση ή την Αναζήτηση για να βρεις μουσική.</string>
+    <string name="d_coming_soon_search">Έρχεται σύντομα. Προς το παρόν, βρες τραγούδια και βάλ\' τα στην ουρά με την Αναζήτηση (Ctrl K).</string>
+    <string name="d_explore_loading">Φόρτωση της Εξερεύνησης…</string>
+    <string name="d_explore_error">Δεν ήταν δυνατή η φόρτωση της Εξερεύνησης</string>
+    <string name="d_explore_empty_title">Τίποτα για εξερεύνηση αυτή τη στιγμή</string>
+    <string name="d_explore_empty_subtitle">Δοκίμασε ξανά σε λίγο.</string>
+    <string name="d_explore_category_error">Δεν ήταν δυνατή η φόρτωση της κατηγορίας</string>
+    <string name="d_library_sign_in_title">Συνδέσου για να δεις τη βιβλιοθήκη σου</string>
+    <string name="d_library_sign_in_subtitle">Οι playlist, τα άλμπουμ, οι καλλιτέχνες και τα αγαπημένα σου τραγούδια εμφανίζονται εδώ μόλις συνδεθείς.</string>
+    <string name="d_library_loading">Φόρτωση της βιβλιοθήκης σου…</string>
+    <string name="d_library_error">Δεν ήταν δυνατή η φόρτωση της βιβλιοθήκης</string>
+    <string name="d_library_empty_title">Η βιβλιοθήκη σου είναι άδεια</string>
+    <string name="d_library_empty_subtitle">Πρόσθεσε τραγούδια στα αγαπημένα ή αποθήκευσε άλμπουμ και playlist για να τα βλέπεις εδώ.</string>
+    <string name="d_library_tab_empty">Τίποτα στην ενότητα %1$s</string>
+    <string name="d_artist_loading">Φόρτωση καλλιτέχνη…</string>
+    <string name="d_artist_error">Δεν ήταν δυνατή η φόρτωση του καλλιτέχνη</string>
+    <string name="d_artist_not_found">Ο καλλιτέχνης δεν βρέθηκε</string>
+    <string name="d_artist_empty">Δεν υπάρχει τίποτα για αυτόν τον καλλιτέχνη</string>
+    <string name="d_collection_album_error">Δεν ήταν δυνατή η φόρτωση του άλμπουμ</string>
+    <string name="d_collection_playlist_error">Δεν ήταν δυνατή η φόρτωση της playlist</string>
+    <string name="d_collection_album_not_found">Το άλμπουμ δεν βρέθηκε</string>
+    <string name="d_collection_playlist_empty">Η playlist είναι άδεια</string>
+    <string name="d_collection_album_no_tracks">Δεν υπάρχουν κομμάτια στη λίστα</string>
+    <string name="d_collection_playlist_no_tracks">Δεν υπάρχουν κομμάτια σε αυτή την playlist</string>
+    <string name="d_mix_fallback">μίξη</string>
+    <string name="d_mix_gone_title">Αυτή η μίξη δεν υπάρχει πια εδώ</string>
+    <string name="d_mix_gone_subtitle">Τα «Φτιαγμένα για σένα» φέρνουν νέες μίξεις κάθε μέρα.</string>
+    <string name="d_search_results_for">Αποτελέσματα για «%1$s»</string>
+    <string name="d_search_hint">Γράψε στο πεδίο αναζήτησης της πλαϊνής μπάρας (Ctrl K) για τραγούδια, άλμπουμ, καλλιτέχνες και playlist.</string>
+    <string name="d_search_searching">Αναζήτηση στο YouTube Music…</string>
+    <string name="d_search_failed">Η αναζήτηση απέτυχε</string>
+    <string name="d_search_no_results">Κανένα αποτέλεσμα.</string>
+    <string name="d_search_unreachable">Δεν ήταν δυνατή η σύνδεση με το YouTube Music</string>
+    <string name="d_player_queue_hint">Βάλε ένα τραγούδι στην ουρά από την Αναζήτηση</string>
+    <string name="d_player_up_next_count">ΕΠΟΜΕΝΑ · %1$d</string>
+    <string name="d_player_related_none">Δεν βρέθηκε τίποτα σχετικό με αυτό το τραγούδι</string>
+    <string name="d_player_no_track">Δεν έχει επιλεγεί κομμάτι.</string>
+    <string name="d_player_queue_empty">Η ουρά είναι άδεια</string>
+    <string name="d_player_drag_reorder">Σύρε για αλλαγή σειράς</string>
+    <string name="d_player_remove_from_queue">Αφαίρεση από την ουρά</string>
+    <string name="d_lyrics_loading">Φόρτωση στίχων...</string>
+    <string name="d_lyrics_none">Δεν υπάρχουν στίχοι για αυτό το τραγούδι</string>
+    <string name="d_lyrics_romanize">Με λατινικούς χαρακτήρες</string>
+    <string name="d_lyrics_word_synced">Ανά λέξη</string>
+    <string name="d_lyrics_synced">Συγχρονισμένοι</string>
+    <string name="d_lyrics_plain">Απλοί</string>
+    <string name="d_lyrics_embedded">Ενσωματωμένοι</string>
+    <string name="d_lyrics_synced_by_you">Συγχρονισμένοι από εσένα</string>
+    <string name="d_eq_correction_info">Κάθε συσκευή ήχου κρατά τη δική της διόρθωση, που χρησιμοποιείται όποτε τα Windows παίζουν το Prism μέσα από αυτήν. Οι διορθώσεις προέρχονται από το έργο AutoEq (Jaakko Pasanen, άδεια MIT), από μετρήσεις των oratory1990, crinacle και άλλων. Αναζητείται μόνο το όνομα των ακουστικών, στο GitHub.</string>
+    <!-- desktop/extras1 -->
+    <string name="d_lastfm">Last.fm</string>
+    <string name="d_lastfm_waiting">Επίτρεψε το Prism στη σελίδα του Last.fm στο πρόγραμμα περιήγησης… Κάνε κλικ για να σταματήσεις την αναμονή.</string>
+    <string name="d_lastfm_failed">Το Last.fm δεν συνδέθηκε. Κάνε κλικ για να δοκιμάσεις ξανά.</string>
+    <string name="d_discord_no_app">Αναμονή για την εφαρμογή Discord</string>
+    <string name="d_discord_info">Το προφίλ σου στο Discord δείχνει το τραγούδι και πόσο έχει προχωρήσει, μέσω της εφαρμογής Discord που είναι ανοιχτή σε αυτόν τον υπολογιστή. Το Prism δεν έχει σύνδεση στο Discord. Όταν είναι ενεργό, τα ονόματα των τραγουδιών και των καλλιτεχνών πηγαίνουν στο Discord όσο ακούς.</string>
+    <!-- desktop/replay -->
+    <string name="d_rewind_ready_text">Η χρονιά σου στη μουσική: τα κορυφαία τραγούδια, οι καλλιτέχνες σου και άλλα, φτιαγμένα σε αυτόν τον υπολογιστή.</string>
+    <string name="d_share_save">Αποθήκευση ως εικόνα…</string>
+    <string name="d_share_copy">Αντιγραφή της εικόνας</string>
+    <string name="d_share_saved">Αποθηκεύτηκε: %1$s</string>
+    <string name="d_share_copied">Η εικόνα αντιγράφηκε</string>
+    <string name="d_share_failed">Δεν έγινε η εικόνα</string>
+    <string name="d_story_keys">Κάνε κλικ ή πάτα → για το επόμενο, ← για πίσω, Space για παύση, Esc για κλείσιμο</string>
+    <!-- desktop/backup -->
+    <string name="d_backup_library_detail">Οι ετικέτες σου, οι playlist του Prism, οι φάκελοι και οι καρφιτσωμένοι, οι καλλιτέχνες με αστέρι, τα εξώφυλλά σου και τα Blends</string>
+    <string name="d_restore_it_holds">Περιλαμβάνει: %1$s. Αυτά αντικαθίστανται με του αντιγράφου σε αυτόν τον υπολογιστή· τα υπόλοιπα μένουν όπως είναι. Μετά το Prism επανεκκινείται.</string>
+    <string name="d_restore_open_again">Το Prism κλείνει τώρα. Άνοιξέ το ξανά για να ολοκληρωθεί η επαναφορά.</string>
+    <string name="d_restore_undone">Το αντίγραφο ασφαλείας σου δεν μπόρεσε να εφαρμοστεί, οπότε δεν άλλαξε τίποτα.</string>
+    <string name="d_imp_subtitle">Από Spotify και YouTube Music, διαβάζονται σε αυτόν τον υπολογιστή</string>
+    <string name="d_imp_row_detail">Από Spotify ή YouTube Music</string>
+    <string name="d_imp_group_info">Φέρε τις αναπαραγωγές σου από τη λήψη δεδομένων του Spotify ή το ιστορικό YouTube Music από το Google Takeout. Διαβάζονται σε αυτόν τον υπολογιστή και μένουν χωριστά από τις δικές του αναπαραγωγές του Prism.</string>
+    <string name="d_imp_bring_from_info">Spotify: στο spotify.com, Λογαριασμός → Απόρρητο → Λήψη των δεδομένων σου. Τα δεδομένα λογαριασμού έρχονται σε λίγες μέρες (ένας χρόνος αναπαραγωγών)· το εκτεταμένο ιστορικό streaming έρχεται σε έως 30 μέρες (κάθε αναπαραγωγή από τότε που μπήκες). Διάλεξε το zip που ήρθε ή τα αρχεία μέσα του.\n\nYouTube Music: στο takeout.google.com, διάλεξε YouTube και YouTube Music, μόνο ιστορικό, ως JSON. Διάλεξε το zip ή το watch-history.json.\n\nΤίποτα δεν στέλνεται πουθενά. Για να βρει κάθε τραγούδι, το Prism το ψάχνει όπως η αναζήτησή του.</string>
+    <string name="d_imp_spotify_detail">Η λήψη δεδομένων του: οι αναπαραγωγές σου</string>
+    <string name="d_imp_brought">Φέρθηκαν %1$s αναπαραγωγές από %2$s τραγούδια. Το Prism τις ταιριάζει τώρα.</string>
+    <string name="d_imp_library_on_phone">Τα Liked Songs, οι playlist, τα άλμπουμ και οι καλλιτέχνες του δεν φέρνονται ακόμα στον υπολογιστή. Φέρε αυτή τη λήψη στο κινητό σου για αυτά.</string>
+    <string name="d_imp_remove_text">Οι αναπαραγωγές του φεύγουν από το Replay, το Rewind και τα μιξ σου.</string>
+    <string name="d_imp_matching_now">Ταίριασμα τώρα: %1$s από %2$s</string>
+    <!-- desktop/lyric-tools -->
+    <!-- Sync these lyrics on a computer (B32): the keys, under the line count. -->
+    <string name="d_sync_keys">Πάτα Space ή Enter καθώς ξεκινά κάθε στίχος. ↑ ↓ διαλέγει στίχο, ← → τον μετακινεί (Shift: πιο μακριά), Alt + ← → μετακινεί όλους, Backspace αναιρεί, P παίζει ή κάνει παύση, Ctrl + S αποθηκεύει. Κάνε κλικ σε έναν στίχο για αναπαραγωγή από εκεί.</string>
+    <!-- When another song is playing than the one being synced. -->
+    <string name="d_sync_play_this_song">Παίξε ξανά αυτό το τραγούδι για να σημειώσεις τους στίχους του.</string>
+    <string name="d_lrclib_saved_note">Αποθηκεύτηκε σε αυτόν τον υπολογιστή. Να μοιραστείς αυτούς τους συγχρονισμένους στίχους στο LRCLIB ώστε να τους έχουν και άλλοι;</string>
+    <string name="d_lrclib_failed_kept">Οι συγχρονισμένοι στίχοι σου παραμένουν αποθηκευμένοι σε αυτόν τον υπολογιστή.</string>
+    <!-- Picked lyric lines copied as text (B33). -->
+    <string name="d_lyric_lines_copied">Οι στίχοι αντιγράφηκαν</string>
+    <!-- desktop/finish-m4 -->
+    <!-- Self-test, diagnostics and crash log (B47). -->
+    <string name="d_override_selftest_info">Μερικοί γρήγοροι έλεγχοι, ο ένας μετά τον άλλον, και τι να κάνεις όταν κάποιος αποτύχει. Ρωτούν μόνο το YouTube και μία υπηρεσία στίχων, όπως κάνει η αναπαραγωγή ενός τραγουδιού. Το αποτέλεσμα μένει σε αυτόν τον υπολογιστή, εκτός αν το αντιγράψεις.</string>
+    <string name="d_override_selftest_fix_online">Σύνδεσε αυτόν τον υπολογιστή στο διαδίκτυο και έλεγξε ξανά.</string>
+    <string name="d_override_selftest_fix_solver">Το Prism δεν μπόρεσε να εκτελέσει το script του player του YouTube σε αυτόν τον υπολογιστή. Έλεγξε αν υπάρχει ενημέρωση για το Prism και δοκίμασε ξανά.</string>
+    <string name="d_selftest_copy">Αντιγραφή του αποτελέσματος</string>
+    <!-- The last crash's row: %1$s is its date and time. -->
+    <string name="d_last_crash_copy">%1$s · κάνε κλικ για αντιγραφή των λεπτομερειών</string>
+    <string name="d_crash_info">Το Prism έκλεισε απρόσμενα. Τι πήγε στραβά κρατιέται σε αυτόν τον υπολογιστή (μόνο τα τελευταία σφάλματα). Αν το κοινοποιήσεις, για παράδειγμα μέσω GitHub, βοηθάς να διορθωθεί. Τίποτα δεν στέλνεται πουθενά, εκτός αν το κοινοποιήσεις.</string>
+    <string name="d_copy_diagnostics">Αντιγραφή διαγνωστικών</string>
+    <string name="d_copy_diagnostics_info">Το αρχείο καταγραφής, τα τελευταία σφάλματα και οι ρυθμίσεις ήχου, ως κείμενο. Επικόλλησέ τα εκεί που αναφέρεις ένα πρόβλημα.</string>
+    <string name="d_open_diagnostics_folder">Άνοιγμα φακέλου</string>
+    <string name="d_open_diagnostics_folder_info">Όπου φυλάσσονται το αρχείο καταγραφής και τα σφάλματα σε αυτόν τον υπολογιστή</string>
+    <!-- Customize Home's "Add a section": how to pin an album, playlist or artist on the desktop. -->
+    <string name="d_override_to_pin_section">Για να καρφιτσώσεις ένα άλμπουμ ή μια playlist ως ενότητα: άνοιξε τη σελίδα του και κάνε κλικ στο «Καρφίτσωμα στην Αρχική».</string>
+    <!-- desktop/spotify-uploads -->
+    <!-- Spotify with your own developer app (B6): the page's words where the phone's say phone or tap. -->
+    <string name="d_spot_about">Το επίσημο Web API του Spotify, μέσω μιας εφαρμογής προγραμματιστή που φτιάχνεις για τον εαυτό σου στο dashboard του Spotify. Το Spotify επιτρέπει σε μια εφαρμογή προγραμματιστή σε Development Mode έως 5 χρήστες και ζητά ο κάτοχός της να έχει Spotify Premium· η δική σου είναι μόνο για σένα. Συνδέεσαι στη σελίδα του ίδιου του Spotify στον περιηγητή σου, οπότε το Prism δεν βλέπει ποτέ τον κωδικό σου, και κρατά την πρόσβαση μόνο σε αυτόν τον υπολογιστή, σφραγισμένη για τον λογαριασμό σου στα Windows, ποτέ σε αντίγραφα ασφαλείας. Τίποτα δεν πηγαίνει πουθενά εκτός από το Spotify και, για να βρεθεί κάθε τραγούδι, την αναζήτηση του YouTube Music.</string>
+    <string name="d_spot_step_2">2. Κάνε κλικ στο Create app. Δώσε της όποιο όνομα και περιγραφή θέλεις (για παράδειγμα \"My Prism\"). Το website μπορεί να μείνει κενό.</string>
+    <string name="d_spot_step_3">3. Στο Redirect URIs, πρόσθεσε ακριβώς αυτή τη διεύθυνση (κάνε κλικ στην Αντιγραφή) και μετά κάνε κλικ στο Add. Αν η εφαρμογή σου λειτουργεί ήδη με το Prism στο τηλέφωνό σου, υπάρχει ήδη εκεί: η ίδια εφαρμογή και διεύθυνση λειτουργούν και στα δύο.</string>
+    <string name="d_spot_step_4">4. Στο \"Which API/SDKs are you planning to use?\", τσέκαρε το Web API. Αποδέξου τους όρους του Spotify και κάνε κλικ στο Save.</string>
+    <string name="d_spot_step_6">6. Επικόλλησε το Client ID εδώ και κάνε κλικ στη Σύνδεση. Το Spotify σου ζητά να συμφωνήσεις στον περιηγητή σου· μετά μπορείς να κλείσεις εκείνη την καρτέλα.</string>
+    <string name="d_spot_browser_done">Το Spotify απάντησε. Μπορείς να κλείσεις αυτή την καρτέλα και να γυρίσεις στο Prism.</string>
+    <string name="d_spot_no_browser">Το Prism δεν μπόρεσε να ανοίξει τον περιηγητή σου. Δοκίμασε ξανά.</string>
+    <string name="d_spot_keep_in_step_sub">Νέα ανάγνωση όταν ανοίγουν, και μία φορά την ημέρα</string>
+    <string name="d_spot_keep_in_step_info">Όταν ανοίγεις ένα από αυτά, το Prism ρωτά το Spotify αν άλλαξε και το διαβάζει ξανά αν ναι. Όλα διαβάζονται ξανά μία φορά την ημέρα όσο το Prism είναι ανοιχτό, ούτως ή άλλως.</string>
+    <!-- Under the switches: what the phone has that this computer doesn't yet. -->
+    <string name="d_spot_later">Τα Αγαπημένα τραγούδια και προς τις δύο πλευρές, οι Πρόσφατες αναπαραγωγές και τα Κορυφαία τραγούδια και καλλιτέχνες λειτουργούν στο τηλέφωνό σου. Θα έρθουν στον υπολογιστή αργότερα.</string>
+    <!-- Uploads (B9): the page's drop line. -->
+    <string name="d_uploads_drop">Ή σύρε εδώ ένα αρχείο μουσικής: MP3, M4A, WMA, FLAC ή OGG</string>
+    <!-- desktop/podcasts-smart -->
+    <string name="d_podcasts_loading">Φόρτωση podcast…</string>
+    <string name="d_podcasts_error">Δεν ήταν δυνατή η φόρτωση των podcast</string>
+    <string name="d_podcasts_searching">Αναζήτηση podcast…</string>
+    <string name="d_episode_mark_played">Σήμανση ως ακουσμένο</string>
+    <string name="d_episode_mark_unplayed">Σήμανση ως μη ακουσμένο</string>
+    <string name="d_episode_forget_progress">Επαναφορά προόδου</string>
+    <string name="d_smart_unmeasured_note">%1$d τραγούδια δεν έχουν ακόμα αποθηκευμένο ρυθμό, τονικότητα ή ενέργεια (η ανάλυση ήχου έρχεται αργότερα).</string>
+    <string name="d_smart_days">Ημέρες</string>
+    <string name="d_tag_delete_confirm">Να αφαιρεθεί η ετικέτα \"%1$s\" από κάθε τραγούδι;</string>
+    <!-- desktop/finish-m9 -->
+    <string name="d_open_files_not_ready">Δεν είναι ακόμη δυνατό το άνοιγμα τοπικών αρχείων μουσικής.</string>
+    <string name="d_link_opening">Άνοιγμα συνδέσμου…</string>
+    <string name="d_link_invalid">Δεν ήταν δυνατό το άνοιγμα αυτού του συνδέσμου.</string>
+    <string name="d_blend_subtitle">Μια playlist για δύο γούστα. Ζήτα από έναν φίλο να σαρώσει τον κωδικό QR σου από το κινητό του ή επικόλλησε εδώ τον δικό του κωδικό.</string>
+    <string name="d_blend_copy_code">Αντιγραφή του κωδικού μου</string>
+    <string name="d_blend_paste_hint">Επικόλλησε έναν κωδικό PRISMBLEND1:</string>
+    <string name="d_tour_step_search">Αναζήτησε οποιοδήποτε τραγούδι ή πάτα Ctrl+K όποτε θέλεις.</string>
+    <string name="d_tour_step_player">Κάνε κλικ στη γραμμή του player για να ανοίξεις τους πλήρεις στίχους και την ουρά σου.</string>
+    <string name="d_tour_step_library">Άνοιξε τη Βιβλιοθήκη για τα αγαπημένα σου τραγούδια, τις playlist, τα podcast και τα Blend.</string>
+    <string name="d_tour_step_settings">Άνοιξε τις Ρυθμίσεις για να διαλέξεις Στυλ, να ρυθμίσεις τον ήχο ή να διαβάσεις τον Οδηγό.</string>
+    <string name="d_guide_playing_body">Πάτα Space για αναπαραγωγή ή παύση, Ctrl+Αριστερά/Δεξιά για αλλαγή τραγουδιού, Ctrl+Πάνω/Κάτω για την ένταση και Ctrl+M για το μίνι player.</string>
+    <string name="d_guide_lyrics_body">Πάτα Ctrl+L για στίχους σε πλήρες παράθυρο και την ουρά σου ή Ctrl+Shift+A για την ήρεμη οθόνη γραφείου Ατμοσφαιρικό (το Esc την κλείνει).</string>
+    <string name="d_guide_library_body">Τα αγαπημένα σου τραγούδια και οι playlist μένουν συγχρονισμένα με το YouTube Music. Χρησιμοποίησε το Blend στη Βιβλιοθήκη για να αναμείξεις γούστα με έναν φίλο μέσω κωδικού QR ή επικολλημένου κωδικού.</string>
+    <string name="d_guide_looks_body">Προσάρμοσε χρώματα, γυαλί, φόντα και γραμματοσειρές στις Ρυθμίσεις → Στυλ ή επικόλλησε έναν κωδικό Στυλ από το κινητό σου.</string>
+    <string name="d_guide_links_title">Σύνδεσμοι και αρχεία</string>
+    <string name="d_guide_links_body">Επικόλλησε ή σύρε στο Prism οποιονδήποτε σύνδεσμο YouTube Music, YouTube ή prism:// για να ανοίξει αμέσως.</string>
+    <string name="d_whats_new_intro">Δες τι νέο υπάρχει στο Prism Desktop %1$s.</string>
+    <string name="d_whats_new_ambient">Οθόνη γραφείου Ατμοσφαιρικό: μεγάλο εξώφυλλο, ρολόι και ζωντανοί στίχοι από το μενού του player ή με Ctrl+Shift+A.</string>
+    <string name="d_whats_new_links">Άνοιξε συνδέσμους YouTube Music και prism:// επικολλώντας τους στην Αναζήτηση ή σέρνοντάς τους στο παράθυρο.</string>
+    <string name="d_whats_new_blend">Blend: μοιράσου το γούστο σου ως κωδικό QR για το κινητό ενός φίλου ή επικόλλησε τον δικό του κωδικό στη Βιβλιοθήκη → Blend.</string>
+    <!-- desktop/sing -->
+    <string name="d_mb_download_mb_on_this_computer">Λήψη %1$s MB, %2$s MB σε αυτόν τον υπολογιστή</string>
+    <string name="d_sing_separates_each_song_s_voice">Το Τραγούδα ξεχωρίζει τη φωνή κάθε τραγουδιού από τη μουσική του σε αυτόν τον υπολογιστή, χωρίς διακομιστή. Χρειάζεται μια εφάπαξ λήψη: %1$s.</string>
+    <string name="d_sing_quick_slow">Αυτός ο υπολογιστής είναι πολύ αργός για τον πλήρη διαχωρισμό, οπότε το Τραγούδα χρησιμοποιεί τον γρήγορο τρόπο: αφαιρεί ό,τι βρίσκεται στο κέντρο του μίγματος, εκεί όπου συνήθως είναι η φωνή. Είναι λιγότερο καθαρό και ένα μονοφωνικό τραγούδι μένει όπως είναι.</string>
+    <string name="d_on_this_computer_click_to_remove">Σε αυτόν τον υπολογιστή, %1$s · κλικ για αφαίρεση</string>
+    <string name="d_takes_the_singer_s_voice_out">Αφαιρεί τη φωνή του τραγουδιστή από τα τραγούδια, σε αυτόν τον υπολογιστή, για καραόκε. Γίνεται λήψη μία φορά.</string>
+    <string name="d_the_playing_song_and_the_next">Το τραγούδι που παίζει και το επόμενο διαχωρίζονται στο παρασκήνιο ακόμα κι όταν το Τραγούδα είναι κλειστό. Χρησιμοποιεί περισσότερο τον επεξεργαστή όσο παίζει μουσική.</string>
+    <string name="d_mic_blocked">Τα Windows δεν επιτρέπουν στις εφαρμογές να χρησιμοποιούν το μικρόφωνο. Ενεργοποίησε το \"Να επιτρέπεται η πρόσβαση των εφαρμογών επιφάνειας εργασίας στο μικρόφωνό σας\" στις ρυθμίσεις απορρήτου των Windows και δοκίμασε ξανά.</string>
+    <string name="d_mic_busy">Μια άλλη εφαρμογή χρησιμοποιεί το μικρόφωνο. Κλείσε την και δοκίμασε ξανά.</string>
+    <string name="d_mic_silent">Το Prism ακούει μόνο σιωπή. Ίσως τα Windows να μην επιτρέπουν στις εφαρμογές να χρησιμοποιούν το μικρόφωνο: έλεγξε το \"Να επιτρέπεται η πρόσβαση των εφαρμογών επιφάνειας εργασίας στο μικρόφωνό σας\" στις ρυθμίσεις απορρήτου των Windows.</string>
+    <string name="d_open_mic_settings">Άνοιγμα ρυθμίσεων μικροφώνου</string>
+    <string name="d_recognize_kept">Θα αναζητηθεί την επόμενη φορά που το Prism θα είναι συνδεδεμένο. Θα το βρεις στα Αναγνωρίστηκαν.</string>
+    <string name="d_recognize_hint">Αναγνώρισε ένα τραγούδι που παίζει κοντά σου</string>
+    <!-- desktop/devices -->
+    <string name="d_this_computer">Αυτός ο υπολογιστής</string>
+    <string name="d_remote_search_no_answer">Η αναζήτηση δεν απάντησε. Δοκίμασε ξανά.</string>
+    <string name="d_connect_sign_in_there">Για να συνδέσεις αυτόν τον υπολογιστή, άνοιξε σε αυτόν το Σύνδεση και κάνε τη σύζευξη από εκεί.</string>
+    <string name="d_find_devices">Εύρεση ηχείων, τηλεοράσεων και Prism</string>
+    <string name="d_find_devices_info">Ψάχνει στο οικιακό σου δίκτυο για ηχεία, τηλεοράσεις, Chromecast και άλλες συσκευές με Prism. Τα Windows μπορεί να ρωτήσουν μία φορά αν το Prism μπορεί να χρησιμοποιήσει το δίκτυό σου.</string>
+    <string name="d_move_to">Μετακίνηση σε %1$s</string>
+    <string name="d_type_the_code_shown">Πληκτρολόγησε τον εξαψήφιο κωδικό που εμφανίζεται.</string>
+    <string name="d_prism_tv">Prism TV</string>
+    <!-- desktop/spotify-web -->
+    <string name="d_spot_signin_no_browser">Η σύνδεση απαιτεί Microsoft Edge ή Google Chrome σε αυτόν τον υπολογιστή.</string>
+    <string name="d_spot_signin_window">Η σελίδα σύνδεσης του Spotify ανοίγει σε δικό της μικρό παράθυρο. Κλείνει μόνη της μόλις συνδεθείς.</string>
+    <string name="d_spot_signin_waiting">Συνδέσου στο Spotify στο παράθυρο που άνοιξε…</string>
+    <string name="d_spot_signin_on_computer">Η σύνδεσή σου μένει σε αυτόν τον υπολογιστή, κρυπτογραφημένη για τον λογαριασμό σου στα Windows και ποτέ στα αντίγραφα ασφαλείας.</string>
+    <string name="d_spot_session_about">Συνδέθηκες στη σελίδα του ίδιου του Spotify. Η σύνδεση μένει μόνο σε αυτόν τον υπολογιστή, κρυπτογραφημένη για τον λογαριασμό σου στα Windows και ποτέ στα αντίγραφα ασφαλείας. Το Prism διαβάζει μόνο τα αγαπημένα σου τραγούδια και τις playlist. Τίποτα δεν αλλάζει ποτέ στο Spotify.</string>
+    <string name="d_spot_session_playlists_info">Οι playlist σου από το Spotify εμφανίζονται στη Βιβλιοθήκη με την ένδειξη Spotify και παίζουν μέσω των αντίστοιχων τραγουδιών του YouTube Music, με τη σειρά του Spotify. Τα τραγούδια αντιστοιχίζονται μία φορά και αποθηκεύονται. Αν το απενεργοποιήσεις, φεύγουν από τη Βιβλιοθήκη.</string>
+    <string name="d_spot_session_likes_info">Τα αγαπημένα σου τραγούδια στο Spotify εμφανίζονται στη Βιβλιοθήκη ως playlist με την ένδειξη Spotify και παίζουν μέσω των αντίστοιχων τραγουδιών του YouTube Music. Τίποτα δεν γράφεται στο Spotify και τα αγαπημένα σου στο Prism μένουν όπως είναι.</string>
+    <string name="d_spot_session_followed_info">Ενεργό: οι playlist που ακολουθείς στο Spotify έρχονται μόνες τους στη Βιβλιοθήκη, οι πρώτες 50, και μένουν ενημερωμένες. Ανενεργό: έρχονται μόνο οι δικές σου playlist.</string>
+    <string name="d_spot_session_later">Οι πρόσφατες αναπαραγωγές και τα Κορυφαία τραγούδια και καλλιτέχνες χρειάζονται τη δική σου εφαρμογή προγραμματιστή: το Spotify δεν τα δίνει σε αυτή τη σύνδεση.</string>
+    <string name="d_spot_session_subtitle">Συνδεδεμένος στη σελίδα του Spotify · μόνο για ανάγνωση</string>
+    <string name="d_imp_library_comes">Τα αγαπημένα του τραγούδια (%1$s νέα) και οι playlist του (%2$s νέες) έρχονται στη Βιβλιοθήκη ως λίστες Spotify και γεμίζουν καθώς βρίσκονται τα τραγούδια. Τα άλμπουμ και οι καλλιτέχνες δεν μεταφέρονται ακόμη στον υπολογιστή.</string>
+    <string name="d_spot_download_subtitle">Από τη λήψη των δεδομένων σου από το Spotify</string>
+    <!-- desktop/offline -->
+    <string name="d_offline_out_of_space">Αυτός ο υπολογιστής έμεινε από χώρο</string>
+    <string name="d_offline_was_offline">Αυτός ο υπολογιστής ήταν εκτός σύνδεσης</string>
+    <string name="d_offline_saved_in">Αποθηκεύτηκε στο %1$s</string>
+    <string name="d_offline_downloads_empty">Τα τραγούδια που κατεβάζεις παίζουν εδώ χωρίς ίντερνετ.</string>
+    <string name="d_offline_pick_folder">Διάλεξε φάκελο για τις λήψεις</string>
+    <string name="d_offline_tile_downloads">Τραγούδια σε αυτόν τον υπολογιστή</string>
+    <string name="d_offline_smart_info">Ένας κοινός χώρος για μουσική σε αυτόν τον υπολογιστή: τα τραγούδια που φορτώνονται νωρίτερα μένουν και αυτά που είναι πιο πιθανό να παίξεις μετά κατεβαίνουν εκ των προτέρων, λίγα λίγα. Όταν γεμίσει, τα τραγούδια στα οποία είναι λιγότερο πιθανό να ξαναγυρίσεις αφήνουν χώρο. Μαθαίνει σε αυτόν τον υπολογιστή από ό,τι παίζεις, τελειώνεις, προσπερνάς και προσθέτεις στα αγαπημένα.</string>
+    <string name="d_offline_space_info">Χώρος για περίπου %1$s τραγούδια · %2$s σε χρήση · %3$s ελεύθερα σε αυτόν τον υπολογιστή</string>
+    <string name="d_offline_not_here">Είσαι εκτός σύνδεσης και αυτό δεν είναι σε αυτόν τον υπολογιστή</string>
+    <string name="d_offline_own_files_info">Τα τραγούδια που έχεις ως αρχεία MP3, AAC (.m4a) ή Ogg/Opus στους φακέλους μουσικής σου (Βιβλιοθήκη → Τοπικά αρχεία) παίζουν από το αρχείο σου αντί για streaming. Το Prism χρησιμοποιεί ένα αρχείο μόνο όταν είναι σίγουρο ότι είναι το ίδιο τραγούδι (ίδιος τίτλος, καλλιτέχνης και διάρκεια) και μόνο όταν δεν είναι χειρότερο από το streaming: κάτω από 128 kbps (96 για Opus) ή 44,1 kHz παίζει το streaming. Ένα αρχείο χωρίς απώλειες του ίδιου τραγουδιού έχει προτεραιότητα. Τα αρχεία σου δεν αλλάζουν, δεν μετακινούνται και δεν διαγράφονται ποτέ.</string>
+    <string name="d_offline_lossless_files">Αναπαραγωγή αρχείων χωρίς απώλειες</string>
+    <string name="d_offline_lossless_files_info">Τα αντίστοιχα αρχεία FLAC, ALAC και WAV στους φακέλους μουσικής σου (Βιβλιοθήκη → Τοπικά αρχεία) παίζουν αντί για streaming, σε πλήρη ανάλυση.</string>
+    <string name="d_offline_tile_local">Τραγούδια στους φακέλους σου</string>
+    <string name="d_offline_pick_music_folder">Διάλεξε φάκελο με τη μουσική σου</string>
+    <string name="d_offline_add_folder">Προσθήκη φακέλου</string>
+    <string name="d_offline_remove_folder">Αφαίρεση αυτού του φακέλου (τα αρχεία του μένουν)</string>
+    <string name="d_offline_local_empty">Πρόσθεσε έναν φάκελο με τη μουσική σου: τα τραγούδια του εμφανίζονται εδώ και παίζουν από αυτόν τον υπολογιστή.</string>
+    <string name="d_offline_nothing_to_play">Το Prism δεν μπορεί να παίξει αυτά τα αρχεία</string>
+    <string name="d_offline_lyrics_not_saved">Δεν ήταν δυνατή η αποθήκευση των στίχων σε αυτό το αρχείο. Ίσως παίζει ή είναι ανοιχτό σε άλλο πρόγραμμα.</string>
+    <string name="d_offline_size_gb">%1$s GB</string>
+    <string name="d_offline_size_mb">%1$s MB</string>
+    <!-- /desktop/offline -->
+    <!-- desktop/sound -->
+    <string name="d_sound_seconds">%1$s s</string>
+    <!-- /desktop/sound -->
+    <!-- Phone/desktop sync (plan-sync.md, section Q) -->
+    <string name="d_sync_bringing">Φέρνουμε το Prism σας…</string>
+    <string name="d_sync_here">Οι playlist, τα Looks και το Replay του τηλεφώνου σας είναι εδώ</string>
+    <string name="d_sync_failed">Δεν ήταν δυνατό να έρθει το Prism σας: %1$s</string>
+    <string name="d_sync_scan">Σαρώστε αυτόν τον κωδικό QR με την κάμερα του τηλεφώνου</string>
+    <string name="d_sync_typed">Δεν σαρώνεται; Στο τηλέφωνο, πατήστε «%1$s» και γράψτε %2$s και %3$s.</string>
+    <string name="d_whats_new_sync_2">Σαρώστε εδώ τον κωδικό QR με την κάμερα του τηλεφώνου: το Prism φέρνει τις playlist, τα Looks και το Replay σας, και στο ίδιο Wi-Fi μένουν συγχρονισμένα. Θα το βρείτε στο %1$s.</string>
+    <string name="d_sync_too_long">Πήρε πολύ ώρα. Ελέγξτε ότι το τηλέφωνο είναι στο ίδιο Wi-Fi με ανοιχτό το Prism.</string>
+    <string name="d_sync_not_pairing">Το %1$s δεν κάνει σύζευξη για συγχρονισμό τώρα. Ανοίξτε εκεί το %2$s και δοκιμάστε ξανά.</string>
+    <string name="d_sync_sign_in_first">Το %1$s δεν είναι συνδεδεμένο. Σαρώστε καλύτερα τον κωδικό QR του: έτσι συνδέεται και κάνει σύζευξη.</string>
+    <string name="d_sync_scan_signed_out_2">Αποσυνδεδεμένο εδώ: σαρώστε τον κωδικό QR με την κάμερα του τηλεφώνου. Κάνει σύζευξη αυτού του υπολογιστή για συγχρονισμό και τον συνδέει αν το τηλέφωνό σας είναι συνδεδεμένο.</string>
+    <string name="d_sync_waiting">Αναμονή για το τηλέφωνο. Αν δεν συγχρονιστεί σύντομα, σαρώστε ξανά τον κωδικό QR.</string>
+    <string name="d_sync_mark_failed">Έγινε σύνδεση στο %1$s, αλλά η σύζευξη για συγχρονισμό δεν αποθηκεύτηκε. Σαρώστε ξανά τον κωδικό QR του.</string>
+    <string name="d_sync_firewall">Τα Windows ίσως ρωτήσουν αν το Prism μπορεί να χρησιμοποιεί το δίκτυό σας. Επιλέξτε Να επιτρέπεται η πρόσβαση. Το Wi-Fi του σπιτιού σας πρέπει να είναι Ιδιωτικό δίκτυο στις ρυθμίσεις των Windows.</string>
+</resources>

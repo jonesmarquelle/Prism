@@ -63,19 +63,22 @@ class TagStore(private val db: PrismDatabase, scope: CoroutineScope, private val
         val now = System.currentTimeMillis()
         // Newest first in the tag, in the order given: the first song gets the latest time.
         list.mapIndexed { i, s -> SongTagEntity(name, s.id, now + list.size - i) }.chunked(500).sumOf { rows -> dao.add(rows).count { it != -1L } }
+            .also { com.prism.music.sync.SyncSignal.changed() }
     }
 
-    suspend fun remove(tag: String, ids: List<String>): Int = withContext(Dispatchers.IO) { ids.distinct().chunked(500).sumOf { dao.remove(tag, it) } }
+    suspend fun remove(tag: String, ids: List<String>): Int =
+        withContext(Dispatchers.IO) { ids.distinct().chunked(500).sumOf { dao.remove(tag, it) }.also { com.prism.music.sync.SyncSignal.changed() } }
 
     /** [from] renamed to [to] (joining that tag if there is one); the name it went under, or null for an empty name. */
     suspend fun rename(from: String, to: String): String? = withContext(Dispatchers.IO) {
         val name = clean(to) ?: return@withContext null
         val target = dao.names().firstOrNull { it != from && it.equals(name, ignoreCase = true) } ?: name
         dao.rename(from, target)
+        com.prism.music.sync.SyncSignal.changed()
         target
     }
 
-    suspend fun delete(tag: String) = withContext(Dispatchers.IO) { dao.delete(tag) }
+    suspend fun delete(tag: String) = withContext(Dispatchers.IO) { dao.delete(tag); com.prism.music.sync.SyncSignal.changed() }
 
     /** Every tag with its songs, for a backup. */
     suspend fun export(): TagsFile = withContext(Dispatchers.IO) {

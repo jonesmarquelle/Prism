@@ -174,6 +174,9 @@ class HistoryImports(private val c: AppContainer) {
     val picked = MutableStateFlow<Picked?>(null)
     data class Picked(val source: ImportSource, val uris: List<Uri>)
 
+    /** A Spotify playlist link shared to Prism, waiting for Import playlist to load it; the page takes it off. */
+    val pendingLink = MutableStateFlow<String?>(null)
+
     private val _lastImports = MutableStateFlow(lastImportsNow())
     /** When each source was last brought in (a repeat import adds only what's new since). */
     val lastImports: StateFlow<Map<ImportSource, Long>> = _lastImports
@@ -322,6 +325,9 @@ class HistoryImports(private val c: AppContainer) {
             AudioDiagnostics.log("imports", "lastfm peek: not connected")
             return@withContext LastFmPreview(error = com.prism.music.tr(com.prism.music.R.string.imp_lastfm_err_user))
         }
+        if (c.lastFm.historyUnavailable.value) {
+            return@withContext LastFmPreview(error = com.prism.music.tr(com.prism.music.R.string.imp_lastfm_err_pro))
+        }
         val from = LastFmHistory.fromSeconds(c.db.imports().newest(ImportSource.LASTFM.key), lastFmFinished())
         try {
             val peek = LastFmPeek.peek(
@@ -381,6 +387,60 @@ class HistoryImports(private val c: AppContainer) {
             } finally {
                 reading.value = null
             }
+        }
+    }
+
+    /**
+     * Reads a public Spotify playlist from its link (no sign-in needed: the link page's first 100 songs). Signed in to
+     * Spotify in Prism, the listener's own session reads the whole playlist instead.
+     */
+    suspend fun fetchSpotifyLink(raw: String): SpotifyLink.Outcome =
+        SpotifyLink.fetch(
+            rawInput = raw,
+            http = c.http,
+            fullRead = if (signedInToSpotify()) { id -> runCatching { ownSessionPlaylist(id) }.getOrNull() } else null,
+        )
+
+    private fun signedInToSpotify(): Boolean = com.prism.music.data.spotify.SpotifyStore.sessionIn(
+        c.app.getSharedPreferences(com.prism.music.data.spotify.SpotifyStore.AUTH_PREFS, Context.MODE_PRIVATE),
+    )
+
+    /** The whole playlist, read with the listener's own Spotify session (read only, the same reads Library uses). */
+    private suspend fun ownSessionPlaylist(id: String): List<com.prism.music.data.spotify.SpotifyTrack> {
+        val out = ArrayList<com.prism.music.data.spotify.SpotifyTrack>()
+        var offset = 0
+        val page = com.prism.music.data.spotify.WebLibrary.PAGE
+        repeat(200) {
+            val read = com.prism.music.data.spotify.SpotifyWebParse.playlistItems(
+                c.spotify.web.read("fetchPlaylist", com.prism.music.data.spotify.WebLibrary.playlistVars(id, page, offset)),
+            )
+            out += read.items.filterNotNull()
+            offset += page
+            if (read.items.isEmpty() || offset >= read.total) return out
+        }
+        return out
+    }
+
+    /** What bringing [playlist] would add (a new playlist, or new songs on one brought earlier). */
+    suspend fun previewPlaylistLink(playlist: LibraryPlaylist): LibraryNews = withContext(Dispatchers.IO) {
+        LibraryJob.load(jobFile).news(ParsedLibrary(playlists = listOf(playlist)))
+    }
+
+    /**
+     * Brings a playlist loaded from a public Spotify link into Prism's local library: records each track's duration
+     * for matching, queues the playlist in [LibraryJob], starts matching, and places any tracks already matched.
+     */
+    suspend fun bringPlaylistLink(loaded: SpotifyLink.Outcome.Loaded): LibraryNews = lock.withLock {
+        withContext(Dispatchers.IO) {
+            com.prism.music.data.spotify.SpotifyQueue.remember(c.db, loaded.tracks)
+            val news = addLibrary(
+                ParsedLibrary(playlists = listOf(loaded.playlist)),
+                LibraryJob.LibraryChoice(liked = false, playlists = true, albums = false, artists = false),
+            )
+            ImportMatchWorker.enqueue(c.app, _matchOnMobile.value)
+            runCatching { applyLibrary() }
+            AudioDiagnostics.log("imports", "spotify_link: ${loaded.playlist.name} (${loaded.tracks.size}) -> $news")
+            news
         }
     }
 
@@ -571,6 +631,7 @@ class HistoryImports(private val c: AppContainer) {
         /** Plain-words reason a Last.fm history preview failed, for Bring your history. */
         internal fun lastFmPreviewError(e: Throwable): String = when (e) {
             is com.prism.music.data.lastfm.LastFm.LastFmError -> when (e.code) {
+                com.prism.music.data.lastfm.LastFm.ERROR_PRO_REQUIRED -> com.prism.music.tr(com.prism.music.R.string.imp_lastfm_err_pro)
                 17 -> com.prism.music.tr(com.prism.music.R.string.imp_lastfm_err_private)
                 6 -> com.prism.music.tr(com.prism.music.R.string.imp_lastfm_err_user)
                 8, 11, 16, 29 -> com.prism.music.tr(com.prism.music.R.string.imp_lastfm_err_busy)

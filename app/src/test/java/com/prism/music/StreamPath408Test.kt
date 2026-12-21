@@ -151,18 +151,18 @@ class StreamPath408Test {
         assertFalse("not on another", Ipv4Links.isMarked(yt.streams.resolve("songC").audioUrl))
         yt.network = "net-1"
         // A survivor of a restart reads it from its file.
-        assertEquals(StreamWay(StreamWay.DIRECT, ipv4 = true), WayMemory(context.getSharedPreferences(WayMemory.PREFS, Context.MODE_PRIVATE)).get("net-1"))
+        assertEquals(StreamWay(StreamWay.DIRECT, ipv4 = true), WayMemory(context.getSharedPreferences(WayMemory.PREFS, Context.MODE_PRIVATE).asStore()).get("net-1"))
         // Refused: forgotten.
         yt.streams.invalidate("songB", refused = true)
         assertFalse(Ipv4Links.isMarked(yt.streams.resolve("songD").audioUrl))
-        assertNull(WayMemory(context.getSharedPreferences(WayMemory.PREFS, Context.MODE_PRIVATE)).get("net-1"))
+        assertNull(WayMemory(context.getSharedPreferences(WayMemory.PREFS, Context.MODE_PRIVATE).asStore()).get("net-1"))
     }
 
     @Test fun aLinkThatPlayedTheUsualWayIsNotRemembered() {
         val yt = FakeYouTube()
         val url = yt.streams.resolve("songA").audioUrl
         yt.streams.fetched(url.toHttpUrl(), 200, NetFamily.V6)
-        assertNull(WayMemory(context.getSharedPreferences(WayMemory.PREFS, Context.MODE_PRIVATE)).get("net-1"))
+        assertNull(WayMemory(context.getSharedPreferences(WayMemory.PREFS, Context.MODE_PRIVATE).asStore()).get("net-1"))
     }
 
     // ------------------------------------------------------------------ the diagnostics
@@ -231,17 +231,17 @@ class StreamPath408Test {
 
     @Test fun theWayMemoryKeepsTwentyNetworksAndSurvivesARestart() {
         val prefs = context.getSharedPreferences("stream_ways_test", Context.MODE_PRIVATE).also { it.edit().clear().commit() }
-        val m = WayMemory(prefs)
+        val m = WayMemory(prefs.asStore())
         repeat(25) { m.worked("net$it", StreamWay(StreamWay.NEWPIPE, ipv4 = it % 2 == 0)); Thread.sleep(2) }
         assertEquals(WayMemory.CAP, m.size())
         assertNull("the least recently used go", m.get("net0"))
         assertEquals(StreamWay(StreamWay.NEWPIPE, ipv4 = true), m.get("net24"))
-        val again = WayMemory(prefs)
+        val again = WayMemory(prefs.asStore())
         assertEquals(WayMemory.CAP, again.size())
         assertNull(again.get("net4"))
         assertEquals(StreamWay(StreamWay.NEWPIPE, ipv4 = false), again.get("net5"))
         assertTrue(again.refused("net5", StreamWay(StreamWay.NEWPIPE, ipv4 = true)))
-        assertNull(WayMemory(prefs).get("net5"))
+        assertNull(WayMemory(prefs.asStore()).get("net5"))
         assertFalse("another way's refusal leaves it", again.refused("net6", StreamWay(StreamWay.DIRECT, ipv4 = false)))
     }
 

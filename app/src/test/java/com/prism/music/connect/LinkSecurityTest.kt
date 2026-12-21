@@ -181,6 +181,47 @@ class LinkSecurityTest {
         assertTrue(tv.secrets.isEmpty())
     }
 
+    /**
+     * 16 Dec, the A16 on a poor Wi-Fi: the right code, but one answer took longer than the phone waited, and the phone said
+     * "That code didn't match". A slow answer is waited for, and one that never comes is said as it is.
+     */
+    @Test fun aSlowOrLostAnswerIsNotAWrongCode() {
+        // Bytes from the other side come [late] ms late, once, in the middle of the code's check.
+        class Slow(val late: Long) {
+            var reads = 0
+            fun tap(s: Socket): Socket = object : Socket() {
+                @Volatile var wait = 0
+                override fun getInputStream(): InputStream = object : FilterInputStream(s.getInputStream()) {
+                    override fun read(b: ByteArray, off: Int, len: Int): Int {
+                        if (++reads == 15) {
+                            if (wait in 1 until late) { Thread.sleep(wait.toLong()); throw java.net.SocketTimeoutException() }
+                            Thread.sleep(late)
+                        }
+                        return super.read(b, off, len)
+                    }
+                }
+                override fun getOutputStream(): OutputStream = s.getOutputStream()
+                override fun setSoTimeout(timeout: Int) { wait = timeout; s.soTimeout = timeout }
+                override fun getInetAddress(): InetAddress? = s.inetAddress
+                override fun close() = s.close()
+            }
+        }
+        fun pair(late: Long, peer: (Device) -> HandoffPeer): HandoffResult {
+            val tv = Device("TV", "tv-1", isTv = true).apply { code = "482913" }
+            val server = ServerSocket(0, 5, InetAddress.getLoopbackAddress())
+            val t = thread { runCatching { server.accept().use { s -> HLink(s).use { HandoffPeer(tv).serve(it) } } } }
+            try {
+                return HLink(Slow(late).tap(Socket(InetAddress.getLoopbackAddress(), server.localPort))).use { link ->
+                    peer(Device("Phone", "phone-1")).request(link, HandoffRequest.Pair) { "482913" }
+                }
+            } finally { t.join(10_000); server.close() }
+        }
+        val slow = pair(11_000) { HandoffPeer(it) }
+        assertTrue("11 s for one answer, and it still pairs: $slow", slow is HandoffResult.Done)
+        val lost = pair(60_000) { HandoffPeer(it, codeAnswerMs = 300) }
+        assertEquals(HandoffResult.Failed(com.prism.music.tr(com.prism.music.R.string.didn_t_answer, "TV")), lost)
+    }
+
     @Test fun aKeyFromBeforeOrMadeUpIsRefused() {
         val tv = Device("TV", "tv-1", isTv = true).apply { code = "111222" }
         val phone = Device("Phone", "phone-1")

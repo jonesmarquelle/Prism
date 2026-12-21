@@ -113,7 +113,7 @@ class LyricsSourceOrderTest {
     )
     private val prefs = MemPrefs()
     private val repo = LyricsRepository(http, dao, YouTubeMusic(InnerTube(http, { settings })), { settings }).apply {
-        choices = prefs
+        choices = prefs.asStore()
     }
 
     @Test

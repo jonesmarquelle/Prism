@@ -24,6 +24,7 @@ import com.prism.music.BuildConfig
 import com.prism.music.R
 import com.prism.music.data.prefs.AudioQuality
 import com.prism.music.tr
+import com.prism.music.trp
 import com.prism.music.ui.theme.LocalContainer
 import com.prism.music.ui.theme.PrismIcons
 import kotlinx.coroutines.launch
@@ -37,6 +38,18 @@ internal sealed interface TvSettingAction {
 
 /** A setting with what OK does on it. */
 internal class TvSettingRow(val setting: TvSetting, val action: TvSettingAction)
+
+/**
+ * I278 (1.8.9.6): "Delete all downloads" on the TV, in Storage beside Clear cache (the phone's own words). It shows how
+ * many songs and how much room they take, and OK opens the one choice that does it. [removeAll] is `Downloads.removeAll`.
+ */
+internal fun tvDeleteDownloadsRow(count: Int, bytes: Long, removeAll: () -> Unit): TvSettingRow = TvSettingRow(
+    TvSetting(
+        tr(R.string.delete_all_downloads),
+        if (count > 0) tr(R.string.using, com.prism.music.data.AppCaches.size(bytes)) + " \u00B7 " + com.prism.music.data.model.songCount(count) else null,
+    ),
+    TvSettingAction.Choose(listOf(tr(R.string.delete_all_downloads) to removeAll)),
+)
 
 /**
  * I10 (1.8.8.5, #611): "Translate into" on the TV, as the phone's Lyrics settings have it (Off, or a language). The TV
@@ -161,6 +174,7 @@ fun TvSettingsPlace(nav: TvNav) {
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { c.caches.bytes() }
     }
 
+    val downloadsNow by c.downloads.downloads.collectAsState()
     val groups: List<Pair<TvSettingGroup, List<TvSettingRow>>> = listOf(
         TvSettingGroup(tr(R.string.account), PrismIcons.Person, emptyList()) to buildList {
             if (settings.isLoggedIn) add(TvSettingRow(TvSetting(tr(R.string.tv_signed_in_as, settings.accountName.ifBlank { settings.accountEmail }), settings.accountEmail.takeIf { it.isNotBlank() }), TvSettingAction.Run {}))
@@ -188,6 +202,11 @@ fun TvSettingsPlace(nav: TvNav) {
             TvSettingRow(
                 TvSetting(tr(R.string.tv_backdrop), tvBackdropLabel(settings.tv.backdropDim), info = tr(R.string.tv_backdrop_info)),
                 TvSettingAction.Choose(TV_BACKDROP_DIMS.map { d -> tvBackdropLabel(d) to { c.settings.setTvBackdropDim(d) } }),
+            ),
+            // I293 (#807): the color mesh as it comes, or the blurred cover itself.
+            TvSettingRow(
+                TvSetting(tr(R.string.tv_backdrop_style), settings.tv.backdropStyle.label),
+                TvSettingAction.Choose(com.prism.music.data.prefs.TvBackdropStyle.entries.map { st -> st.label to { c.settings.setTvBackdropStyle(st) } }),
             ),
             TvSettingRow(
                 TvSetting(tr(R.string.lyrics_source), settings.lyricsSources.firstOrNull()?.label),
@@ -248,6 +267,11 @@ fun TvSettingsPlace(nav: TvNav) {
                     ),
                 ),
             ),
+            tvDeleteDownloadsRow(downloadsNow.size, c.downloads.totalBytes) {
+                val n = downloadsNow.size
+                c.downloads.removeAll()
+                say(trp(R.plurals.removed_n_downloads, n))
+            },
         ),
         TvSettingGroup(tr(R.string.about_3), PrismIcons.Info, emptyList()) to listOf(
             TvSettingRow(TvSetting(tr(R.string.tv_version, BuildConfig.VERSION_NAME)), TvSettingAction.Run {}),

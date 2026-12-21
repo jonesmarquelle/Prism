@@ -164,7 +164,7 @@ class RssFeedTest {
         )
         assertEquals("Odd Show © 2024", f.title)
         assertEquals("https://pod.example.com/shows/cover.jpg", f.image)
-        assertEquals(4, f.items.size)
+        assertEquals(5, f.items.size)
         assertEquals("https://pod.example.com/shows/audio/ep.mp3?token=1", f.items[0].audioUrl)
         assertEquals(0, f.items[0].durationSec)
         assertNull(f.items[0].publishedAt)
@@ -174,6 +174,10 @@ class RssFeedTest {
         // http is asked for over https (Prism has no cleartext).
         assertEquals("https://cdn.example.com/plain.mp3", f.items[2].audioUrl)
         assertEquals("https://cdn.example.com/x.opus", f.items[3].audioUrl)
+        // A video-only item is an episode too (I307b): its file is its sound by default, and its picture on request.
+        assertEquals("https://cdn.example.com/x.mp4", f.items[4].audioUrl)
+        assertEquals("https://cdn.example.com/x.mp4", f.items[4].videoUrl)
+        assertNull(f.items[3].videoUrl)
     }
 
     /** The parser's token mode loses a bare "&" and what follows it once an entity it doesn't know went by. */

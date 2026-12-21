@@ -88,7 +88,7 @@ class IssueFixes1821AccountTest {
                 settings.setPremiumStream(true)
                 withTimeout(10_000) { settings.flow.first { it.isLoggedIn && it.premiumStream } }
             }
-            streams = StreamResolver(ApplicationProvider.getApplicationContext(), http, settings, InnerTube(http, { settings.current }))
+            streams = StreamResolver(ApplicationProvider.getApplicationContext<Application>(), http, settings, InnerTube(http, { settings.current }))
         }
 
         fun account() = asked.filter { it.first != "VISIONOS" }

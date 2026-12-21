@@ -4,6 +4,7 @@ import com.prism.music.data.Backup
 import com.prism.music.data.BackupPart
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -53,6 +54,23 @@ class BackupPartsTest {
         // The settings' values wait for the store to open.
         assertTrue(read("files/restore_settings.json")!!.contains("theme_mode"))
         assertFalse(File(files, "restore_pending").exists())
+    }
+
+    /** Phone/desktop sync: its store never goes in a backup, and a restore starts it afresh (a new sync identity). */
+    @Test fun syncIsLeftOutAndARestoreStartsItAfresh() {
+        phone()
+        assertNull("files/sync isn't backed up", Backup.filePart(Backup.SYNC_DIR))
+        write("files/sync/snapshot.json", "this phone's sync identity")
+        write("files/sync/met-devices", "made-up-device\tpc\t1")
+        stage(
+            """{"format":2,"app":"${app.packageName}","parts":["LIBRARY"]}""",
+            "files/library/prism.json" to """{"playlists":[]}""",
+            // An older backup that held it anyway: never put back.
+            "files/sync/snapshot.json" to "another phone's sync identity",
+        )
+        Backup.applyPending(app)
+        assertFalse(File(files, "sync").exists())
+        assertEquals("old history", read("databases/prism.db"))
     }
 
     /**
@@ -180,6 +198,31 @@ class BackupPartsTest {
         assertTrue(settingsOnly.toString(), "shared_prefs/icon_style.xml" in settingsOnly && "files/looks/my-a.json" in settingsOnly)
     }
 
+    /**
+     * I341 (#831): "Settings & looks" came to over 500 MB because work and cache folders under files/ counted as Settings.
+     * They stay out; what the listener chose (their Looks, a picked font, picked background photos) stays in and restores.
+     */
+    @Test fun settingsBackupLeavesWorkAndCacheFoldersOut() {
+        phone()
+        val out = listOf("lyrics-tags/a.flac", "seasonal/covers/x.jpg", "autoeq/INDEX.md", "karaoke/ref-1.bin")
+        val kept = listOf("looks/my-a.json", "fonts/app.ttf", "backdrops/home-1.jpg")
+        (out + kept).forEach { write("files/$it", "data") }
+        for (parts in listOf(setOf(BackupPart.SETTINGS), BackupPart.entries.toSet())) {
+            val names = Backup.filesToBackUp(data, files, parts).map { it.relativeTo(data).invariantSeparatorsPath }
+            out.forEach { assertFalse("$parts takes $it: $names", "files/$it" in names) }
+            kept.forEach { assertTrue("$parts leaves out $it: $names", "files/$it" in names) }
+        }
+        // And a restore of such a backup still puts the chosen things back.
+        stage(
+            """{"format":2,"app":"${app.packageName}","parts":["SETTINGS"]}""",
+            "files/looks/my-b.json" to "look b",
+            "files/fonts/app.ttf" to "font",
+        )
+        Backup.applyPending(app)
+        assertEquals("look b", read("files/looks/my-b.json"))
+        assertEquals("font", read("files/fonts/app.ttf"))
+    }
+
     /** A backup made by 1.7.8 to 1.8.6 with "Settings" holds that file: restored, this phone keeps its own sign-in. */
     @Test fun anOlderSettingsBackupsStoreFileIsNotRestored() {
         phone()
@@ -296,5 +339,22 @@ class BackupPartsTest {
         assertEquals(null, Backup.filePart(com.prism.music.data.meta.PlaysAs.DIR))
         assertEquals(BackupPart.LIBRARY, Backup.prefsPart("song_versions"))
         assertEquals(BackupPart.DOWNLOADS, Backup.prefsPart("download_standins"))
+    }
+
+    /**
+     * 1.8.9.6 (I274): a restore never turns Smart Downloads on by itself. A backup without its answer (made before
+     * 1.8.1.1) restored onto a set-up phone used to lose the "already decided" flag, and the next start wrote it as on.
+     */
+    @Test fun aRestoreNeverTurnsSmartDownloadsOn(): Unit = kotlinx.coroutines.runBlocking {
+        val scope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Default)
+        val settings = com.prism.music.data.prefs.SettingsRepository(app, scope)
+        try {
+            settings.editNow { it[androidx.datastore.preferences.core.booleanPreferencesKey("onboarded")] = true }
+            settings.fromBackup(mapOf("onboarded" to "b:true", "pure_black" to "b:true"), settings = true, accounts = false)
+            // The next start's one-time rule for people who used the old default.
+            settings.editNow { com.prism.music.data.prefs.SettingsRepository.keepSmartDownloads(it) }
+            assertEquals(null, settings.forBackup(settings = true, accounts = false)["smart_downloads"])
+            assertFalse(settings.smartDownloadsChosen())
+        } finally { settings.editNow { it.clear() } }
     }
 }

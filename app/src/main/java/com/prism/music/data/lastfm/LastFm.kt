@@ -79,6 +79,14 @@ class LastFm(
     /** True once Last.fm refused track.love/unlove with error 33 (Pro subscription required). */
     val loveUnavailable: StateFlow<Boolean> = _loveUnavailable
 
+    // Error 33 on user.getRecentTracks is tied to the API key owner: remembered for this key so taps don't hammer Last.fm.
+    private val _historyUnavailable = MutableStateFlow(
+        apiKey.isNotBlank() && prefs.getString(PREF_HISTORY_PRO_KEY, null) == keyHash(apiKey) &&
+            (System.currentTimeMillis() - prefs.getLong(PREF_HISTORY_PRO_AT, 0L)) in 0 until PRO_RETRY_MS,
+    )
+    /** True once Last.fm refused user.getRecentTracks with error 33 (Pro subscription required). */
+    val historyUnavailable: StateFlow<Boolean> = _historyUnavailable
+
     fun setOptions(o: Options) {
         val turningLoveOn = o.loveOnLike && !_options.value.loveOnLike
         _options.value = o
@@ -224,15 +232,28 @@ class LastFm(
      */
     suspend fun recentTracksPage(page: Int, perPage: Int = 200, from: Long? = null): String = withContext(Dispatchers.IO) {
         val name = _user.value ?: throw IOException("Last.fm isn't connected")
+        // Asked again after [PRO_RETRY_MS] (as love), in case Prism's key gets Pro or Last.fm opens the call again.
+        if (_historyUnavailable.value && (System.currentTimeMillis() - prefs.getLong(PREF_HISTORY_PRO_AT, 0L)) !in 0 until PRO_RETRY_MS) _historyUnavailable.value = false
+        if (_historyUnavailable.value) throw LastFmError(ERROR_PRO_REQUIRED, PRO_REQUIRED_MESSAGE)
         val url = recentTracksUrl(name, page, perPage, from, apiKey)
         val req = Request.Builder().url(url).header("User-Agent", "Prism/${BuildConfig.VERSION_NAME}").build()
         http.newCall(req).execute().use { r ->
             val body = r.body.string()
-            // Last.fm sends its own error JSON with HTTP 4xx/5xx too (e.g. error 17 when recent tracks are hidden).
-            parseError(body)?.let { (code, msg) -> throw LastFmError(code, msg) }
+            // Last.fm sends its own error JSON with HTTP 200 or 4xx/5xx (e.g. error 17 hidden history, error 33 Pro required).
+            parseError(body)?.let { (code, msg) ->
+                if (code == ERROR_PRO_REQUIRED) markHistoryUnavailable()
+                throw LastFmError(code, msg)
+            }
             if (!r.isSuccessful) throw IOException(tr(R.string.last_fm_answered_http, r.code))
             body
         }
+    }
+
+    private fun markHistoryUnavailable() {
+        if (_historyUnavailable.value) return
+        _historyUnavailable.value = true
+        if (apiKey.isNotBlank()) prefs.edit().putString(PREF_HISTORY_PRO_KEY, keyHash(apiKey)).putLong(PREF_HISTORY_PRO_AT, System.currentTimeMillis()).apply()
+        AudioDiagnostics.log("lastfm", "recent tracks unavailable (error 33, Pro required)")
     }
 
     // ---- The API
@@ -252,13 +273,14 @@ class LastFm(
         }.build()
         val req = Request.Builder().url(API).post(form).header("User-Agent", "Prism/${BuildConfig.VERSION_NAME}").build()
         http.newCall(req).execute().use { r ->
-            val obj = runCatching { json.parseToJsonElement(r.body.string()).jsonObject }.getOrNull() ?: throw IOException(tr(R.string.last_fm_answered_http, r.code))
-            obj["error"]?.jsonPrimitive?.intOrNull?.let { code ->
+            val raw = r.body.string()
+            parseError(raw)?.let { (code, msg) ->
                 // The listener took Prism's access back on Last.fm: signed out here too.
                 if (code == ERROR_INVALID_SESSION) signOut()
-                throw LastFmError(code, obj["message"]?.jsonPrimitive?.contentOrNull ?: "error")
+                throw LastFmError(code, msg)
             }
-            obj
+            if (!r.isSuccessful) throw IOException(tr(R.string.last_fm_answered_http, r.code))
+            runCatching { json.parseToJsonElement(raw).jsonObject }.getOrNull() ?: throw IOException(tr(R.string.last_fm_answered_http, r.code))
         }
     }
 
@@ -271,9 +293,18 @@ class LastFm(
         private const val MIN_SONG_SEC = 30
         private const val MAX_NEEDED_MS = 4 * 60_000L
         private const val ERROR_INVALID_SESSION = 9
-        private const val ERROR_PRO_REQUIRED = 33
+        const val ERROR_PRO_REQUIRED = 33
         private const val PREF_LOVE_UNAVAILABLE_AT = "love_unavailable_at"
+        private const val PREF_HISTORY_PRO_KEY = "history_pro_key"
+        private const val PREF_HISTORY_PRO_AT = "history_pro_at"
+        private const val PRO_REQUIRED_MESSAGE = "Pro Required"
         private const val LOVE_RETRY_MS = 7L * 24 * 60 * 60_000
+        /** How long a Pro-only read (error 33) is left alone before Prism asks again. */
+        const val PRO_RETRY_MS = LOVE_RETRY_MS
+
+        /** Short non-reversible fingerprint of an API key, used to scope persisted Pro-required flags without storing the key. */
+        internal fun keyHash(key: String): String =
+            MessageDigest.getInstance("SHA-256").digest(key.toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(it) }.take(16)
 
         private val errJson = Json { ignoreUnknownKeys = true }
 

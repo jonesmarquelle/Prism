@@ -84,6 +84,39 @@ class WidgetRenderTest {
         org.junit.Assert.assertEquals("as it comes", com.prism.music.widget.WidgetBackground.DESIGN, com.prism.music.widget.WidgetOptions().background)
     }
 
+    /**
+     * #828 (I312): on POCO X8 Pro (HyperOS 3/4), a 4×2 widget's cell is tall (~360×200 dp). The default Prism widget's
+     * play button must stay at its 52 dp design size and never grow past it or clip against its 1/5th column.
+     */
+    @Test
+    fun prismWidgetPlayButtonStaysAtDesignSizeOnTallLauncherCells() {
+        val wDp = 360
+        val hDp = 200
+        val scale = com.prism.music.widget.Widgets.buttonScale(com.prism.music.widget.WidgetStyle.PRISM, wDp, hDp)
+        val rv = android.widget.RemoteViews(context.packageName, R.layout.widget_prism)
+        rv.setTextViewText(R.id.widget_title, "FIRESTARTER (feat. Sophie Powers)")
+        rv.setTextViewText(R.id.widget_artist, "K/DA, League of Legends")
+        rv.setProgressBar(R.id.widget_progress, 1000, 150, false)
+        rv.setImageViewResource(R.id.widget_play, R.drawable.ic_w_pause)
+        com.prism.music.widget.Widgets.applyButtonScale(context, rv, com.prism.music.widget.WidgetStyle.PRISM, scale)
+
+        val host = FrameLayout(context)
+        val v = rv.apply(context, host)
+        val w = (wDp * density).toInt()
+        val h = (hDp * density).toInt()
+        v.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY))
+        v.layout(0, 0, w, h)
+        val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        v.draw(Canvas(bmp))
+        drawSheet("widget-prism-hyperos.png", listOf(bmp))
+
+        val play = v.findViewById<View>(R.id.widget_play)
+        val maxPx = (52 * density).toInt() + 1
+        org.junit.Assert.assertTrue("play button width ${play.width}px exceeds 52dp (${maxPx}px)", play.width <= maxPx)
+        org.junit.Assert.assertTrue("play button height ${play.height}px exceeds 52dp (${maxPx}px)", play.height <= maxPx)
+        org.junit.Assert.assertEquals("play button should stay square", play.width, play.height)
+    }
+
     private fun wallpaperSheet(name: String) {
         val o = com.prism.music.widget.WidgetOptions(background = com.prism.music.widget.WidgetBackground.WALLPAPER)
         val panel = context.getColor(R.color.widget_wallpaper_panel)

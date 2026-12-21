@@ -446,21 +446,38 @@ private fun LineAtATime(song: Song, state: LyricsState, translation: com.prism.m
     val roman = rememberRomanized(state)
     val instead = romanizeMode(song.id) == com.prism.music.data.prefs.RomanizeMode.INSTEAD
     val look = immersiveLook(song)
-    val lines = remember(state.lines, roman, instead, look.uppercase) {
-        (if (instead && roman != null) state.lines.mapIndexed { i, l -> roman.getOrNull(i) ?: l } else state.lines).map(look::shown)
-    }
-    val synced = lines.any { it.timeMs >= 0 }
-    val lineStyle = MaterialTheme.typography.headlineMedium.copy(
-        fontSize = 31.sp * look.sizeScale, lineHeight = 38.sp * look.sizeScale, fontWeight = FontWeight(look.weight),
-        textAlign = TextAlign.Center, textDirection = TextDirection.Content, shadow = lineShadow,
-    ).withLyricsFont()
     val axis = lyricsAxis()
-    if (lines.isEmpty() || !synced) {
+    if (state.lines.isEmpty() || state.lines.none { it.timeMs >= 0 }) {
         // Plain lyrics can't be followed along: the song's name stays up, as at the start of a lyric video.
         TitleCard(song)
         return
     }
     val clock = rememberLyricClock(active)
+    ImmersiveLineAtATimeBody(song, state.lines, roman, instead, translation, clock, look, axis, align)
+}
+
+@Composable
+internal fun ImmersiveLineAtATimeBody(
+    song: Song,
+    rawLines: List<LyricLine>,
+    roman: List<LyricLine?>?,
+    romanInstead: Boolean,
+    translation: com.prism.music.data.lyrics.LyricsTranslator.Translation?,
+    clock: androidx.compose.runtime.State<Long>,
+    look: LyricsLook,
+    axis: androidx.compose.ui.text.font.FontFamily?,
+    align: Alignment,
+) {
+    val settings = com.prism.music.ui.theme.LocalAppSettings.current
+    val translateOnly = settings.lyrics.translate && settings.lyrics.translateOnly
+    val displayed = remember(rawLines, roman, romanInstead, translation, translateOnly, look.uppercase) {
+        displayedLyricLines(rawLines, roman, romanInstead, translation, translateOnly, look)
+    }
+    val lines = remember(displayed) { displayed.map { it.line } }
+    val lineStyle = MaterialTheme.typography.headlineMedium.copy(
+        fontSize = 31.sp * look.sizeScale, lineHeight = 38.sp * look.sizeScale, fontWeight = FontWeight(look.weight),
+        textAlign = TextAlign.Center, textDirection = TextDirection.Content, shadow = lineShadow,
+    ).withLyricsFont()
     val index by remember(lines) { derivedStateOf { lines.indexAtOrBefore(clock.value) } }
     val firstSung = remember(lines) { lines.indexOfFirst { !it.isGap } }
     AnimatedContent(
@@ -472,11 +489,15 @@ private fun LineAtATime(song: Song, state: LyricsState, translation: com.prism.m
         contentAlignment = align,
         label = "immersiveLine",
     ) { i ->
-        val line = lines.getOrNull(i)?.takeIf { !it.isGap }
+        val item = displayed.getOrNull(i)?.takeIf { !it.line.isGap }
+        val line = item?.line
+        val showsTranslationOnly = item?.showsTranslationOnly == true
+        val lineLook = if (showsTranslationOnly) look.copy(wordByWord = false) else look
         val next = remember(lines, i) { lines.drop(i + 1).firstOrNull { !it.isGap } }
         val arrange = when (align) { Alignment.TopCenter -> Arrangement.Top; Alignment.Center -> Arrangement.Center; else -> Arrangement.Bottom }
-        // #358: the line in the listener's language, as the lyrics page has it (under it, or over it as picked), smaller.
-        val translated = line?.let { translatedLine(translation, i, it.text) }
+        // #358: the line in the listener's language, as the lyrics page has it (under it, or over it as picked), smaller
+        // (omitted when "Show only the translation" already replaced the main line, #816).
+        val translated = if (showsTranslationOnly) null else rawLines.getOrNull(i)?.takeIf { !it.isGap }?.let { translatedLine(translation, i, it.text) }
         val translationLine = @Composable { padTop: Boolean ->
             translated?.let { t ->
                 Text(
@@ -492,14 +513,14 @@ private fun LineAtATime(song: Song, state: LyricsState, translation: com.prism.m
                 line == null && i < firstSung -> TitleCard(song)
                 line == null -> Text("♪", style = lineStyle, color = Color.White.copy(alpha = 0.7f))
                 // Prism's line-timed lines stay as they were here (Normal, white); every animation else draws its own.
-                !line.isWordSynced && look.plainWhenLineTimed ->
-                    Text(line.text, style = lineStyle.copy(fontWeight = FontWeight(look.weight + 100)), color = Color.White, maxLines = 4, overflow = TextOverflow.Ellipsis, modifier = Modifier.fillMaxWidth())
-                else -> SungLine(line, clock, lineStyle, look, axis, Modifier.fillMaxWidth(), maxLines = 4, dimAlpha = 0.45f)
+                !line.isWordSynced && lineLook.plainWhenLineTimed ->
+                    Text(line.text, style = lineStyle.copy(fontWeight = FontWeight(lineLook.weight + 100)), color = Color.White, maxLines = 4, overflow = TextOverflow.Ellipsis, modifier = Modifier.fillMaxWidth())
+                else -> SungLine(line, clock, lineStyle, lineLook, axis, Modifier.fillMaxWidth(), maxLines = 4, dimAlpha = 0.45f)
             }
             // How far through the line the song is: the split light, growing from the middle.
             if (line != null && line.endMs > line.timeMs) LyricProgress(line.timeMs, line.endMs, clock, 0.5f, Modifier.fillMaxWidth().padding(top = 12.dp))
             // Romanized "under each line": the Latin spelling, smaller, under the big line.
-            if (!instead && line != null) roman?.getOrNull(i)?.let { r ->
+            if (!showsTranslationOnly && !romanInstead && line != null) roman?.getOrNull(i)?.let { r ->
                 val romanStyle = lineStyle.copy(fontSize = 18.sp, lineHeight = 23.sp, fontWeight = FontWeight.Normal, textDirection = TextDirection.Ltr)
                 Spacer(Modifier.height(6.dp))
                 if (r.isWordSynced) SweptLine(r, clock, romanStyle, Modifier.fillMaxWidth(), maxLines = 3, dimAlpha = 0.45f)
@@ -624,21 +645,38 @@ private fun LyricsOverAll(song: Song, state: LyricsState, translation: com.prism
     val roman = rememberRomanized(state)
     val instead = romanizeMode(song.id) == com.prism.music.data.prefs.RomanizeMode.INSTEAD
     val look = immersiveLook(song)
-    val lines = remember(state.lines, roman, instead, look.uppercase) {
-        (if (instead && roman != null) state.lines.mapIndexed { i, l -> roman.getOrNull(i) ?: l } else state.lines).map(look::shown)
-    }
-    if (lines.isEmpty() || lines.none { it.timeMs >= 0 }) {
+    if (state.lines.isEmpty() || state.lines.none { it.timeMs >= 0 }) {
         Box(modifier, contentAlignment = Alignment.Center) { TitleCard(song) }
         return
     }
     val clock = rememberLyricClock(active)
+    val axis = lyricsAxis()
+    ImmersiveLyricsOverAllBody(state.lines, roman, instead, translation, clock, look, axis, modifier)
+}
+
+@Composable
+internal fun ImmersiveLyricsOverAllBody(
+    rawLines: List<LyricLine>,
+    roman: List<LyricLine?>?,
+    romanInstead: Boolean,
+    translation: com.prism.music.data.lyrics.LyricsTranslator.Translation?,
+    clock: androidx.compose.runtime.State<Long>,
+    look: LyricsLook,
+    axis: androidx.compose.ui.text.font.FontFamily?,
+    modifier: Modifier,
+) {
+    val settings = com.prism.music.ui.theme.LocalAppSettings.current
+    val translateOnly = settings.lyrics.translate && settings.lyrics.translateOnly
+    val displayed = remember(rawLines, roman, romanInstead, translation, translateOnly, look.uppercase) {
+        displayedLyricLines(rawLines, roman, romanInstead, translation, translateOnly, look)
+    }
+    val lines = remember(displayed) { displayed.map { it.line } }
     val index by remember(lines) { derivedStateOf { lines.indexAtOrBefore(clock.value) } }
     val list = rememberLazyListState()
     val style = MaterialTheme.typography.headlineMedium.copy(
         fontSize = 28.sp * look.sizeScale, lineHeight = 34.sp * look.sizeScale, fontWeight = FontWeight(look.weight),
         textAlign = TextAlign.Center, textDirection = TextDirection.Content, shadow = lineShadow,
     ).withLyricsFont()
-    val axis = lyricsAxis()
     LaunchedEffect(lines, index) {
         val target = index.coerceAtLeast(0)
         // Glide to a line on screen; jump to one further off (a seek).
@@ -674,7 +712,9 @@ private fun LyricsOverAll(song: Song, state: LyricsState, translation: com.prism
             contentPadding = PaddingValues(top = maxHeight * 0.36f, bottom = maxHeight * 0.6f),
             userScrollEnabled = false,
         ) {
-            itemsIndexed(lines, key = { i, _ -> i }) { i, line ->
+            itemsIndexed(displayed, key = { i, _ -> i }) { i, item ->
+                val line = item.line
+                val lineLook = if (item.showsTranslationOnly) look.copy(wordByWord = false) else look
                 val current = i == index
                 val away = abs(i - index).coerceAtMost(4)
                 val alpha by animateFloatAsState(if (current) 1f else 0.5f - 0.07f * away, tween(500), label = "lineAlpha")
@@ -684,8 +724,9 @@ private fun LyricsOverAll(song: Song, state: LyricsState, translation: com.prism
                     contentAlignment = Alignment.Center,
                 ) {
                     Column(Modifier.fillMaxWidth()) {
-                        // #358: as the lyrics page has it (under each line, or over it as picked), smaller.
-                        val translated = if (line.isGap) null else translatedLine(translation, i, line.text)
+                        // #358: as the lyrics page has it (under each line, or over it as picked), smaller
+                        // (omitted when "Show only the translation" already replaced the main line, #816).
+                        val translated = if (line.isGap || item.showsTranslationOnly) null else rawLines.getOrNull(i)?.let { translatedLine(translation, i, it.text) }
                         val translationLine = @Composable { padTop: Boolean ->
                             translated?.let { t ->
                                 Text(
@@ -695,8 +736,8 @@ private fun LyricsOverAll(song: Song, state: LyricsState, translation: com.prism
                             }
                         }
                         if (look.extraAbove) translationLine(false)
-                        ImmersiveListWords(line, current, clock, style, look, axis)
-                        if (!instead && !line.isGap) roman?.getOrNull(i)?.let { r ->
+                        ImmersiveListWords(line, current, clock, style, lineLook, axis)
+                        if (!item.showsTranslationOnly && !romanInstead && !line.isGap) roman?.getOrNull(i)?.let { r ->
                             val romanStyle = style.copy(fontSize = 17.sp, lineHeight = 22.sp, fontWeight = FontWeight.Normal, textDirection = TextDirection.Ltr)
                             if (current && r.isWordSynced) SweptLine(r, clock, romanStyle, Modifier.fillMaxWidth().padding(top = 3.dp), dimAlpha = 0.45f)
                             else Text(r.text, style = romanStyle, color = Color.White.copy(alpha = 0.85f), modifier = Modifier.fillMaxWidth().padding(top = 3.dp))

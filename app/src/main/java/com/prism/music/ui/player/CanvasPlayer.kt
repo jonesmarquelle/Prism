@@ -82,6 +82,7 @@ fun CanvasPlayer(
     val restart = remember { RestartCover() }
     var still by remember { mutableStateOf<android.graphics.Bitmap?>(null) }
     val endMessage = remember { arrayOfNulls<androidx.media3.exoplayer.PlayerMessage>(1) }
+    val switchedLive = remember { booleanArrayOf(false) }
     DisposableEffect(Unit) { onDispose { endMessage[0]?.cancel(); endMessage[0] = null } }
     LaunchedEffect(restart.shown) { if (restart.shown) { kotlinx.coroutines.delay(RESTART_GIVE_UP_MS); restart.giveUp() } }
 
@@ -183,8 +184,9 @@ fun CanvasPlayer(
         }
         // 1.8.7: the loop's wait ([com.prism.music.data.canvas.CanvasTimes]): handed to its player now.
         c.canvasClips.times.step(url, "handed")
-        player.setMediaItem(item.build())
-        player.prepare()
+        // C13 (1.8.9.6): set over another clip still loaded (a song change with both songs' clips), not on a fresh player;
+        // stopped first then ([loadClip]).
+        switchedLive[0] = loadClip(player, item.build())
         watchTheEnd()
     }
 
@@ -208,8 +210,23 @@ fun CanvasPlayer(
         pausedLong = false
         if (!isPlaying) { kotlinx.coroutines.delay(PAUSED_HOLD_MS); pausedLong = true }
     }
-    LaunchedEffect(foreground, hold, reduceMotion, strain.value, pausedLong, movesInSaver) {
-        player.playWhenReady = canvasMoves(foreground, hold, reduceMotion, strain.value.powerSave, strain.value.hot, pausedLong, movesInSaver)
+    val moves = canvasMoves(foreground, hold, reduceMotion, strain.value.powerSave, strain.value.hot, pausedLong, movesInSaver)
+    LaunchedEffect(moves) { player.playWhenReady = moves }
+    // C13 (1.8.9.6): a clip that should be moving but has drawn no frame after [CLIP_STALL_LOG_MS] says how its player
+    // stands, once, in the log and in [CanvasStats.lastStall] (A16: Get Lucky's animated cover never showed in 10 to 12 s,
+    // and nothing said whether it was loading, decoding or failed). Only words: nothing about the clip changes.
+    LaunchedEffect(url, moves, clip.rendered) {
+        if (!moves || clip.rendered) return@LaunchedEffect
+        kotlinx.coroutines.delay(CLIP_STALL_LOG_MS)
+        if (clip.rendered) return@LaunchedEffect
+        val f = player.videoFormat
+        val line = com.prism.music.data.canvas.clipStallLine(
+            url, CLIP_STALL_LOG_MS, player.playbackState, player.playWhenReady,
+            f?.let { "${it.sampleMimeType} ${it.width}x${it.height} ${it.codecs ?: ""}".trim() },
+            player.totalBufferedDuration, player.playerError?.errorCodeName, switchedLive[0],
+        )
+        CanvasStats.lastStall = line
+        android.util.Log.w("PrismCanvas", line)
     }
 
     // 1.8.6 (R2): it comes in from the cover over half a second, never pops.
@@ -314,7 +331,32 @@ internal object CanvasStats {
     @Volatile var frames = 0
     /** "Keep lyrics showing": the sung line over the canvas now (null: none shown). */
     @Volatile var lyricLine: String? = null
+    /** C13 (1.8.9.6): the last clip that drew no frame in [CLIP_STALL_LOG_MS] ([clipStallLine]). */
+    @Volatile var lastStall: String? = null
 }
+
+/**
+ * C13a (1.8.9.6): puts a new clip on [player], stopping it first when another clip is still loaded there. True when it
+ * was set over another clip.
+ *
+ * Set straight over a playing clip, the player keeps the video decoder it has and only reconfigures it for the new
+ * clip. On the A16 (Exynos H.264) that decoder, set up for Dance The Night's 1080 px cover, put out no frame at all of
+ * Get Lucky's 360 px one in 2 of 3 switches (and in both of the 1.8.9.5 check's): "buffering" with the 10 s buffer full,
+ * 30 s and more, the still cover in its place (confirmed with the stall line). Going up in size (360 to 1080) worked, because the decoder is made again there, and so
+ * did a fresh player (0.5 s). Stopped first, the old decoder is let go and the new clip gets its own, as a player taken
+ * back from [CanvasPlayers] always did; the same clip coming back (the player opened again) never gets here.
+ */
+internal fun loadClip(player: Player, item: MediaItem): Boolean {
+    val over = player.currentMediaItem != null && player.playbackState != Player.STATE_IDLE
+    if (over) player.stop()
+    player.setMediaItem(item)
+    player.prepare()
+    return over
+}
+
+/** C13 (1.8.9.6): how long a clip that should move may show no frame before its player's state is logged. */
+internal const val CLIP_STALL_LOG_MS = 5_000L
+
 
 /** A restart that never drew its first frame (the phone held the picture, the clip failed): the kept frame goes anyway. */
 internal const val RESTART_GIVE_UP_MS = 1_500L
@@ -616,10 +658,10 @@ internal fun cropTransform(viewW: Float, viewH: Float, aspect: Float, bars: com.
 
 /** Dissolve the bottom edge on the view's own node (a Compose mask can't reach video frames). */
 @RequiresApi(31)
-internal fun android.view.View.bottomFade(fraction: Float) {
+internal fun android.view.View.bottomFade(fraction: Float, inset: Float = 0f) {
     if (fraction <= 0.001f || height <= 0) { setRenderEffect(null); return }
     val h = height.toFloat()
-    val gradient = LinearGradient(0f, h * (1f - fraction), 0f, h, android.graphics.Color.BLACK, android.graphics.Color.TRANSPARENT, Shader.TileMode.CLAMP)
+    val gradient = LinearGradient(0f, h * (1f - inset - fraction), 0f, h * (1f - inset), android.graphics.Color.BLACK, android.graphics.Color.TRANSPARENT, Shader.TileMode.CLAMP)
     setRenderEffect(RenderEffect.createBlendModeEffect(RenderEffect.createOffsetEffect(0f, 0f), RenderEffect.createShaderEffect(gradient), BlendMode.DST_IN))
 }
 
@@ -627,6 +669,12 @@ internal fun android.view.View.bottomFade(fraction: Float) {
 internal class FadingFrame(context: Context) : FrameLayout(context) {
     /** The fade asked for (Android 12+ draws it as a render effect instead of [fade]). */
     var wanted = 0f
+    /** I267: the fade ends this share of the height above the bottom (a letterboxed video's bottom edge is above the frame's). */
+    var wantedInset = 0f
+    /** I267: set by the video surface; called when the frame is laid out again, to work the fade out for the new size. */
+    var refit: (() -> Unit)? = null
+    var inset = 0f
+        set(v) { if (v != field) { field = v; invalidate() } }
     var fade = 0f
         set(v) { if (v != field) { field = v; invalidate() } }
     private val paint = Paint().apply { xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN) }
@@ -634,7 +682,7 @@ internal class FadingFrame(context: Context) : FrameLayout(context) {
     override fun dispatchDraw(canvas: Canvas) {
         if (fade <= 0.001f) { super.dispatchDraw(canvas); return }
         val h = height.toFloat()
-        paint.shader = LinearGradient(0f, h * (1f - fade), 0f, h, android.graphics.Color.BLACK, android.graphics.Color.TRANSPARENT, Shader.TileMode.CLAMP)
+        paint.shader = LinearGradient(0f, h * (1f - inset - fade), 0f, h * (1f - inset), android.graphics.Color.BLACK, android.graphics.Color.TRANSPARENT, Shader.TileMode.CLAMP)
         val layer = canvas.saveLayer(0f, 0f, width.toFloat(), h, null)
         super.dispatchDraw(canvas)
         canvas.drawRect(0f, 0f, width.toFloat(), h, paint)

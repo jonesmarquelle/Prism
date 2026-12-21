@@ -54,6 +54,22 @@ class SignInBackupTest {
         assertTrue(manifest.contains("@xml/data_extraction_rules") && manifest.contains("@xml/backup_rules"))
     }
 
+    @Test fun syncsStoreIsLeftOutOfAndroidsBackupAndPhoneToPhone() {
+        // Phone/desktop sync: a phone restored from Android's backup, or set up from another phone, must never come up
+        // with the old phone's sync identity (the computer would take it for the old phone). files/sync stays out of
+        // every list, as it does out of Prism's own backups.
+        val res = listOf(File("src/main/res/xml"), File("app/src/main/res/xml")).first { it.isDirectory }
+        val sync = Regex("""<exclude domain="file" path="sync/?" />""")
+        val extraction = File(res, "data_extraction_rules.xml").readText()
+        assertTrue("cloud backup", sync.containsMatchIn(extraction.substringAfter("<cloud-backup>").substringBefore("</cloud-backup>")))
+        assertTrue("device transfer", sync.containsMatchIn(extraction.substringAfter("<device-transfer>").substringBefore("</device-transfer>")))
+        assertTrue("Android 11 and older", sync.containsMatchIn(File(res, "backup_rules.xml").readText()))
+        assertEquals(Backup.SYNC_DIR + "/", "sync/")
+        // Prism doesn't switch Android's backup off (then these lists would be moot); it relies on them.
+        val manifest = listOf(File("src/main/AndroidManifest.xml"), File("app/src/main/AndroidManifest.xml")).first { it.isFile }.readText()
+        assertTrue(manifest.contains("android:allowBackup=\"true\""))
+    }
+
     @Test fun prismsOwnBackupsLeaveTheInstallMarkOut() {
         // Restoring one's own backup on a new phone keeps its accounts: the mark of the old install mustn't come along.
         assertNull(Backup.prefsPart(RestoredInstall.PREFS))

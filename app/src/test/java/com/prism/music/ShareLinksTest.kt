@@ -33,4 +33,20 @@ class ShareLinksTest {
         assertNull(ShareLinks.findIn("no links here"))
         assertNull(ShareLinks.findIn(null))
     }
+
+    @Test
+    fun temporaryQueueAndPlaylistWatchLinksKeepTheirQueue() {
+        assertEquals(
+            "https://music.youtube.com/watch?v=dQw4w9WgXcQ&list=TLGGtemp123",
+            ShareLinks.findIn("https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=TLGGtemp123"),
+        )
+        assertEquals(
+            "https://music.youtube.com/watch?v=dQw4w9WgXcQ&list=TLGGtemp123",
+            ShareLinks.findIn("https://youtu.be/dQw4w9WgXcQ?list=TLGGtemp123"),
+        )
+        assertEquals(
+            "https://music.youtube.com/watch_videos?video_ids=v1,v2,v3",
+            ShareLinks.findIn("https://www.youtube.com/watch_videos?video_ids=v1,v2,v3"),
+        )
+    }
 }

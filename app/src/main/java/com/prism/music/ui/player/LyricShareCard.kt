@@ -19,8 +19,10 @@ import android.text.TextPaint
 import android.text.TextUtils
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.indication
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -28,9 +30,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import androidx.core.content.res.ResourcesCompat
@@ -269,10 +274,38 @@ internal fun LyricShareBar(
 ) {
     val white = androidx.compose.ui.graphics.Color.White
     @Composable
-    fun Pill(label: String, on: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) = Text(
-        label, color = white, style = androidx.compose.material3.MaterialTheme.typography.labelLarge,
-        modifier = modifier.clip(RoundedCornerShape(50)).background(white.copy(alpha = if (on) 0.28f else 0.1f)).selectable(selected = on, onClick = onClick).padding(horizontal = 14.dp, vertical = 8.dp),
-    )
+    fun Pill(label: String, on: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, reachUp: Boolean = false) {
+        val shape = RoundedCornerShape(50)
+        if (!reachUp) {
+            Text(
+                label, color = white, style = androidx.compose.material3.MaterialTheme.typography.labelLarge,
+                modifier = modifier.clip(shape).background(white.copy(alpha = if (on) 0.28f else 0.1f)).selectable(selected = on, onClick = onClick).padding(horizontal = 14.dp, vertical = 8.dp),
+            )
+            return
+        }
+        // Row 1's 48 dp touch area reaches upward so Row 2 (10 dp below) doesn't clip 4 dp off its bottom (C47).
+        val press = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+        Box(
+            modifier
+                .layout { measurable, constraints ->
+                    val drawnH = measurable.minIntrinsicHeight(constraints.maxWidth)
+                    val drawnW = measurable.maxIntrinsicWidth(drawnH).coerceIn(constraints.minWidth, constraints.maxWidth)
+                    val touch = 48.dp.roundToPx()
+                    val touchW = maxOf(drawnW, touch).coerceAtMost(constraints.maxWidth)
+                    val touchH = maxOf(drawnH, touch).coerceAtMost(constraints.maxHeight)
+                    val placeable = measurable.measure(constraints.copy(minWidth = touchW, minHeight = touchH))
+                    layout(drawnW, drawnH) { placeable.placeRelative((drawnW - placeable.width) / 2, drawnH - placeable.height) }
+                }
+                .selectable(selected = on, interactionSource = press, indication = null, onClick = onClick),
+            contentAlignment = Alignment.BottomCenter,
+        ) {
+            Text(
+                label, color = white, style = androidx.compose.material3.MaterialTheme.typography.labelLarge,
+                modifier = Modifier.clip(shape).background(white.copy(alpha = if (on) 0.28f else 0.1f))
+                    .indication(press, androidx.compose.material3.ripple()).padding(horizontal = 14.dp, vertical = 8.dp),
+            )
+        }
+    }
     Column(
         modifier.fillMaxWidth().padding(12.dp).clip(RoundedCornerShape(20.dp)).background(androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.82f)).padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -282,11 +315,11 @@ internal fun LyricShareBar(
             Text(tr(R.string.lyric_share_cancel), color = white.copy(alpha = 0.75f), style = androidx.compose.material3.MaterialTheme.typography.labelLarge,
                 modifier = Modifier.clip(RoundedCornerShape(50)).clickable(onClick = onCancel).padding(horizontal = 10.dp, vertical = 6.dp))
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Pill(tr(R.string.lyric_share_story), shape == LyricCardShape.STORY, { onShape(LyricCardShape.STORY) })
-            Pill(tr(R.string.lyric_share_square), shape == LyricCardShape.SQUARE, { onShape(LyricCardShape.SQUARE) })
+        Row(Modifier.testTag("lyricShareShapeRow"), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Pill(tr(R.string.lyric_share_story), shape == LyricCardShape.STORY, { onShape(LyricCardShape.STORY) }, reachUp = true)
+            Pill(tr(R.string.lyric_share_square), shape == LyricCardShape.SQUARE, { onShape(LyricCardShape.SQUARE) }, reachUp = true)
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(Modifier.testTag("lyricShareGroundRow"), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Pill(tr(R.string.lyric_share_colors), ground == LyricCardGround.COLORS, { onGround(LyricCardGround.COLORS) })
             Pill(tr(R.string.lyric_share_blur), ground == LyricCardGround.BLUR, { onGround(LyricCardGround.BLUR) })
         }

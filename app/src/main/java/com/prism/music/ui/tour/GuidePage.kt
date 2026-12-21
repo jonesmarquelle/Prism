@@ -44,7 +44,7 @@ import com.prism.music.ui.theme.LocalUi
 import com.prism.music.ui.theme.PrismTokens
 
 /*
- * The Guide (1.8.8, plan-tour.md §3 D, D6): where the tour's cards live now. Settings → Backup & about → Guide opens a
+ * The Guide (1.8.8, plan-tour.md §3 D, D6): where the tour's cards live now. Settings → Guide opens a
  * page of the eight topics ([TourTopic]) with a search line and, at the top, "Take First steps again"; a topic shows its
  * cards, newest first, and the four most used topics a "Show me how": a short coach tour done for real ([GuideTours]).
  * No card was rewritten: they are the tour's own ([Tour.steps]). TV keeps its own welcome: no "Show me how" there.
@@ -144,7 +144,7 @@ object GuideTours {
 }
 
 /**
- * Settings → Backup & about → Guide. [onFirstSteps] starts First steps again (part B's tour); without it the card isn't
+ * Settings → Guide. [onFirstSteps] starts First steps again (part B's tour); without it the card isn't
  * shown.
  */
 @Composable

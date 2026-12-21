@@ -6,7 +6,7 @@ Thanks for wanting to help. Bug reports, ideas and pull requests are all welcome
 
 Open an [issue](../../issues/new/choose) and pick **Bug report**. The most useful things to include:
 
-- Prism version (Settings → About) and your Android version and phone
+- Prism version (Settings → Backup & about) and your Android version and phone
 - Whether you're signed in
 - What you did, what you expected, and what happened instead
 - For playback or lyric problems: the song (a link is perfect)
